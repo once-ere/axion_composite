@@ -39,7 +39,7 @@ R_(mn r)^s; Rl[(m,n,r,s)] = R_(mnrs); C[b][a][e] = C_ba^e of (4.17); a3[a][b][c]
 
 CHECKS (one line each: CHECK <id>-py PASS|FAIL <text>):
   LD2.26 LD2.30 LD2.36 LD2.37            Section 2: potentials of the linear spin-2 field
-  LD3.13 LD3.22                          Section 3: the trace of (3.10) and its inversion (3.22)
+  LD3.13 LD3.22 LD3.15                   Section 3: the trace of (3.10), its inversion (3.22), the cyclic identity (3.15)
   LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.26 LD5.27 LD5.28 LD5.29 LD5.SG
 Run:    python3 code/python/lord_s5_check.py
 Report: reports/lord_s5_python.txt
@@ -490,6 +490,136 @@ check("LD3.22", r321 < TOL and r322 < TOL,
       f"(3.21) holds for f j_(mu nu): f j_(mu nu) = (1/2)(eta_(mu nu) B/6 - B_(mu nu)) ({e(r321)}); (3.22) recovers A "
       f"from B for every f ({e(r322)}), and applied to any tensor with the Riemann symmetries it gives a traceless "
       f"tensor ({e(tr0)})")
+
+# ======================================================================================
+# Section 3: the cyclic identity (3.15) of the tensor B of (3.10).  At a point the first derivatives of the
+# fields are free numbers, and every step of Lord's argument for (3.15) is linear in them:
+#   T[t] = d_t A_(m n r s), where A_(m n r s) ranges over the 10-dimensional space of tensors with the symmetries
+#          (2.19)-(2.21) (pair symmetry, skew-symmetry, cyclic symmetry, zero trace), and
+#   P[r][(s, n)] = d_r j_(s n) with j_(s n) symmetric (3.9).
+# Hypotheses at the point: (3.1) with (3.7), eta^(t m) d_t A_(m n r s) = f (d_r j_(s n) - d_s j_(r n)): 24 equations.
+# Claim (3.15): d_t B_(m n r s) + d_m B_(n t r s) + d_n B_(t m r s) = 0 with B of (3.10).
+# The check: every solution of the hypotheses (a basis of the null space of the 24 x 80 system, found by Gaussian
+# elimination) satisfies the claim; the claim fails for a general point of the 80-dimensional space, and it fails on
+# the solutions if the terms of (3.10) that contain j are left out (so those terms are needed).
+# ======================================================================================
+RNG315 = random.Random(315)     # a separate generator, so that the random fields of the other checks are unchanged
+
+
+def rand_riemann():
+    """a random tensor with the symmetries of a Riemann tensor (pair symmetry, skew-symmetry, cyclic symmetry)"""
+    s6 = [[0.0] * 6 for _ in range(6)]
+    for i in range(6):
+        for j in range(i, 6):
+            s6[i][j] = s6[j][i] = RNG315.uniform(-1, 1)
+    w = {}
+    for m, n, r, s in P4:
+        i, si = pidx(m, n)
+        j, sj = pidx(r, s)
+        w[(m, n, r, s)] = 0.0 if i is None or j is None else si * sj * s6[i][j]
+    k3 = {k: (w[k] + w[(k[1], k[2], k[0], k[3])] + w[(k[2], k[0], k[1], k[3])]) / 3.0 for k in P4}
+    return {k: w[k] - k3[k] for k in P4}
+
+
+def null_space(rows, ncol, tol=1e-11):
+    """basis of the null space of a real matrix (list of rows), by Gauss-Jordan elimination with partial pivoting;
+    returns (basis, rank)"""
+    a = [list(r) for r in rows]
+    piv = []
+    r = 0
+    for c in range(ncol):
+        if r == len(a):
+            break
+        p = max(range(r, len(a)), key=lambda i: abs(a[i][c]))
+        if abs(a[p][c]) < tol:
+            continue
+        a[r], a[p] = a[p], a[r]
+        pv = a[r][c]
+        a[r] = [v / pv for v in a[r]]
+        for i in range(len(a)):
+            if i != r and a[i][c] != 0.0:
+                fct = a[i][c]
+                a[i] = [vi - fct * vr for vi, vr in zip(a[i], a[r])]
+        piv.append(c)
+        r += 1
+    basis = []
+    for fc in (c for c in range(ncol) if c not in piv):
+        v = [0.0] * ncol
+        v[fc] = 1.0
+        for i, pc in enumerate(piv):
+            v[pc] = -a[i][fc]
+        basis.append(v)
+    return basis, len(piv)
+
+
+# an orthonormal basis of the traceless tensors with the Riemann symmetries (the Weyl tensors); expected dimension 10
+WB = []
+for _ in range(16):
+    v = lord_322(rand_riemann())
+    vec = [v[k] for k in P4]
+    for u in WB:
+        cdot = sum(x * y for x, y in zip(vec, u))
+        vec = [x - cdot * y for x, y in zip(vec, u)]
+    nv = sum(x * x for x in vec) ** 0.5
+    if nv > 1e-8:
+        WB.append([x / nv for x in vec])
+NW = len(WB)
+KPOS = {k: i for i, k in enumerate(P4)}
+SYMP = [(m, n) for m in R4 for n in range(m, 4)]          # the 10 components of a symmetric j_(mu nu)
+
+
+def sym_index(m, n):
+    return SYMP.index((m, n) if m <= n else (n, m))
+
+
+NX = 4 * NW + 4 * len(SYMP)                               # 80 unknowns at the point
+
+
+def unpack(x):
+    """T[t][(m,n,r,s)] = d_t A_(mnrs) and P[r][m][n] = d_r j_(mn) from the vector of unknowns x"""
+    T = [{k: sum(x[t * NW + i] * WB[i][KPOS[k]] for i in range(NW)) for k in P4} for t in R4]
+    P = [[[x[4 * NW + r * len(SYMP) + sym_index(m, n)] for n in R4] for m in R4] for r in R4]
+    return T, P
+
+
+def hyp_315(x):
+    T, P = unpack(x)
+    return [sum(ETA[t] * T[t][(t, n, r, s)] for t in R4) - fL * (P[r][s][n] - P[s][r][n]) for n in R4 for r, s in PAIRS]
+
+
+TRIPLES = [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)]
+
+
+def claim_315(x, with_j=True):
+    T, P = unpack(x)
+    out = []
+    for t, m, n in TRIPLES:
+        for r, s in PAIRS:
+            tot = 0.0
+            for a, b, c in ((t, m, n), (m, n, t), (n, t, m)):           # d_a B_(b c r s), cyclic in (a b c)
+                tot += T[a][(b, c, r, s)]
+                if with_j:
+                    tot += fL * (eta_(b, r) * P[a][c][s] - eta_(c, r) * P[a][b][s]
+                                 + eta_(c, s) * P[a][b][r] - eta_(b, s) * P[a][c][r])
+            out.append(tot)
+    return out
+
+
+UNIT = [[1.0 if i == j else 0.0 for i in range(NX)] for j in range(NX)]
+HCOLS = [hyp_315(u) for u in UNIT]                         # columns of the 24 x 80 matrix of the hypotheses
+HROWS = [[HCOLS[j][i] for j in range(NX)] for i in range(len(HCOLS[0]))]
+NS, HRANK = null_space(HROWS, NX)
+r315 = max(max(abs(q) for q in claim_315(v)) / max(abs(x) for x in v) for v in NS)
+r315a = max(max(abs(q) for q in claim_315(v, with_j=False)) / max(abs(x) for x in v) for v in NS)
+xr = [RNG315.uniform(-1, 1) for _ in range(NX)]
+r315g = max(abs(q) for q in claim_315(xr))
+check("LD3.15", NW == 10 and r315 < TOL and r315a > BIG and r315g > BIG,
+      f"(3.15) at first order in the derivatives at a point: the {NX} first derivatives of A (in the {NW}-dimensional "
+      f"space of traceless tensors with the Riemann symmetries) and of the symmetric j_(mu nu) obey the {len(HROWS)} "
+      f"equations (3.1) with (3.7) on a subspace of dimension {len(NS)} (rank {HRANK}); on it the cyclic sum "
+      f"d_(tau B_(mu nu)) rho sigma of (3.10) is zero (residual {e(r315)}, coupling f = {fL}); without the terms "
+      f"of (3.10) that contain j it is not ({f3(r315a)}), nor at a general point of the {NX}-dimensional space "
+      f"({f3(r315g)})")
 
 # ======================================================================================
 # Section 5, special gauge: the frame connection of (4.19) with constant gamma matrices (5.2)

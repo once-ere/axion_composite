@@ -40,7 +40,7 @@
    a3[[a, b, c]] = a_abc of (4.15); a2[[a, mu]] = a_a^mu of (5.3).
 
    CHECKS (each line "CHECK <id>-wl PASS|FAIL <text>"; the identifiers are those of the Python program):
-     LD2.26 LD2.30 LD2.36 LD2.37 | LD3.13 LD3.22 | LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.26
+     LD2.26 LD2.30 LD2.36 LD2.37 | LD3.13 LD3.22 LD3.15 | LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.26
      LD5.27 LD5.28 LD5.29 LD5.SG
    HOW TO RUN:  wolframscript -file code/wolfram/lord_s5_check.wl        (writes reports/lord_s5_wolfram.txt)
 *)
@@ -131,6 +131,25 @@ check["LD3.13", zp[etr[a0]] && zp[r313] && zp[r320] && ! zp[r319] && zp[f319] &&
 r321 = Table[fS jsS[[m, n]] - (ed[m, n] bsc/6 - bt[[m, n]])/2, {m, 4}, {n, 4}];
 check["LD3.22", zp[r321] && zp[lord322[b310] - a0] && zp[lord322[a0] - a0],
   "(3.21), f j_(mu nu) = (1/2)(eta_(mu nu) B/6 - B_(mu nu)), and (3.22), which recovers A from B, hold identically in the symbols f, j_(mu nu) and the 21 symbols of the tensor; (3.22) applied to a tensor with the Riemann symmetries gives a traceless tensor and leaves a traceless one unchanged"];
+
+(* (3.15): the cyclic identity of the tensor B of (3.10), at first order in the derivatives at a point, exactly.
+   tA[[t]] = d_t A_(mnrs): for each t the general traceless tensor with the Riemann symmetries (a0, its 21 symbols
+   renamed wt[t, i, j]); pJ[[r, m, n]] = d_r j_(mn): 10 symbols pj[r, m, n] for each r.  Hypotheses: (3.1) with (3.7),
+   eta^(t m) d_t A_(m n r s) = f (d_r j_(s n) - d_s j_(r n)).  The linear system is solved exactly for some of the
+   symbols, and the cyclic sum d_t B_(m n r s) + d_m B_(n t r s) + d_n B_(t m r s) of (3.10) must then be identically
+   zero; without the terms of (3.10) that contain j, and without the hypotheses, it must not be. *)
+tA = Table[a0 /. ws[i_, j_] :> wt[t, i, j], {t, 4}];
+pJ = Table[If[m <= n, pj[r, m, n], pj[r, n, m]], {r, 4}, {m, 4}, {n, 4}];
+hyp315 = Flatten[Table[Sum[et[[t]] tA[[t, t, n, r, s]], {t, 4}] - fS (pJ[[r, s, n]] - pJ[[s, r, n]]), {n, 4}, {r, 4}, {s, 4}]];
+vars315 = Union[Cases[{tA, pJ}, _wt | _pj, Infinity]];
+cyc315s[withJ_] := Flatten[Table[Sum[With[{a = abc[[1]], b = abc[[2]], c = abc[[3]]},
+      tA[[a, b, c, r, s]] + withJ fS (ed[b, r] pJ[[a, c, s]] - ed[c, r] pJ[[a, b, s]] + ed[c, s] pJ[[a, b, r]] - ed[b, s] pJ[[a, c, r]])],
+      {abc, {{t, m, n}, {m, n, t}, {n, t, m}}}], {t, 4}, {m, 4}, {n, 4}, {r, 4}, {s, 4}]];
+sol315 = Quiet[Solve[Thread[hyp315 == 0], vars315], Solve::svars];   (* an underdetermined linear system: Solve keeps free symbols *)
+res315 = cyc315s[1] /. First[sol315];
+res315a = cyc315s[0] /. First[sol315];
+check["LD3.15", Length[sol315] == 1 && zq[res315] && ! zq[res315a] && ! zq[cyc315s[1]],
+  "(3.15) at first order in the derivatives at a point, exactly: with d_t A_(mnrs) the general traceless tensor with the Riemann symmetries for each t and symbols d_r j_(mn) (symmetric), the general solution of (3.1) with (3.7) (" <> ToString[Length[vars315]] <> " symbols, " <> ToString[Length[DeleteCases[Expand[hyp315], 0]]] <> " non-trivial equations, the coupling f a symbol) makes the cyclic sum d_(tau B_(mu nu)) rho sigma of (3.10) identically zero; without the terms of (3.10) that contain j it is not zero on the solutions, nor without the hypotheses"];
 
 (* ============================ Section 5: the special gauge (5.2), in symbols ============================ *)
 pauli = {IdentityMatrix[2], PauliMatrix[1], PauliMatrix[2], PauliMatrix[3]};
