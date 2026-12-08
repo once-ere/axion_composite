@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 08:00
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 10:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1112,84 +1112,63 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
  [2] [3] [4] [5] [6]
 File: ../figures/condensate/fig_cjt_gap_profiles.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_cjt_gap_profiles.pdf>
- [7]
-Underfull \hbox (badness 1205) in paragraph at lines 177--178
+ [7] [8]
+Underfull \hbox (badness 1205) in paragraph at lines 179--180
 []\TU/DejaVuSerif.ttf(0)/b/n/10.95 A bound on the projected coupling. \TU/DejaV
 uSerif.ttf(0)/m/n/10.95 [Def] The average never exceeds its limit $[]$.
  []
 
 
-Underfull \hbox (badness 1742) in paragraph at lines 177--178
+Underfull \hbox (badness 1742) in paragraph at lines 179--180
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 First, $[][][][] [][] [][][] [] [][][][] [][] 
 [][] [] [][] [][][][][] [][][]$, because $[]$ decreases as $[][]$ grows.
  []
 
 
-Underfull \hbox (badness 1270) in paragraph at lines 177--178
+Underfull \hbox (badness 1270) in paragraph at lines 179--180
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 Second, with $[][][][] [] [][] [][][] [][][][]
 $, the double integral of $[][][][] [][][][][] [][][][][] [][][]$ equals
  []
 
 File: ../figures/condensate/fig_critical_lines.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_critical_lines.pdf>
-[8]
 File: ../figures/condensate/fig_naive_hs.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_naive_hs.pdf>
- [9] [10]
+[9] [10] [11]
 File: ../figures/condensate/fig_hs_ks_potentials.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_hs_ks_potentials.pdf>
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 10.79993pt on input line 211.
- [11]
+(Font)              scaled to size 10.79993pt on input line 213.
+ [12]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 223.
+(Font)              scaled to size 8.99994pt on input line 225.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 226.
+(Font)              scaled to size 8.99994pt on input line 228.
 
-Overfull \hbox (3.29155pt too wide) in paragraph at lines 226--226
+Overfull \hbox (3.29155pt too wide) in paragraph at lines 228--228
 []|\TU/DejaVuSerif.ttf(0)/b/n/10 method|  
  []
 
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 226.
+(Font)              scaled to size 8.99994pt on input line 228.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 6.29996pt on input line 226.
+(Font)              scaled to size 6.29996pt on input line 228.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 4.49997pt on input line 226.
+(Font)              scaled to size 4.49997pt on input line 228.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 226.
+(Font)              scaled to size 10.00107pt on input line 228.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 226.
+(Font)              scaled to size 7.00075pt on input line 228.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 226.
+(Font)              scaled to size 5.00053pt on input line 228.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 226.
+(Font)              scaled to size 9.99893pt on input line 228.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 226.
+(Font)              scaled to size 6.99925pt on input line 228.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 226.
+(Font)              scaled to size 4.99947pt on input line 228.
 
-Overfull \hbox (3.6281pt too wide) in paragraph at lines 229--229
-[]|$[][][][][][][]$|  
- []
-
-
-Overfull \hbox (3.4981pt too wide) in paragraph at lines 229--229
-[]|$[][][][][][][]$|  
- []
-
-
-Overfull \hbox (3.4981pt too wide) in paragraph at lines 230--230
-[]|$[][][][][][][]$|  
- []
-
-
-Overfull \hbox (3.4981pt too wide) in paragraph at lines 230--230
-[]|$[][][][][][][]$|  
- []
-
-
-Overfull \hbox (3.7581pt too wide) in paragraph at lines 231--231
+Overfull \hbox (3.6281pt too wide) in paragraph at lines 231--231
 []|$[][][][][][][]$|  
  []
 
@@ -1198,35 +1177,54 @@ Overfull \hbox (3.4981pt too wide) in paragraph at lines 231--231
 []|$[][][][][][][]$|  
  []
 
-[12] [13]
+
+Overfull \hbox (3.4981pt too wide) in paragraph at lines 232--232
+[]|$[][][][][][][]$|  
+ []
+
+
+Overfull \hbox (3.4981pt too wide) in paragraph at lines 232--232
+[]|$[][][][][][][]$|  
+ []
+
+
+Overfull \hbox (3.7581pt too wide) in paragraph at lines 233--233
+[]|$[][][][][][][]$|  
+ []
+
+
+Overfull \hbox (3.4981pt too wide) in paragraph at lines 233--233
+[]|$[][][][][][][]$|  
+ []
+
+[13] [14]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 6.89844pt on input line 276.
+(Font)              scaled to size 6.89844pt on input line 278.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 4.92746pt on input line 276.
- [14]
+(Font)              scaled to size 4.92746pt on input line 278.
+ [15]
 File: ../figures/condensate/fig_axion_potential.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_axion_potential.pdf>
- [15] [16]
+ [16] [17]
 File: ../figures/channels/fig_channel_ranking.pdf Graphic file (type pdf)
 <use ../figures/channels/fig_channel_ranking.pdf>
- [17] [18]
+ [18] [19]
 File: ../figures/masschannel/fig_mass_channel_stability.pdf Graphic file (type 
 pdf)
 <use ../figures/masschannel/fig_mass_channel_stability.pdf>
- [19] [20]
+ [20] [21]
 File: ../figures/condensate/fig_recursion.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_recursion.pdf>
 File: ../figures/condensate/fig_gap_vs_kappa.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_gap_vs_kappa.pdf>
 File: ../figures/masschannel/fig_viable_window.pdf Graphic file (type pdf)
 <use ../figures/masschannel/fig_viable_window.pdf>
- [21]
-ignored: Infinite glue shrinkage found in box being split [22] [23] [24] [25] [26]
-ignored: I
-nfinite glue shrinkage found in box being split
-[27]
-ignored: Infinite glue shrinkage found in box being split [28] [29] (./stage3_conden
-sation.aux)
+
+ignored: Infinite glue shrinkage found in box being split [22] [23] [24] [25] [26] [27]
+[28]
+ignored: Infinite glue shrinkage found in box being split [29]
+ignored: Infinite glue shrinkag
+e found in box being split [30] [31] (./stage3_condensation.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1237,10 +1235,10 @@ Package rerunfilecheck Info: File `stage3_condensation.out' has not changed.
 Here is how much of TeX's memory you used:
  16783 strings out of 468168
  311454 string characters out of 5432815
- 936508 words of memory out of 5000000
+ 930512 words of memory out of 5000000
  45269 multiletter control sequences out of 15000+600000
  636251 words of font info for 132 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,11n,107p,2170b,504s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,11n,107p,2440b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage3_condensation.pdf (29 pages).
+Output written on stage3_condensation.pdf (31 pages).

@@ -1,6 +1,6 @@
 ---
 title: "Dark matter and dark energy from the superfluid of dark spinors"
-subtitle: "Stage 4 of PROJECT axion_composite (revision 5, after the comparison with seven published papers): which particle of the condensed dark sector can be the dark matter, whether anything in it can be the dark energy, and what the condensation energy and the zero-point energy say about the cosmological constant"
+subtitle: "Stage 4 of PROJECT axion_composite (revision 5.1, after the comparison with seven published papers): which particle of the condensed dark sector can be the dark matter, whether anything in it can be the dark energy, and what the condensation energy and the zero-point energy say about the cosmological constant"
 date: "2026-12-08"
 ---
 
@@ -26,9 +26,10 @@ The results are these.
    initial angle $\psi_i=1$ and, at the Lyman-alpha bound, for every $\psi_i>0.0147$ (Section 4) [C:DD-MISF]
    [C:DD-PSIMIN]. It is an axion-like particle of a dark Peccei-Quinn symmetry, not the axion of quantum
    chromodynamics [C:SP-NOQCD], and the scenario needs a Peccei-Quinn symmetry of very high quality: an explicit
-   breaking by the gauge-invariant operator of lowest dimension, divided by the square of the reduced Planck mass,
-   must have a coefficient below $2.985\times10^{-47}$ at $m_{\rm ax}=10^{-5}$ eV (Section 4) [C:SP-QUALITY]
-   [A:AS-PQQUAL]. The scenario also requires that the dark sector was never in thermal equilibrium at a dark
+   breaking by the four-fermion operator of mass dimension six that changes the Peccei-Quinn charge by four units,
+   divided by the square of the reduced Planck mass, must have a coefficient below $2.985\times10^{-47}$ at
+   $m_{\rm ax}=10^{-5}$ eV, and the operators of lower dimension that also break the symmetry, the bare mass apart, are
+   assumed absent (Section 4) [C:SP-QUALITY] [A:AS-PQQUAL]. The scenario also requires that the dark sector was never in thermal equilibrium at a dark
    temperature above about $M/154$, where $M$ is the mass of the quasi-particles: above it the stable zeugons, unless
    they annihilate, which is NOT COMPUTED, would leave more than the observed dark-matter density, and above $M/57$
    the stable heavy quasi-particles would overclose the universe by up to eighteen orders of magnitude (Section 4)
@@ -104,7 +105,9 @@ the Lagrangian of the phase $\phi$ is $\tfrac12F^2(\partial\phi)^2$ [Def].
 **The benchmark set A.** The point $(\kappa,\lambda)=(0.9,0.15)$, set A, is an interior point, chosen by convention,
 of a window of couplings: on the grid $\kappa\in\{0.8,0.9,0.95\}$, $\lambda\in\{0.10,0.15,0.20,0.25\}$ eleven of the
 twelve points have a superfluid in all three methods, in the Feynman and the Landau gauges of the zeugon, stable
-against a dynamical Dirac mass [C:MC-WINDOW] [C:MC-SETA-L] [C:MC-STAB]. The stability analysis assumes that pair
+against a dynamical Dirac mass [C:MC-WINDOW] [C:MC-SETA-L] [C:MC-STAB]. The stability holds for the contact
+interaction of the model, the product of the currents of the two species, which has no operator of two fields of one
+species [A:AS-NOSAME]. The stability analysis assumes that pair
 channels of spin three or more bind more weakly than those of spin up to two [A:AS-JMAX], and computes the stability of
 the constant-gap vacua with the momentum-dependent zeugon kernel in their own background [A:AS-MASSBG]. All the gap
 equations are solved in the ladder truncation, which keeps the exchange of single zeugons and the contact interaction
@@ -119,6 +122,14 @@ equations are solved in the ladder truncation, which keeps the exchange of singl
 | zeugon mass $M_\zeta$ | $0.08276$ |
 | condensation energy $V_{\rm min}$ (energy density) | $-5.833\times10^{-5}$ |
 | axion mass $m_{\rm ax}$ | $1.959\,m_\mho$ |
+
+[Def] The condensation energy is the value of the CJT energy functional at its stationary point. That functional keeps
+the logarithm of the fermion determinant and the *pairing* part of the contact interaction and of the exchange of one
+zeugon, the part built from the components of the propagator that change the number of particles by two. It leaves
+out two parts of the two-loop functional of the same approximation: the exchange of one zeugon between the *normal*
+components of the propagator, those that do not change the number of particles, and the terms of the zeugon itself,
+which would make its propagator a variable to be determined together with that of the fermions. The size of these
+parts is NOT COMPUTED, so $V_{\rm min}$ carries an uncertainty that is not measured [C:CS-CJTSTAT].
 
 The HS method gives $\Delta=0.1992$, $F=0.04813$, $M_\zeta=0.08282$ and an amplitude mode of mass $m_\sigma=2\Delta$
 when its total coupling $K$ (the contact coupling plus the zeugon exchange projected onto a constant pair amplitude) is
@@ -139,7 +150,9 @@ of $M$ instead changes the cutoff of the quasi-particle scenario by $14$ per cen
   and fermion number is conserved modulo two by every interaction of the Lagrangian, so the lightest quasi-particle
   cannot decay into bosons: it is stable (an argument) [Def];
 * the **axion**, the pseudoscalar Nambu-Goldstone boson of the broken Peccei-Quinn symmetry, of mass
-  $m_{\rm ax}=1.959\,m_\mho$ and decay constant $f_{\rm ax}=F$ [C:CS-CJTAX] [C:CS-FAX]. [Def] The *Peccei-Quinn
+  $m_{\rm ax}=1.959\,m_\mho$ and decay constant $f_{\rm ax}=F$ [C:CS-CJTAX] [C:CS-FAX]; it is an axion-like particle of
+  the dark sector, with no anomaly coupling it to the gluons, and not the axion of quantum chromodynamics
+  [C:SP-NOQCD]. [Def] The *Peccei-Quinn
   symmetry* is the axial phase rotation $\mho_j\to e^{i\beta_{\rm PQ}\gamma^{\rm ch}}\mho_j$ of both species, by an angle
   $\beta_{\rm PQ}$, with $\gamma^{\rm ch}$ the chirality matrix; the pair condensate is
   not invariant under it, and when a continuous symmetry is broken by the ground state a massless spin-zero particle
@@ -181,14 +194,16 @@ regularization a massless field contributes nothing, and the statements of this 
 $-6/(16\pi^2)=-3.7995\times10^{-2}$; the condensation adds $-5.833\times10^{-5}$ (set A, CJT); the total is
 $$\rho_{\rm vac}=-3.8054\times10^{-2}\,\Lambda_{\rm UV}^4<0$$
 [C:DD-VAC]. The condensation is a small correction, $|V_{\rm min}|/|\rho_{\rm zp}|=1.535\times10^{-3}$, about one
-part in $651$, and both terms are negative [C:DD-VAC]. The observed $\rho_{\rm DE}$ is positive [R:CI-PLANCK]. [Def] A
+part in $651$, and both terms are negative [C:DD-VAC]. The condensation term is a value of the CJT functional,
+whose omitted parts (Section 2) are NOT COMPUTED; the sign of the total is that of the zero-point term unless those
+parts exceed the condensation energy about $651$ times over [C:DD-VAC] [C:CS-CJTSTAT]. The observed $\rho_{\rm DE}$ is positive [R:CI-PLANCK]. [Def] A
 vacuum energy has pressure $p=-\rho$, and the second Friedmann equation $\ddot a/a=-(\rho+3p)/(6M_{\rm Pl}^2)$ gives
 $\ddot a/a=\rho/(3M_{\rm Pl}^2)$; a negative vacuum energy therefore decelerates the expansion and, if it dominated,
 would make the universe recollapse (it is the vacuum energy of anti-de Sitter space, the space-time of constant
 negative curvature). So, under [A:AS-ZPCUT], **the vacuum energy of the dark sector cannot be the dark energy**, at
 any cutoff [C:DD-VAC]. Its size would equal $\rho_{\rm DE}$ only for $\Lambda_{\rm UV}=5.072$ meV (zero-point plus
 condensation) or $25.64$ meV (condensation alone) [C:DD-VAC], cutoffs far below every scale that Sections 4 and 6
-require.
+require; the second value inherits the uncertainty of $V_{\rm min}$ that is not measured (Section 2) [C:CS-CJTSTAT].
 
 **The size at the physical cutoffs.** The dark-matter scenarios below fix the cutoff [Def]. For axion dark matter
 with $\psi_i=1$ the cutoff runs from $\Lambda_{\rm UV}=6.149\times10^{17}$ GeV at $m_{\rm ax}=2\times10^{-20}$ eV to
@@ -222,8 +237,8 @@ Write the axion field as $a_{\rm ax}=F\psi$, where $\psi=\theta-\pi/2=-\theta_{\
 the vacuum. This sign is opposite to the convention $a_{\rm ax}=f_{\rm ax}\theta_{\rm ax}$ also in use for the
 axion; nothing below depends on it, because the potential is even in $\psi$ [Def]. The bare mass $m_\mho$, taken to be the
 same for the two species [A:AS-EQMASS], is taken to be the only source of the axion potential [A:AS-NOINST]
-[A:AS-PQQUAL]; with different masses $m_1$ and $m_2$ of the two species the axion mass would tend to
-$2\sqrt{m_1m_2}$ [C:SP-MASSPROD]. [Def] Two other sources are left out by this assumption:
+[A:AS-PQQUAL]; with different masses $m_{\mho1}$ and $m_{\mho2}$ of the two species the axion mass would tend to
+$2\sqrt{m_{\mho1}m_{\mho2}}$ [C:SP-MASSPROD]. [Def] Two other sources are left out by this assumption:
 *instantons*, finite-action solutions of the Euclidean field equations of a non-abelian gauge field that tunnel
 between its vacua, and the *Pontryagin densities*, $\mathcal Z_{\mu\nu}\tilde{\mathcal Z}^{\mu\nu}$ of the gauge
 field and its analogue built from the Riemann curvature of gravity, which the Peccei-Quinn rotation multiplies through its *anomalies* (symmetries of
@@ -246,11 +261,13 @@ interval of length $\pi$, which contains every physical value once: the number o
 *domain-wall number*, is $N_{\rm DW}=1$ [C:SP-NDW].
 
 **The quality of the Peccei-Quinn symmetry.** [Def] The assumption that the bare mass is the only source of the
-potential excludes more than instantons. The gauge symmetry and the Lorentz group also allow local operators that
-change the Peccei-Quinn charge, for example the product of the densities $\bar\mho_{1\rm R}\mho_{1\rm L}$ and
-$\bar\mho_{2\rm R}\mho_{2\rm L}$ of the two species plus its conjugate, of mass dimension six, where the labels R and
-L mark the right- and left-handed parts; it changes the Peccei-Quinn charge by four units and contains
-$\Delta_{\rm LL}\Delta_{\rm RR}^\dagger$. Only the Peccei-Quinn symmetry itself, which such operators break, would
+potential excludes more than instantons. The gauge symmetry and the Lorentz group also allow other local operators
+that change the Peccei-Quinn charge. The density $\bar\mho_{j\rm R}\mho_{j\rm L}$ of species $j$, where the labels R
+and L mark the right- and left-handed parts, has the charges of the bare mass term: it changes the Peccei-Quinn charge
+by two units [C:MA-BREAK2]. Besides the bare mass, of mass dimension three, it forms a dipole coupling
+$\bar\mho_{j\rm R}\sigma^{\mu\nu}\mho_{j\rm L}\mathcal Z_{\mu\nu}$ of the zeugon, of dimension five [A:AS-PQQUAL]. The
+product of the densities of the two species plus its conjugate, of dimension six, changes the Peccei-Quinn charge by
+four units and contains $\Delta_{\rm LL}\Delta_{\rm RR}^\dagger$ [A:AS-PQQUAL]. Only the Peccei-Quinn symmetry itself, which such operators break, would
 exclude them. Explicit breaking of a global Peccei-Quinn symmetry, in particular by gravity, must be highly suppressed
 for an axion to keep its mass (the *axion quality problem*) [R:LIT-CGP2023] (P. Cox, T. Gherghetta and A. Paul,
 Journal of High Energy Physics 12 (2023) 180, Section I). A term $c_{\rm PQ}\,\Delta_{\rm LL}\Delta_{\rm RR}^\dagger/M_{\rm Pl}^2$
@@ -259,8 +276,16 @@ $|c_{\rm PQ}|<9.95\times10^{-91}$, $2.985\times10^{-47}$, $2.98\times10^{-32}$ a
 $m_{\rm ax}=2\times10^{-20}$ eV, $10^{-5}$ eV, $1$ eV and $100$ eV [C:SP-QUALITY]. A higher power of
 $\Delta_{\rm LL}\Delta_{\rm RR}^\dagger$, divided by the matching power of the reduced Planck mass, does less harm: with a
 coefficient of one, the lowest harmless power is the twelfth, the third, the second and the second at these four
-masses, of mass dimension $72$, $18$, $12$ and $12$ [C:SP-QUALITY]. The model contains no symmetry that removes the
-lower operators, and this document assumes them absent [A:AS-PQQUAL].
+masses, of mass dimension $72$, $18$, $12$ and $12$ [C:SP-QUALITY]. If the term is divided by the square of the
+cutoff instead, as it would be if the completion of the model at the cutoff produced it, the bounds are those above
+times $(\Lambda_{\rm UV}/M_{\rm Pl})^2$: $|c_{\rm PQ}|<6.342\times10^{-92}$, $1.738\times10^{-55}$,
+$5.490\times10^{-43}$ and $5.495\times10^{-38}$ at the same masses, and with a coefficient of one the lowest harmless
+power is the nineteenth, the twelfth, the tenth and the ninth, of mass dimension $114$, $72$, $60$ and $54$
+[C:SP-QUALUV]. For comparison, Dobrescu finds that the corresponding four-fermion operators of the composite axion of
+Kim, a bound state of fermions confined by a new strong gauge force, need coefficients below about $10^{-47}$
+[R:LIT-DOB1997] (B. A. Dobrescu, Physical Review D 55, 5826 (1997), Section 3.1). The bound on the dipole coupling is
+NOT COMPUTED. The model contains no symmetry that removes the lower operators, and this document assumes them absent
+[A:AS-PQQUAL].
 
 **Misalignment.** [Def] *Inflation* is a period of accelerated expansion before the hot early universe, which
 stretched one causally connected region beyond the present horizon. If the axion field took its value before or
@@ -531,7 +556,8 @@ conditions that this document assumes or does not compute: the amplitude modes d
 is NOT COMPUTED), the axion is relativistic at the release of the microwave background [A:AS-AXREL], and the relic
 density of the axion itself (from misalignment and from the thermal dark sector) is small, which is NOT COMPUTED.
 
-**The two scenarios are alternatives.** Axion dark matter needs $\Lambda_{\rm UV}\ge1.04\times10^{13}$ GeV for
+**The two scenarios are alternatives.** Axion dark matter by misalignment from rest [A:AS-NOKICK], with the initial
+angle $\psi_i=1$, needs $\Lambda_{\rm UV}\ge1.04\times10^{13}$ GeV for
 $m_{\rm ax}\le1$ eV and $3.3\times10^{12}$ GeV at $100$ eV [C:DD-LAMRANGE]; quasi-particle dark matter needs
 $\Lambda_{\rm UV}$ between $3.4\times10^4$ and $6.2\times10^4$ GeV [C:DD-LAMRANGE]. For a given cutoff only one of the
 two can supply the observed density [C:DD-LAMRANGE]. In the quasi-particle scenario the axion has
@@ -667,6 +693,8 @@ COMPUTED in this document.
   of the axion phase.
 * **Effective number of neutrino species $N_{\rm eff}$**: the radiation density beyond photons, in units of one
   neutrino species.
+* **Fermion determinant**: the determinant of the inverse fermion propagator, which the integral over the fermion
+  fields produces; its logarithm enters the energy functional of the CJT method.
 * **Freeze-out**: the end of the annihilation of a species when its rate falls below the expansion rate.
 * **Gap**: the energy needed to create one excitation; for a constant pair amplitude at $m_\mho=0$ it equals $\Delta$.
 * **Hilltop start**: an initial value of the axion field exponentially close to the maximum of its potential.
@@ -684,9 +712,12 @@ COMPUTED in this document.
   minimum of its potential.
 * **Nambu-Goldstone boson**: the massless spin-zero particle that appears for each generator of a continuous symmetry
   broken by the ground state.
+* **Normal and pairing components**: the components of the fermion propagator in the paired vacuum that do not, and
+  that do, change the number of particles (a pairing component changes it by two).
 * **Pair amplitude**: the strength of the pair condensate in the fermion propagator, $\Sigma(k_E)$ in CJT and $\Delta$
   in HS and KS.
-* **Peccei-Quinn symmetry**: the axial phase rotation $\mho_j\to e^{i\beta_{\rm PQ}\gamma^{\rm ch}}\mho_j$ of both species.
+* **Peccei-Quinn symmetry**: the axial phase rotation $\mho_j\to e^{i\beta_{\rm PQ}\gamma^{\rm ch}}\mho_j$ of both species;
+  a symmetry of the dark sector, with no anomaly with the gluons [C:SP-NOQCD].
 * **Pontryagin density**: $\mathcal Z_{\mu\nu}\tilde{\mathcal Z}^{\mu\nu}$ for a gauge field, and its analogue built
   from the Riemann curvature for gravity; a total derivative whose integral counts the winding of the field.
 * **Post-inflation and pre-inflation cases**: the axion field takes its value after or before the end of inflation.
@@ -710,6 +741,7 @@ COMPUTED in this document.
 | $\mho_1,\mho_2$, $\bar\mho$ | the two species of dark spinor; Dirac adjoint $\mho^\dagger\gamma^0$ |
 | $j$ | label of the species of dark spinor, $1$ or $2$ |
 | $\mathcal L$, $D_\mu$ | Lagrangian density; covariant derivative |
+| $\sigma^{\mu\nu}$ | $\tfrac i2[\gamma^\mu,\gamma^\nu]$ |
 | $\gamma^\mu$, $\gamma^{\rm ch}$, $\eta$ | Dirac matrices, chirality matrix, metric ${\rm diag}(1,-1,-1,-1)$ |
 | $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$, $\tilde{\mathcal Z}^{\mu\nu}$ | zeugon field, field strength, dual field strength (the field strength contracted with the totally antisymmetric tensor, times one half) |
 | $q_1,q_2$ ($q_j$) | zeugon charges, $2$ and $-1$ |
@@ -718,7 +750,7 @@ COMPUTED in this document.
 | $K$ | total coupling of the HS method |
 | $\Lambda_{\rm UV}$ | cutoff of the dark sector |
 | $m_\mho$ | bare mass of the dark spinor |
-| $m_1$, $m_2$ | bare masses of the two species, if they were different (Section 4) |
+| $m_{\mho1}$, $m_{\mho2}$ | bare masses of the two species, if they were different (Section 4) |
 | $\Sigma(k_E)$, $\Sigma(0)$ | pair amplitude of CJT and its value at zero momentum |
 | $\Delta$ | pair amplitude of HS (constant) |
 | $\mathcal I_2$ | loop integral $\int d^4k_E/(2\pi)^4\,(k_E^2+\Delta^2)^{-2}$ up to the cutoff |
@@ -729,7 +761,7 @@ COMPUTED in this document.
 | $F$, $f_{\rm ax}$ | decay constant of the pair phase and of the axion, $f_{\rm ax}=F$ |
 | $\beta_{\rm PQ}$ | angle of the Peccei-Quinn rotation |
 | $M_\zeta$ | zeugon mass |
-| $V_{\rm min}$ | condensation energy density |
+| $V_{\rm min}$ | condensation energy density (the value of the CJT functional at its stationary point) |
 | $M$ | quasi-particle mass |
 | $m_{\rm ax}$, $a_{\rm ax}$ | axion mass and axion field, $a_{\rm ax}=F\psi$ |
 | $\theta_{\rm ax}$ | axion phase: half the difference of the phases of the left-handed and the right-handed parts of the pair condensate |

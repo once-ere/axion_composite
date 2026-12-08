@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 07:15
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 10:33
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1145,22 +1145,22 @@ Underfull \hbox (badness 1221) in paragraph at lines 149--150
 h code/scripts/build_docs.sh provenance/MASTER_symbols.md provenance/MASTER_
  []
 
-[6] [7] (./MASTER_symbols_provenance.aux)
+[6] [7] [8] (./MASTER_symbols_provenance.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `MASTER_symbols_provenance.out' has not chang
 ed.
-(rerunfilecheck)             Checksum: 55DD8B05DD5A8EEF1570A0D5CF3D4627;2546.
+(rerunfilecheck)             Checksum: 0263A95B98118C3EE542383FD8AE4A0C;3299.
  ) 
 Here is how much of TeX's memory you used:
  16634 strings out of 468168
  305416 string characters out of 5432815
- 868149 words of memory out of 5000000
+ 870942 words of memory out of 5000000
  45149 multiletter control sequences out of 15000+600000
  634365 words of font info for 110 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,6n,107p,1401b,420s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on MASTER_symbols_provenance.pdf (7 pages).
+Output written on MASTER_symbols_provenance.pdf (8 pages).

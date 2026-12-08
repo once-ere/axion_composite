@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 08:00
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 10:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1108,14 +1108,14 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
 (Font)              scaled to size 9.85492pt on input line 48.
  [1
 
-]
+] [2]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 9.85492pt on input line 62.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 6.89844pt on input line 62.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 4.92746pt on input line 62.
- [2] [3]
+ [3]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 12.9599pt on input line 92.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
@@ -1168,9 +1168,10 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
  [6] [7] [8] [9] [10] [11] [12] [13]
 ignored: Infinite glue shrinkage found in box being 
 split [14] [15] [16] [17]
-ignored: Infinite glue shrinkage found in box being split [18] 
-[19]
-(./stage2_model.aux)
+ignored: Infinite glue shrinkage found in box being split [18]
+ignored: I
+nfinite glue shrinkage found in box being split [19]
+[20] (./stage2_model.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1181,10 +1182,10 @@ Package rerunfilecheck Info: File `stage2_model.out' has not changed.
 Here is how much of TeX's memory you used:
  16714 strings out of 468168
  307852 string characters out of 5432815
- 916955 words of memory out of 5000000
+ 913957 words of memory out of 5000000
  45200 multiletter control sequences out of 15000+600000
  637284 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,11n,107p,3148b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,11n,107p,3986b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage2_model.pdf (19 pages).
+Output written on stage2_model.pdf (20 pages).

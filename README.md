@@ -1,7 +1,7 @@
 ---
 title: "PROJECT axion_composite"
 subtitle: "The axion as a composite of the dark spinor: guide to the repository"
-date: "2026-12-07"
+date: "2026-12-08"
 gate: process
 ---
 
@@ -25,7 +25,8 @@ ledger lists every such statement (Section 4).
 |:--|:--|
 | `docs/` | the supplementary documents, each complete in itself |
 | `provenance/` | the task record, the MASTER provenance of the symbols, and the provenance of each document |
-| `ledger/` | the claims ledger `claims.csv` and its readable version |
+| `audit/` | the records of the independent audits: how each audit was made, the findings of the reviewers in their own words, and how each finding was resolved |
+| `ledger/` | the claims ledger `claims.csv`: one row per claim, with its identifier, its status (computed, cited or assumed), the statement, the checks and the programs that test it, and, for a cited claim, the reference and the page, for an assumption, where the documents state it |
 | `code/rust/` | the Rust programs (the main calculations) |
 | `code/python/` | the Python programs (independent checks of the Rust results) |
 | `code/wolfram/` | the Wolfram Language programs (exact checks and figures) |

@@ -58,7 +58,8 @@ NEG_RE = re.compile(
     r"no contribution|does not contribute|do not contribute|cannot condense)\b", re.I)
 NUM_RE = re.compile(r"(?<![\w.])(\d+\.\d+(?:[eE][+-]?\d+)?|\d+[eE][+-]?\d+|10\^\{?-?\d+\}?)(?![\w.])")
 NUM_EXEMPT_RE = re.compile(
-    r"(Section|Sections|Theorem|Definition|Table|Figure|Eq\.|Eqs\.|equation|item|version|v)\s*\(?\d+\.\d+", re.I)
+    r"(Section|Sections|Theorem|Definition|Table|Figure|Eq\.|Eqs\.|equation|item|version|revision|v)\s*\(?\d+\.\d+",
+    re.I)  # a label such as "Section 5.1" or "revision 5.1" is not a number of physics
 
 
 def load_ledger():

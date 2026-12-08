@@ -87,7 +87,10 @@ The author's task message has nine items.
   build gate fails the build when a claim of a document has no ledger entry. Negative claims ("vanishes",
   "does not act", "is negligible") need a computation in two independent languages. After each document, an
   independent reviewer, who sees only the text and the ledger, looks for statements without a check.
-* Any stage that runs longer than 360 seconds is stopped, recorded, and continued later from a handoff file.
+* Any stage that runs longer than 360 seconds is stopped, recorded, and continued later from a handoff file. This
+  was not done for the reviewers of the four rounds of the independent audit of Stages 2 to 4 and of the comparison
+  with the seven papers of item 9, each of which ran for 9 to 69 minutes; the breach was found on 2026-12-08 at
+  09:49 and reported to the author.
 
 The task message also refers to parts of the author's specification of a companion project. Their content, as
 used here, is: (B.2) the spinor field is always called "dark spinor", and it receives a new symbol of its own;
@@ -157,11 +160,11 @@ State on 2026-12-08. The commits named here are in the public repository of the 
 |:--|:--|:--|
 | 0 | done | repository layout, exclusions, guide, this record, document builder, claims ledger and build gate |
 | 1 | done; revised for Stage 5 | MASTER provenance of the symbols (registry, collision table, discussion of all 36 inputs) and its provenance; survey programs and their outputs; the dictionary of Lord's paper as computed in Stage 5, and the local symbols of the Stage 5 document |
-| 2 | revision 4 done; audit round 4: accepted with revisions; revision 5 (the errors found by the comparison with the seven papers, and the author's correction of Section 10) done; the revisions asked by audit round 4 to do (revision 6) | the model document (the dark spinor, the group, the potential, the breaking pattern, the zeugon, the composite axion), its provenance, the exact checks of the model algebra in Wolfram, Rust and Python |
-| 3 | revision 4 done; audit round 4: accepted with minor revisions; revision 5 (the errors found by the comparison with the seven papers) done; the revisions asked by audit round 4 to do (revision 6) | the condensation document (CJT, HS and KS; the competition of all pair channels; the effective Lagrangians), its provenance, programs in Rust, Python and Wolfram, figures |
-| 4 | revision 4 done; audit round 4: not accepted (the stability and relic density of the zeugon, finding A1); revision 5 (the errors found by the comparison with the seven papers: the zeugon is stable, its relic density NOT COMPUTED) done; the revisions asked by audit round 4, the relic density of the zeugon first, to do (revision 6) | the dark-matter and dark-energy document, its provenance, the pure-Rust CVODE and IDA solvers and the Wolfram IDA solutions, figures |
+| 2 | revision 4 done; audit round 4: accepted with revisions; revision 5 (the errors found by the comparison with the seven papers, and the author's correction of Section 10) done; revision 5.1 (the items of Kim's paper: the scale is an input, the operators that break PQ, the gravitational anomaly of every combination with PQ, the stability tied to the assumed contact term; the bare masses of unequal species written $m_{\mho1}$, $m_{\mho2}$) done; the revisions asked by audit round 4 to do (revision 6) | the model document (the dark spinor, the group, the potential, the breaking pattern, the zeugon, the composite axion), its provenance, the exact checks of the model algebra in Wolfram, Rust and Python |
+| 3 | revision 4 done; audit round 4: accepted with minor revisions; revision 5 (the errors found by the comparison with the seven papers) done; revision 5.1 (the items of Kim's paper: every comparison of energies holds within the CJT functional, whose omitted parts are NOT COMPUTED; the stability tied to the assumed contact term) done; the revisions asked by audit round 4, and the full two-loop functional, to do (revision 6) | the condensation document (CJT, HS and KS; the competition of all pair channels; the effective Lagrangians), its provenance, programs in Rust, Python and Wolfram, figures |
+| 4 | revision 4 done; audit round 4: not accepted (the stability and relic density of the zeugon, finding A1); revision 5 (the errors found by the comparison with the seven papers: the zeugon is stable, its relic density NOT COMPUTED) done; revision 5.1 (the items of Kim's paper: the operator that the bound of the quality of PQ concerns, the bounds for suppression by the cutoff, the uncertainty of the condensation energy) done; the revisions asked by audit round 4, the relic density of the zeugon first, to do (revision 6) | the dark-matter and dark-energy document, its provenance, the pure-Rust CVODE and IDA solvers and the Wolfram IDA solutions, figures |
 | 5 | parts (i) to (iv) of item 7 done, not yet audited; parts (v) and (vi) to do | the document "Lord's gauge theory of gravitation, read and understood" (56 pages) and its provenance; five programs in Rust, Python and Wolfram that check every equation of Lord's Section 4 and the equations of his Sections 1, 2, 3 and 5 that the project uses, and the association of his group with the unit bi-quaternions |
-| 6 | in progress | the seven papers and input I36 read; every possible error of Stages 2 to 5 listed against them and verified, and the confirmed errors fixed in revision 5 of Stages 2 to 4; the checks SP01 to SP09 of the comparison in Python and Wolfram (30 of 30 in each); the comparison document to do |
+| 6 | the comparison document written; its independent audit, round 1, done (2026-12-08, eleven reviewers, each on one part of the text with the claims ledger: 76 findings, 65 confirmed and 11 confirmed in part, none refuted), and every finding resolved | the seven papers and input I36 read, Kim's model also from three published accounts; every possible error of Stages 2 to 5 listed against them and verified (48 items: 38 confirmed, 2 partly confirmed, 8 refuted; Kim's seven items were reviewed twice, and these are the verdicts of the second review, while the first confirmed five of them and refuted two), and the confirmed errors fixed in revisions 5 and 5.1 of Stages 2 to 4; the checks SP01 to SP11 of the comparison in Python and Wolfram (36 of 36 in each); the comparison document and its provenance; the record of the audit, with every finding verbatim and its resolution |
 | 7 | not started | |
 
 # 8. Open questions for the author
@@ -177,6 +180,13 @@ State on 2026-12-08. The commits named here are in the public repository of the 
 * The full text of entry 7, J. E. Kim, Phys. Rev. D 31, 1733 (1985) (answered). Asked on 2026-12-08 whether it may
   be downloaded; the author placed instead the paper of Babu, Choi, Pati and Zhang in the folder (input I36) with
   the instruction to read it in place of Kim's paper [R:LIT-BCPZ1994].
+* The description of entry 7 (recorded, not asked). The author's list calls the gauge group of Kim's composite-axion
+  model chiral. The three published accounts that Stage 6 read (Kim and Carosi; Dobrescu; Di Luzio, Giannotti, Nardi
+  and Visinelli) describe new fermions in the representations $(N,3)+(\bar N,\bar3)+(N,1)+(\bar N,1)$ of
+  $\mathrm{SU}(N)\times\mathrm{SU}(3)$, a vector-like content, and the checks of Stage 6 confirm that this content has
+  no cubic anomaly [R:LIT-KC2010] [R:LIT-DOB1997] [R:LIT-DGNV2020] [C:SP-KIMANOM]. What is chiral in Kim's model is
+  its global symmetry, which rotates the left-handed and the right-handed fields of the four flavours separately
+  [R:LIT-DGNV2020]. Stage 6 keeps the entry as the author gives it and records the difference, as for entry 2.
 
 # 9. Lord's 1971 paper: the conventions, the dictionary and the corrected equations
 

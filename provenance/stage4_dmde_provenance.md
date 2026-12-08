@@ -48,7 +48,11 @@ revision 4.
   Command: `bash code/scripts/build_docs.sh docs/stage4_dmde.md`.
 
 Versions: Python 3.15.2; rustc 1.100.1; WolframScript 1.14.0 with Wolfram Language 15.0.1 (Mac OS X, ARM, 64 bit);
-XeTeX of TeX Live 2026. No stage came near the limit of 360 seconds.
+XeTeX of TeX Live 2026. No program came near the limit of 360 seconds that rule A5 of the task sets for every agent
+and every stage. The reviewers of rounds 3 and 4 of the independent audit, which covered this document, did not
+keep to it: they ran for about 69 and 65 minutes, and neither was stopped, recorded and continued from a handoff
+file as the rule requires, nor was the author told at the time. The breach was found on 2026-12-08 at 09:49 and
+reported to the author.
 
 The cited numbers were read from the sources named in the ledger: the Review of Particle Physics (2024), Table 2.1;
 the summary entries of the top quark and the $W$, $Z$ and Higgs bosons in pdgLive (2026 release); the Planck 2018
@@ -118,7 +122,10 @@ The order of revision 4 is recorded in Section 8.
   checked in one language in Stage 3 (CS-EFT, CS-FAX and CS-ANGLE in Wolfram; CS-CJTAX in Python; MC-WINDOW in Rust);
   Section 9 of the document lists them.
 * Revision 3 of the document was audited independently (round 3, verdict "not accepted"). Revision 4 answers every
-  finding (Section 8); it has not yet been audited.
+  finding (Section 8). Round 4 of the independent audit then audited revision 4 and did not accept it, chiefly
+  because the zeugon is stable and, on the reviewer's estimate, its relic density would be about ten times the
+  observed density of dark matter (finding A1); the answers to the findings of round 4 are a task of the next
+  revision.
 
 # 7. Revision within revision 3 of Stages 2 to 4
 
@@ -225,11 +232,14 @@ undefined. Revision 4 rewrites the document.
 # 9. Revision 5 (after the comparison with the seven papers of task item 9)
 
 **Why.** The author asked that the seven papers named in task item 9 be read before any further work, because the
-earlier work might contain errors that these papers expose. The papers were read in full; the paper of J. E. Kim
-(1985), which has no free text, was replaced by the paper that the author placed in the folder for it (input I36).
-Every possible error of Stages 2 to 5 was then listed against the papers, and each item was verified separately by a
-reviewer that saw the documents, the claims ledger and the paper, and was asked to refute the item. The order was:
-programs first, then their reports, then the sentences.
+earlier work might contain errors that these papers expose. Six of the papers were read in full, from
+their HTML versions on the arXiv server. The paper of J. E. Kim (1985) has no free text; it was read through its
+abstract and three published accounts of Kim's model, and the paper that the author placed in the folder in its place
+(input I36) was read in full. For each paper, one reviewer wrote notes on the paper; a second compared the notes with
+the documents of Stages 2 to 5, the claims ledger and the task, and listed every possible error and omission; and a
+third, given all the items of that paper, was asked to refute each one by reading the cited section and the paper. A
+last reviewer read all the verdicts together and listed what no reviewer had checked. The corrections followed the
+order: programs first, then their reports, then the sentences.
 
 **The confirmed items that concern this document, and the changes.**
 
@@ -274,3 +284,72 @@ cited claims LIT-NJL, LIT-BHL, LIT-CGP2023 and CI-ACTNEFF, and the assumptions A
 AS-NOSAME.
 
 **Build.** `bash code/scripts/build_docs.sh docs/stage4_dmde.md`: gate 0 problems, 22 pages, no overfull line.
+
+# 10. Revision 5.1 (after the comparison with Kim's paper)
+
+**Why.** The seventh paper of task item 9, that of J. E. Kim (1985), was compared with the model last. Its items were
+listed in the same way as those of the other papers, from notes on its abstract and on three published accounts of
+Kim's model (a review of Kim and Carosi, a paper of Dobrescu and a review of Di Luzio, Giannotti, Nardi and
+Visinelli); the paper that the author placed in the folder in its place (input I36) describes Kim's model only in
+outline. The seven items were reviewed twice. The first reviewer, given all seven and asked to refute each, worked
+while revision 5 was being written, so that the documents changed during its review; it confirmed five (KIM-E1,
+KIM-E3, KIM-E4, KIM-O1, KIM-O3) and refuted two (KIM-E2, KIM-O2). Three further reviewers then checked the items
+against revision 5 as committed (one took KIM-E2; one KIM-E4, KIM-O2 and KIM-O3; one KIM-E1, KIM-E3 and KIM-O1),
+and confirmed five (KIM-E1, KIM-E3, KIM-E4, KIM-O1, KIM-O2) and partly confirmed two (KIM-E2, KIM-O3). Revision 5.1
+follows the second review, which checked the committed text; where the first review differs on an item below, the
+item says so. The order was again: programs first, then their reports, then the sentences.
+
+**The changes in this document.**
+
+1. Revision 5 wrote the bare masses of two unequal species $m_1$ and $m_2$, which are the glyphs of the dynamical
+   Dirac masses of the condensation document; Section 4 and Appendix B now write $m_{\mho1}$ and $m_{\mho2}$.
+2. KIM-O1 (confirmed). Item 1 of Section 1 put the bound of the quality of the Peccei-Quinn symmetry on "the
+   gauge-invariant operator of lowest dimension". That was wrong: the bare mass (dimension three) and a dipole
+   coupling of the zeugon (dimension five) are gauge invariant and of lower dimension. The bound is on the four-fermion
+   operator of dimension six that changes the Peccei-Quinn charge by four units; Section 1 now says so and that the
+   operators of lower dimension other than the bare mass are assumed absent. Section 4 names the three operators, adds
+   the bounds for the operator divided by the square of the cutoff [SP-QUALUV] and, for comparison, Dobrescu's bound
+   for the corresponding operators of Kim's model [LIT-DOB1997], and says that the bound on the dipole coupling is NOT
+   COMPUTED.
+3. KIM-E2 (partly confirmed; refuted by the first review). Section 2 adds a paragraph on what the CJT energy functional keeps and what it leaves
+   out, whose size is NOT COMPUTED [CS-CJTSTAT]. Section 3 says that the condensation term is a value of that
+   functional, that the sign of the total vacuum energy is that of the zero-point term unless the omitted parts exceed
+   the condensation energy about 651 times over [DD-VAC, CS-CJTSTAT], and that the cutoff of 25.64 meV (condensation
+   alone) inherits the unmeasured uncertainty of $V_{\rm min}$. Appendix A defines the fermion determinant and the
+   normal and pairing components; Appendix B says that $V_{\rm min}$ is the value of the CJT functional.
+4. KIM-E1 (confirmed). Section 2 ties the stability of set A against a dynamical Dirac mass to the assumed form of the
+   contact term [AS-NOSAME].
+5. KIM-E3 (confirmed). The description of the axion in Section 2 and the definition of the Peccei-Quinn symmetry in
+   Appendix A add that the symmetry acts on the dark sector only and has no anomaly with the gluons, so that the axion
+   is an axion-like particle [SP-NOQCD].
+6. Section 6 (*The two scenarios are alternatives*) now says that the cutoff of axion dark matter is that of
+   misalignment from rest [AS-NOKICK] with the initial angle $\psi_i=1$.
+7. The subtitle says revision 5.1; Appendix B adds $\sigma^{\mu\nu}=\tfrac i2[\gamma^\mu,\gamma^\nu]$. No number of the
+   document changed.
+
+**Programs.** Six checks were added to `code/python/papers_check.py` (SP10a to SP10c and SP11a to SP11c) and,
+independently, to `code/wolfram/papers_check.wl` (SW10a to SW10c and SW11a to SW11c): the coupling of naive
+dimensional analysis (SP-NDA), the Landau pole of the zeugon coupling (SP-LANDAU), the tuning that a pair amplitude
+far below the cutoff needs (SP-TUNE), the gravitational anomaly of every combination of PQ with A3, D3 and $\zeta$
+(SP-RRMIX), the anomalies of the content of Kim's model (SP-KIMANOM), and the bounds on a PQ-violating operator
+divided by the square of the cutoff (SP-QUALUV). Commands: `python3 code/python/papers_check.py` (writes
+`reports/papers_python.txt`, 36 of 36 checks PASS, 0.6 s) and `wolframscript -file code/wolfram/papers_check.wl`
+(writes `reports/papers_wolfram.txt`, 36 of 36 PASS, 2.4 s). Both were run last at 09:18 PST on 2026-12-08, after
+their final edit; the reports were identical to those of the previous run, which was committed with the programs. The
+claims ledger received the computed claims SP-NDA, SP-LANDAU, SP-TUNE, SP-RRMIX, SP-KIMANOM and SP-QUALUV and the
+cited claims LIT-KC2010, LIT-DOB1997, LIT-XUE2022, LIT-AKLR2003, LIT-CJO2022, LIT-CGN2022, LIT-KIM1985, LIT-DGNV2020
+and LIT-BAR2010, and the statements of AS-PQQUAL, CS-CJTSTAT, MC-MASSPH and MC-WINDOW were amended (items above).
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage4_dmde.md`, run at 10:31 PST on 2026-12-08, after revision 5.1
+and the change of the ledger described below: gate 0 problems, 22 pages, no overfull line.
+
+**After revision 5.1: the audit of the comparison document.** During the corrections that followed the independent
+audit of the comparison document (Stage 6), on 2026-12-08 between 10:00 and 10:17 PST, the statement of the assumption
+AS-NOSM, which this document cites, was extended in the ledger: it now adds that the dark spinor is not a neutrino of
+the Standard Model and is not related to the neutrinos, because no term of the model contains a field of the Standard
+Model, as the task requires. Section 1 of this document already said so. The entry LIT-CGP2023, which Section 4 of
+this document cites for the axion quality problem, was extended from the paper (the confinement that its authors
+assume, the dimensional transmutation, the decay constant, the axion mass, and the operators that break PQ only from
+mass dimension 9); it still states the quality problem as the introduction of the paper does, which is what this
+document cites it for. No sentence of this document changed, and the gate passes it with 0 problems after the change
+of the ledger.

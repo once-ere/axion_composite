@@ -7,6 +7,27 @@
 \setmainfont{DejaVuSerif.ttf}[Scale=0.90,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
 \setmonofont{DejaVuSansMono.ttf}[Scale=0.78,BoldFont=DejaVuSansMono-Bold.ttf]
 \setmathfont{latinmodern-math.otf}
+% Verbatim blocks (reports quoted word for word) may contain characters that the monospaced font
+% DejaVu Sans Mono lacks: the mho sign, the semidirect-product signs and the mathematical
+% alphanumeric letters such as the script Z.  Inside a verbatim block (where md2tex.py sets
+% \XeTeXinterchartokenstate=1) each such character is printed in Latin Modern Math instead of being
+% dropped.  Outside verbatim blocks the mechanism is off.
+\newfontfamily\VerbFallback{latinmodern-math.otf}[Scale=0.80]
+\newXeTeXintercharclass\VerbFallbackClass
+\XeTeXcharclass"2127=\VerbFallbackClass
+\XeTeXcharclass"22C9=\VerbFallbackClass
+\XeTeXcharclass"22CA=\VerbFallbackClass
+\newcount\VerbFallbackCount
+\VerbFallbackCount="1D400
+\loop\XeTeXcharclass\VerbFallbackCount=\VerbFallbackClass
+  \advance\VerbFallbackCount by 1
+  \ifnum\VerbFallbackCount<"1D800 \repeat
+% (A combining mark after such a character stays in the monospaced font, which prints it in the
+% next cell, as that font does for every combining mark it cannot attach.)
+\XeTeXinterchartoks 0 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks 4095 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks \VerbFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \VerbFallbackClass 4095 = {\endgroup}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
@@ -18,7 +39,7 @@
 \sloppy
 \title{PROJECT axion\_composite\\[0.4em]\large The axion as a composite of the dark spinor: guide to the repository}
 \author{PROJECT axion\_composite}
-\date{2026-12-07}
+\date{2026-12-08}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -37,7 +58,8 @@ The work is organized in stages. Each stage produces programs (in Rust, Python a
 \endhead
 \texttt{docs/\allowbreak{}} & the supplementary documents, each complete in itself \\
 \texttt{provenance/\allowbreak{}} & the task record, the MASTER provenance of the symbols, and the provenance of each document \\
-\texttt{ledger/\allowbreak{}} & the claims ledger \texttt{claims.\allowbreak{}csv} and its readable version \\
+\texttt{audit/\allowbreak{}} & the records of the independent audits: how each audit was made, the findings of the reviewers in their own words, and how each finding was resolved \\
+\texttt{ledger/\allowbreak{}} & the claims ledger \texttt{claims.\allowbreak{}csv}: one row per claim, with its identifier, its status (computed, cited or assumed), the statement, the checks and the programs that test it, and, for a cited claim, the reference and the page, for an assumption, where the documents state it \\
 \texttt{code/\allowbreak{}rust/\allowbreak{}} & the Rust programs (the main calculations) \\
 \texttt{code/\allowbreak{}python/\allowbreak{}} & the Python programs (independent checks of the Rust results) \\
 \texttt{code/\allowbreak{}wolfram/\allowbreak{}} & the Wolfram Language programs (exact checks and figures) \\
@@ -63,7 +85,7 @@ The input files of the author (papers, notebooks, private notes) stay in the wor
 \section{How to build and run}
 Requirements: Rust (\texttt{cargo}), Python 3 (standard library only), the Wolfram Language (\texttt{wolframscript}), and XeLaTeX from TeX Live.
 
-\begin{small}
+\begin{small}\XeTeXinterchartokenstate=1
 \begin{verbatim}
 bash code/scripts/build_docs.sh                # build every document (runs the claims gate first)
 python3 code/scripts/claims_gate.py --ledger   # check the claims ledger alone
