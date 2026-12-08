@@ -1,0 +1,34 @@
+# lord_check.wl (Wolfram Language): exact checks of the findings on E. A. Lord (1971), Sections 1 and 4, and of the association of Lord's SL(2,C) with the unit bi-quaternions
+CHECK LD1.07-wl PASS (1.6), (1.7): sigma_(mu nu) = (1/2) i eps_(mu nu rho sigma) sigma^(rho sigma) holds exactly (self-dual with the factor i); the anti-self-dual sign leaves a residual of size 2.000
+CHECK LD1.08-wl PASS (1.8): L = 1 + (1/4) lambda_(mu nu) sigma^(mu nu) with Lambda = 1 + lambda solves Lambda^a_b L sigma^b L^dag = sigma^a to first order, identically in the six real lambda_(mu nu); the coefficient -1/4 does not
+CHECK LD1.13-wl PASS (1.13): gamma^5 = -i gamma^0 gamma^1 gamma^2 gamma^3 = -(1/24) i eps_(mu nu rho sigma) gamma^mu gamma^nu gamma^rho gamma^sigma = diag(1, 1, -1, -1), and it anticommutes with every gamma^mu (exact)
+CHECK LD4.01-wl PASS set-up: S(x) is unimodular for all x, and the polynomial inverses of S and of h are exact
+CHECK LD4.19-wl PASS (4.19): C_ba^e read off the upper-right block also fits the lower-left block, so D_a gamma_b = d_a gamma_b - [Gamma_a, gamma_b] - C_ba^e gamma_e = 0 exactly
+CHECK LD4.05b-wl PASS p. 426: for arbitrary Hermitian sigma^a, {gamma^a, gamma^b} = 2 N(sigma^a, sigma^b) with N the polarized determinant, identically in the 16 real entries; the frame fields sigma^a(x) = S sigma^a S^dag give 2 eta^(ab) exactly, a random Hermitian set does not (deviation 18.921)
+CHECK LD4.15-wl PASS (4.15) as printed, Gamma_a = (1/2) g a_abc gamma^bc, gives tr(gamma_bc Gamma_a) = -4 g a_abc identically in the a_abc
+CHECK LD4.08-wl PASS (4.8): with L(x) = S L0 S^-1 and the constant Lorentz matrix Lambda^a_b = (1/2) eta_bb tr(sigmabar^a L0 sigma^b L0^dag), Lambda^a_b L sigma^b L^dag = sigma^a exactly
+CHECK LD4.09-wl PASS (4.9): the generators (1/4) lambda_ab sigma^ab(x) of the frame fields solve (4.8) to first order identically in the lambda_ab; -1/4 does not
+CHECK LD4.12b-wl PASS (4.10)-(4.12): gamma^a = Lambda^a_b L gamma^b L^-1 exactly, and gamma^a d'_a (L psi) = L gamma^b d_b psi + L gamma^b L^-1 (d_b L) psi: (4.11) is not invariant, the anomaly has size 21.330
+CHECK LD4.14-wl PASS D_a psi = d_a psi - Gamma_a psi is covariant exactly when Gamma_a -> (Lambda^-1)_a^b [L Gamma_b L^-1 + (d_b L) L^-1]; the printed + L d_a L^-1 read as L (d_a L^-1) fails (12.875; with (Lambda^-1) 15.250), and (d_a L) L^-1 without (Lambda^-1) fails (5.729)
+CHECK LD4.16-wl PASS a_abc -> (Lambda^-1)_a^e (Lambda^-1)_b^f (Lambda^-1)_c^g a_efg - (1/(4g)) tr[gamma_bc (d'_a L) L^-1] exactly; the printed form fails (24.628), two factors Lambda^-1 fail (1.916), the coefficient 1/g fails (18.283)
+CHECK LD4.20-wl PASS C_ba^e = 2 g a_ab^e + (1/4) tr[(d_a gamma_b) gamma^e] exactly with (4.15) as printed; C_ba^e = g a_ab^e + (1/4) tr[...] exactly with Gamma_a = (1/4) g a_abc gamma^bc; the printed g a_ab^e + (1/2) tr[...] fails (4.697)
+CHECK LD4.23-wl PASS (4.21) equals the tensor part of (4.23) plus (Lambda^-1)_a^f tr[gamma_b^e (d_f L) L^-1] exactly; the printed + (1/2) tr[gamma_b^e L d_a L^-1] fails (25.967)
+CHECK LD4.24-wl PASS (4.24): C_bae = -C_eab exactly; (d_a gamma_b) gamma_e + gamma_b d_a gamma_e has zero trace but is not the zero matrix (6.892)
+CHECK LD4.31-wl PASS (4.31): Gamma_a -> S Gamma_a S^-1 + (d_a S) S^-1 keeps D_a psi covariant exactly; the printed + S (d_a S^-1) fails (1.177)
+CHECK LD4.32-wl PASS (4.32): a_abc -> a_abc - (1/(4g)) tr[gamma'_bc (d_a S) S^-1] exactly; the printed - (1/g) tr[gamma_bc S d_a S^-1] fails (old gamma 12.520, new gamma 14.836)
+CHECK LD4.37-wl PASS (4.37) read with d_a h_b^rho, and (4.38) read with D_a v^rho: (4.38) agrees with (4.18) and D_mu g_(rho sigma) = 0 exactly; the printed d_a h_a^rho taken literally is not metric-compatible (1.107)
+CHECK LD4.43-wl PASS (4.43): the symmetric part of Gamma is the Christoffel symbol plus (1/2) g^(rho sigma)(T_(nu sigma mu) + T_(mu sigma nu)) exactly; the Christoffel symbol alone fails when the torsion is not zero (6.277)
+CHECK LD4.48-wl PASS (4.47), (4.48): the spinor curvature d_nu Gamma_mu - d_mu Gamma_nu + [Gamma_mu, Gamma_nu] equals (1/4) R_(mu nu alpha beta) gamma^(alpha beta) exactly; the printed 1/2 fails (23.609)
+CHECK LD4.51a-wl PASS general connection: R_(lambda mu nu)^sigma summed cyclically = + D_(lambda T_(mu nu))^sigma + T_(lambda mu)^alpha T_(nu alpha)^sigma, both summed cyclically, exactly; the printed signs fail (5.145)
+CHECK LD4.51b-wl PASS connection (4.37): the same first Bianchi identity holds exactly; the printed signs fail (64.713)
+CHECK LD4.39-wl PASS (4.39): [d_mu, d_nu] = Y_(mu nu)^rho d_rho exactly, with Y_(mu nu)^rho = h_mu^a h_nu^b X_ab^c h_c^rho + (d_mu h_nu^a - d_nu h_mu^a) h_a^rho
+CHECK LD4.41-wl PASS (4.40), (4.41): under h_a^mu -> G^mu_nu h_a^nu, Y transforms as a tensor plus -(G^-1)^alpha_mu (G^-1)^beta_nu (d_alpha G^rho_beta - d_beta G^rho_alpha), exactly; here det G = 594/625 (not 1), so GL(4,R) suffices; the bracket has size 0.666
+CHECK LD4.42-wl PASS (4.42) with the summed upper index beta on the first factor: the connection (4.37) built from the y-components equals (G^-1)^beta_nu [(G^-1)^alpha_mu Gamma_(alpha beta)^gamma G^rho_gamma + G^rho_alpha d_beta (G^-1)^alpha_mu] exactly (det G = 594/625)
+CHECK LA01-wl PASS M_LL(gh) = M_LL(g) M_LL(h), det M_LL(g) = g.g, M_LL((gh)tilde) = M_LL(gtilde) M_LL(htilde), identically, and M_LL is a linear bijection: g -> M_LL(gtilde) maps the unit bi-quaternions isomorphically onto SL(2,C)
+CHECK LA02-wl PASS M_LL(gtilde)^dag M_LL(g) = (g.g) 1 identically, so for unit g Lord's diag(S, (S^dag)^-1) with S = M_LL(gtilde) is S_LL(g) = diag(M_LL(gtilde), M_LL(g))
+CHECK LA03-wl PASS sigma^mu = M_LL(f_mu) with f_0 = 1, f_k = i e_k, and S sigma^mu S^dag = M_LL(gtilde f_mu gtilde^dag) identically: Lord's change of frame is the project's turning of the frames
+CHECK LA04-wl PASS Lord's gamma^5 = -gamma^ch_LL with gamma^ch_LL = i gamma^0 gamma^1 gamma^2 gamma^3 = diag(-1, -1, 1, 1), and Lord's C = i gamma^2 gamma^0 = C_LL (exact)
+CHECK LA05-wl PASS super-loop spinor charges psi'(b) = E^-1 M_LL(b)^T: psi'(b gbar) = M_LL(g) psi'(b) identically, which by LA02 is (S^dag)^-1 psi'(b), Lord's law for chi
+CHECK LA06-wl PASS Lord's Lambda^a_b = (1/2) eta_bb tr(sigmabar^a L sigma^b L^dag) for L = M_LL(gtilde) equals the project's L_LL(g) = (1/2) Re tr(sigma_mu M_LL(g) sigma_nu M_LL(g)^dag), identically in g
+CHECK LA07-wl PASS generators: for a pure bi-quaternion u, M_LL(utilde) = (1/4) lambda_(mu nu) sigma^(mu nu) with lambda_(rho nu) = eta_(rho rho) dL_LL/dt, identically in u
+# SUMMARY 32 PASS, 0 FAIL; run time 2.1 s
