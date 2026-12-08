@@ -1,0 +1,13 @@
+[package]
+name = "odes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Time integration for PROJECT axion_composite with the pure-Rust SUNDIALS 7.8.0 port (CVODE BDF and IDA; never RK4)"
+
+# The pure-Rust port of SUNDIALS 7.8.0 is used exactly as published, pinned to the commit whose 283 files were
+# verified against SHA256SUMS (see provenance); no file of it is copied into this repository.
+[dependencies]
+sundials_core = { git = "https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git", rev = "5360157f4f6160978f66400566c31b2ae25dd44d" }
+cvode_rs = { git = "https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git", rev = "5360157f4f6160978f66400566c31b2ae25dd44d" }
+ida_rs = { git = "https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git", rev = "5360157f4f6160978f66400566c31b2ae25dd44d" }

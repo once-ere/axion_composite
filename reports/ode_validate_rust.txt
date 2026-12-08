@@ -1,0 +1,6 @@
+# ode_validate (pure Rust; SUNDIALS 7.8.0 port: CVODE BDF and IDA)
+CHECK OV01-rs PASS  CVODE BDF, damped oscillator to t = 10: max error 2.52e-9 (1113 steps)
+CHECK OV02-rs PASS  CVODE BDF, stiff system (stiffness ratio 1000) to t = 10: max error 3.00e-9 in 704 steps
+CHECK OV03-rs PASS  IDA with IDACalcIC, index-1 DAE to t = 10: max error 2.94e-10 (541 steps)
+CHECK OV04-rs PASS  IDA, damped oscillator as an implicit system to t = 10: max error 3.18e-9 (1260 steps)
+# SUMMARY 0 FAIL
