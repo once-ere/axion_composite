@@ -862,6 +862,15 @@ fn main() {
     }
     csv(&format!("{}/gap_vs_kappa_lambda015.csv", ddir), "kappa,Sigma0_CJT,Delta_HS,Delta_KS", &rows_on);
     rep.note("# wrote gap_vs_kappa_lambda015.csv (gap versus contact coupling at lambda = 0.15)".into());
+    // CS20: onsets on this scan (Feynman gauge, self-consistent zeugon mass, kappa step 0.025): the CJT amplitude is zero up to
+    // kappa = 0.65 and nonzero from 0.675 (CJT line: 0.666); HS and KS are zero up to 0.675 and nonzero from 0.70 (constant-gap
+    // line: 1 - 2 lambda = 0.70); exactly on that line the HS and KS amplitudes are of order 1e-3 (marginal)
+    let at = |k: f64| rows_on.iter().find(|r| (r[0] - k).abs() < 1e-9).unwrap().clone();
+    let (r650, r675, r700, r725) = (at(0.65), at(0.675), at(0.70), at(0.725));
+    rep.check("CS20-rs", r650[1] == 0.0 && r650[2] == 0.0 && r650[3] == 0.0 && r675[1] > 1e-3 && r675[2] == 0.0 && r675[3] == 0.0
+            && r700[2] > 0.0 && r700[3] > 0.0 && r700[2] < 1e-2 && r725[2] > 1e-2 && r725[3] > 1e-2,
+        format!("onsets at lambda = 0.15 (Feynman): kappa = 0.650: all three amplitudes zero; 0.675: CJT {:.4e}, HS and KS zero; 0.700: CJT {:.4e}, HS {:.4e}, KS {:.4e} (marginal, on the line 1 - 2 lambda); 0.725: HS {:.4e}, KS {:.4e}",
+            r675[1], r700[1], r700[2], r700[3], r725[2], r725[3]));
 
     // ---------------- CS19: grid convergence and the cross-check grid of the Python program
     //   the benchmark sets are recomputed on t-grids [-40, 0] with 25x8, 50x8 (production) and 100x8 nodes, and on the

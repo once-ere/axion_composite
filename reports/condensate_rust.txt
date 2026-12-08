@@ -55,9 +55,10 @@ CHECK CS12Z-rs PASS  CJT set Z: zeugon mass self-consistent, M^2 = 2 pi^2 lambda
 CHECK CS18-rs PASS  set Z (pure zeugon, kappa = 0, lambda = 0.3 > 1/4): CJT condenses (Sigma(0) = 3.5810e-3; Sigma(0) exp(pi/sqrt(4 lambda - 1)) = 4.0257, the coefficient of the essential-singularity scaling), but the constant-gap methods HS and KS do not (kappa + 2 lambda = 0.6 < 1)
 CHECK CS14-rs PASS  set A (kappa = 0.9, lambda = 0.15): all three methods superfluid, while the same contact coupling without the zeugon is not (CS08): the zeugon mediates the pairing
 # wrote gap_vs_kappa_lambda015.csv (gap versus contact coupling at lambda = 0.15)
+CHECK CS20-rs PASS  onsets at lambda = 0.15 (Feynman): kappa = 0.650: all three amplitudes zero; 0.675: CJT 1.7776e-2, HS and KS zero; 0.700: CJT 5.2105e-2, HS 1.7557e-3, KS 1.4852e-3 (marginal, on the line 1 - 2 lambda); 0.725: HS 4.6191e-2, KS 4.0511e-2
 GRID set A: max rel. change vs 800 nodes: 200 nodes 2.82e-5, 400 nodes (production) 1.63e-7
 GRID set R: max rel. change vs 800 nodes: 200 nodes 1.79e-3, 400 nodes (production) 6.80e-5
 GRID set Z: max rel. change vs 800 nodes: 200 nodes 1.10e-2, 400 nodes (production) 1.50e-3
 CHECK CS19-rs PASS  set A production values (400 nodes) differ from 800-node values by at most 1.6e-7 (relative); see the GRID lines for sets R and Z
-# elapsed 27.94 s
-# SUMMARY 32 PASS, 0 FAIL
+# elapsed 27.70 s
+# SUMMARY 33 PASS, 0 FAIL

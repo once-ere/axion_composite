@@ -517,6 +517,20 @@ d40h = const_gap(hs_at, 0.40, 0.3)[0]
 d40k = const_gap(ks_at, 0.40, 0.3)[0]
 check("CP09b", d40h < 1e-2 and d40k < 1e-2, f"recursion step kappa = 0.40, lambda = 0.3: HS and KS gaps {d40h:.2e}, {d40k:.2e} < 0.01 Lambda (not yet admitted)")
 
+# CP21: onsets of the three methods at lambda = 0.15 (Feynman gauge, self-consistent zeugon mass), at the scan points
+# kappa = 0.65, 0.675, 0.70, 0.725 of the Rust scan (CS20): CJT starts between 0.65 and 0.675 (CJT line 0.666), HS and KS
+# between 0.675 and 0.70 (constant-gap line 0.70); on that line their amplitudes are marginal
+on = {}
+for kk in (0.65, 0.675, 0.70, 0.725):
+    s0k = cjt(kk, 0.15)[0]
+    dhk = const_gap(hs_at, kk, 0.15)[0]
+    dkk = const_gap(ks_at, kk, 0.15)[0]
+    on[kk] = (s0k, dhk, dkk)
+    note(f"ONSET lambda = 0.15 kappa = {kk}: CJT Sigma(0) = {s0k:.4e}, HS Delta = {dhk:.4e}, KS Delta = {dkk:.4e}")
+check("CP21", max(on[0.65]) < 1e-8 and on[0.675][0] > 1e-3 and on[0.675][1] == 0 and on[0.675][2] == 0
+      and on[0.70][1] > 0 and on[0.70][2] > 0 and min(on[0.725][1:]) > 1e-2,
+      "onsets at lambda = 0.15 (Feynman): " + "; ".join(f"kappa {k}: CJT {v[0]:.3e}, HS {v[1]:.3e}, KS {v[2]:.3e}" for k, v in on.items()))
+
 # CP20: at fixed total coupling K the KS potential V = -Loop + Delta^2 Itil/(2 pi^2) - K Delta^2 Itil^2/(4 pi^2) has
 # dV/dDelta^2 = (Itil - 2 Delta^2 I2til)(1 - K Itil)/(4 pi^2): a second stationary point where Itil = 2 Delta^2 I2til.
 def fz(x): return itil(x) - 2 * x * i2til(x)
