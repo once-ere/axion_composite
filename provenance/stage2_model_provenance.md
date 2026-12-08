@@ -92,8 +92,10 @@ section title stopped the build).
 * **The quartic potential is the current-current operator** (the local form of zeugon exchange), with the sign that
   attracts in the scalar pair channel. This sign is an assumption (ledger entry AS-ATTR). The potential is invariant
   under the Peccei-Quinn group; the mass term is the only explicit breaking of that group.
-* **UNK.** The task names an unbroken factor UNK without defining it. The computation of the unbroken generators
-  (check MA08) identifies it as the global combination D minus twice the zeugon charge.
+* **UNK.** The task names an unbroken factor UNK without defining it. Revision 1 identified it as D minus twice the
+  zeugon charge; the audit showed that this combination acts on the fields as a multiple of D3. Revision 2, with the
+  corrected group (check MA13), identifies UNK as the species-odd axial group $\mathrm U(1)_{\rm A3}$, unbroken by the
+  pairs and broken by the mass term (Section 7 below).
 * **No reference to other documents.** The author's rules forbid sending the reader to another document, so the
   document states, with their tags, the results of the condensation and of the channel competition that it needs.
 
@@ -104,4 +106,32 @@ section title stopped the build).
 * Pairing channels of total angular momentum three or more are NOT COMPUTED (ledger entry AS-JMAX).
 * The check MA09 (parity of the two Goldstone directions) runs in one language only (Wolfram); the claim MA-AXPAR is
   a positive statement, so the rule that negative claims need two languages does not apply to it.
-* The independent audit of the document by a separate reviewer has not yet been done; it is recorded when done.
+* The first independent audit (round 1) and the revision it caused are recorded in Section 7; round 2 is recorded
+  when done.
+
+# 7. Revision 2 (after the first independent audit)
+
+**Why.** Round 1 of the independent audit (`audit/stage2_3_audit_round1.md`) found that the symmetry group was
+incomplete (the species-odd axial group $\mathrm U(1)_{\rm A3}$ was missing), that UNK had been identified with a
+combination that acts as a multiple of D3, that the custodial argument was circular, that the dynamical Dirac mass of
+one species competes with the pairing, that the PQ sign convention was not stated, that "consistent as a quantum field
+theory" overstated a non-renormalizable model, and that several statements lacked tags or pointed to the wrong claim.
+
+**New checks, run before the revised text was written:** MA13a to MA13d in Python, Rust and Wolfram
+(`code/python/model_algebra_check.py`, `code/rust/model_algebra/src/main.rs`, `code/wolfram/model_algebra.wl`): the
+charge table of the four phase groups, the kernel $K_8$ of order eight, the anomaly traces of the corrected group, the
+charges of the condensates, and the ladder strengths of all particle-particle and particle-antiparticle channels. The
+mass-channel programs described in the provenance of the condensation document supply the stability of the paired
+vacuum (MC-STAB) that the model document now states.
+
+**New ledger entries:** MA-GROUP2, MA-BREAK2, MA-ANOM2, MA-SAMESP, AS-NOMIX; updated statements of MA-SINGLE,
+MA-CUST and MA-BREAK.
+
+**Decisions.** The group is $\mathrm{cg}=(\mathrm U(1)_\zeta\times\mathrm U(1)_{\rm D3}\times\mathrm U(1)_{\rm PQ}\times
+\mathrm U(1)_{\rm A3})/K_8$; dark-spinor number D is not independent ($2Q_\zeta=Q_{\rm D}+3Q_{\rm D3}$). The custodial
+group is D3, and $\rho_\zeta=1$ is presented as a consequence of the dynamics (same-species pairs are repelled by the
+zeugon), not as a protection. The model is called a consistent *effective* field theory below the cutoff. The PQ
+convention $\mho\to e^{+ia\gamma^{\rm ch}}\mho$ is stated where it is used.
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage2_model.md`: gate 0 problems, 12 pages, one overfull line of
+1.2 points.

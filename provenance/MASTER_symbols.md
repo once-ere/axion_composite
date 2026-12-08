@@ -205,7 +205,10 @@ be self-contained); the definition it repeats is the one given here.
 | $\mathrm U(1)_{\rm D}$ | dark-spinor number (both species rotate by the same phase) |
 | $\mathrm U(1)_{\rm D3}$ | relative dark-spinor number (the species rotate by opposite phases); it is the **custodial** group, also written $\mathrm U(1)_{\rm cust}$ |
 | $\mathrm U(1)_{\rm PQ}$ | the global Peccei-Quinn group of the dark spinors (opposite phases on the two chiralities) |
-| $\rho_\zeta$ | the ratio of zeugon masses that the custodial group protects (defined in the model document) |
+| $\mathrm U(1)_{\rm A3}$ | the species-odd axial group (opposite chiral phases on the two species, with opposite signs for the two species); in the paired vacuum it is the unbroken factor UNK |
+| UNK | the unbroken factor named by the task; in the model it is $\mathrm U(1)_{\rm A3}$ when $m_\mho=0$ (the mass term breaks it) |
+| $K_8$ | the subgroup of order 8 of the four phase groups that acts trivially on the fields; $\mathrm{cg}=(\mathrm U(1)_\zeta\times\mathrm U(1)_{\rm D3}\times\mathrm U(1)_{\rm PQ}\times\mathrm U(1)_{\rm A3})/K_8$ |
+| $\rho_\zeta$ | a ratio of zeugon-mass contributions that equals one in the paired vacuum, as a consequence of the dynamics (defined in the model document) |
 | $\mathrm U(1)_{\rm em}$, $Q_{\rm em}$ | electromagnetism of the Standard Model and the electric charge (never carried by a dark spinor) |
 
 ## 5.3 Fields and particles
@@ -245,6 +248,11 @@ be self-contained); the definition it repeats is the one given here.
 | $\kappa_{\rm 4f,c}$ | the critical value of $\kappa_{\rm 4f}$ above which a gap forms, at given $\lambda_\zeta$ |
 | $s_{\rm amp}$, $m_{\rm amp}$ | the amplitude (radial) mode of the pair field and its mass |
 | $\varphi_{\rm mix}$ | the mixing angle between the scalar and the pseudoscalar pair in the Nambu analysis |
+| $\lambda_g$ | the zeugon kernel strength in a given gauge: $\lambda_\zeta$ (Feynman gauge) or $\tfrac34\lambda_\zeta$ (Landau gauge) |
+| $J_\Sigma$ | the integral $\int d\mu\,\Delta_{\rm gap}^2/(\mathsf k^2+\Delta_{\rm gap}^2)^2$ of the CJT axion mass |
+| $\mu_c$, $\mu$ | the leading eigenvalue of a linearized gap operator (of pair channel $c$, or of the Dirac-mass operator); a value above one means instability |
+| $m_1$, $m_2$ | dynamical Dirac masses of the two species (mass channel) |
+| A, R, Z | the benchmark sets $(\kappa_{\rm 4f},\lambda_\zeta)=(0.9,0.15)$, $(0.45,0.3)$, $(0,0.3)$; only A survives every requirement |
 
 ## 5.5 The axion
 
@@ -339,6 +347,22 @@ The programs are written in ASCII. Their names translate into the document symbo
 | `gch`, `C`, `Cm`, `Sing` | $\gamma^{\rm ch}_{\rm LL}$, $C_{\rm LL}$, $C_{\rm LL}$, $\mathsf{Sing}$ |
 | `phi` (Nambu analysis) | $\varphi_{\rm mix}$ |
 | `zeta` (label) | $\zeta$ (label of $\mathrm U(1)_\zeta$ objects) |
+
+## 5.9 Short forms used inside single documents, and the resolution of collisions
+
+A document may use a shorter symbol for a registry symbol when it defines the short form in its own text. The short
+forms in use, and the collisions they create, are resolved here once for the whole project.
+
+| short form | registry symbol | where used | resolution of the collision |
+|:--|:--|:--|:--|
+| $\kappa$ | $\kappa_{\rm 4f}$ | model and condensation documents | none: $\kappa_{\rm E}$ of gravity keeps its label |
+| $\lambda$ | $\lambda_\zeta$ | model and condensation documents | none in these documents |
+| $\Sigma(p)$ | $\Delta_{\rm gap}(\mathsf p)$ | condensation document (CJT) | $\Sigma^{\mu\nu}$ (spin generators) never appears in that document |
+| $\Delta$ | $\Delta_{\rm gap}$, $\Delta_{\rm HS}$ | condensation document (HS, KS) | the document calls it the pair amplitude; the gap is $\sqrt{\Delta^2+m_\mho^2}$ |
+| $F$ | $F_{\rm PS}$, $f_{\rm ax}$ | condensation document | $f_{\rm ax}=F_{\rm PS}$ is a computed result, so one letter serves both |
+| $\theta$ | $\tfrac\pi2-\theta_{\rm ax}$ | condensation document (axion potential) | the document states the relation $\theta=\tfrac\pi2-\theta_{\rm ax}$ |
+| $\mu$, $\mu_c$ | eigenvalues | condensation document | the measure is always written $d\mu$ and the indices appear only on tensors, so the eigenvalue $\mu$ (no index, or the label $c$) is distinct |
+| $J$ | $O(4)$ spin | condensation document | the integral of the CJT axion mass is written $J_\Sigma$ |
 
 # 6. The inputs, one by one
 
@@ -768,14 +792,14 @@ first column is the bare glyph; the last column says what the project writes.
 
 | glyph | meanings in the inputs | in the project |
 |:--|:--|:--|
-| $\kappa$ | index (I29); Einstein coupling (I14) | never bare: $\kappa_{\rm 4f}$ four-fermion coupling, $\kappa_{\rm E}=8\pi G_{\rm N}$ |
-| $\lambda$ | index (I29); quartic coupling (I16, I17, I27) | never bare: $\lambda_\zeta$ zeugon coupling |
+| $\kappa$ | index (I29); Einstein coupling (I14) | $\kappa_{\rm 4f}$ four-fermion coupling, $\kappa_{\rm E}=8\pi G_{\rm N}$; bare $\kappa$ only as the short form of Section 5.9 |
+| $\lambda$ | index (I29); quartic coupling (I16, I17, I27) | $\lambda_\zeta$ zeugon coupling; bare $\lambda$ only as the short form of Section 5.9 |
 | $\Lambda$ | Lorentz matrix (I14); cosmological constant (I11 to I13, I22, I31); scales (I18, I26 to I28); cutoff (I34); gauge function $\Lambda_{\rm g}$ (I29) | never bare: $\Lambda_{\rm UV}$, $\Lambda_{\rm cc}$, $\Lambda_{\rm QCD}$; a Lorentz matrix is $\mathsf L$ |
-| $\Sigma$ | spin matrices (I29); generators of another normalization (I5) | $\Sigma^{\mu\nu}$ only as in I29; a self-energy is never called $\Sigma$ (the gap function is $\Delta_{\rm gap}$) |
-| $\Delta$ | two-point function $\Delta_+$ and change $\Delta_{\rm N}$ (I29); a gap (I34) | $\Delta_{\rm gap}$, $\Delta_{\rm HS}$ |
+| $\Sigma$ | spin matrices (I29); generators of another normalization (I5) | $\Sigma^{\mu\nu}$ only as in I29; the gap function is $\Delta_{\rm gap}$; $\Sigma(p)$ only as the short form of Section 5.9, in a document without $\Sigma^{\mu\nu}$ |
+| $\Delta$ | two-point function $\Delta_+$ and change $\Delta_{\rm N}$ (I29); a gap (I34) | $\Delta_{\rm gap}$, $\Delta_{\rm HS}$; bare $\Delta$ only as the short form of Section 5.9 |
 | $\theta$ | angle of rotation (I29); vacuum angle (I16, I17, I26 to I28) | $\theta$ as in I29; $\theta_{\rm ax}$ axion angle; $\bar\theta_{\rm QCD}$ |
 | $G$ | Lie group (I29); Newton's constant (I22); metric (I20); coordinate transformation (I14) | $G_{\rm 4f}$, $G_{\rm N}$; coordinate transformation $\mathsf G$; Lie group $G$ as in I29 |
-| $F$ | field strength (I29); decay constant (I26) | $F_{\mu\nu}$ only as a generic vector field strength (I29); $F^{\rm em}_{\mu\nu}$; $F_{\rm PS}$ |
+| $F$ | field strength (I29); decay constant (I26) | $F_{\mu\nu}$ only as a generic vector field strength (I29); $F^{\rm em}_{\mu\nu}$; $F_{\rm PS}$; bare $F$ only as the short form of Section 5.9 |
 | $f$ | test function (I29); coupling (I14); decay constant (I26) | $f_{\rm ax}$; Lord's $f$ is $g_{\rm gr}$ |
 | $g$ | group element (I29); coupling and metric (I14) | $g_{\mu\nu}$ metric; $g_{\rm gr}$, $g_\zeta$ couplings; $\mathbf g$ unit bi-quaternion |
 | $C$ | charge conjugation (I14, I29); connection $C_{ba}{}^e$, Weyl tensor (I14); Clifford algebra $C_n$ (I2, I20) | $C_{\rm LL}$; $C^{\rm Lo}$; $\Xi_{ba}{}^e$; $W_{\mu\nu\rho\sigma}$; $\mathrm{Cl}_n$ |

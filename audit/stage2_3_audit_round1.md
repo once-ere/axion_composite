@@ -300,4 +300,54 @@ made. The four errors that change physics conclusions are:
 
 # 4. Resolution
 
-To be filled when the revision is made.
+The revision is revision 2 of both documents. Each item was resolved by a program first where it needed a number,
+then by the text. Item numbers refer to Section 3 A, and letters to Sections 3 B to 3 E.
+
+| finding | resolution |
+|:--|:--|
+| A1 UNK = D-2ζ | corrected group cg = (U(1)ζ × U(1)D3 × U(1)PQ × U(1)A3)/K8 (checks MA13a, three languages); D is not independent; UNK = A3 |
+| A2 missing A3 | A3 added, with charges, anomaly traces (Tr A3 ζ² = 6, MA13c) and breaking pattern (MA-BREAK2) |
+| A3 missed mass channel | new programs (masschannel, Rust; masschannel_check, Python): normal-vacuum mass channels, stability of every paired vacuum against Dirac masses with coherence factors, energy of the mass phase; set A stable, R and Z unstable (MC-NORMAL, MC-STAB, MC-MASSPH); Stage 3 Section 7.2 |
+| A4 scalar vs pseudoscalar | channel competition now selects the J = 0 doublet; the mass term selects 0+ [CS-SELS] |
+| A5 set R in Landau gauge | computed (MC-SETR-L): HS and KS do not condense, CJT gap about 5e-3; set R excluded; set A computed in Landau gauge (MC-SETA-L) |
+| A6 μ_c definition | μ_c defined as eigenvalue of 𝒜_c, λ_c = 1/μ_c |
+| A7 circular custodial | dynamical reason stated (same-species zeugon repulsion, contact couples 1-2 only, MA-SAMESP); ρζ = 1 a consequence |
+| A8 m_ax → 2m | qualified: constant gap only; CJT 1.959 at leading order (CS-CJTAX, Python finite differences) |
+| A9 HS 2Δ | stated for K frozen at the solution and with AS-DERIV; CS-HSAMP statement says so |
+| A10 Feynman gauge | both gauges computed throughout; a conclusion is drawn only when it holds in both (AS-LADDER) |
+| A11 λ > 1/4 statement | narrowed to the Feynman-gauge ladder, with set Z as the computed instance and the Landau-gauge counterexample |
+| A12 semidirect product | written SL(2,C) ⋉ XXX with XXX normal |
+| A13 summary row | renamed "symmetry group"; only U(1)ζ is gauged |
+| A14 PQ sign | convention ψ → e^{+iaγch}ψ stated; table charges consistent (MA13) |
+| A15 one species | MA-SINGLE restated: the requirement is attraction by the gauge exchange |
+| A16 consistency | "consistent effective field theory below the cutoff" |
+| A17 spin-one weight | stated for the spatial components |
+| A18 counterterm | renamed the Tr(S0⁻¹S − 1) term |
+| A19 CJT minimum | ground state defined as the lowest stationary point |
+| A20 Elitzur | a paragraph in Stage 2 Section 6.3 |
+| B D̄ limit | derived in the text and tagged [Def] |
+| B 1.1e-7 | new claim CS-XCHECK |
+| B CH-COMB numbers | added to the ledger statement |
+| B 16J/F² | new claim CS-CJTAX (Python) |
+| B Z_Δ tags | tagged [A:AS-DERIV] only |
+| B Higgs mass [Def] | tagged [C:CS-EFT] with AS-DERIV |
+| B q1q2 < 0 tag | tagged MA-SAMESP |
+| B translations | tagged [Def] (a constant condensate does not break translations) |
+| B MA-AXPAR negative | the "PQ alone" statement now also cites MA-BREAK2 (three languages) |
+| B untagged statements | tagged (MA-FIERZALL, CS-FAX, CS-AXMASS, CS-CJTCRIT); "lightest excitation" rewritten in symbols as [Def] |
+| B ledger numbers | CS-SETA, CS-SETR, CS-SETZ, MC-SETA-L, MC-STAB, MC-MASSPH now contain the numbers quoted |
+| B CH-GAUGE grid offset | one sentence in Stage 3 Section 7.1 |
+| B threshold vs set Z | set Z no longer called a superfluid (gap below 0.01) |
+| B Figure 7 caption | corrected (CJT line Section 3, constant-gap line Section 4) |
+| C axion angles | map θ = π/2 − θ_ax computed (EF07, CS-ANGLE) and stated in both documents; f_ax = F computed (EF06, CS-FAX) |
+| C symbols | short forms resolved in the MASTER registry, Section 5.9 |
+| C gap / condensate definitions | Stage 3 distinguishes pair amplitude and gap; definitions aligned |
+| D self-containment | file paths and "the task" removed; Stage 2 defines CJT, HS, KS, ladder and the Pagels-Stokar formula itself |
+| D missing symbols | Appendix B of both documents extended |
+| D labels | O(4) spin, parity, γ5 partner defined; the integral renamed J_Σ; HS identity written out |
+| E contact attraction | stated as assumed [A:AS-ATTR] |
+| E MA-DARK / kinetic mixing | absence of kinetic mixing stated as assumption AS-NOMIX |
+| E overstatements | removed (items A4, A5, A8, A9) |
+
+Round 2 of the audit is run on the revised documents and recorded in a separate file.
+

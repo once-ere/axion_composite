@@ -61,9 +61,34 @@ Two numbers of the first draft were corrected after comparison with the report b
 \end{itemize}
 \section{Limits}
 \begin{itemize}
-\item The pole mass of the CJT quasi-particle, the CJT amplitude mode, the width of the KS amplitude mode in set R, the vertex corrections to the axion mass, corrections beyond the ladder, pair channels with $J\ge3$, the physical value of the cutoff and the coupling to gravity are NOT COMPUTED, and the document says so.
+\item The pole mass of the CJT quasi-particle, the CJT amplitude mode, the effect of the gap dependence of the projected coupling on the HS amplitude mode, the vertex corrections to the axion mass, corrections beyond the ladder, pair channels with $J\ge3$, the physical value of the cutoff and the coupling to gravity are NOT COMPUTED, and the document says so.
 \item The kinetic coefficient of the modulus of the pair field is an assumption at leading order (ledger entry AS-DERIV); the KS amplitude masses depend on it.
 \item Several claims rest on one language only (for example CS-KSBOUND in Rust, CS-EFT in Wolfram); none of them is a negative claim.
-\item The independent audit of the document by a separate reviewer is recorded when done.
+\item The first independent audit (round 1) and the revision it caused are recorded in Section 7; round 2 is recorded when done.
 \end{itemize}
+\section{Revision 2 (after the first independent audit)}
+\textbf{Why.} A separate reviewer, who saw only the two documents and the claims ledger, reported errors and warnings in round 1 of the audit (\texttt{audit/\allowbreak{}stage2\_\allowbreak{}3\_\allowbreak{}audit\_\allowbreak{}round1.\allowbreak{}md}, Sections 2 and 3). The ones that concern this document were: a competing channel had been missed (the dynamical Dirac mass of one species, of ladder strength $2\lambda$); set R had been called a reliable superfluid without a Landau-gauge computation; the scalar-versus-pseudoscalar selection had been attributed to the channel competition; the eigenvalue $\mu_c$ had been defined inconsistently; the HS amplitude mode had been called exact without stating that $K$ is frozen; $m_{\rm ax}\to2m_\mho$ had been stated without the constant-gap qualification; the term $\mathrm{Tr}(S_0^{-1}S-1)$ had been called a counterterm; several tags pointed to claims that did not contain the numbers; the document named files of the repository; and symbols were missing from Appendix B.
+
+\textbf{New programs, run before the revised text was written} (program, then output, then sentence):
+
+\begin{itemize}
+\item \texttt{code/\allowbreak{}rust/\allowbreak{}condensate/\allowbreak{}src/\allowbreak{}bin/\allowbreak{}masschannel.\allowbreak{}rs} (Rust): the Landau-gauge solutions of all three methods, the two-mass Nambu spectrum, the coherence factors, the normal-vacuum mass channels, the stability of every paired vacuum against Dirac masses, the energy of the pure mass phase, and the scan of the viable window (checks MC01 to MC09). Command: \texttt{cargo run -{}\allowbreak{}-{}\allowbreak{}release -{}\allowbreak{}-{}\allowbreak{}manifest-{}\allowbreak{}path code/\allowbreak{}rust/\allowbreak{}Cargo.\allowbreak{}toml -{}\allowbreak{}p condensate -{}\allowbreak{}-{}\allowbreak{}bin masschannel} (68 seconds). Output: \texttt{reports/\allowbreak{}masschannel\_\allowbreak{}rust.\allowbreak{}txt} and \texttt{data/\allowbreak{}masschannel/\allowbreak{}*.\allowbreak{}csv}.
+\item \texttt{code/\allowbreak{}python/\allowbreak{}masschannel\_\allowbreak{}check.\allowbreak{}py} (Python): an independent 120-node solution of the same questions, and the CJT axion mass $16m^2J_\Sigma/F^2$ against finite differences of $V_{\rm ax}$ (checks MP01, MP03 to MP09). Command: \texttt{python3 code/\allowbreak{}python/\allowbreak{}masschannel\_\allowbreak{}check.\allowbreak{}py} (28 seconds). Output: \texttt{reports/\allowbreak{}masschannel\_\allowbreak{}python.\allowbreak{}txt}.
+\item \texttt{code/\allowbreak{}wolfram/\allowbreak{}eft\_\allowbreak{}equations.\allowbreak{}wl}: checks EF06 (equal decay constants of the axion and of the absorbed phase) and EF07 (the map $\theta=\pi/2-\theta_{\rm ax}$) added. Output: \texttt{reports/\allowbreak{}eft\_\allowbreak{}equations\_\allowbreak{}wolfram.\allowbreak{}txt}.
+\item \texttt{code/\allowbreak{}wolfram/\allowbreak{}masschannel\_\allowbreak{}figures.\allowbreak{}wl}: the two new figures \texttt{figures/\allowbreak{}masschannel/\allowbreak{}fig\_\allowbreak{}mass\_\allowbreak{}channel\_\allowbreak{}stability.\allowbreak{}pdf} and \texttt{figures/\allowbreak{}masschannel/\allowbreak{}fig\_\allowbreak{}viable\_\allowbreak{}window.\allowbreak{}pdf} (Okabe-Ito colours, with hatching so that colour is not needed). Command: \texttt{wolframscript -{}\allowbreak{}file code/\allowbreak{}wolfram/\allowbreak{}masschannel\_\allowbreak{}figures.\allowbreak{}wl}.
+\end{itemize}
+\textbf{New or extended ledger entries:} MC-LANDAU, MC-SETA-L, MC-SETR-L, MC-NAMBU2, MC-COHER, MC-NORMAL, MC-STAB, MC-MASSPH, MC-WINDOW, AS-MASSBG, CS-XCHECK, CS-FAX, CS-ANGLE, CS-CJTAX, MA-SAMESP; the statements of CS-SETA, CS-SETR, CS-SETZ, CS-HSAMP, CH-COMB and AS-LADDER now contain the numbers the document quotes.
+
+\textbf{Decisions of the revision.}
+
+\begin{itemize}
+\item \textbf{Set A is the only benchmark.} Set R fails in the Landau gauge (HS and KS do not condense) and its paired vacuum is unstable towards a Dirac mass in every method; set Z fails both as well. Both are kept in the document as excluded sets, because they show why the requirements are needed.
+\item \textbf{Two gauges.} Every result is computed in the Feynman and the Landau gauge, and a conclusion is drawn only when it holds in both (assumption AS-LADDER, extended).
+\item \textbf{The recursion has two steps.} Step 1 is the original recursion at $\lambda=0.3$ (end point R). Step 2 tests every requirement on a grid of twelve points with $\lambda<\tfrac14$; eleven pass, and set A is one of them. Step 2 is a scan, not a further one-parameter recursion, and the document describes it as such.
+\item \textbf{Gap and pair amplitude.} The tables now list the pair amplitude; the gap is defined as $\sqrt{\Delta^2+m_\mho^2}$.
+\item \textbf{Threshold.} The threshold $0.01\Lambda_{\rm UV}$ of the recursion is used throughout, so the CJT gap of set Z ($3.58\times10^{-3}$) is no longer called a superfluid.
+\item \textbf{No file names in the document.} The document now describes the programs by language and method only; the files are named here.
+\end{itemize}
+\textbf{Build.} \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh docs/\allowbreak{}stage3\_\allowbreak{}condensation.\allowbreak{}md}: gate 0 problems, 22 pages, eight overfull lines of at most 3.7 points.
+
 \end{document}
