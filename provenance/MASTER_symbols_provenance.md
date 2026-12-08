@@ -1,7 +1,7 @@
 ---
 title: "Provenance of the MASTER provenance of the symbols"
 subtitle: "How the document MASTER_symbols was made: inputs, programs, commands, decisions and limits"
-date: "2026-12-07"
+date: "2026-12-08"
 gate: process
 ---
 
@@ -129,3 +129,30 @@ the documents, and the figures were made again. Commands:
 
 **Build.** `bash code/scripts/build_docs.sh provenance/MASTER_symbols.md`: gate 0 problems, 25 pages. There are
 thirty-eight overfull lines, all in the table of inputs of Section 3 and all under 3.3 points.
+
+# 10. Revision 4 of the registry
+
+**Why.** Round 3 of the independent audit listed glyphs that mean different things in different documents of
+Stages 2 to 4 ($\xi$, $v$, $E$, $C$, $M$, $s$, $w$, $a$, $x$, $R$, $\sigma$, $\Gamma$), and glyphs with two meanings
+inside the symbol table of the dark-matter and dark-energy document. Revision 4 of that document answered the audit.
+
+**How.** The dark-matter document was revised first. Its symbols were then listed from the document itself, as for
+revision 3 (Section 9), and compared with Sections 5.1 to 5.9 of the registry. This comparison found three further
+differences that the audit had not listed: the CJT pair amplitude was written $\Sigma(p)$ in a document where $p$ is
+the pressure; the chirality matrix was written $\gamma_5$, where the registry writes $\gamma^{\rm ch}$; and the
+canonically normalized pair field had no label. The document now writes $\Sigma(k_E)$, $\gamma^{\rm ch}$ and
+$\Phi_{\rm pair}$. The audit's item on $\sigma$ (Pauli matrix, amplitude mode and cross-section) was answered by
+writing the field of the amplitude mode $s_{\rm amp}$ and the annihilation cross-section $\sigma_{\rm ann}$, so
+that in that document a cross-section $\sigma$ always carries a label (ann, $T$) and $\sigma$ is otherwise itself a
+label ($m_\sigma$, $\Gamma_\sigma$). The registry was then
+changed in three places: the rows of Section 5.9 for every renamed symbol and for every local symbol that the
+revised document introduces; the rows $a$, $\sigma$, $\Phi$, $w$, $E$, $V$ and a new row $\xi$ of the collision
+table (Section 7); and a decision "Revision 4 of the dark-matter and dark-energy document" at the end of Section 9,
+which lists the renames.
+
+**What did not change.** The model and condensation documents keep their symbols in this revision; the registry
+records their meanings beside those of the dark-matter document wherever the two differ ($a$ for the angle of the
+Peccei-Quinn rotation, $w(k)$ for the weight of the averaged zeugon propagator, $\xi$ for the gauge parameter).
+
+**Build.** `bash code/scripts/build_docs.sh provenance/MASTER_symbols.md`; the result is recorded in the commit
+that contains this section.

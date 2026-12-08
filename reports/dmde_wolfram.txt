@@ -4,6 +4,7 @@ CHECK WD02 PASS  anharmonic factors (IDA / Rust CVODE): 0.30: 1.03026 / 1.03026;
 CHECK WD03 PASS  Omega h^2 = 0.120 at m_a = 1e-5 eV, psi_i = 1: F = 8.93268e12 GeV (Rust 8.9327e12 GeV); T_osc = 8.43748e1 GeV
 CHECK WD04 PASS  rho_DE = 2.51912e-11 eV^4; zero-point coefficient -3.79954e-2 + condensation -5.83261e-5 = -3.80538e-2 Lambda^4 < 0; |rho| = rho_DE at Lambda = 2.56358e1 meV (condensation) and 5.07239 meV (total); Rust 2.56358e1, 5.0724
 CHECK WD05 PASS  quintessence F = 2 M_Pl, m_a = 2 H0: psi_i = 7.08541e-1, w0 = -6.38629e-1, wa = -5.52376e-1 (Rust -6.386e-1, -5.524e-1)
+CHECK WD13 PASS  quintessence F = 0.5 M_Pl, m_a = 5 H0 (lowest w today among the Rust solutions with m_a >= 4 H0): psi_i = 1.46123, w(today) = -2.2524e-1 (Rust -2.252e-1) > -0.23
 CHECK WD06 PASS  IDA differential-algebraic freeze-out in N = ln a: calibration Omega h^2 = 1.09169e-1 (Rust 1.092e-1); benchmark xi_h = 0.5, M = 9.3224e3 GeV (Rust): four species with g = 2 give 1.19999e-1, the total yield with g = 8 and <sigma v>/4 gives 1.19999e-1
 CHECK WD07 PASS  Delta N_eff = 5.01194e-1 xi_h^4 (Rust 5.012e-1); bound 2.86e-1 gives xi_h <= 8.69141e-1 (Rust 8.691e-1); T_d at z = 1089.9 is 1.76979e-1 xi_h eV (Rust 1.7698e-1)
 CHECK WD08 PASS  M = 4.3244e13 GeV, CJT ratios, xi_h = 1: from x0 = 3 Omega h^2 = 1.0822e18 (Rust 1.082e18); from x0 = 5.6711e1 Omega h^2 = 1.20034e-1
@@ -11,4 +12,4 @@ CHECK WD09 PASS  CJT ratios, xi_h = 0.5, M = 9.3325e3 GeV (Rust): Omega h^2 = 1.
 CHECK WD10 PASS  HS ratios: xi_h = 1, M = 6.1422e3 GeV gives 1.19999e-1; xi_h = 0.3, M = 1.2364e4 GeV gives 1.19995e-1
 CHECK WD11 PASS  Bessel series: massless boson (g_rho, g_s) = (9.99999e-1, 9.99999e-1), fermion (8.75e-1, 8.75e-1); HS dark sector at x = 3, 10, 30: g_ds = 6.49324, 1.63184, 1.00128; largest relative difference from the Rust quadrature 2.33678e-11 (g_ds, g_drho) and 1.1775e-7 (d g_ds/d ln T_d, central difference); spline error 1.46105e-13
 CHECK WD12 PASS  IDA bookkeeping for WD06-WD10: 16 solves, 0 failed, 1 needed looser goals (absolute 1e-11 / relative 1e-9, or 1e-10 / 1e-8)
-# SUMMARY 12 PASS, 0 FAIL
+# SUMMARY 13 PASS, 0 FAIL

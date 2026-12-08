@@ -8,7 +8,7 @@ amplitude mode.  The differential equations are checked independently in the Wol
 integrator (code/wolfram/dmde_check.wl).
 
 CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/dmde_python.txt)
-  DP01  rho_DE from the cited cosmological parameters, and 3 H0^2 M_Pl^2 = rho_crit.
+  DP01  rho_DE from the cited cosmological parameters (with the radiation density Omega_r), and 3 H0^2 M_Pl^2 = rho_crit.
   DP02  zero-point coefficient (n_B - n_F)/(16 pi^2) with n_B = 2, n_F = 8, plus the CJT condensation energy of set A:
         negative; the cutoffs at which |rho| = rho_DE.
   DP03  the zero-point energy per bosonic degree of freedom with a three-momentum cutoff,
@@ -31,7 +31,8 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/dmde_python.txt)
   DP11  the axion is lighter than twice the zeugon at every mass of the scan 1e-24 eV ... 100 eV (psi_i = 1, set A
         ratios), with F from this program's own relic formula (second language for DD-ZEUGHEAVY).
   DP12  over the computed range: the cutoff Lambda_UV, m_mho/Lambda_UV and the overshoot |rho_vac|/rho_DE of the axion
-        scenario at 2e-20, 1e-5, 1 and 100 eV, and of the quasi-particle scenario at xi_h = 0.8691, 0.5 and 0.3.
+        scenario at 2e-20, 1e-5, 1 and 100 eV, and of the quasi-particle scenario at xi_h = 0.8691, 0.5 and 0.3; the bare
+        mass and the zeugon mass at m_a = 1e-5 eV.
   DP13  the smallest initial angle that keeps F below the reduced Planck mass at the Lyman-alpha bound.
   DP14  free-gas thermodynamics of the condensed dark sector (Simpson quadrature and a numerical derivative, an
         independent method) and e^x K_2(x), against the sample values printed by Rust.
@@ -43,6 +44,8 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/dmde_python.txt)
         needs with a sub-Planckian cutoff.
   DP18  heavy quasi-particles in the axion scenario: at the starting point x0_min found by Rust, annihilation is
         negligible and 4 M Y_eq(x0_min) s0/rho_crit = 0.120 (a semi-analytic check of the CVODE result).
+  DP19  the dark-sector temperature at freeze-out: from the Rust values of M and x_f, the separate conservation of the
+        two entropies (g_ds T_d^3/(g_s T^3) = 9 xi_h^3/106.75) gives T_d/T, compared with the Rust values.
 CITED INPUTS added in revision 4: z_* = 1089.9 (Planck 2018 VI, Table 2); m_t = 172.60, m_W = 80.3625, m_Z = 91.1879,
 m_H = 125.13 GeV (Particle Data Group, pdgLive, 2026 release); the fit 1e27 <sigma v> Omega h^2 = 2.0 + 0.3 log10(1e27
 <sigma v>) of Steigman, Dasgupta and Beacom, Phys. Rev. D 86, 023506 (2012), Eq. (25).
@@ -97,7 +100,8 @@ om_de = 1 - OM - om_r
 rhoc = RHOC_H2 * H * H
 rho_de = om_de * rhoc * 1e36  # eV^4
 check("DP01", abs(3 * H0**2 * MPL**2 / rhoc - 1) < 2e-3 and abs(rho_de / 2.5191e-11 - 1) < 1e-3,
-      f"rho_crit = {rhoc:.5e} GeV^4, 3 H0^2 M_Pl^2 = {3*H0**2*MPL**2:.5e} GeV^4; Omega_DE = {om_de:.5f}; "
+      f"rho_crit = {rhoc:.5e} GeV^4, 3 H0^2 M_Pl^2 = {3*H0**2*MPL**2:.5e} GeV^4; Omega_r = {om_r:.5e} "
+      f"(Omega_r h^2 = {om_r*H*H:.4e}, photons and N_eff = 3.044 neutrinos); Omega_DE = {om_de:.5f}; "
       f"rho_DE = {rho_de:.4e} eV^4 = ({rho_de**0.25*1e3:.4f} meV)^4")
 
 # DP02
@@ -107,9 +111,12 @@ l_cond = (rho_de / abs(A["CJT_Vmin"])) ** 0.25 * 1e3
 l_tot = (rho_de / abs(ctot)) ** 0.25 * 1e3
 rl1 = rust(r"\|rho_cond\| = rho_DE for Lambda = ([0-9.]+) meV")
 rl2 = rust(r"\|zero-point \+ condensation\| = rho_DE for Lambda = ([0-9.]+) meV")
-check("DP02", ctot < 0 and abs(l_cond / rl1 - 1) < 1e-3 and abs(l_tot / rl2 - 1) < 1e-3,
+rat_cz = abs(A["CJT_Vmin"]) / abs(czp)          # size of the condensation relative to the zero-point energy
+rrat = rust(r"\|condensation\|/\|zero-point\| = ([0-9.e+-]+)")
+check("DP02", ctot < 0 and abs(l_cond / rl1 - 1) < 1e-3 and abs(l_tot / rl2 - 1) < 1e-3 and abs(rat_cz / rrat - 1) < 1e-3,
       f"zero-point {czp:.6e} + condensation {A['CJT_Vmin']:.6e} = {ctot:.6e} Lambda^4 < 0; |rho| = rho_DE at "
-      f"Lambda = {l_cond:.4f} meV (condensation alone) and {l_tot:.4f} meV (total); Rust {rl1}, {rl2}")
+      f"Lambda = {l_cond:.4f} meV (condensation alone) and {l_tot:.4f} meV (total); Rust {rl1}, {rl2}; "
+      f"|condensation|/|zero-point| = {rat_cz:.4e}, one part in {1 / rat_cz:.0f} (Rust {rrat:.4e})")
 
 
 # DP03: Gauss-Legendre on [0, 1] for Int_0^1 k^2 dk * 4 pi/(2 pi)^3 * k/2
@@ -292,13 +299,19 @@ m_qp = [float(x) for x in re.search(r"Omega h\^2 = 0\.120 for M = ([0-9.e+-]+), 
 lam_qp = [m / A["HS_Delta"] for m in (m_qp[1], m_qp[3], m_qp[4])]
 ov_qp = [cvac * (l * 1e9) ** 4 / rho_de for l in lam_qp]
 r_range = [float(x) for x in re.search(r"range ([0-9.e+-]+) to ([0-9.e+-]+)", REP).groups()]
+# bare mass and zeugon mass at the reference axion mass 1e-5 eV (m_mho = m_a/(m_a/m_mho), M_zeta = (M_zeta/Lambda) Lambda_UV)
+mmho_ref = 1e-5 / MAOM
+mz_ref = MZCJT * lams[1]
+r_mm = [float(x) for x in re.search(r"at 1e-5 eV m_mho = ([0-9.e+-]+) eV and M_zeta = ([0-9.e+-]+) GeV", REP).groups()]
 ok12 = all(abs(a / b - 1) < 2e-4 for a, b in zip(lams, r_lams)) and all(abs(a / b - 1) < 2e-3 for a, b in zip(rats, r_rats)) \
-    and abs(ov_qp[0] / r_range[0] - 1) < 5e-3 and abs(ovs[0] / r_range[1] - 1) < 5e-3
+    and abs(ov_qp[0] / r_range[0] - 1) < 5e-3 and abs(ovs[0] / r_range[1] - 1) < 5e-3 \
+    and abs(mmho_ref / r_mm[0] - 1) < 2e-4 and abs(mz_ref / r_mm[1] - 1) < 2e-4
 check("DP12", ok12,
       f"axion (psi_i = 1): Lambda_UV = {lams[0]:.4e}, {lams[1]:.4e}, {lams[2]:.4e}, {lams[3]:.4e} GeV at 2e-20, 1e-5, 1, 100 eV; "
       f"m_mho/Lambda_UV = {rats[0]:.3e}, {rats[1]:.3e}, {rats[2]:.3e}, {rats[3]:.3e}; |rho_vac|/rho_DE = {ovs[0]:.3e}, {ovs[1]:.3e}, "
       f"{ovs[2]:.3e}, {ovs[3]:.3e}; quasi-particles (HS, xi_h = 0.8691, 0.5, 0.3): Lambda_UV = {lam_qp[0]:.4e}, {lam_qp[1]:.4e}, "
-      f"{lam_qp[2]:.4e} GeV, overshoot {ov_qp[0]:.3e}, {ov_qp[1]:.3e}, {ov_qp[2]:.3e}; range {ov_qp[0]:.2e} to {ovs[0]:.2e} (Rust {r_range[0]:.2e} to {r_range[1]:.2e})")
+      f"{lam_qp[2]:.4e} GeV, overshoot {ov_qp[0]:.3e}, {ov_qp[1]:.3e}, {ov_qp[2]:.3e}; range {ov_qp[0]:.2e} to {ovs[0]:.2e} (Rust {r_range[0]:.2e} to {r_range[1]:.2e}); "
+      f"at 1e-5 eV m_mho = {mmho_ref:.4e} eV and M_zeta = {mz_ref:.4e} GeV (Rust {r_mm[0]:.4e}, {r_mm[1]:.4e})")
 
 # DP13: smallest initial angle at the Lyman-alpha bound
 ch1 = G54**2 * math.sqrt(2) / math.pi
@@ -428,6 +441,25 @@ om18 = 4 * m_heavy * math.exp(lnneq) / s_sm * S0 / RHOC_H2_
 check("DP18", abs(om18 / 0.120 - 1) < 0.02,
       f"M = {m_heavy:.4e} GeV, start at x0 = {x0m} (T_d = {td0:.4e} GeV, T = {t_sm:.4e} GeV, g_ds = {gds0:.4f}): without "
       f"annihilation 4 M Y_eq s0/rho_crit = {om18:.4f}, against 0.120 from the CVODE solution")
+
+
+# DP19: T_d/T at freeze-out from the entropy relation
+m13 = re.search(r"T_d/T = ([0-9.]+), ([0-9.]+), ([0-9.]+), ([0-9.]+), ([0-9.]+) \(x_f = ([0-9.]+), ([0-9.]+), ([0-9.]+), ([0-9.]+), ([0-9.]+)\)", REP)
+r_ratio = [float(v) for v in m13.groups()[:5]]
+r_xf = [float(v) for v in m13.groups()[5:]]
+xis19 = [1.0, ximax, 0.7, 0.5, 0.3]
+worst19, parts19 = 0.0, []
+for xi, mm, xf, rr in zip(xis19, m_qp, r_xf, r_ratio):
+    td = mm / xf
+    gds_f = dark_py(xf, MU_Z, MU_S)[0]
+    t = td / xi
+    for _ in range(200):  # g_s(T) T^3 = g_ds T_d^3 x 106.75/(9 xi^3), fixed point
+        t = (gds_f * td**3 * G_SM_HOT / (G_DARK_HOT * xi**3) / gstar_s(t)) ** (1 / 3)
+    worst19 = max(worst19, abs(td / t / rr - 1))
+    parts19.append(f"xi_h = {xi:.4g}: g_ds(x_f) = {gds_f:.4f}, T_d/T = {td/t:.4f} (Rust {rr})")
+check("DP19", worst19 < 2e-3,
+      "from M and x_f of Rust and g_ds T_d^3/(g_s T^3) = 9 xi_h^3/106.75: " + "; ".join(parts19) +
+      f"; largest relative difference {worst19:.1e}")
 
 OUT.append(f"# SUMMARY {NPASS} PASS, {NFAIL} FAIL")
 with open(os.path.join(ROOT, "reports", "dmde_python.txt"), "w") as f:

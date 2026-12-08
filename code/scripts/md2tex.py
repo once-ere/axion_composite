@@ -12,7 +12,8 @@ THE SUBSET OF MARKDOWN THAT IS UNDERSTOOD
       title, subtitle, date (each 'key: "value"');
     * headings '#', '##', '###', '####'  -> \\section, \\subsection, \\subsubsection,
       \\paragraph (a leading number such as "3.2" in the Markdown heading is dropped,
-      because LaTeX numbers the sections itself);
+      because LaTeX numbers the sections itself); a top-level heading 'Appendix X. Title'
+      switches LaTeX to appendix numbering (\\appendix) and becomes \\section{Title}, lettered X;
     * paragraphs (consecutive non-empty lines);
     * emphasis *x* -> \\emph{x}, strong **x** -> \\textbf{x}, inline code `x` -> \\texttt{x};
     * inline mathematics $...$ and display mathematics $$...$$ (passed to LaTeX unchanged;
@@ -163,6 +164,7 @@ def convert(md: str) -> str:
             i += 1
         i += 1
     body = []
+    in_appendix = False   # set once the first '# Appendix X.' heading has been met
     para = []
     stack = []  # open lists: (environment, indentation)
 
@@ -217,6 +219,14 @@ def convert(md: str) -> str:
             flush_para(); close_lists()
             lev = len(m.group(1))
             title = re.sub(r"^[A-Z]?\d+(\.\d+)*\.?\s+", "", m.group(2))
+            # "# Appendix A. Title": switch LaTeX to appendix numbering once (A, B, ...) and drop the
+            # word and the letter from the title, which LaTeX then prints as "A Title"
+            ma = re.match(r"^Appendix\s+[A-Z]\.?\s+(.*)$", title) if lev == 1 else None
+            if ma:
+                if not in_appendix:
+                    body.append("\\appendix")
+                    in_appendix = True
+                title = ma.group(1)
             tex_title = inline(title)
             # mathematics in a heading goes also into the PDF bookmarks, which accept plain text only:
             # wrap each $...$ in \texorpdfstring{$...$}{text}, the text being the formula without backslash commands

@@ -21,23 +21,28 @@ zero-point energy of quantum field theory to estimate the cosmological constant)
 
 # 3. Programs, commands and reports
 
-All commands are run from the top folder of the project.
+All commands are run from the top folder of the project. The numbers of checks and the run times are those of
+revision 4.
 
 * `code/rust/dmde/src/main.rs` (Rust, CVODE backward-differentiation solver of the project's pure-Rust SUNDIALS port):
   the observed dark-energy density, the vacuum-energy budget, the shape of the axion potential, misalignment (adiabatic
   constant, anharmonic factors, required decay constant), axion quintessence with the Friedmann equation, the
-  Boltzmann freeze-out of the quasi-particles, the dark radiation, the self-interaction and the width of the amplitude
-  mode. Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p dmde`.
-  Output: `reports/dmde_rust.txt` (15 checks PASS) and the tables in `data/dmde/`. Run time about 2 seconds.
+  Boltzmann freeze-out of the quasi-particles with a separately conserved dark entropy, the dark radiation, the
+  self-interaction, the heavy quasi-particles of the axion scenario, the ranges over the scenarios and the width of
+  the amplitude mode. Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p dmde`.
+  Output: `reports/dmde_rust.txt` (29 checks PASS) and the tables in `data/dmde/`. Run time about 10 seconds.
 * `code/wolfram/dmde_check.wl` (Wolfram Language, NDSolve with Method -> {"IDA"}): independent integration of the
-  misalignment equation, the quintessence equation and the Boltzmann equation, and the vacuum budget.
-  Command: `wolframscript -file code/wolfram/dmde_check.wl`. Output: `reports/dmde_wolfram.txt` (7 checks PASS).
-  Run time about 3 seconds.
+  misalignment equation and of two quintessence solutions; the freeze-out written again from the physics as a
+  differential-algebraic system in the logarithm of the scale factor, with $\ln Y$, $\ln T$ and $\ln T_{\rm d}$ as
+  unknowns and the two entropy conservation laws as algebraic equations; the free-gas thermodynamics from the series in
+  Bessel functions; the vacuum budget. Command: `wolframscript -file code/wolfram/dmde_check.wl`.
+  Output: `reports/dmde_wolfram.txt` (13 checks PASS). Run time about 12 seconds.
 * `code/python/dmde_check.py` (Python, standard library only): independent check of every result that needs no
-  differential equation. Command: `python3 code/python/dmde_check.py`. Output: `reports/dmde_python.txt`
-  (10 checks PASS). Run time below one second.
-* `code/wolfram/dmde_figures.wl` (Wolfram Language): the five figures of `figures/dmde/` from the tables of
-  `data/dmde/`, in the Okabe-Ito colours, which colour-blind readers can distinguish.
+  differential equation, and semi-analytic limits of the others (the harmonic limit of misalignment, the equilibrium
+  abundance of the heavy quasi-particles, the fit of the relic density). Command: `python3 code/python/dmde_check.py`.
+  Output: `reports/dmde_python.txt` (19 checks PASS). Run time below one second.
+* `code/wolfram/dmde_figures.wl` (Wolfram Language): the six figures of `figures/dmde/` from the tables of
+  `data/dmde/`, in the Okabe-Ito colours and with distinct line styles, which colour-blind readers can distinguish.
   Command: `wolframscript -file code/wolfram/dmde_figures.wl`. Run time about 5 seconds.
 * `code/scripts/build_docs.sh` (Bash, Python, XeLaTeX): gate and build.
   Command: `bash code/scripts/build_docs.sh docs/stage4_dmde.md`.
@@ -46,55 +51,71 @@ Versions: Python 3.15.2; rustc 1.100.1; WolframScript 1.14.0 with Wolfram Langua
 XeTeX of TeX Live 2026. No stage came near the limit of 360 seconds.
 
 The cited numbers were read from the sources named in the ledger: the Review of Particle Physics (2024), Table 2.1;
-the Planck 2018 cosmological-parameter paper, abstract; the DESI DR2 paper arXiv:2503.14738 (version 3), Eq. (28);
-and the abstracts of the papers on the Lyman-alpha bound, the phase-space bound, the Bullet Cluster, the Born
-cross-section and the calibration of the thermal relic.
+the summary entries of the top quark and the $W$, $Z$ and Higgs bosons in pdgLive (2026 release); the Planck 2018
+cosmological-parameter paper, abstract and Table 2 (the redshift of last scattering, $1089.92\pm0.25$ for
+TT,TE,EE+lowE+lensing); the DESI DR2 paper arXiv:2503.14738 (version 3), Eq. (28); the fit of the relic density in
+G. Steigman, B. Dasgupta and J. F. Beacom, Physical Review D 86, 023506 (2012), Eq. (25); the Standard Model value
+$N_{\rm eff}=3.0440\pm0.0002$ in J. J. Bennett et al., Journal of Cosmology and Astroparticle Physics 04 (2021) 073,
+abstract; the plateau values of $g_*$ in Kolb and Turner, *The Early Universe*, Chapter 3; and the abstracts of the
+papers on the Lyman-alpha bound, the phase-space bound, the Bullet Cluster and the Born cross-section.
 
 # 4. Order of the work
 
-The programs were written and run before the document. Changes made after a program run and before the document:
+The programs were written and run before the document. Changes made after a program run and before the document,
+in revision 3 and earlier:
 
 * The check of the dark radiation (DM07) was moved before the quasi-particle check (DM06), so that DM06 picks the
-  largest scanned temperature ratio that the bound on $N_{\rm eff}$ allows ($\xi=0.5$) instead of a fixed value.
+  largest scanned temperature ratio that the bound on $N_{\rm eff}$ allows instead of a fixed value.
 * The quintessence check (DE05) was extended to translate the smallest decay constant that admits dark energy,
   $0.5\,M_{\rm Pl}$, into a cutoff ($10.40\,M_{\rm Pl}$).
 * The Wolfram Boltzmann integration first returned Indeterminate values (an exponential underflowed inside a
   logarithm), and an extrapolation made the check pass without a valid solution. The equation was rewritten with a
-  logarithm of a sum of exponentials; the check now passes on a valid solution.
+  logarithm of a sum of exponentials; the check then passed on a valid solution.
 * Two Python checks (DP09, the Standard Model in the vacuum budget; DP10, the size of the vacuum energy at the cutoffs
-  of the two dark-matter scenarios) were added because the document states these numbers; ledger entries DD-VACSM and
-  DD-OVERSHOOT record them.
+  of the two dark-matter scenarios) were added because the document states these numbers.
 
-While the document was written, every quoted number was compared with the reports. The Born parameter
-$\alpha_{\rm eff}M/M_\zeta=1.134$ of the self-interaction check was found to be of order one; the statement of ledger
-entry DD-QP was extended with it, and the document says that the Born formula is only an estimate and that a resonant
-enhancement is NOT COMPUTED. The relative deviation of the harmonic misalignment check is $2.9\times10^{-7}$ in Rust and
-$2.6\times10^{-6}$ in Wolfram; the document states the common bound $3\times10^{-6}$.
+The order of revision 4 is recorded in Section 8.
 
 # 5. Decisions
 
 * **The scale of the dark sector.** Stage 3 gives every quantity in units of the cutoff. Stage 4 fixes the cutoff in
   each scenario by requiring one particle to be all of the dark matter; it does not fix it otherwise.
-* **The zero-point energy.** It is counted for massless degrees of freedom with the same three-momentum cutoff as the
-  condensation (assumption AS-ZPCUT); a covariant regularization would change the coefficient and possibly the sign.
-* **Dark energy.** No identification is viable. The task says to change the potential or the group if no
-  identification is viable; since two dark-matter identifications are viable, the model was kept, and the document
-  states that dark energy is not explained and that the cosmological constant needs a bare term. Multi-axion
-  constructions that could raise the effective decay constant are listed as NOT COMPUTED.
-* **Thermal history.** The dark sector is given its own temperature (assumption AS-DARKT), because a dark sector as hot
-  as the Standard Model is excluded by $N_{\rm eff}$.
+* **Which method is used where.** The decay constant and the zeugon mass are taken from CJT, which keeps the momentum
+  dependence of the pair amplitude; the quasi-particle mass and the amplitude mode are taken from HS, whose constant
+  pair amplitude gives the pole mass exactly. The spread is computed: with $\Sigma(0)$ as an estimate of the mass the
+  cutoff of the quasi-particle scenario is 14 per cent lower (checks DM15 and WD09).
+* **The zero-point energy.** It is counted for massless degrees of freedom with a three-momentum cutoff of the same
+  numerical value as the four-momentum cutoff of the condensation (assumption AS-ZPCUT); a covariant regularization
+  would change the coefficient and possibly the sign, and the document says that its statements about the sign hold
+  under this assumption only.
+* **Dark energy.** No identification is viable on the computed range. The task says to change the potential or the
+  group if no identification is viable; since two dark-matter identifications are viable, the model was kept, and
+  the document states that dark energy is not explained and that the cosmological constant needs a bare term.
+  Multi-axion constructions and a hilltop start are listed as NOT COMPUTED.
+* **Thermal history of the quasi-particle scenario.** The dark sector has its own temperature and its own conserved
+  entropy (assumption AS-DARKT). The ratio $\xi_h=T_{\rm d}/T$ is defined at a hot epoch at which the dark sector is
+  uncondensed ($g_{\rm d}=9$) and the Standard Model has $g_{*s}=106.75$; afterwards $T_{\rm d}/T$ follows from the
+  entropy relation, and the Boltzmann equation carries the factor $1+\tfrac13\,d\ln g_{\rm ds}/d\ln T_{\rm d}$.
+* **Thermal history of the axion scenario.** The stable quasi-particles of this scenario are so heavy that a thermal
+  dark sector would overclose the universe; the scenario therefore assumes a dark sector that was never thermal above
+  $T_{\rm d}=M/57$ (assumption AS-NOTHERM), which excludes the post-inflation case. The column of the post-inflation
+  decay constant in `data/dmde/misalignment_F_required.csv` is still written by the Rust program, as a record, but the
+  document does not use it.
 
 # 6. Limits
 
-* Axion production by strings and domain walls, the relic density of the axion in the quasi-particle scenario, the
-  decays and relic density of the zeugon, annihilation beyond the s-wave form, non-perturbative self-interaction,
-  gravitational production, the temperature of the dark phase transition and any cancellation mechanism for the
-  vacuum energy are NOT COMPUTED, and the document says so.
-* Four claims rest on one language only (DD-ZP1, DD-VACSM and DD-OVERSHOOT in Python; DD-ZEUGHEAVY in Rust); none
-  of them is a negative claim. The negative claims
-  (the vacuum energy cannot be the dark energy; the axion cannot be the dark energy; the amplitude mode cannot be the
-  dark matter) rest on DD-VAC (three languages), DD-PLANCKF and DD-AMPW (two languages each).
-* The document has not yet been audited independently; the audit is recorded here when done.
+* The isocurvature constraint of the pre-inflation axion, a hilltop start of axion quintessence, the relic density of
+  the axion in the quasi-particle scenario, the decays and relic density of the zeugon, annihilation between the two
+  quasi-particle species and beyond the s-wave form, a resonant enhancement of the self-interaction, the pole mass of
+  the momentum-dependent CJT amplitude, thermal corrections to the masses, gravitational production and any
+  cancellation mechanism for the vacuum energy are NOT COMPUTED, and the document says so.
+* Every claim computed for this document is checked in at least two languages. The four claims that were checked in
+  one language in revision 3 now have a second check: DD-ZP1 (DE07 in Rust), DD-VACSM (DE08 in Rust), DD-OVERSHOOT
+  (DE06 in Rust) and DD-ZEUGHEAVY (DP11 in Python). Five results of the condensed phase that the document uses were
+  checked in one language in Stage 3 (CS-EFT, CS-FAX and CS-ANGLE in Wolfram; CS-CJTAX in Python; MC-WINDOW in Rust);
+  Section 9 of the document lists them.
+* Revision 3 of the document was audited independently (round 3, verdict "not accepted"). Revision 4 answers every
+  finding (Section 8); it has not yet been audited.
 
 # 7. Revision within revision 3 of Stages 2 to 4
 
@@ -124,3 +145,76 @@ No new computation was needed. The checks of this document were run again with t
 and all passed.
 
 **Build.** `bash code/scripts/build_docs.sh docs/stage4_dmde.md`: gate 0 problems, 12 pages, no overfull line.
+
+# 8. Revision 4
+
+**Why.** Round 3 of the independent audit did not accept revision 3 of this document. It found errors in the bare
+mass of the axion scenario, in the count of the dark degrees of freedom behind $\Delta N_{\rm eff}$, in the use of one
+temperature ratio at two epochs, and in the stated ranges of the vacuum-energy overshoot and of the cutoff; it found
+the freeze-out multiplicity unstated, the dark-energy conclusion extended beyond the scan, conditions missing from
+both dark-matter identifications, assumptions missing from the list, the two-language rule broken, and many notions
+undefined. Revision 4 rewrites the document.
+
+**Order of the work.** The programs were extended first, then run, then the document was written from their reports.
+
+1. Rust: the freeze-out with a separately conserved dark entropy (hot-epoch ratio $\xi_h$, entropy relation,
+   free-gas thermodynamics of the condensed phase, the factor of the Boltzmann equation), four two-state species,
+   the calibration against the fit of Steigman, Dasgupta and Beacom, $\Delta N_{\rm eff}$ with $g_{\rm d}=9$, the heavy
+   quasi-particles of the axion scenario, the ranges over the scenarios, the smallest initial angle, the largest
+   $F/\Lambda_{\rm UV}$ of a constant pair amplitude, the free-particle $g_*$ at the oscillation temperature, the
+   zero-point integral and the Standard Model vacuum energy as second languages, and the bookkeeping of the solver
+   (checks DM05 to DM16, DE06 to DE09). The calibration of revision 3 printed 0.1138 and compared it with "about
+   0.12", a number that the program did not compute and the document did not cite. Revision 4 compares the solver
+   with the cited fit itself, which gives 0.1092 at this mass and cross-section; the solver gives 0.1092, a deviation
+   of 0.04 per cent [C:DD-BOLTZCAL]. The shift from 0.1138 to 0.1092 was not traced to a single change, because the
+   freeze-out solver was rewritten as a whole for revision 4.
+2. Wolfram: the independent differential-algebraic formulation (checks WD06 to WD12).
+3. Python: checks DP11 to DP19; DP01 now prints $\Omega_{\rm r}$.
+4. The document was rewritten, the claims ledger updated (new computed claims DD-MULT, DD-XIEVOL, DD-HEAVYQP,
+   DD-PSIMIN, DD-FMAX, DD-MRATIO, DD-LAMRANGE, DD-GSTAR, DD-TDREC, DD-QPCJT, DD-FREEGAS, DD-SOLVER; new cited claims
+   CI-PDGMASS, CI-ZSTAR, CI-NEFFSM; new assumptions AS-SUBPL, AS-ZEQ, AS-AXREL, AS-MASST, AS-NOTHERM; corrected
+   CI-WIMPCAL), and the gate and the build run.
+
+**Problems met.**
+
+* The first Wolfram calibration gave $\Omega h^2=0.058$: the IDA solve of the second segment failed its error test
+  at $N=4.336$ with accuracy and precision goals 12 and 10, and returned a solution that stopped there. The solver
+  wrapper now retries with goals 11 and 9, then 10 and 8, requires every solution to reach the end of its interval,
+  and counts the solves, the loosened solves and the failures (WD12: 16 solves, 1 loosened, 0 failed). The
+  calibration then agrees with Rust (0.10917 against 0.1092).
+* Python check DP14 first stopped on a parse error (the Rust report prints $x=1$, not $1.0$); the pattern was
+  corrected.
+* While the document was written, five statements were found to rest on program output that no check asserted: the
+  lowest equation of state today among the quintessence solutions with $m_{\rm ax}\ge4H_0$ and the smallest decay
+  constant with a solution (new checks DE10 in Rust and WD13 in Wolfram); the location of the smallest $\chi^2$
+  (added to DE04); the fraction one part in 651 of the condensation in the vacuum energy (added to DE02 and DP02);
+  and the bare mass and the zeugon mass at $m_{\rm ax}=10^{-5}$ eV (added to DM10 and DP12). The programs were
+  extended and run again before these sentences were written.
+* The agreement of the three free-gas methods was first written as $2\times10^{-11}$, which is the agreement of the
+  Bessel series with the Rust quadrature only. Simpson's rule in Python agrees with Rust to $1.6\times10^{-7}$, and the
+  document now gives both.
+* The Markdown converter numbered the appendices 10 and 11. It now switches LaTeX to appendix numbering at the first
+  heading "Appendix A.", so the appendices print as A and B in every document of the project.
+
+**The findings of round 3 that concern this document, and the changes.**
+
+| finding | change | checks |
+|:--|:--|:--|
+| A1 bare mass | 28.6 orders of magnitude below the cutoff at $10^{-5}$ eV; 19.8 to 46.8 over the computed range | DM10, DP12 |
+| A2 count of degrees of freedom | $g_{\rm d}=9$ at the hot epoch; $\Delta N_{\rm eff}=0.5012\,\xi_h^4$; $\xi_h\le0.8691$ | DM07, DP07, WD07 |
+| A3 one ratio at two epochs | $\xi_h$ defined at the hot epoch; entropy relation; Boltzmann factor; $T_{\rm d}/T$ at freeze-out | DM13, DP19, WD06 to WD10 |
+| A4 multiplicity | four two-state species with $g=2$; the total-yield form gives the same relic | DM14, WD06, DP15 |
+| A12 steps of $g_*$ | positions stated; free particles change $F$ by $-0.882$ per cent | DM12, DP16 |
+| A13 small numbers | two standard deviations above the measured value; one part in 651; $\Omega_{\rm r}h^2$ | DE02, DP02, DM00, DP01 |
+| B3 two-language rule | clause for absence by argument; second languages added; list of one-language results | DE06, DE07, DE08, DP11 |
+| B10, B13 | anti-de Sitter derived in the text; every statement tagged | gate |
+| C1, C3, C4, C5 | sign convention of the axion field; gap and pair amplitude; set A inside a window; which method is used where | DM15, WD09 |
+| C2 symbols | renames listed in the MASTER registry of symbols; symbol table with one meaning per symbol | none |
+| D3 pedagogy | definitions in the text and in Appendix A; derivations of $n/s$, $\Delta N_{\rm eff}$, $\Gamma_\sigma$, the anti-de Sitter sign and the bound on $F/\Lambda_{\rm UV}$; scan values; DESY5 | DE09, DP17 |
+| E1 dark-energy conclusion | "on the computed range"; analytic bound $27.39\,H_0$; hilltop start NOT COMPUTED; AS-ZPCUT named in the headline | DE09, DP17, DE10, WD13 |
+| E2 axion conditions | $\psi_i$ in the headline; $\psi_i>0.0147$ at the bound; heavy quasi-particles; post-inflation excluded; isocurvature NOT COMPUTED; 101 computed masses | DM03, DM09, DP13, DM11, DP18, WD08 |
+| E3 quasi-particle conditions | three conditions stated; $\mathcal Z\to aa$ excluded by an argument | none |
+| E4 ranges | $2\times10^{63}$ to $2\times10^{116}$; cutoff at least $10^{13}$ GeV for $m_{\rm ax}\le1$ eV | DE06, DP12, DM10 |
+| E5, E7, E8 | missing assumptions listed; "using $\Sigma(0)$ as an estimate"; $\chi^2$ an indicator only | none |
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage4_dmde.md`: gate 0 problems, 19 pages.

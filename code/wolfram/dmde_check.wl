@@ -13,6 +13,8 @@
            |rho| = rho_DE agree with Rust; the sum is negative.
      WD05  axion quintessence at F = 2 M_Pl, m_a = 2 H0: shooting on psi_i for Omega_DE today, w0 and wa of the CPL fit
            agree with Rust (2e-3 absolute).
+     WD13  (revision 4) axion quintessence at F = 0.5 M_Pl, m_a = 5 H0, the scanned solution with m_a >= 4 H0 whose
+           equation of state today is lowest in Rust: w(today) agrees with Rust (2e-3 absolute) and is above -0.23.
      (revision 4)
      WD06  Boltzmann freeze-out written as a differential-algebraic system in N = ln a and integrated with IDA: the
            unknowns are ln Y, ln T and ln T_d, and the two algebraic equations are the separate conservation of the
@@ -117,6 +119,17 @@ rustQ = First[StringCases[repText, "DE2 f = 2, m_a/H0 = 2:" ~~ Shortest[___] ~~ 
 check["WD05", Abs[w0q - rustQ[[1]]] < 2*^-3 && Abs[waq - rustQ[[2]]] < 2*^-3,
   "quintessence F = 2 M_Pl, m_a = 2 H0: psi_i = " <> fe[psiQ] <> ", w0 = " <> fe[w0q] <> ", wa = " <> fe[waq] <> " (Rust " <>
    fe[rustQ[[1]]] <> ", " <> fe[rustQ[[2]]] <> ")"];
+
+(* ---- WD13: the scanned quintessence solution with m_a >= 4 H0 that has the lowest w today in Rust ----
+   F = 0.5 M_Pl, m_a = 5 H0: shoot psi_i in (1, pi/2) so that H^2 today = 1 (H0 = M_Pl = 1), then read w at N = 0. *)
+psiH = Module[{lo = 1.0, hi = Pi/2 - 1.*^-6, mid},
+   If[!(quint[5, 0.5, lo][[1]] < 1 && quint[5, 0.5, hi][[1]] > 1), $Failed,
+    Do[mid = (lo + hi)/2; If[quint[5, 0.5, mid][[1]] > 1, hi = mid, lo = mid], {45}]; (lo + hi)/2]];
+wTodayH = If[psiH === $Failed, Indeterminate, quint[5, 0.5, psiH][[2]][0.]];
+rustWH = First[StringCases[repText, "DE2 f = 0.5, m_a/H0 = 5:" ~~ Shortest[___] ~~ "w(today) = " ~~ a : nstr ~~ "," :> num[a]]];
+check["WD13", NumericQ[wTodayH] && Abs[wTodayH - rustWH] < 2*^-3 && wTodayH > -0.23,
+  "quintessence F = 0.5 M_Pl, m_a = 5 H0 (lowest w today among the Rust solutions with m_a >= 4 H0): psi_i = " <>
+   fe[psiH] <> ", w(today) = " <> fe[wTodayH] <> " (Rust " <> fe[rustWH] <> ") > -0.23"];
 
 (* ---- WD06 - WD11 (revision 4): freeze-out of the quasi-particles as a differential-algebraic system ----
    Independent variable N = ln a.  Unknowns: w = ln Y (Y = n/s per species, s the Standard-Model entropy density),

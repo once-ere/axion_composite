@@ -1,6 +1,6 @@
 ---
 title: "Dark matter and dark energy from the superfluid of dark spinors"
-subtitle: "Stage 4 of PROJECT axion_composite: which particle of the condensed dark sector can be the dark matter, whether anything in it can be the dark energy, and what the condensation energy and the zero-point energy say about the cosmological constant"
+subtitle: "Stage 4 of PROJECT axion_composite (revision 4): which particle of the condensed dark sector can be the dark matter, whether anything in it can be the dark energy, and what the condensation energy and the zero-point energy say about the cosmological constant"
 date: "2026-12-08"
 ---
 
@@ -14,49 +14,88 @@ whether anything in the dark sector can be its dark energy. It then adds the ene
 the zero-point energy of the quantum fields and compares the sum with the observed dark-energy density.
 
 The dark spinor carries no charge of the Standard Model and couples to the Standard Model only through gravity
-[A:AS-NOSM]; it is not related to any neutrino of the Standard Model. Every link between the dark sector and the
-visible universe in this document is therefore gravitational: through the expansion rate of the universe, through the
-energy density it contributes, and through the radiation it adds.
+[A:AS-NOSM]; it is not related to any neutrino of the Standard Model [A:AS-NOSM]. Every link between the dark sector
+and the visible universe in this document is therefore gravitational: through the expansion rate of the universe,
+through the energy density it contributes, and through the radiation it adds [A:AS-NOSM].
 
 The results are these.
 
-1. **The axion can be the dark matter**, produced by the misalignment mechanism, for every axion mass above the
-   Lyman-alpha bound, with a decay constant below the Planck mass (Section 4) [C:DD-MISF].
-2. **The fermionic quasi-particles can be the dark matter** as thermal relics of mass about ten TeV, provided the dark
-   sector was colder than the Standard Model by at least the factor that the measured number of relativistic species
-   requires (Section 6) [C:DD-QP] [C:DD-NEFF].
-3. **Nothing in the model can be the dark energy.** The vacuum energy of the dark sector has the wrong sign, and the
-   axion can act as dark energy only if the cutoff of the dark sector lies above the Planck mass (Sections 3 and 5) [C:DD-VAC] [C:DD-PLANCKF].
-4. **The cosmological constant.** The condensation energy plus the zero-point energy is negative and, at the cutoffs
-   that the dark-matter scenarios require, exceeds the observed dark-energy density in size by a factor between
-   $10^{64}$ and $10^{102}$ (Section 3) [C:DD-OVERSHOOT].
+1. **The axion can be the dark matter**, produced by the misalignment mechanism in the case where the axion field
+   took its initial value before inflation, for every computed axion mass from the Lyman-alpha bound
+   $2\times10^{-20}$ eV to $100$ eV, with a decay constant below the reduced Planck mass for an initial angle
+   $\psi_i=1$ and, at the Lyman-alpha bound, for every $\psi_i>0.0147$ (Section 4) [C:DD-MISF] [C:DD-PSIMIN]. The
+   scenario requires that the dark sector was never in thermal equilibrium at a dark temperature above about one
+   fifty-seventh of the quasi-particle mass, because the stable heavy quasi-particles would otherwise overclose the
+   universe by up to eighteen orders of magnitude (Section 4) [C:DD-HEAVYQP] [A:AS-NOTHERM]. This excludes the case in
+   which the axion field forms after inflation [A:AS-NOTHERM]. The isocurvature constraint on inflation is NOT
+   COMPUTED.
+2. **The fermionic quasi-particles can be the dark matter** as thermal relics of mass $6.7$ to $12.4$ TeV, provided
+   the dark sector was colder than the Standard Model, at an early epoch when both were fully relativistic, by at
+   least the factor $\xi_h\le0.8691$ that the measured number of relativistic species requires (Section 6)
+   [C:DD-QP] [C:DD-NEFF]. This rests on three conditions: the zeugons leave no relic population [A:AS-ZEQ], the
+   axion is still relativistic when the cosmic microwave background is released [A:AS-AXREL], and the axion's own
+   relic density, which is NOT COMPUTED, is small.
+3. **Nothing in the model can be the dark energy on the computed range.** Counted with a momentum cutoff
+   [A:AS-ZPCUT], the vacuum energy of the dark sector has the wrong sign (Section 3) [C:DD-VAC]. The axion acts as
+   dark energy on the scanned range only if its decay constant is at least half the reduced Planck mass, which puts
+   the cutoff of the dark sector above the Planck mass [C:DD-QUINT] [C:DD-PLANCKF]. With a cutoff below the Planck
+   mass [A:AS-SUBPL], dark energy would need an axion heavier than $27.4$ times the present Hubble rate
+   [C:DD-FMAX], far above the scanned masses, where every solution with a mass of at least four times the Hubble rate
+   already has an equation of state above $-0.23$ today [C:DD-QUINT]; a start exponentially close to the top of the
+   potential is NOT COMPUTED (Section 5).
+4. **The cosmological constant.** The condensation energy plus the zero-point energy is negative [A:AS-ZPCUT], and
+   at the cutoffs that the computed dark-matter scenarios require it exceeds the observed dark-energy density in
+   size by a factor between $2\times10^{63}$ and $2\times10^{116}$ (benchmarks $7.2\times10^{63}$ and
+   $1.8\times10^{102}$; Section 3) [C:DD-LAMRANGE] [C:DD-OVERSHOOT].
 
 The reader is assumed to know the Friedmann equation, the idea of thermal freeze-out and the Lagrangian of a scalar
 field, at the level of a first course in cosmology. Every other notion is defined where it is first used and again in
-Appendix A; every symbol is listed in Appendix B.
+Appendix A; every symbol is listed in Appendix B, where each symbol has one meaning.
 
 **How the statements are checked.** Every statement of physics carries a tag in square brackets. [Def] A tag of the
 form C:ID means that the statement was *computed* by programs of the project, and ID is the name of the claim in the
 project's claims ledger, which records the checks that test it, the programming languages of those checks and the
 programs that run them; every such check passes. A tag R:ID marks a *cited* number from the literature, with the
 reference given in the text; a tag A:ID marks an *assumption*; and the tag Def marks a definition, a convention or a
-step of algebra shown in the text. The statement itself is always written out in full here. Every statement that
-something is absent was computed in at least two independent programming languages. The differential equations are
-integrated by the variable-order backward-differentiation method of the CVODE solver (in a program in Rust) and,
-independently, by the IDA solver (in the Wolfram Language); a third, independent program in Python checks every
-result that needs no differential equation.
+step of algebra or of reasoning shown in the text. The statement itself is always written out in full here, so the
+reader never needs the ledger to follow the argument. Every statement that something is absent was computed in at
+least two independent programming languages, except where the text says that it rests on an argument or on an
+assumption. The differential equations are integrated by the variable-order backward-differentiation method of the
+CVODE solver (in a program in Rust) and, independently, by the IDA solver (in the Wolfram Language); a third program,
+in Python, checks the results that need no differential equation and the semi-analytic limits of the others. The
+results of this document that were checked in one language only are listed in Section 9.
 
 # 2. The dark sector in one page
 
 **Fields and couplings.** [Def] The Lagrangian density of the dark sector is
-$$\mathcal L=\sum_{i=1,2}\bar\mho_i\big(i\gamma^\mu D_\mu-m_\mho\big)\mho_i-\tfrac14\mathcal Z_{\mu\nu}\mathcal Z^{\mu\nu}
-+G_{\rm 4f}\big(\bar\mho_1\gamma^\mu\mho_1\big)\big(\bar\mho_2\gamma_\mu\mho_2\big),\qquad D_\mu=\partial_\mu+ig_\zeta q_i\mathcal Z_\mu,$$
-with zeugon charges $q_1=2$, $q_2=-1$, a bare mass $m_\mho$ that may be zero, and a momentum cutoff $\Lambda_{\rm UV}$
-above which the model is not used. The couplings are measured by $\kappa=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$ and
-$\lambda=2\alpha_\zeta/\pi$, $\alpha_\zeta=g_\zeta^2/(4\pi)$. The benchmark set A, $(\kappa,\lambda)=(0.9,0.15)$, is the
-point at which three different methods of solving the pairing problem (the effective potential of Cornwall, Jackiw and
-Tomboulis, CJT; the Hubbard-Stratonovich field, HS; and a Kohn-Sham construction, KS) all find a superfluid, in two
-gauges, stable against a dynamical Dirac mass [C:CS-SETA] [C:MC-SETA-L] [C:MC-STAB].
+$$\mathcal L=\sum_{j=1,2}\bar\mho_j\big(i\gamma^\mu D_\mu-m_\mho\big)\mho_j-\tfrac14\mathcal Z_{\mu\nu}\mathcal Z^{\mu\nu}
++G_{\rm 4f}\big(\bar\mho_1\gamma^\mu\mho_1\big)\big(\bar\mho_2\gamma_\mu\mho_2\big),\qquad D_\mu=\partial_\mu+ig_\zeta q_j\mathcal Z_\mu,$$
+[Def] where $\gamma^\mu$ are the four Dirac matrices, $\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}$ with
+$\eta={\rm diag}(1,-1,-1,-1)$, $\bar\mho=\mho^\dagger\gamma^0$ is the Dirac adjoint, and
+$\mathcal Z_{\mu\nu}=\partial_\mu\mathcal Z_\nu-\partial_\nu\mathcal Z_\mu$. The zeugon charges are $q_1=2$, $q_2=-1$,
+the bare mass $m_\mho$ may be zero, and a momentum cutoff $\Lambda_{\rm UV}$ marks the energy above which the model is
+not used [Def]. The couplings are measured by $\kappa=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$ and
+$\lambda=2\alpha_\zeta/\pi$, $\alpha_\zeta=g_\zeta^2/(4\pi)$ [Def]. The contact coupling is attractive in the
+spin-zero pair channel, $G_{\rm 4f}>0$ [A:AS-ATTR].
+
+**Pairing and the superfluid.** [Def] The attraction binds the dark spinors into a condensate of spin-zero pairs
+$\langle\mho_1\mho_2\rangle\neq0$, a state that flows without friction like superfluid helium (a *superfluid*). Its
+*pair amplitude* is the strength of the condensate as it appears in the fermion propagator: a function $\Sigma(k_E)$ of
+the Euclidean four-momentum $k_E$ in the method of Cornwall, Jackiw and Tomboulis (CJT), whose value at zero momentum is $\Sigma(0)$, and a
+constant $\Delta$ in the methods of the Hubbard-Stratonovich field (HS) and of the Kohn-Sham construction (KS). The
+word *gap* is kept here for the energy needed to create one excitation, which for a constant pair amplitude at
+$m_\mho=0$ equals $\Delta$ [Def]; in the names "gap equation" and "constant-gap method" the word means the pair
+amplitude. The phase of the pair field is a massless field whose kinetic term defines the *decay constant* $F$:
+the Lagrangian of the phase $\phi$ is $\tfrac12F^2(\partial\phi)^2$ [Def].
+
+**The benchmark set A.** The point $(\kappa,\lambda)=(0.9,0.15)$, set A, is an interior point, chosen by convention,
+of a window of couplings: on the grid $\kappa\in\{0.8,0.9,0.95\}$, $\lambda\in\{0.10,0.15,0.20,0.25\}$ eleven of the
+twelve points have a superfluid in all three methods, in the Feynman and the Landau gauges of the zeugon, stable
+against a dynamical Dirac mass [C:MC-WINDOW] [C:MC-SETA-L] [C:MC-STAB]. The stability analysis assumes that pair
+channels of spin three or more bind more weakly than those of spin up to two [A:AS-JMAX], and computes the stability of
+the constant-gap vacua with the momentum-dependent zeugon kernel in their own background [A:AS-MASSBG]. All the gap
+equations are solved in the ladder truncation, which keeps the exchange of single zeugons and the contact interaction
+[A:AS-LADDER].
 
 **The condensed phase of set A** (CJT method, Feynman gauge, in units of the cutoff) [C:CS-SETA]:
 
@@ -68,65 +107,95 @@ gauges, stable against a dynamical Dirac mass [C:CS-SETA] [C:MC-SETA-L] [C:MC-ST
 | condensation energy $V_{\rm min}$ (energy density) | $-5.833\times10^{-5}$ |
 | axion mass $m_{\rm ax}$ | $1.959\,m_\mho$ |
 
-The HS method gives $\Delta=0.1992$, $F=0.04813$, $M_\zeta=0.08282$ and an amplitude mode of mass
-$m_\sigma=2\Delta$ with $K$ frozen [C:CS-SETA] [C:CS-HSAMP]. Physical units enter only through $\Lambda_{\rm UV}$, which
-this document fixes, in each scenario, by the requirement that one of the particles be the dark matter.
+The HS method gives $\Delta=0.1992$, $F=0.04813$, $M_\zeta=0.08282$ and an amplitude mode of mass $m_\sigma=2\Delta$
+when its total coupling $K$ (the contact coupling plus the zeugon exchange projected onto a constant pair amplitude) is
+held at its value at the solution [C:CS-SETA] [C:CS-HSAMP]. Physical units enter only through $\Lambda_{\rm UV}$, which
+this document fixes, in each scenario, by the requirement that one of the particles be the dark matter [Def].
+
+**Which method is used where.** [Def] The decay constant and the zeugon mass are taken from CJT, the method that keeps
+the momentum dependence of the pair amplitude: $F=0.04809\,\Lambda_{\rm UV}$ and $M_\zeta=1.721\,F$ [C:CS-SETA]. The
+quasi-particle mass is taken from HS, $M=\Delta$ at $m_\mho=0$, because the mass of the quasi-particle (the pole of the
+propagator) is NOT COMPUTED for the momentum-dependent CJT amplitude, while for the constant HS amplitude it is
+$\Delta$ exactly [C:CS-BDGS]. The amplitude mode is also taken from HS [C:CS-HSAMP]. Using $\Sigma(0)$ as an estimate
+of $M$ instead changes the cutoff of the quasi-particle scenario by $14$ per cent (Section 6) [C:DD-QPCJT].
 
 **The four particles of the condensed phase** [C:CS-BDGS] [C:CS-AXMASS] [C:CS-EFT]:
 
-* the fermionic **quasi-particle**, of mass $M=\sqrt{\Delta^2+m_\mho^2}$, a mixture of a dark spinor and a hole; it
-  carries an odd number of fermions, so the lightest quasi-particle is stable [Def];
+* the fermionic **quasi-particle**, of mass $M=\sqrt{\Delta^2+m_\mho^2}$, a mixture of a dark spinor and a hole (the
+  absence of a dark spinor of the other species in the filled sea of pairs); it carries an odd number of fermions,
+  and fermion number is conserved modulo two by every interaction of the Lagrangian, so the lightest quasi-particle
+  cannot decay into bosons: it is stable (an argument) [Def];
 * the **axion**, the pseudoscalar Nambu-Goldstone boson of the broken Peccei-Quinn symmetry, of mass
-  $m_{\rm ax}=1.959\,m_\mho$ and decay constant $f_{\rm ax}=F$ [C:CS-CJTAX] [C:CS-FAX];
-* the **zeugon**, a spin-one boson that becomes massive by eating the phase of the pair field (the Higgs mechanism), with $M_\zeta=1.721\,F$ in set A [C:CS-EFT] [C:DD-ZEUGHEAVY];
+  $m_{\rm ax}=1.959\,m_\mho$ and decay constant $f_{\rm ax}=F$ [C:CS-CJTAX] [C:CS-FAX]. [Def] The *Peccei-Quinn
+  symmetry* is the axial phase rotation $\mho_j\to e^{i\beta_{\rm PQ}\gamma^{\rm ch}}\mho_j$ of both species, by an angle
+  $\beta_{\rm PQ}$, with $\gamma^{\rm ch}$ the chirality matrix; the pair condensate is
+  not invariant under it, and when a continuous symmetry is broken by the ground state a massless spin-zero particle
+  appears for each broken generator (the *Nambu-Goldstone boson*). The bare mass $m_\mho$ breaks the symmetry
+  explicitly and gives the axion its small mass;
+* the **zeugon**, a spin-one boson that becomes massive by absorbing the phase of the pair field (the Higgs
+  mechanism), with $M_\zeta=1.721\,F$ in set A [C:CS-EFT] [C:CS-SETA];
 * the **amplitude mode**, the oscillation of the modulus of the pair field, of mass about $2\Delta$ [C:CS-HSAMP].
 
 # 3. The vacuum energy and the cosmological constant
 
 **The observed dark-energy density.** [Def] In a flat universe the critical density is $\rho_{\rm crit}=3H_0^2M_{\rm Pl}^2$,
 with $H_0$ the Hubble constant and $M_{\rm Pl}=(8\pi G_{\rm N})^{-1/2}$ the reduced Planck mass, and the dark-energy
-density is $\rho_{\rm DE}=\Omega_{\rm DE}\,\rho_{\rm crit}$ with $\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}$. With
-the cited values $M_{\rm Pl}=2.435\times10^{18}$ GeV, $H_0=2.1332\times10^{-42}\,h$ GeV [R:CI-PDG], $h=0.674$ and
-$\Omega_{\rm m}=0.315$ [R:CI-PLANCK], the program finds $\Omega_{\rm DE}=0.68491$ and
-$\rho_{\rm DE}=2.519\times10^{-11}\ \mathrm{eV}^4=(2.240\ \mathrm{meV})^4$ [C:DD-RHODE]. The references are the
-Review of Particle Physics of the Particle Data Group (2024), Table 2.1, and the Planck 2018 cosmological parameters,
+density is $\rho_{\rm DE}=\Omega_{\rm DE}\,\rho_{\rm crit}$ with $\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}$. The
+cited values are $M_{\rm Pl}=2.435\times10^{18}$ GeV, $H_0=2.1332\times10^{-42}\,h$ GeV and the photon temperature
+$T_0=2.7255$ K [R:CI-PDG], and $h=0.674$ and $\Omega_{\rm m}=0.315$ [R:CI-PLANCK]. The neutrinos of the Standard
+Model count as $N_{\rm eff}=3.044$ species [R:CI-NEFFSM] (J. J. Bennett et al., Journal of Cosmology and
+Astroparticle Physics 04 (2021) 073, abstract). The radiation density of photons and neutrinos is then
+$\Omega_{\rm r}h^2=4.18\times10^{-5}$, and the program finds $\Omega_{\rm DE}=0.68491$ and
+$\rho_{\rm DE}=2.519\times10^{-11}\ \mathrm{eV}^4=(2.240\ \mathrm{meV})^4$ [C:DD-RHODE]. The references are the Review
+of Particle Physics of the Particle Data Group (2024), Table 2.1, and the Planck 2018 cosmological parameters,
 Astronomy and Astrophysics 641, A6 (2020), abstract.
 
 **The zero-point energy.** [Def] A free field is a set of harmonic oscillators, one for each momentum $\mathbf k$ and
 each degree of freedom, and each oscillator has the ground-state energy $\tfrac12\omega_{\mathbf k}$ for a boson and
 $-\tfrac12\omega_{\mathbf k}$ for a fermion (the minus sign comes from the anticommutation of the fermion operators).
-For a massless degree of freedom, $\omega=|\mathbf k|$, and a cutoff $|\mathbf k|\le\Lambda_{\rm UV}$, the energy
-density is
+This ground-state energy per unit volume is the *zero-point energy* $\rho_{\rm zp}$. For a massless degree of freedom,
+$\omega=|\mathbf k|$, and a cutoff $|\mathbf k|\le\Lambda_{\rm UV}$ on the three-momentum, the energy density is
 $$\pm\int_{|\mathbf k|\le\Lambda_{\rm UV}}\frac{d^3k}{(2\pi)^3}\,\frac{|\mathbf k|}{2}=\pm\frac{4\pi}{(2\pi)^3}\,\frac12\,\frac{\Lambda_{\rm UV}^4}{4}=\pm\frac{\Lambda_{\rm UV}^4}{16\pi^2}$$
 [C:DD-ZP1]. The dark sector has $n_F=8$ fermionic degrees of freedom (two Dirac fields, each with a particle and an
 antiparticle of two spin states) and, above the condensation, $n_B=2$ bosonic ones (the two helicities of the massless
-zeugon). We count them massless and use the same cutoff as the condensation [A:AS-ZPCUT]; the zero-point energy is
-then $(n_B-n_F)\Lambda_{\rm UV}^4/(16\pi^2)$.
+zeugon) [Def]. We count them massless and give the three-momentum cutoff of the zero-point energy the same numerical
+value $\Lambda_{\rm UV}$ as the Euclidean four-momentum cutoff of the condensation [A:AS-ZPCUT]; the zero-point energy
+is then $(n_B-n_F)\Lambda_{\rm UV}^4/(16\pi^2)$ [C:DD-ZP1]. The sign depends on this way of counting: in dimensional
+regularization a massless field contributes nothing, and the statements of this section about the sign hold under
+[A:AS-ZPCUT] only.
 
 **Worked example 1 (the sum and its sign).** With $n_B-n_F=-6$ the zero-point coefficient is
 $-6/(16\pi^2)=-3.7995\times10^{-2}$; the condensation adds $-5.833\times10^{-5}$ (set A, CJT); the total is
 $$\rho_{\rm vac}=-3.8054\times10^{-2}\,\Lambda_{\rm UV}^4<0$$
-[C:DD-VAC]. The condensation is a small correction, about one part in seven hundred, and both terms are negative. The
-observed $\rho_{\rm DE}$ is positive. A vacuum energy of this sign would make the universe contract (it is the
-energy density of anti-de Sitter space), so **the vacuum energy of the dark sector cannot be the dark energy**, at any
-cutoff [C:DD-VAC]. Its size would equal $\rho_{\rm DE}$ only for $\Lambda_{\rm UV}=5.072$ meV (zero-point plus
+[C:DD-VAC]. The condensation is a small correction, $|V_{\rm min}|/|\rho_{\rm zp}|=1.535\times10^{-3}$, about one
+part in $651$, and both terms are negative [C:DD-VAC]. The observed $\rho_{\rm DE}$ is positive [R:CI-PLANCK]. [Def] A
+vacuum energy has pressure $p=-\rho$, and the second Friedmann equation $\ddot a/a=-(\rho+3p)/(6M_{\rm Pl}^2)$ gives
+$\ddot a/a=\rho/(3M_{\rm Pl}^2)$; a negative vacuum energy therefore decelerates the expansion and, if it dominated,
+would make the universe recollapse (it is the vacuum energy of anti-de Sitter space, the space-time of constant
+negative curvature). So, under [A:AS-ZPCUT], **the vacuum energy of the dark sector cannot be the dark energy**, at
+any cutoff [C:DD-VAC]. Its size would equal $\rho_{\rm DE}$ only for $\Lambda_{\rm UV}=5.072$ meV (zero-point plus
 condensation) or $25.64$ meV (condensation alone) [C:DD-VAC], cutoffs far below every scale that Sections 4 and 6
 require.
 
-**The size at the physical cutoffs.** The dark-matter scenarios below fix the cutoff. For axion dark matter at
-$m_{\rm ax}=10^{-5}$ eV the cutoff is $\Lambda_{\rm UV}=1.857\times10^{14}$ GeV, and there $|\rho_{\rm vac}|$ exceeds
-$\rho_{\rm DE}$ by a factor $1.80\times10^{102}$; for quasi-particle dark matter the cutoff is
-$\Lambda_{\rm UV}=6.92\times10^4$ GeV and the factor is $3.47\times10^{64}$ [C:DD-OVERSHOOT]. Adding the Standard Model
-counted the same way (28 bosonic and 90 fermionic degrees of freedom) does not change the sign: the coefficient becomes
-$-0.4307$, and with the cutoff at the reduced Planck mass the vacuum energy exceeds $\rho_{\rm DE}$ by $6.0\times10^{119}$
-[C:DD-VACSM].
+**The size at the physical cutoffs.** The dark-matter scenarios below fix the cutoff [Def]. For axion dark matter
+with $\psi_i=1$ the cutoff runs from $\Lambda_{\rm UV}=6.149\times10^{17}$ GeV at $m_{\rm ax}=2\times10^{-20}$ eV to
+$3.303\times10^{12}$ GeV at $100$ eV, and $|\rho_{\rm vac}|/\rho_{\rm DE}$ runs from $2.16\times10^{116}$ to
+$1.80\times10^{95}$ [C:DD-LAMRANGE]. For quasi-particle dark matter the cutoff is $3.384\times10^4$ GeV to
+$6.206\times10^4$ GeV for $\xi_h$ between $0.8691$ and $0.3$, and the factor runs from $1.98\times10^{63}$ to
+$2.24\times10^{64}$ [C:DD-LAMRANGE]. At the two benchmarks, $m_{\rm ax}=10^{-5}$ eV
+($\Lambda_{\rm UV}=1.857\times10^{14}$ GeV) and $\xi_h=0.5$ ($\Lambda_{\rm UV}=4.679\times10^4$ GeV), the factors are
+$1.80\times10^{102}$ and $7.24\times10^{63}$ [C:DD-OVERSHOOT]. Adding the Standard Model counted the same way (28
+bosonic and 90 fermionic degrees of freedom) keeps the sign negative: the coefficient becomes $-0.4307$, the size
+equals $\rho_{\rm DE}$ at $\Lambda_{\rm UV}=2.766$ meV, and with the cutoff at the reduced Planck mass the vacuum
+energy exceeds $\rho_{\rm DE}$ by $6.0\times10^{119}$ [C:DD-VACSM].
 
-**What this means.** The estimate the task asks for, condensation energy plus zero-point energy, gives a cosmological
-constant of the wrong sign and of a size that is wrong by the familiar enormous factor. The condensation of the dark
-spinors does not solve the cosmological-constant problem: it changes the vacuum energy by a fraction of order
-$|V_{\rm min}|/|\rho_{\rm zp}|\approx1.5\times10^{-3}$ [C:DD-VAC]. The observed value can be reproduced only by adding
-a constant to the Lagrangian (a bare cosmological constant) that cancels the computed sum to the stated precision;
-the model offers no reason for that cancellation, and no mechanism for it is computed here.
+**What this means.** The estimate of the cosmological constant from the condensation energy plus the zero-point
+energy gives, under [A:AS-ZPCUT], a vacuum energy of the wrong sign and of a size wrong by sixty-three to one hundred
+and sixteen orders of magnitude [C:DD-LAMRANGE]. The condensation of the dark spinors does not solve the
+cosmological-constant problem: it changes the vacuum energy by the fraction $1.5\times10^{-3}$ [C:DD-VAC]. The
+observed value can be reproduced only by adding a constant to the Lagrangian (a *bare cosmological constant*) that
+cancels the computed sum to the stated precision; the model offers no reason for that cancellation, and no mechanism
+for it is computed here [Def].
 
 ![Size of the vacuum energy of the dark sector against the cutoff: condensation energy alone (solid) and zero-point plus condensation (dashed), both negative, compared with the observed, positive dark-energy density (dotted) [C:DD-VAC] [C:DD-RHODE].](../figures/dmde/fig_vacuum_energy.pdf)
 
@@ -135,243 +204,476 @@ the model offers no reason for that cancellation, and no mechanism for it is com
 **The axion potential.** [Def] The pair condensate has a left-handed and a right-handed part, and the *axion phase*
 $\theta_{\rm ax}$ is half the difference of their phases. The vacuum energy depends on it through the *shifted
 variable* $\theta=\pi/2-\theta_{\rm ax}$, which enters the quasi-particle masses $\sqrt{\Delta^2+m_\mho^2\mp2\Delta
-m_\mho\cos\theta}$ [C:CS-ANGLE]; the vacuum is at $\theta_{\rm ax}=0$, that is $\theta=\pi/2$. [Def] Write the axion
-field as $a=F\psi$, where $\psi=\theta-\pi/2=-\theta_{\rm ax}$ measures the axion phase from the vacuum. The bare mass
-$m_\mho$ is taken to be the only source of the axion potential: the contributions of instantons and of Pontryagin
-densities through the anomalies of the Peccei-Quinn rotation are left out [A:AS-NOINST]. For a bare mass small
-compared with the gap the vacuum energy as a function of $\psi$, computed from the fermion loop of the condensed
-phase, is
+m_\mho\cos\theta}$ [C:CS-ANGLE]; the vacuum is at $\theta_{\rm ax}=0$, that is $\theta=\pi/2$ [C:CS-AXMASS]. [Def]
+Write the axion field as $a_{\rm ax}=F\psi$, where $\psi=\theta-\pi/2=-\theta_{\rm ax}$ measures the axion phase from
+the vacuum. This sign is opposite to the convention $a_{\rm ax}=f_{\rm ax}\theta_{\rm ax}$ also in use for the
+axion; nothing below depends on it, because the potential is even in $\psi$ [Def]. The bare mass $m_\mho$ is taken to
+be the only source of the axion potential [A:AS-NOINST]. [Def] Two other sources are left out by this assumption:
+*instantons*, finite-action solutions of the Euclidean field equations of a non-abelian gauge field that tunnel
+between its vacua, and the *Pontryagin densities*, $\mathcal Z_{\mu\nu}\tilde{\mathcal Z}^{\mu\nu}$ of the gauge
+field and its analogue built from the Riemann curvature of gravity, which the Peccei-Quinn rotation multiplies through its *anomalies* (symmetries of
+the classical Lagrangian broken by the quantum measure). An abelian field such as the zeugon has no instantons in flat
+space, and gravitational instantons are not considered [A:AS-NOINST]. For a bare mass small compared with the pair
+amplitude the vacuum energy as a function of $\psi$, computed from the fermion loop of the condensed phase, is
 $$V(\psi)=\frac{m_{\rm ax}^2F^2}{4}\big(1-\cos2\psi\big)$$
 to $1.5\times10^{-5}$ of its height for $m_\mho/\Delta\le0.01$ [C:DD-AXSHAPE]. For small $\psi$ it is
-$\tfrac12m_{\rm ax}^2a^2$, a free field of mass $m_{\rm ax}$; its period in $\psi$ is $\pi$, and its height is
-$m_{\rm ax}^2F^2/2$.
+$\tfrac12m_{\rm ax}^2a_{\rm ax}^2$, a free field of mass $m_{\rm ax}$; its period in $\psi$ is $\pi$, and its height is
+$m_{\rm ax}^2F^2/2$ [Def].
 
-**Misalignment.** [Def] In the early universe the axion field is constant in space and starts at an angle $\psi_i$,
-set by whatever happened before (it need not be zero, because at early times, while the Hubble rate is much larger
-than the axion mass, the friction of the expansion holds the field at its initial value: this is the
-"misalignment"). A homogeneous scalar in an expanding universe obeys $\ddot a+3H\dot a+V'(a)=0$. In the radiation era
+**Misalignment.** [Def] *Inflation* is a period of accelerated expansion before the hot early universe, which
+stretched one causally connected region beyond the present horizon. If the axion field took its value before or
+during inflation (the *pre-inflation case*), it starts with one angle $\psi_i$ in the whole observable universe; if
+the symmetry was restored and broken again after inflation (the *post-inflation case*), the angle takes all values in
+different regions, and *strings* and *domain walls* (line-like and sheet-like defects of the phase field) form. In
+the early universe the axion field is constant in space and starts at $\psi_i$; while the Hubble rate is much larger
+than the axion mass, the friction of the expansion holds the field there: this is the *misalignment*. A homogeneous
+scalar in an expanding universe obeys $\ddot a_{\rm ax}+3H\dot a_{\rm ax}+dV/da_{\rm ax}=0$. In the radiation era
 $H=1/(2t)$; with $\tau=m_{\rm ax}t$ the equation becomes
 $$\psi''+\frac{3}{2\tau}\,\psi'+\tfrac12\sin2\psi=0,\qquad \psi(0)=\psi_i,\ \psi'(0)=0 .$$
-While $H\gg m_{\rm ax}$ the friction term freezes the field; when $H$ drops to about $m_{\rm ax}$ the field begins to
-oscillate, and the oscillations behave as cold matter. The axion mass does not depend on the temperature once the
-condensate exists, and the condensate forms long before the oscillation starts [A:AS-TINDEP].
+[Def] While $H\gg m_{\rm ax}$ the friction term freezes the field; when $H$ drops to about $m_{\rm ax}$ the field
+begins to oscillate, and the oscillations behave as cold matter. The axion mass does not depend on the temperature
+once the condensate exists, and the condensate forms long before the oscillation starts [A:AS-TINDEP].
 
 **Worked example 2 (the adiabatic constant in the harmonic limit).** For small $\psi$ the equation is
-$\psi''+\tfrac{3}{2\tau}\psi'+\psi=0$, whose regular solution is $\psi=\psi_i\,\Gamma(5/4)\,(\tau/2)^{-1/4}J_{1/4}(\tau)$.
-At large $\tau$, $J_{1/4}(\tau)\approx\sqrt{2/(\pi\tau)}\cos(\tau-3\pi/8)$, so the energy per unit $m_{\rm ax}^2F^2$,
-$E=\tfrac12\psi'^2+\tfrac14(1-\cos2\psi)$, falls as $\tau^{-3/2}$ (that is, as the inverse cube of the scale factor, which grows as $t^{1/2}$ in the radiation era: cold matter),
-and the comoving constant is
-$$C(\psi_i)=\lim_{\tau\to\infty}\tau^{3/2}E=\psi_i^2\,\Gamma(5/4)^2\,\frac{\sqrt2}{\pi}.$$
-Both solvers reproduce this at $\psi_i=10^{-3}$, with relative deviations below $3\times10^{-6}$ [C:DD-MISBES]. For larger
-$\psi_i$ the potential is flatter than the parabola and the oscillation starts later, which increases $C$ by the
-anharmonic factor $C/C_{\rm harm}=1.0303$, $1.4729$ and $4.1531$ at $\psi_i=0.3$, $1$ and $1.5$ [C:DD-ANH]. If the
-initial angle takes all values uniformly (the axion field formed after inflation), the average is
-$\langle C\rangle=0.7836$ [C:DD-ANH].
+$\psi''+\tfrac{3}{2\tau}\psi'+\psi=0$, whose regular solution is $\psi=\psi_i\,\Gamma(5/4)\,(\tau/2)^{-1/4}J_{1/4}(\tau)$
+[Def]. At large $\tau$, $J_{1/4}(\tau)\approx\sqrt{2/(\pi\tau)}\cos(\tau-3\pi/8)$, so the energy in units of
+$m_{\rm ax}^2F^2$, $E_{\rm ax}=\tfrac12\psi'^2+\tfrac14(1-\cos2\psi)$, falls as $\tau^{-3/2}$ (as the inverse cube of
+the scale factor, which grows as $t^{1/2}$ in the radiation era: cold matter), and the comoving constant is
+$$C(\psi_i)=\lim_{\tau\to\infty}\tau^{3/2}E_{\rm ax}=\psi_i^2\,\Gamma(5/4)^2\,\frac{\sqrt2}{\pi}$$
+[Def]. Both solvers reproduce this at $\psi_i=10^{-3}$, with relative deviations below $3\times10^{-6}$
+[C:DD-MISBES]. For larger $\psi_i$ the potential is flatter than the parabola and the oscillation starts later, which
+increases $C$ by the anharmonic factor $C/C_{\rm harm}=1.0303$, $1.0884$, $1.4729$, $2.2002$ and $4.1531$ at
+$\psi_i=0.3$, $0.5$, $1$, $1.3$ and $1.5$ [C:DD-ANH].
 
-**The relic density.** [Def] The comoving energy becomes a conserved number of axions per entropy, $n/s$, evaluated at
-the temperature $T_{\rm osc}$ at which $H=m_{\rm ax}$; the present density is $m_{\rm ax}(n/s)s_0$, with $s_0$ the
-entropy density today. The Standard Model degrees of freedom that set $H(T)$ and $s(T)$ are the cited plateau values
-[R:CI-GSTAR] (Kolb and Turner, *The Early Universe*, Chapter 3), and $s_0=2891.2\ \mathrm{cm}^{-3}$ [R:CI-PDG]. The
-observed dark-matter density is $\Omega_ch^2=0.120\pm0.001$ [R:CI-PLANCK].
+**The relic density.** [Def] Once the field oscillates, the axion energy density is $m_{\rm ax}^2F^2E_{\rm ax}$ with
+$E_{\rm ax}\to C\tau^{-3/2}$, and the number density of axions is the energy density divided by $m_{\rm ax}$:
+$n=m_{\rm ax}F^2C\tau^{-3/2}$. In the radiation era $\tau=m_{\rm ax}t=m_{\rm ax}/(2H)$, so
+$$n=2^{3/2}F^2C\,H^{3/2}m_{\rm ax}^{-1/2},\qquad \frac ns=\frac{2^{3/2}\,m_{\rm ax}F^2C}{s(T_{\rm osc})},$$
+[Def] where the second form evaluates $n/s$ at the temperature $T_{\rm osc}$ at which $H=m_{\rm ax}$; $n/s$ is constant
+afterwards because both densities fall as the inverse cube of the scale factor. Here $s$ is the entropy density of
+the Standard Model, $s=(2\pi^2/45)g_{*s}T^3$, and $H=\sqrt{\pi^2g_*/90}\,T^2/M_{\rm Pl}$ [Def]. The present density
+is $m_{\rm ax}(n/s)s_0$, with $s_0=2891.2\ \mathrm{cm}^{-3}$ the entropy density today [R:CI-PDG], and the observed
+dark-matter density is $\Omega_ch^2=0.120\pm0.001$ [R:CI-PLANCK].
+
+**The degrees of freedom of the Standard Model.** [Def] The effective numbers $g_*$ (energy) and $g_{*s}$ (entropy)
+count the relativistic species, bosons with weight $1$ and fermions with weight $7/8$. The programs join the cited
+plateau values $3.36$ and $3.91$ (today), $10.75$, $17.25$, $61.75$, $75.75$, $86.25$, $96.25$ and $106.75$
+[R:CI-GSTAR] (E. W. Kolb and M. S. Turner, *The Early Universe*, Chapter 3) by steps
+$\tfrac12[1+\tanh(\ln(T/T_{\rm step})/0.25)]$ placed at $T_{\rm step}=0.3$ MeV and $0.12$, $0.2$, $0.6$, $1.5$, $20$
+and $45$ GeV [Def]. At $m_{\rm ax}=10^{-5}$ eV the
+oscillation starts at $T_{\rm osc}=84.37$ GeV, where this step model gives $g_*=106.682$; free particles with the
+measured masses of the top quark, the $W$ and $Z$ bosons and the Higgs boson give $g_*=102.450$ and
+$g_{*s}=101.674$ there, which changes the required decay constant by $-0.882$ per cent [C:DD-GSTAR]. The masses used
+are $m_t=172.60$, $m_W=80.3625$, $m_Z=91.1879$ and $m_H=125.13$ GeV [R:CI-PDGMASS] (Particle Data Group, pdgLive,
+2026 release). The results below use the step model.
 
 **Result.** For $\psi_i=1$, axion dark matter requires a decay constant $F=2.958\times10^{16}$ GeV at the smallest
-allowed mass, $m_{\rm ax}=2\times10^{-20}$ eV; $F=8.933\times10^{12}$ GeV at $m_{\rm ax}=10^{-5}$ eV, where the oscillation
-starts at $T_{\rm osc}=84.4$ GeV; and $F=5.02\times10^{11}$ GeV at $m_{\rm ax}=1$ eV [C:DD-MISF]. The lower bound on the
-mass of ultralight dark matter, $2\times10^{-20}$ eV, comes from the Lyman-alpha forest [R:CI-LYA] (K. K. Rogers and
-H. V. Peiris, Physical Review Letters 126, 071302 (2021)). On the whole allowed range the required $F$ is below the
-reduced Planck mass [C:DD-MISF], so **the axion is a viable dark-matter candidate** for every mass above the
-Lyman-alpha bound.
+allowed mass, $m_{\rm ax}=2\times10^{-20}$ eV ($1.174\times10^{16}$ GeV for $\psi_i=1.5$); $F=8.933\times10^{12}$ GeV
+at $m_{\rm ax}=10^{-5}$ eV; and $F=5.024\times10^{11}$ GeV at $m_{\rm ax}=1$ eV [C:DD-MISF]. The lower bound
+$2\times10^{-20}$ eV on the mass of ultralight dark matter comes from the *Lyman-alpha forest*, the absorption lines
+of intergalactic hydrogen in the spectra of distant quasars, which trace the small-scale structure that a too light
+axion would wash out [R:CI-LYA] (K. K. Rogers and H. V. Peiris, Physical Review Letters 126, 071302 (2021)); it is
+the only observational constraint on the axion mass considered here. The required $F$ is below the reduced Planck mass
+at the bound and at all $101$ computed masses between $2\times10^{-20}$ eV and $100$ eV [C:DD-MISF]. For small
+initial angles, $F=3.589\times10^{16}\,\mathrm{GeV}/\psi_i$ at the bound, so $F<M_{\rm Pl}$ needs
+$\psi_i>1.474\times10^{-2}$ [C:DD-PSIMIN]. Within these conditions, and those of the next paragraphs, **the axion is a
+viable dark-matter candidate** for every computed mass from $2\times10^{-20}$ to $100$ eV [C:DD-MISF].
 
-**What it implies for the dark sector.** Since $F=0.04809\,\Lambda_{\rm UV}$ in set A [C:CS-SETA], each axion mass fixes
-the cutoff. At $m_{\rm ax}=10^{-5}$ eV the cutoff is $\Lambda_{\rm UV}=1.857\times10^{14}$ GeV, the bare mass is
-$m_\mho=5.11\times10^{-6}$ eV and the zeugon mass is $1.54\times10^{13}$ GeV [C:DD-OVERSHOOT]. The axion stays lighter
-than twice the zeugon on the whole scanned range of masses [C:DD-ZEUGHEAVY], so it is kinematically stable against
-decay into zeugons. The dark spinor must then have a bare mass about twenty orders of magnitude below the cutoff; the
-model does not explain this small number, which here plays the role that the small quark masses play for the axion of
-quantum chromodynamics.
+**What it implies for the dark sector.** Since $F=0.04809\,\Lambda_{\rm UV}$ in set A [C:CS-SETA], each axion mass
+fixes the cutoff: $\Lambda_{\rm UV}=6.149\times10^{17}$, $1.857\times10^{14}$, $1.045\times10^{13}$ and
+$3.303\times10^{12}$ GeV at $m_{\rm ax}=2\times10^{-20}$, $10^{-5}$, $1$ and $100$ eV ($\psi_i=1$) [C:DD-LAMRANGE]. At
+$m_{\rm ax}=10^{-5}$ eV the bare mass is $m_\mho=5.11\times10^{-6}$ eV and the zeugon mass is
+$1.54\times10^{13}$ GeV [C:DD-MRATIO]. The axion stays lighter than twice the zeugon on the whole computed range
+$10^{-24}$ eV to $100$ eV, by a factor of at least $5\times10^{18}$, so it cannot decay into zeugons
+[C:DD-ZEUGHEAVY]. The dark spinor must have a bare mass $28.6$ orders of magnitude below the cutoff at
+$m_{\rm ax}=10^{-5}$ eV, and $19.8$ to $46.8$ orders over the computed range $100$ eV to $2\times10^{-20}$ eV
+[C:DD-MRATIO]; the model does not explain this small number, which here plays the role that the small quark masses
+play for the axion of quantum chromodynamics [Def].
 
-![Decay constant that makes the axion all of the dark matter, against the axion mass, for three initial angles and for the average over angles. The vertical line is the Lyman-alpha bound and the horizontal line the reduced Planck mass [C:DD-MISF] [C:DD-ANH].](../figures/dmde/fig_misalignment.pdf)
+**The heavy quasi-particles of the axion scenario.** The quasi-particles are stable (Section 2) [Def], and in the
+axion scenario they are very heavy: at $m_{\rm ax}=10^{-5}$ eV, using $\Sigma(0)$ as an estimate of their mass,
+$M=\Sigma(0)\Lambda_{\rm UV}=4.324\times10^{13}$ GeV [C:DD-HEAVYQP]. If the dark sector had ever been in thermal
+equilibrium at $T_{\rm d}=M/3$, the freeze-out of Section 6 would leave $\Omega h^2=1.08\times10^{18}$ for
+$\xi_h=1$ and $2.90\times10^{16}$ for $\xi_h=0.1$ [C:DD-HEAVYQP]. A dark sector that starts in equilibrium at
+$T_{\rm d}=M/x_0$ leaves $\Omega h^2\le0.120$ only for $x_0\ge56.711$ ($\xi_h=1$), that is
+$T_{\rm d}\le7.625\times10^{11}$ GeV; at that start annihilation plays no role, and the relic is the equilibrium
+abundance at $x_0$ [C:DD-HEAVYQP]. The axion scenario therefore needs a dark sector that was never thermal above this temperature
+[A:AS-NOTHERM]. The post-inflation case needs the Peccei-Quinn symmetry to be restored after inflation, which takes a
+dark temperature above the condensation temperature, of the order of the pair amplitude and far above $M/57$; it is
+therefore excluded, and the production of axions by strings and domain walls is not needed [A:AS-NOTHERM]. In the
+pre-inflation case the quantum fluctuations of the axion field during inflation produce isocurvature perturbations,
+whose observed absence bounds the Hubble rate during inflation; this bound is NOT COMPUTED.
+
+![Decay constant that makes the axion all of the dark matter, against the axion mass, for three initial angles (pre-inflation case). The vertical line is the Lyman-alpha bound and the horizontal line the reduced Planck mass [C:DD-MISF] [C:DD-ANH].](../figures/dmde/fig_misalignment.pdf)
+
+![Relic density of the heavy quasi-particles of the axion scenario ($m_{\rm ax}=10^{-5}$ eV, $M=4.324\times10^{13}$ GeV, $\xi_h=1$) against the starting point $x_0=M/T_{\rm d}$ of a dark sector that begins in equilibrium; the dashed lines mark the observed density $0.120$ and $x_0=56.711$ [C:DD-HEAVYQP].](../figures/dmde/fig_heavy_qp.pdf)
 
 # 5. The axion as dark energy
 
 **Quintessence.** [Def] A scalar field whose mass is of the order of the present Hubble rate $H_0$ is still frozen,
-or only starting to roll, today; its potential energy then acts as dark energy, with an equation of state
-$w=p/\rho$ slightly above $-1$ that changes with time. The observations of the Dark Energy Spectroscopic Instrument
-(DESI), combined with the cosmic microwave background and type Ia supernovae, describe $w$ by $w(a)=w_0+w_a(1-a)$ with
-$w_0=-0.752\pm0.057$ and $w_a=-0.86^{+0.23}_{-0.20}$ [R:CI-DESI] (DESI Collaboration, arXiv:2503.14738, Eq. 28).
+or only starting to roll, today; its potential energy then acts as dark energy (*quintessence*), with an equation of
+state $w=p/\rho$ slightly above $-1$ that changes with time. The observations of the Dark Energy Spectroscopic
+Instrument (DESI, data release 2), combined with the cosmic microwave background and the five-year sample of type Ia
+supernovae of the Dark Energy Survey (DESY5), describe $w$ by $w(a)=w_0+w_a(1-a)$ with $w_0=-0.752\pm0.057$ and
+$w_a=-0.86^{+0.23}_{-0.20}$ [R:CI-DESI] (DESI Collaboration, arXiv:2503.14738, Eq. 28).
 
 **The condition.** [Def] The largest energy the axion can store is the top of its potential, $m_{\rm ax}^2F^2/2$. To
 be the dark energy today it must reach $\rho_{\rm DE}=3\Omega_{\rm DE}H_0^2M_{\rm Pl}^2$, which requires
 $$\frac{m_{\rm ax}}{H_0}\,\frac{F}{M_{\rm Pl}}\ \ge\ \sqrt{6\,\Omega_{\rm DE}}=2.027$$
-[C:DD-QUINT]. A field much heavier than $H_0$ would have rolled and oscillated long ago, so $m_{\rm ax}/H_0$ must be of
-order one to a few, and then $F$ must be of the order of the Planck mass.
+[C:DD-QUINT]. A field much heavier than $H_0$ would have started to oscillate long ago and would behave as matter
+today [Def].
 
 **Result.** The programs solve the axion equation together with the Friedmann equation in a flat universe with matter
 and radiation, from scale factor $10^{-6}$ to today, and adjust $\psi_i$ so that the axion is today's dark energy
-[C:DD-QUINT]. On
-the scan $F/M_{\rm Pl}\in\{0.5,\dots,5\}$, $m_{\rm ax}/H_0\in\{1,\dots,5\}$, 34 of 49 points admit a solution, the smallest
-decay constant with a solution is $0.5\,M_{\rm Pl}$, and the best agreement with DESI has a diagonal $\chi^2$ of $4.04$
-(all points) and $4.95$ (points with $F\le M_{\rm Pl}$) [C:DD-QUINT]. The axion can therefore mimic the observed
-evolving dark energy, at the price of a Planck-scale decay constant.
+[C:DD-QUINT]. The scan covers $F/M_{\rm Pl}\in\{0.5,0.75,1,1.5,2,3,5\}$ and
+$m_{\rm ax}/H_0\in\{1,1.5,2,2.5,3,4,5\}$; 34 of the 49 points admit a solution, the smallest decay constant with a
+solution is $0.5\,M_{\rm Pl}$, the lower edge of the scan, and every solution with $m_{\rm ax}/H_0\ge4$ has an
+equation of state above $-0.23$ today [C:DD-QUINT]. As an indicator of closeness to the DESI values the programs fit
+the CPL form to each solution and use the diagonal $\chi^2$: the squared difference between the fitted $w_0$ and the
+DESI value, divided by the square of the DESI error, plus the same for $w_a$ [Def]. It ignores the strong correlation
+of $w_0$ and $w_a$ in the DESI result and is therefore not a measure of agreement [Def]. Its smallest value is $4.04$ ($F=1.5\,M_{\rm Pl}$, $m_{\rm ax}=2H_0$) on the whole scan and
+$4.95$ for $F\le M_{\rm Pl}$ [C:DD-QUINT].
 
 **Worked example 3 (why this fails in the model).** In the condensed phase the decay constant is not free:
 $F=0.04809\,\Lambda_{\rm UV}$ [C:CS-SETA]. A decay constant of $0.5\,M_{\rm Pl}$ needs $\Lambda_{\rm UV}\ge10.40\,M_{\rm Pl}$,
 and one of $M_{\rm Pl}$ needs $\Lambda_{\rm UV}\ge20.79\,M_{\rm Pl}$ [C:DD-PLANCKF]. A cutoff above the Planck mass means
 that the dark spinors would be described by flat-space field theory at energies where gravity itself is strongly
-coupled and the model cannot be used. **The axion of this model cannot be the dark energy** [C:DD-PLANCKF]
-[C:DD-QUINT].
+coupled, and the model is not used there [A:AS-SUBPL]. Below the scan the bound is analytic. For a constant pair
+amplitude $\Delta$ (in units of the cutoff) the decay constant is $F^2=4\Delta^2\mathcal I_2(\Delta^2)$ with
+$$\mathcal I_2(\Delta^2)=\int_{k_E\le1}\frac{d^4k_E}{(2\pi)^4}\frac{1}{(k_E^2+\Delta^2)^2}=\frac{1}{16\pi^2}\Big[\ln\Big(1+\frac1{\Delta^2}\Big)-\frac{1}{1+\Delta^2}\Big],$$
+[Def] and $F/\Lambda_{\rm UV}$ is largest, $0.07401$, at $\Delta=0.680$ [C:DD-FMAX]. With $\Lambda_{\rm UV}\le M_{\rm Pl}$
+[A:AS-SUBPL] the condition above then needs $m_{\rm ax}\ge27.39\,H_0$ for any constant pair amplitude, and
+$m_{\rm ax}\ge42.15\,H_0$ with the decay constant of set A [C:DD-FMAX]. Such an axion starts to oscillate at a redshift
+of a few and behaves as matter today, unless it starts exponentially close to the top of its potential (a *hilltop
+start*), where it stays frozen for a time of order $\ln(1/\delta\psi)/m_{\rm ax}$, with $\delta\psi$ the initial
+distance from the top [Def]. A hilltop start would probably give $w$ close to $-1$ rather than the evolution that
+DESI reports, but it is NOT COMPUTED. **On the computed range the axion of this model cannot be the dark energy**
+[C:DD-PLANCKF] [C:DD-QUINT] [C:DD-FMAX].
 
-![Left: equation of state $w(a)$ of three axion-quintessence solutions. Right: CPL parameters $(w_0,w_a)$ of all solutions on the scan, for decay constants below and above the reduced Planck mass, with the DESI DR2 combination and its two-standard-deviation ellipse (diagonal errors) [C:DD-QUINT] [R:CI-DESI].](../figures/dmde/fig_quintessence.pdf)
+![Left: equation of state $w(a)$ of three axion-quintessence solutions. Right: CPL parameters $(w_0,w_a)$ of all solutions on the scan, for decay constants below and above the reduced Planck mass, with the DESI DR2 combination and its two-standard-deviation ellipse drawn with diagonal errors only [C:DD-QUINT] [R:CI-DESI].](../figures/dmde/fig_quintessence.pdf)
 
 # 6. The fermionic quasi-particles as dark matter
 
 **Freeze-out.** [Def] If the dark sector was once hot, its quasi-particles were in equilibrium with the zeugons and
 axions; as the dark temperature $T_{\rm d}$ fell below their mass $M$, they annihilated until the expansion made the
-annihilation too slow, and a relic abundance was left ("freeze-out"). We let the dark sector have its own temperature
-$T_{\rm d}=\xi T$, with $T$ the temperature of the Standard Model, and conserve the two entropies separately
-[A:AS-DARKT]. The yield $Y=n/s$ obeys the Boltzmann equation
-$$\frac{dY}{dx}=-\frac{s\,\langle\sigma v\rangle}{x\,H}\big(Y^2-Y_{\rm eq}^2\big),\qquad x=\frac{M}{T_{\rm d}},$$
-with $Y_{\rm eq}$ the equilibrium yield of a non-relativistic particle with two spin states. The annihilation
-cross-section is taken in the s-wave form $\langle\sigma v\rangle=\pi\alpha_{\rm eff}^2/M^2$ with
-$\alpha_{\rm eff}=2\alpha_\zeta$ of set A [A:AS-SVFORM]. The equation is stiff (the right side is huge until freeze-out),
-which is why backward-differentiation solvers are used.
+annihilation too slow, and a relic abundance was left (*freeze-out*). The number density divided by the entropy
+density of the Standard Model, the *yield* $Y=n/s$, then stays constant.
 
-**Calibration.** For a Majorana fermion of 100 GeV with $\langle\sigma v\rangle=2.2\times10^{-26}\ \mathrm{cm^3/s}$, the
-solver gives $\Omega h^2=0.1138$ [C:DD-BOLTZCAL], close to the value of about $0.12$ that the literature gives for this
-cross-section [R:CI-WIMPCAL] (G. Steigman, B. Dasgupta and J. F. Beacom, Physical Review D 86, 023506 (2012)).
+**The temperature of the dark sector.** The dark sector was in thermal equilibrium with itself, but not with the
+Standard Model, and the two entropies are conserved separately, also through the condensation of the dark sector
+[A:AS-DARKT]. [Def] Its temperature is fixed by the ratio $\xi_h=T_{\rm d}/T$ at an early *hot epoch*, when the dark
+sector is not yet condensed, with $g_{\rm d}=2+\tfrac78\cdot8=9$ relativistic degrees of freedom (the two helicities of
+the massless zeugon and the eight fermionic ones), and the Standard Model has $g_{*s}=106.75$ [R:CI-GSTAR]. Separate
+conservation of the entropies, $g_{\rm ds}T_{\rm d}^3a^3={\rm const}$ and $g_{*s}T^3a^3={\rm const}$, gives at every
+later time
+$$\frac{g_{\rm ds}(T_{\rm d})\,T_{\rm d}^3}{g_{*s}(T)\,T^3}=\frac{9\,\xi_h^3}{106.75}$$
+[Def]. When the heavy particles of the dark sector annihilate, their entropy passes to the light ones and $T_{\rm d}/T$
+grows: at freeze-out only the axion is light, $g_{\rm ds}\approx1$, and $T_{\rm d}/T\approx9^{1/3}\xi_h=2.08\,\xi_h$
+[C:DD-XIEVOL].
 
-**Result.** The observed density is reached for $M=9.405\times10^3$, $1.146\times10^4$, $1.379\times10^4$ and
-$1.828\times10^4$ GeV at $\xi=1$, $0.7$, $0.5$ and $0.3$ [C:DD-QP]. With the HS ratios of set A, $\xi=0.5$ means a cutoff
-$\Lambda_{\rm UV}=6.92\times10^4$ GeV and a zeugon of mass $5.73\times10^3$ GeV [C:DD-QP].
+**The thermodynamics of the condensed phase.** [Def] Each particle species of mass $m$ contributes, per degree of
+freedom, $g_\rho=\rho/(\pi^2T_{\rm d}^4/30)$ and $g_s=(\rho+p)/(2\pi^2T_{\rm d}^4/45)$ with the free-gas energy
+density $\rho=\int\frac{d^3k}{(2\pi)^3}\frac{E}{e^{E/T_{\rm d}}\pm1}$ and pressure
+$p=\int\frac{d^3k}{(2\pi)^3}\frac{k^2}{3E}\frac{1}{e^{E/T_{\rm d}}\pm1}$, $E=\sqrt{k^2+m^2}$ (plus sign for fermions);
+a massless boson has $g_\rho=g_s=1$ and a massless fermion $7/8$ [C:DD-FREEGAS]. The condensed dark sector has $8$
+fermionic degrees of freedom of mass $M$, the zeugon ($3$, mass $M_\zeta=0.4157\,M$ with the HS ratios), the
+amplitude mode ($1$, mass $2M$) and the axion ($1$, massless at these temperatures) [C:CS-SETA] [C:CS-HSAMP]. These
+masses take their zero-temperature values for $T_{\rm d}\le M/3$, where the integration starts [A:AS-MASST]. With
+every particle relativistic $g_{\rm ds}=7+3+1+1=12$, and with only the axion light $g_{\rm ds}=1$ [C:DD-FREEGAS]. The
+programs compute the integrals by three different methods: Gauss-Legendre quadrature (Rust), Simpson's rule (Python)
+and the series in Bessel functions (Wolfram); the series agrees with the quadrature to $3\times10^{-11}$ and Simpson's
+rule to $2\times10^{-7}$ [C:DD-FREEGAS].
 
-**Dark radiation.** [Def] After the quasi-particles and the zeugons have annihilated, the dark entropy is carried by
-the axion, which is light; it adds to the radiation density as an effective number of extra neutrino species,
-$\Delta N_{\rm eff}$. Entropy conservation gives $\Delta N_{\rm eff}=1.263\,\xi^4$ for the 18 degrees of freedom of the
-hot dark sector [C:DD-NEFF]. The measured $N_{\rm eff}=2.99\pm0.17$ [R:CI-PLANCK] allows, at two standard deviations
-above the Standard Model value $3.044$, at most $\Delta N_{\rm eff}=0.286$, so $\xi\le0.690$ [C:DD-NEFF]: **a dark
-sector as hot as the Standard Model is excluded**, and quasi-particle dark matter needs a colder dark sector, such as
-$\xi=0.5$.
+**The Boltzmann equation.** [Def] The density obeys
+$\dot n+3Hn=-\langle\sigma_{\rm ann}v_{\rm rel}\rangle(n^2-n_{\rm eq}^2)$, with $\langle\sigma_{\rm ann}v_{\rm rel}\rangle$ the thermal average of the annihilation cross-section times
+the relative velocity and $n_{\rm eq}=\frac{g}{2\pi^2}M^2T_{\rm d}K_2(M/T_{\rm d})$ the equilibrium density of a
+species with $g$ internal states ($K_2$ is the modified Bessel function). In terms of $Y$ and $x=M/T_{\rm d}$, and with
+$dx/dt=xH/\big(1+\tfrac13\,d\ln g_{\rm ds}/d\ln T_{\rm d}\big)$ from the conservation of the dark entropy,
+$$\frac{dY}{dx}=-\frac{s\,\langle\sigma_{\rm ann}v_{\rm rel}\rangle}{x\,H}\Big(1+\frac13\frac{d\ln g_{\rm ds}}{d\ln T_{\rm d}}\Big)\big(Y^2-Y_{\rm eq}^2\big),\qquad
+H=\frac{\sqrt{\pi^2(g_*T^4+g_{{\rm d}\rho}T_{\rm d}^4)/90}}{M_{\rm Pl}},$$
+[Def] where $s$ and $g_*$ belong to the Standard Model at the temperature $T$ that the entropy relation gives, and
+$g_{{\rm d}\rho}$ is the energy count of the dark sector. The Rust program integrates this equation from $x=3$ to
+$x=10^5$ with CVODE; the Wolfram program integrates instead, with IDA, the same physics written in the logarithm of the
+scale factor, with $\ln Y$, $\ln T$ and $\ln T_{\rm d}$ as unknowns and the two entropy conservation laws as algebraic
+equations [C:DD-SOLVER]. Of $711$ CVODE integrations $4$ needed a relative tolerance looser than $10^{-10}$, and of $16$ IDA solves
+$1$ needed looser goals; none failed [C:DD-SOLVER]. The equation is stiff (the right side is huge until freeze-out),
+which is why backward-differentiation solvers are used [Def].
 
-**Self-interaction and phase space.** [Def] The quasi-particles scatter by zeugon exchange, a Yukawa potential of range
-$1/M_\zeta$. In the Born approximation the transfer cross-section is
-$\sigma_T=\frac{8\pi\alpha_{\rm eff}^2}{M^2v^4}\big[\ln(1+R^2)-\frac{R^2}{1+R^2}\big]$, $R=Mv/M_\zeta$ [R:CI-BORN]
-(J. L. Feng, M. Kaplinghat and H.-B. Yu, Physical Review Letters 104, 151301 (2010)). At $\xi=0.5$ and a relative
-velocity of 1000 km/s, typical of galaxy clusters, $\sigma_T/M=7.78\times10^{-15}\ \mathrm{cm^2/g}$ [C:DD-QP], far
-below the bound $1\ \mathrm{cm^2/g}$ from the Bullet Cluster [R:CI-SIDM] (M. Markevitch et al., Astrophysical Journal
-606, 819 (2004)). The Born parameter $\alpha_{\rm eff}M/M_\zeta$ is $1.134$ at this point [C:DD-QP]; it is of order one, so the Born
-formula is only an estimate, and a resonant enhancement of the scattering in this non-perturbative regime is NOT
-COMPUTED. The mass is also far above the phase-space bound $0.13$ keV on fermionic dark matter [R:CI-PAULI]
-(J. Alvey et al., Monthly Notices of the Royal Astronomical Society 501, 1188 (2021)). **The quasi-particles are a
-viable cold, collisionless dark-matter candidate for $\xi\le0.690$** [C:DD-QP] [C:DD-NEFF].
+**Which quasi-particles annihilate with which.** [Def] The eight fermionic degrees of freedom form two Dirac-type
+quasi-particle species, each with a particle and an antiparticle of two spin states, all of mass $M$
+[C:CS-BDGS]. Each species annihilates only with its own antiparticle, mainly into zeugons and axions, with the
+*s-wave* (angular-momentum-zero) cross-section $\langle\sigma_{\rm ann}v_{\rm rel}\rangle=\pi\alpha_{\rm eff}^2/M^2$,
+$\alpha_{\rm eff}=2\alpha_\zeta=0.15\pi$ of set A [A:AS-SVFORM]. [Def] Each of the four two-state species
+(particle and antiparticle of each species) then obeys the Boltzmann equation with $g=2$ and this cross-section, and
+the relic is $\Omega h^2=4\,M\,Y\,s_0/(\rho_{\rm crit}/h^2)$. Equivalently, the total yield $Y_{\rm tot}=4Y$ obeys
+the same equation with $g=8$ and the cross-section divided by four (one half because particle and antiparticle
+differ, one half because the two species do not annihilate with each other); both forms give
+$\Omega h^2=0.120000$ at the benchmark below [C:DD-MULT]. There the cross-section is
+$9.37\times10^{-26}\ \mathrm{cm^3/s}$, $4.26$ times the value $2.2\times10^{-26}\ \mathrm{cm^3/s}$ that one
+self-conjugate species needs, as expected for four species that each carry a quarter of the density [C:DD-MULT].
+Annihilation of a quasi-particle with the antiparticle of the other species, which the conserved charges may allow, is
+NOT COMPUTED.
 
-**The two scenarios are alternatives.** Axion dark matter needs $\Lambda_{\rm UV}$ of order $10^{14}$ GeV or more; quasi-
-particle dark matter needs $\Lambda_{\rm UV}$ of order $10^5$ GeV [C:DD-OVERSHOOT]. For a given cutoff, only one of the two
-can supply the observed density. In the quasi-particle scenario the axion has $F=0.04809\,\Lambda_{\rm UV}$, of order
-$3\times10^3$ GeV at the cutoff $\Lambda_{\rm UV}=6.92\times10^4$ GeV of $\xi=0.5$ [C:CS-SETA] [C:DD-QP], and its own
-relic density (from misalignment and from the thermal dark sector) is NOT COMPUTED.
+**Calibration.** [Def] A *Majorana fermion* is its own antiparticle. G. Steigman, B. Dasgupta and J. F. Beacom
+(Physical Review D 86, 023506 (2012), Eq. 25) fit their relic densities of a self-conjugate particle by
+$10^{27}\langle\sigma_{\rm ann}v_{\rm rel}\rangle\,\Omega h^2=2.0+0.3\log_{10}\!\big(10^{27}\langle\sigma_{\rm ann}
+v_{\rm rel}\rangle\big)$, with the cross-section in $\mathrm{cm^3/s}$, and note that a particle that differs from its
+antiparticle needs twice the cross-section [R:CI-WIMPCAL]. For a Majorana fermion of 100 GeV with
+$2.2\times10^{-26}\ \mathrm{cm^3/s}$ the solver gives $\Omega h^2=0.1092$, the fit gives $0.1092$, the two differ
+by $0.04$ per cent, and freeze-out happens at $x_f=23.23$ [C:DD-BOLTZCAL].
 
-![Relic density of the quasi-particles against their mass, for four temperature ratios of the dark sector; the dotted line is the observed dark-matter density [C:DD-QP].](../figures/dmde/fig_freezeout.pdf)
+**Result.** With the HS ratios the observed density is reached for $M=6.142\times10^3$, $6.743\times10^3$,
+$7.694\times10^3$, $9.322\times10^3$ and $1.236\times10^4$ GeV at $\xi_h=1$, $0.8691$, $0.7$, $0.5$ and $0.3$
+[C:DD-QP]. At freeze-out the dark sector is warmer, relative to the Standard Model, than at the hot epoch:
+$T_{\rm d}/T=2.079$, $1.807$, $1.455$, $1.039$ and $0.623$, at $x_f=30.72$, $30.41$, $29.86$, $29.04$ and $27.76$
+[C:DD-XIEVOL]. At the benchmark $\xi_h=0.5$ the mass $M=9.322\times10^3$ GeV means a cutoff
+$\Lambda_{\rm UV}=M/\Delta=4.679\times10^4$ GeV, a zeugon of mass $3.875\times10^3$ GeV and $F=2.250\times10^3$ GeV
+[C:DD-QP]. With the CJT ratios instead ($M=\Sigma(0)\Lambda_{\rm UV}$ as an estimate, $M_\zeta/M=0.3554$) the same
+benchmark needs $M=9.333\times10^3$ GeV, $\Lambda_{\rm UV}=4.008\times10^4$ GeV and $M_\zeta=3.317\times10^3$ GeV; the
+fourth power of the cutoff, which sets the vacuum energy, changes by the factor $0.539$ [C:DD-QPCJT].
 
-![Extra radiation $\Delta N_{\rm eff}$ carried by the axion against the temperature ratio $\xi$ of the dark sector; the dashed lines mark the two-standard-deviation Planck bound and the largest allowed $\xi$ [C:DD-NEFF].](../figures/dmde/fig_delta_neff.pdf)
+**Dark radiation.** [Def] After the quasi-particles, the zeugons and the amplitude modes have annihilated, the dark
+entropy is carried by the axion, which is light [A:AS-ZEQ]. It adds to the radiation density, which is measured as an
+*effective number of neutrino species*: $\rho_{\rm rad}=\rho_\gamma\big[1+\tfrac78(4/11)^{4/3}N_{\rm eff}\big]$. One
+boson at temperature $T_{\rm d}$ adds $\Delta N_{\rm eff}=\tfrac47(T_{\rm d}/T_\nu)^4$, with $T_\nu$ the neutrino
+temperature. Before the neutrinos decouple ($g_{*s}=10.75$) the entropy relation with $g_{\rm ds}=1$ gives
+$(T_{\rm d}/T)^3=9\cdot10.75\,\xi_h^3/106.75$, and afterwards $T_{\rm d}$ and $T_\nu$ both fall as the inverse scale
+factor, so
+$$\Delta N_{\rm eff}=\frac47\Big(\frac{9\cdot10.75}{106.75}\Big)^{4/3}\xi_h^4=0.5012\,\xi_h^4$$
+[C:DD-NEFF]. (Counting the condensed phase with every particle relativistic, $g_{\rm d}=12$, at the hot epoch would
+give $0.7355\,\xi_h^4$ [C:DD-NEFF].) The measured $N_{\rm eff}=2.99\pm0.17$ [R:CI-PLANCK] allows, two standard
+deviations above the measured value, $N_{\rm eff}\le3.33$, that is $\Delta N_{\rm eff}\le0.286$ above the Standard
+Model value $3.044$ [R:CI-NEFFSM], so $\xi_h\le0.8691$ [C:DD-NEFF]. **A dark sector as hot as the Standard Model at the hot epoch is
+excluded** [C:DD-NEFF]. The formula assumes that the axion is relativistic when the cosmic microwave background is
+released, at redshift $z_*=1089.9$ [R:CI-ZSTAR] (Planck 2018 results VI, Table 2), where the dark temperature is
+$T_{\rm d}=0.1770\,\xi_h$ eV [C:DD-TDREC]; the axion mass must be well below this [A:AS-AXREL].
+
+**Self-interaction and phase space.** [Def] The quasi-particles scatter by zeugon exchange, which between two slow
+particles is a *Yukawa potential* $U(r)=-\alpha_{\rm eff}e^{-M_\zeta r}/r$ of range $1/M_\zeta$, with $r$ the distance
+between them. In the *Born
+approximation* (first order in the potential) the transfer cross-section, the cross-section weighted with one minus
+the cosine of the scattering angle, is
+$\sigma_T=\frac{8\pi\alpha_{\rm eff}^2}{M^2v_{\rm rel}^4}\big[\ln(1+R^2)-\frac{R^2}{1+R^2}\big]$, $R=Mv_{\rm rel}/M_\zeta$
+[R:CI-BORN] (J. L. Feng, M. Kaplinghat and H.-B. Yu, Physical Review Letters 104, 151301 (2010)). At $\xi_h=0.5$ and a
+relative velocity of 1000 km/s, typical of galaxy clusters, $\sigma_T/M=2.52\times10^{-14}\ \mathrm{cm^2/g}$
+[C:DD-QP], far below the bound $1\ \mathrm{cm^2/g}$ from the Bullet Cluster [R:CI-SIDM] (M. Markevitch et al.,
+Astrophysical Journal 606, 819 (2004)). The Born parameter $\alpha_{\rm eff}M/M_\zeta$ is $1.134$ at this point
+[C:DD-QP]; it is of order one, so the Born formula is only an estimate, and a resonant enhancement of the scattering in
+this non-perturbative regime is NOT COMPUTED. The mass is also far above the phase-space bound $0.13$ keV on fermionic
+dark matter [R:CI-PAULI] (J. Alvey et al., Monthly Notices of the Royal Astronomical Society 501, 1188 (2021)).
+
+**Viability.** **The quasi-particles are a viable cold, collisionless dark-matter candidate of mass $6.7$ to $12.4$
+TeV for $0.3\le\xi_h\le0.8691$** [C:DD-QP] [C:DD-NEFF], under three conditions that this document assumes or does
+not compute: the zeugons and amplitude modes leave no relic population [A:AS-ZEQ] (the decays of the zeugon are NOT
+COMPUTED, Section 7), the axion is relativistic at the release of the microwave background [A:AS-AXREL], and the relic
+density of the axion itself (from misalignment and from the thermal dark sector) is small, which is NOT COMPUTED.
+
+**The two scenarios are alternatives.** Axion dark matter needs $\Lambda_{\rm UV}\ge1.04\times10^{13}$ GeV for
+$m_{\rm ax}\le1$ eV and $3.3\times10^{12}$ GeV at $100$ eV [C:DD-LAMRANGE]; quasi-particle dark matter needs
+$\Lambda_{\rm UV}$ between $3.4\times10^4$ and $6.2\times10^4$ GeV [C:DD-LAMRANGE]. For a given cutoff only one of the
+two can supply the observed density [C:DD-LAMRANGE]. In the quasi-particle scenario the axion has
+$F=0.04809\,\Lambda_{\rm UV}$, $2.25\times10^3$ GeV at the benchmark [C:CS-SETA] [C:DD-QP].
+
+![Left: relic density of the quasi-particles against their mass, for five temperature ratios $\xi_h$ of the dark sector at the hot epoch; the dotted line is the observed dark-matter density. Right: the temperature ratio $T_{\rm d}/T$ along the solutions that give the observed density, against $x=M/T_{\rm d}$, with the same line styles [C:DD-QP] [C:DD-XIEVOL].](../figures/dmde/fig_freezeout.pdf)
+
+![Extra radiation $\Delta N_{\rm eff}=0.5012\,\xi_h^4$ carried by the axion against the temperature ratio $\xi_h$ of the dark sector at the hot epoch; the dashed lines mark the two-standard-deviation Planck bound $0.286$ and the largest allowed $\xi_h=0.8691$ [C:DD-NEFF].](../figures/dmde/fig_delta_neff.pdf)
 
 # 7. The zeugon and the amplitude mode
 
-**The amplitude mode** is a broad resonance: its decay width into two axions,
-$\Gamma=m_\sigma^3/(32\pi F^2)$, is $0.682$ times its mass in set A [C:DD-AMPW]. It decays as soon as it is produced and
-cannot be dark matter.
+**The amplitude mode** is a broad resonance [C:DD-AMPW]. [Def] Write the pair field with canonical normalization as
+$\Phi_{\rm pair}=\tfrac{1}{\sqrt2}(F+s_{\rm amp})e^{ia_{\rm ax}/F}$, with $s_{\rm amp}$ the amplitude mode; if the modulus and the phase
+share one kinetic coefficient [A:AS-DERIV], $|\partial\Phi_{\rm pair}|^2$ contains the coupling
+$(s_{\rm amp}/F)\,\partial_\mu a_{\rm ax}\partial^\mu a_{\rm ax}$. For the decay of the amplitude mode at rest into two axions of
+momenta $k_1,k_2$ the amplitude is $(2/F)\,k_1\!\cdot k_2=m_\sigma^2/F$, and the rate for two identical particles in
+the final state, with the factor $\tfrac12$ for their identity, is
+$$\Gamma_\sigma=\frac12\,\frac{1}{16\pi m_\sigma}\Big(\frac{m_\sigma^2}{F}\Big)^2=\frac{m_\sigma^3}{32\pi F^2}$$
+[Def]. In set A this is $0.682$ times the mass [C:DD-AMPW]. The amplitude mode decays as soon as it is produced and
+cannot be dark matter [C:DD-AMPW].
 
-**The zeugon** has the mass $M_\zeta=0.08276$, below twice the pair amplitude, $2\Sigma(0)=0.4656$, in units of the
-cutoff [C:CS-SETA]; it therefore cannot decay into a pair of quasi-particles. Whether it decays into axions, and so whether a relic population of zeugons survives, is
-NOT COMPUTED; the zeugon as dark matter is therefore NOT COMPUTED in this document.
+**The zeugon** has the mass $M_\zeta=0.08276$ in units of the cutoff, while two quasi-particles need at least
+$2\Sigma(0)=0.4656$ (CJT, using $\Sigma(0)$ as an estimate of the quasi-particle mass) or $2\Delta=0.3984$ (HS),
+$5.6$ and $4.8$ times more [C:CS-SETA]. It therefore cannot decay into a pair of quasi-particles, nor into an axion and
+an amplitude mode, which needs at least $m_\sigma=2\Delta$ [C:CS-SETA] [C:CS-HSAMP]. [Def] It cannot decay into two
+axions either: two identical spin-zero bosons are in a state of even orbital angular momentum, while a spin-one parent
+at rest requires angular momentum one (an argument). Whether it decays into three or more axions, and so whether a
+relic population of zeugons survives, is NOT COMPUTED; the zeugon as dark matter is therefore NOT COMPUTED in this
+document.
 
 # 8. Summary of the identifications
 
 | candidate | dark matter | dark energy | tag |
 |:--|:--|:--|:--|
-| vacuum energy (zero-point + condensation) | no (not matter) | no: wrong sign, wrong size | C:DD-VAC, C:DD-OVERSHOOT |
-| axion | yes, by misalignment, $m_{\rm ax}\ge2\times10^{-20}$ eV | no: needs $\Lambda_{\rm UV}>10\,M_{\rm Pl}$ | C:DD-MISF, C:DD-PLANCKF |
-| fermionic quasi-particle | yes, thermal relic of about ten TeV, $\xi\le0.690$ | no (not a vacuum energy) | C:DD-QP, C:DD-NEFF |
+| vacuum energy (zero-point + condensation) | no (not matter) | no, with a cutoff count: wrong sign, size wrong by $10^{63}$ to $10^{116}$ | C:DD-VAC, C:DD-LAMRANGE, A:AS-ZPCUT |
+| axion | yes, by misalignment before inflation, $2\times10^{-20}\le m_{\rm ax}\le100$ eV, $\psi_i=1$ (any $\psi_i>0.0147$ at the Lyman-alpha bound), dark sector never thermal above $M/57$; isocurvature NOT COMPUTED | no on the computed range: needs $\Lambda_{\rm UV}>10\,M_{\rm Pl}$ on the scan, or $m_{\rm ax}\ge27\,H_0$ with $\Lambda_{\rm UV}\le M_{\rm Pl}$; hilltop start NOT COMPUTED | C:DD-MISF, C:DD-PSIMIN, C:DD-HEAVYQP, C:DD-PLANCKF, C:DD-FMAX |
+| fermionic quasi-particle | yes, thermal relic of $6.7$ to $12.4$ TeV for $\xi_h\le0.8691$, if no zeugon relic, a relativistic axion and a small axion relic | no (not a vacuum energy) | C:DD-QP, C:DD-NEFF, A:AS-ZEQ, A:AS-AXREL |
 | amplitude mode | no: broad resonance | no | C:DD-AMPW |
 | zeugon | NOT COMPUTED | no (massive particle) | C:CS-SETA |
 
-**Is a change of the model required?** The task asks for a change of the potential or of the group if no
-identification is viable. Two dark-matter identifications are viable, so the model is kept. No dark-energy
-identification is viable; the model, like every model of a composite axion whose decay constant is a fixed fraction
-of a sub-Planckian cutoff, cannot supply an evolving dark energy, and the cosmological constant needs a bare term
-that cancels the computed vacuum energy [C:DD-PLANCKF] [C:DD-VAC]. Changes that could provide dark energy (for example
-several axions whose potentials combine to an effective decay constant above the Planck mass) are NOT COMPUTED.
+**Is a change of the model required?** [Def] A change of the potential or of the group would be needed if no
+identification were viable. Two dark-matter identifications are viable under the stated conditions, so the model is
+kept [C:DD-MISF] [C:DD-QP]. No dark-energy identification is viable on the computed range; the cosmological constant
+needs a bare term that cancels the computed vacuum energy [C:DD-PLANCKF] [C:DD-FMAX] [C:DD-VAC]. Changes that could
+provide dark energy, for example several axions whose potentials combine to an effective decay constant above the
+Planck mass, or a hilltop start, are NOT COMPUTED.
 
 # 9. What is computed, what is assumed, and what is not computed
 
-**Assumptions.** The dark spinor couples to the Standard Model only through gravity [A:AS-NOSM]; the zero-point energy
-is counted with a three-momentum cutoff and massless degrees of freedom [A:AS-ZPCUT]; the axion mass does not depend on
-temperature once the condensate exists [A:AS-TINDEP]; the dark sector was thermal at a temperature $\xi T$ with its
-own conserved entropy [A:AS-DARKT]; the quasi-particles annihilate with an s-wave cross-section
-[A:AS-SVFORM]; and the bare mass of the dark spinor is the only source of the axion potential, the contributions of
-instantons and of Pontryagin densities through the anomalies of the Peccei-Quinn rotation being left out
-[A:AS-NOINST]. The results of the condensed phase rest on the ladder truncation of the gap equations, which keeps only the exchange of single zeugons and contact interactions between the dark spinors [A:AS-LADDER].
+**Assumptions.**
 
-**Not computed.** The production of axions by strings and domain walls (relevant if the axion field formed after
-inflation), the relic density of the axion in the quasi-particle scenario, the decays and the relic density of the
-zeugon, the annihilation cross-section of the quasi-particles beyond the s-wave form, gravitational production of
-dark particles, the temperature of the phase transition of the dark sector, and any mechanism that would cancel the
-vacuum energy are NOT COMPUTED in this document.
+* The dark spinor couples to the Standard Model only through gravity [A:AS-NOSM].
+* The contact coupling is attractive in the spin-zero pair channel [A:AS-ATTR].
+* The gap equations are solved in the ladder truncation [A:AS-LADDER].
+* Pair channels of spin three or more bind more weakly than those of spin up to two [A:AS-JMAX].
+* The stability of the constant-gap vacua against a Dirac mass is computed in their own background with the
+  momentum-dependent zeugon kernel [A:AS-MASSBG].
+* The modulus and the phase of the pair field share one kinetic coefficient, which gives $m_\sigma=2\Delta$ and the
+  width of the amplitude mode [A:AS-DERIV].
+* The zero-point energy is counted with a three-momentum cutoff of the same numerical value as the four-momentum
+  cutoff of the condensation, and with massless degrees of freedom [A:AS-ZPCUT].
+* The bare mass of the dark spinor is the only source of the axion potential [A:AS-NOINST].
+* The axion mass does not depend on temperature once the condensate exists [A:AS-TINDEP].
+* The cutoff of the dark sector lies below the reduced Planck mass [A:AS-SUBPL].
+* In the axion scenario the dark sector was never thermal above $T_{\rm d}=M/57$ [A:AS-NOTHERM].
+* In the quasi-particle scenario the dark sector was thermal with itself at $T_{\rm d}=\xi_hT$ at the hot epoch, and
+  the two entropies are conserved separately [A:AS-DARKT]; the masses of the condensed phase take their
+  zero-temperature values for $T_{\rm d}\le M/3$ [A:AS-MASST]; each quasi-particle species annihilates only with its
+  own antiparticle, with the s-wave cross-section $\pi\alpha_{\rm eff}^2/M^2$ [A:AS-SVFORM]; the zeugons and
+  amplitude modes leave no relic [A:AS-ZEQ]; and the axion is relativistic at the release of the microwave
+  background [A:AS-AXREL].
+
+**Results checked in one language only.** Five results of the condensed phase used here were checked in one
+language only [Def]: the effective field equations of the pair field and the Higgs mass of the zeugon, the decay
+constant of the axion and the dependence of the quasi-particle masses on the axion phase (Wolfram Language)
+[C:CS-EFT] [C:CS-FAX] [C:CS-ANGLE]; the axion mass of the momentum-dependent CJT amplitude (Python) [C:CS-CJTAX]; and
+the window of couplings around set A (Rust) [C:MC-WINDOW]. Every result computed in this document itself was checked
+in at least two languages [Def].
+
+**Not computed.** The isocurvature constraint of the pre-inflation axion; a hilltop start of axion quintessence; the
+relic density of the axion in the quasi-particle scenario; the decays and the relic density of the zeugon;
+annihilation between the two quasi-particle species and the annihilation cross-section beyond the assumed s-wave
+form; a resonant enhancement of the self-interaction; the mass of the quasi-particle for the momentum-dependent CJT
+amplitude; thermal corrections to the masses and the temperature of the phase transition of the dark sector;
+gravitational production of dark particles; and any mechanism that would cancel the vacuum energy. All of these are NOT
+COMPUTED in this document.
 
 # Appendix A. Definitions
 
 * **Adiabatic constant $C(\psi_i)$**: the limit of $\tau^{3/2}$ times the energy of the oscillating axion in units of
   $m_{\rm ax}^2F^2$; it fixes the number of axions per comoving volume.
 * **Anharmonic factor**: $C(\psi_i)$ divided by its value for a parabolic potential.
+* **Anomaly**: the breaking of a symmetry of the classical Lagrangian by the quantum theory (by the measure of the
+  path integral).
+* **Anti-de Sitter space**: the maximally symmetric space-time of constant negative curvature, produced by a negative
+  vacuum energy.
 * **Bare cosmological constant**: a constant term in the Lagrangian, which adds a constant energy density.
+* **Born approximation**: the scattering amplitude to first order in the potential.
 * **CPL parametrization**: $w(a)=w_0+w_a(1-a)$ of the equation of state of dark energy.
 * **Critical density**: $3H^2M_{\rm Pl}^2$, the energy density of a flat universe.
 * **Dark radiation**: relativistic particles of the dark sector that add to the radiation density.
+* **Decay constant $F$**: the coefficient of the kinetic term $\tfrac12F^2(\partial\phi)^2$ of the phase $\phi$ of the
+  pair field.
+* **Diagonal $\chi^2$**: the sum of the squared deviations of $w_0$ and $w_a$ from the DESI values in units of their
+  errors, ignoring their correlation; used here as an indicator only.
 * **Effective number of neutrino species $N_{\rm eff}$**: the radiation density beyond photons, in units of one
   neutrino species.
 * **Freeze-out**: the end of the annihilation of a species when its rate falls below the expansion rate.
+* **Gap**: the energy needed to create one excitation; for a constant pair amplitude at $m_\mho=0$ it equals $\Delta$.
+* **Hilltop start**: an initial value of the axion field exponentially close to the maximum of its potential.
+* **Hot epoch**: the early time at which $\xi_h$ is defined, with the dark sector uncondensed ($g_{\rm d}=9$) and the
+  Standard Model at $g_{*s}=106.75$ [R:CI-GSTAR].
+* **Inflation**: a period of accelerated expansion before the hot early universe.
+* **Instanton**: a finite-action solution of the Euclidean field equations that tunnels between the vacua of a
+  non-abelian gauge field.
+* **Isocurvature perturbation**: a fluctuation of the composition of the universe at fixed total density, produced
+  here by fluctuations of the axion field during inflation.
+* **Lyman-alpha forest**: the absorption lines of intergalactic neutral hydrogen in the spectra of distant quasars.
+* **Majorana fermion**: a fermion that is its own antiparticle.
 * **Misalignment**: the production of a cold condensate of a light scalar from an initial field value away from the
   minimum of its potential.
+* **Nambu-Goldstone boson**: the massless spin-zero particle that appears for each generator of a continuous symmetry
+  broken by the ground state.
+* **Pair amplitude**: the strength of the pair condensate in the fermion propagator, $\Sigma(k_E)$ in CJT and $\Delta$
+  in HS and KS.
+* **Peccei-Quinn symmetry**: the axial phase rotation $\mho_j\to e^{i\beta_{\rm PQ}\gamma^{\rm ch}}\mho_j$ of both species.
+* **Pontryagin density**: $\mathcal Z_{\mu\nu}\tilde{\mathcal Z}^{\mu\nu}$ for a gauge field, and its analogue built
+  from the Riemann curvature for gravity; a total derivative whose integral counts the winding of the field.
+* **Post-inflation and pre-inflation cases**: the axion field takes its value after or before the end of inflation.
 * **Quintessence**: dark energy made of a slowly rolling scalar field.
 * **Reduced Planck mass**: $M_{\rm Pl}=(8\pi G_{\rm N})^{-1/2}$.
 * **Relic density**: the present energy density of a species, as a fraction $\Omega$ of the critical density.
+* **s-wave**: annihilation or scattering in the state of orbital angular momentum zero.
+* **Strings and domain walls**: line-like and sheet-like defects of the phase field that form when the symmetry
+  breaks after inflation.
+* **Superfluid**: a condensate of pairs that flows without friction.
 * **Transfer cross-section**: the scattering cross-section weighted with $1-\cos$ of the scattering angle.
-* **Yield**: the number density of a species divided by the entropy density.
+* **Yield**: the number density of a species divided by the entropy density of the Standard Model.
+* **Yukawa potential**: the potential of the exchange of a massive particle, which falls exponentially beyond the
+  inverse of that mass; here $U(r)=-\alpha_{\rm eff}e^{-M_\zeta r}/r$ for the exchange of a zeugon.
 * **Zero-point energy**: the energy of the ground state of a quantum field, $\pm\tfrac12\omega$ for each mode.
 
 # Appendix B. Symbols
 
 | symbol | meaning |
 |:--|:--|
-| $\mho_1,\mho_2$ | the two species of dark spinor |
-| $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$ | zeugon field and field strength |
-| $q_1,q_2$ | zeugon charges, $2$ and $-1$ |
+| $\mho_1,\mho_2$, $\bar\mho$ | the two species of dark spinor; Dirac adjoint $\mho^\dagger\gamma^0$ |
+| $j$ | label of the species of dark spinor, $1$ or $2$ |
+| $\mathcal L$, $D_\mu$ | Lagrangian density; covariant derivative |
+| $\gamma^\mu$, $\gamma^{\rm ch}$, $\eta$ | Dirac matrices, chirality matrix, metric ${\rm diag}(1,-1,-1,-1)$ |
+| $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$, $\tilde{\mathcal Z}^{\mu\nu}$ | zeugon field, field strength, dual field strength (the field strength contracted with the totally antisymmetric tensor, times one half) |
+| $q_1,q_2$ ($q_j$) | zeugon charges, $2$ and $-1$ |
 | $g_\zeta$, $\alpha_\zeta$, $\alpha_{\rm eff}$ | zeugon coupling, $\alpha_\zeta=g_\zeta^2/(4\pi)$, $\alpha_{\rm eff}=2\alpha_\zeta$ |
 | $G_{\rm 4f}$, $\kappa$, $\lambda$ | contact coupling, $\kappa=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$, $\lambda=2\alpha_\zeta/\pi$ |
+| $K$ | total coupling of the HS method |
 | $\Lambda_{\rm UV}$ | cutoff of the dark sector |
 | $m_\mho$ | bare mass of the dark spinor |
-| $\Sigma(0)$, $\Delta$ | pair amplitude (CJT, HS) |
-| $F$ | decay constant of the pair phase and of the axion |
+| $\Sigma(k_E)$, $\Sigma(0)$ | pair amplitude of CJT and its value at zero momentum |
+| $\Delta$ | pair amplitude of HS (constant) |
+| $\mathcal I_2$ | loop integral $\int d^4k_E/(2\pi)^4\,(k_E^2+\Delta^2)^{-2}$ up to the cutoff |
+| $\phi$ | phase of the pair field |
+| $F$, $f_{\rm ax}$ | decay constant of the pair phase and of the axion, $f_{\rm ax}=F$ |
+| $\beta_{\rm PQ}$ | angle of the Peccei-Quinn rotation |
 | $M_\zeta$ | zeugon mass |
 | $V_{\rm min}$ | condensation energy density |
 | $M$ | quasi-particle mass |
-| $m_{\rm ax}$, $a$ | axion mass, axion field $a=F\psi$ |
+| $m_{\rm ax}$, $a_{\rm ax}$ | axion mass and axion field, $a_{\rm ax}=F\psi$ |
 | $\theta_{\rm ax}$ | axion phase: half the difference of the phases of the left-handed and the right-handed parts of the pair condensate |
 | $\theta$ | shifted variable $\theta=\pi/2-\theta_{\rm ax}$ |
 | $\psi$, $\psi_i$ | $\psi=\theta-\pi/2=-\theta_{\rm ax}$, the axion phase measured from the vacuum; its initial value |
-| $m_\sigma$, $\Gamma$ | amplitude-mode mass and width |
-| $\tau$ | $m_{\rm ax}t$ |
+| $V(\psi)$ | vacuum energy as a function of $\psi$ (the axion potential) |
+| $\delta\psi$ | initial distance of $\psi$ from the top of the potential (hilltop start) |
+| $s_{\rm amp}$, $m_\sigma$, $\Gamma_\sigma$ | field of the amplitude mode (Section 7), its mass and its width (the label $\sigma$ names the mode) |
+| $k_1$, $k_2$ | four-momenta of the two axions in the decay of the amplitude mode |
+| $\Phi_{\rm pair}$ | canonically normalized pair field in Section 7 |
+| $t$, $\tau$ | time (a dot denotes $d/dt$); $\tau=m_{\rm ax}t$ (a prime on $\psi$ denotes $d/d\tau$) |
 | $C$, $C_{\rm harm}$ | adiabatic constant and its harmonic value |
-| $J_{1/4}$, $\Gamma(5/4)$ | Bessel function and Gamma function |
-| $E$ | axion energy in units of $m_{\rm ax}^2F^2$ |
+| $J_{1/4}$, $\Gamma(\cdot)$, $K_2$ | Bessel function, Gamma function (always written with its argument), modified Bessel function |
+| $E_{\rm ax}$ | axion energy in units of $m_{\rm ax}^2F^2$ |
 | $H$, $H_0$, $h$ | Hubble rate, its present value, $H_0=100h$ km/s/Mpc |
 | $M_{\rm Pl}$, $G_{\rm N}$ | reduced Planck mass, Newton's constant |
-| $\rho_{\rm crit}$, $\rho_{\rm DE}$, $\rho_{\rm vac}$ | critical, dark-energy and vacuum energy densities |
+| $\rho_{\rm crit}$, $\rho_{\rm DE}$, $\rho_{\rm vac}$, $\rho_{\rm zp}$ | critical, dark-energy, vacuum and zero-point energy densities |
 | $\Omega$; $\Omega_{\rm m}$, $\Omega_{\rm r}$, $\Omega_{\rm DE}$, $\Omega_c$ | relic density of one species as a fraction of the critical density; density fractions of matter, radiation, dark energy, cold dark matter |
 | $n_B$, $n_F$ | numbers of bosonic and fermionic degrees of freedom |
-| $\omega_{\mathbf k}$, $\mathbf k$ | mode frequency and three-momentum |
-| $w$, $w_0$, $w_a$, $p$, $\rho$ | equation of state, CPL parameters, pressure, energy density |
-| $a$ (scale factor) | scale factor of the universe (in Section 5; the axion field is written $a$ only in Section 4) |
-| $T$, $T_{\rm d}$, $\xi$, $T_{\rm osc}$ | temperature of the Standard Model, of the dark sector, their ratio, temperature at the start of oscillation |
-| $s$, $s_0$, $n$, $Y$, $Y_{\rm eq}$, $x$ | entropy density, its present value, number density, yield, equilibrium yield, $M/T_{\rm d}$ |
-| $\langle\sigma v\rangle$, $\sigma_T$, $v$, $R$ | annihilation cross-section times velocity, transfer cross-section, relative velocity, $Mv/M_\zeta$ |
+| $\omega_{\mathbf k}$, $\mathbf k$, $k$, $k_E$ | mode frequency, three-momentum, its magnitude, Euclidean four-momentum |
+| $E$, $m$ | energy $\sqrt{k^2+m^2}$ and mass of a particle of a generic species in the free-gas formulas |
+| $g_\rho$, $g_s$ | energy and entropy counts of one degree of freedom of a free gas |
+| $m_t$, $m_W$, $m_Z$, $m_H$ | masses of the top quark, the $W$ and $Z$ bosons and the Higgs boson |
+| $a$ | scale factor of the universe |
+| $w$, $w_0$, $w_a$ | equation of state of dark energy and its CPL parameters |
+| $\chi^2$ | diagonal chi-square of the fitted CPL parameters against the DESI values |
+| $p$, $\rho$ | pressure and energy density |
+| $\rho_\gamma$, $\rho_{\rm rad}$ | energy densities of the photons and of all radiation |
+| $T$, $T_{\rm d}$, $T_{\rm osc}$, $T_\nu$, $T_0$ | temperature of the Standard Model, of the dark sector, at the start of the oscillation, of the neutrinos, of the photons today |
+| $\xi_h$ | $T_{\rm d}/T$ at the hot epoch |
+| $g_*$, $g_{*s}$ | energy and entropy degrees of freedom of the Standard Model |
+| $T_{\rm step}$ | temperatures at which the steps of the model of $g_*$ and $g_{*s}$ are placed |
+| $g_{\rm d}$, $g_{\rm ds}$, $g_{{\rm d}\rho}$ | degrees of freedom of the dark sector: at the hot epoch, entropy, energy |
+| $g$ | number of internal states in $n_{\rm eq}$ |
+| $s$, $s_0$ | entropy density of the Standard Model and its present value |
+| $n$, $n_{\rm eq}$, $Y$, $Y_{\rm eq}$, $Y_{\rm tot}$ | number density, its equilibrium value, yield, equilibrium yield, total yield |
+| $x$, $x_f$, $x_0$ | $M/T_{\rm d}$; its value at freeze-out; its value at the start |
+| $\langle\sigma_{\rm ann}v_{\rm rel}\rangle$ | thermal average of the annihilation cross-section times the relative velocity |
+| $\sigma_T$ | transfer cross-section |
+| $v_{\rm rel}$, $R$ | relative velocity, $Mv_{\rm rel}/M_\zeta$ |
+| $U(r)$, $r$ | Yukawa potential between two quasi-particles; their distance |
 | $N_{\rm eff}$, $\Delta N_{\rm eff}$ | effective number of neutrino species and its excess |
+| $z_*$ | redshift of the release of the cosmic microwave background |

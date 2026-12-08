@@ -3,7 +3,7 @@
 CHECK DM00 PASS  cited constants consistent: rho_crit = 3.67804e-47 GeV^4 and 3 H0^2 M_Pl^2 = 3.67707e-47 GeV^4; Omega_r = 9.2065e-5
 CHECK DE01 PASS  observed dark-energy density rho_DE = Omega_DE 3 H0^2 M_Pl^2 = 2.5191e-11 eV^4 = (2.2403 meV)^4 with Omega_DE = 1 - Omega_m - Omega_r = 0.68491
 DE1 zero-point coefficient (n_B - n_F)/(16 pi^2) = (2 - 8)/(16 pi^2) = -3.799544e-2; condensation (CJT, set A) -5.832612e-5; HS -5.545232e-5; KS -5.660847e-5; total -3.805377e-2
-CHECK DE02 PASS  sign: the condensation energy (CJT, HS, KS) and the dark-sector zero-point energy are both negative; total rho_vac = -3.8054e-2 Lambda^4 < 0 (anti-de Sitter), the opposite sign of the observed rho_DE > 0
+CHECK DE02 PASS  sign: the condensation energy (CJT, HS, KS) and the dark-sector zero-point energy are both negative; total rho_vac = -3.8054e-2 Lambda^4 < 0 (anti-de Sitter), the opposite sign of the observed rho_DE > 0; |condensation|/|zero-point| = 1.5351e-3 (one part in 651)
 CHECK DE03 PASS  size: |rho_cond| = rho_DE for Lambda = 25.6358 meV; |zero-point + condensation| = rho_DE for Lambda = 5.0724 meV
 DE1 with the Standard Model counted massless (n_B = 28, n_F = 90): coefficient -3.926196e-1; total -4.306734e-1; |rho| = rho_DE at Lambda = 2.7655 meV; a cutoff at the reduced Planck mass overshoots by a factor 6.010e119
 CHECK DE07 PASS  zero-point energy of one massless bosonic degree of freedom with a three-momentum cutoff: Int_|k|<1 d^3k/(2 pi)^3 |k|/2 = 6.332573977646e-3 = (1/(16 pi^2)) x 1.000000000000
@@ -22,7 +22,7 @@ DM1 post-inflation average over psi_i: <C> = 7.835932e-1 (harmonic value with <p
 CHECK DM02 PASS  the anharmonic factor grows with psi_i: 1.0303 at 0.3, 1.4729 at 1.0, 4.1531 at 1.5
 CHECK DM03 PASS  misalignment, psi_i = 1: Omega h^2 = 0.120 needs F = 2.9575e16 GeV at the Lyman-alpha bound m_a = 2e-20 eV (1.174e16 GeV for psi_i = 1.5), 8.9327e12 GeV at m_a = 1e-5 eV (T_osc = 8.437e1 GeV) and 5.0236e11 GeV at m_a = 1 eV; F < M_Pl at the bound and at all 101 scanned masses between 2e-20 eV and 100 eV
 CHECK DM09 PASS  at the Lyman-alpha bound m_a = 2e-20 eV, F = 3.5893e16 GeV / psi_i for small initial angles (harmonic limit), so F < M_Pl needs psi_i > 1.4740e-2; the anharmonic factor there is 1.000077 (CVODE)
-CHECK DM10 PASS  axion dark matter, psi_i = 1, Lambda_UV = F/F_CJT: Lambda_UV = 6.1494e17 GeV at 2e-20 eV, 1.8573e14 GeV at 1e-5 eV, 1.0445e13 GeV at 1 eV, 3.3031e12 GeV at 100 eV; m_mho/Lambda_UV = 1.660e-47 (2e-20 eV), 2.749e-29 (1e-5 eV), 4.888e-23 (1 eV), 1.546e-20 (100 eV), i.e. 46.8, 28.6, 22.3 and 19.8 orders of magnitude
+CHECK DM10 PASS  axion dark matter, psi_i = 1, Lambda_UV = F/F_CJT: Lambda_UV = 6.1494e17 GeV at 2e-20 eV, 1.8573e14 GeV at 1e-5 eV, 1.0445e13 GeV at 1 eV, 3.3031e12 GeV at 100 eV; m_mho/Lambda_UV = 1.660e-47 (2e-20 eV), 2.749e-29 (1e-5 eV), 4.888e-23 (1 eV), 1.546e-20 (100 eV), i.e. 46.8, 28.6, 22.3 and 19.8 orders of magnitude; at 1e-5 eV m_mho = 5.1054e-6 eV and M_zeta = 1.5371e13 GeV
 CHECK DM12 PASS  at T_osc = 84.37 GeV (m_a = 1e-5 eV) the step model gives g = 106.682, g_s = 106.682; free particles with the masses of t, W, Z, H give g = 102.450, g_s = 101.674; the required F changes by -0.882 per cent
 CHECK DM04 PASS  on the whole scan (1e-24 eV <= m_a <= 1e2 eV, psi_i = 1, set A ratios) m_a < 2 M_zeta: the axion cannot decay into two zeugons
 DM1 at m_a = 1e-5 eV, psi_i = 1: Lambda_UV = F/F_CJT = 1.8573e14 GeV, m_mho = m_a/1.9587 = 5.1054e-6 eV, M_zeta = 1.5371e13 GeV
@@ -75,7 +75,8 @@ DE2 f = 5, m_a/H0 = 2.5: psi_i = 0.276486, Omega_DE(today) = 0.68491, w(today) =
 DE2 f = 5, m_a/H0 = 3: psi_i = 0.275090, Omega_DE(today) = 0.68491, w(today) = 0.1160, CPL fit w0 = -0.0295, wa = -1.4558, chi2 (diagonal, DESI DR2+CMB+DESY5) = 169.54
 DE2 f = 5, m_a/H0 = 4: psi_i = 0.288906, Omega_DE(today) = 0.68491, w(today) = 0.6847, CPL fit w0 = 0.4347, wa = -2.1612, chi2 (diagonal, DESI DR2+CMB+DESY5) = 475.74
 DE2 f = 5, m_a/H0 = 5: psi_i = 0.307521, Omega_DE(today) = 0.68491, w(today) = 0.9928, CPL fit w0 = 0.7923, wa = -2.6854, chi2 (diagonal, DESI DR2+CMB+DESY5) = 817.35
-CHECK DE04 PASS  axion quintessence: 34 of 49 scanned (f, m_a/H0) admit Omega_DE today; a solution needs (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = 2.0272; best diagonal chi2 against DESI: 4.04 (all), 4.95 (F <= M_Pl)
+CHECK DE04 PASS  axion quintessence: 34 of 49 scanned (f, m_a/H0) admit Omega_DE today; a solution needs (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = 2.0272; best diagonal chi2 against DESI: 4.04 (all), 4.95 (F <= M_Pl); the smallest is at F = 1.5 M_Pl, m_a = 2 H0
+CHECK DE10 PASS  every quintessence solution with m_a/H0 >= 4 has w(today) >= -0.2252 > -0.23 (lowest at F = 0.5 M_Pl, m_a = 5 H0); the smallest scanned F that admits a solution is 0.5 M_Pl, the lower edge of the scan
 CHECK DE05 PASS  with F = F_CJT Lambda_UV (set A, F_CJT = 4.8094e-2), F >= M_Pl means Lambda_UV >= 20.79 M_Pl, and the smallest scanned F that admits dark energy, 0.5 M_Pl, means Lambda_UV >= 10.40 M_Pl: the cutoff of the dark sector would lie above the Planck mass
 DM2 set A couplings: alpha_eff = 0.471239, alpha_zeta = 0.235619; <sigma v> = pi alpha_eff^2 / M^2 (assumed s-wave form) for a quasi-particle and its own antiparticle
 DM2 mass ratios: HS M_zeta/M = 0.41565, m_sigma/M = 2.00000; CJT M_zeta/Sigma(0) = 0.35544 (amplitude mode taken at 2 Sigma(0))
@@ -99,4 +100,4 @@ CHECK DM16 PASS  freeze-out integrations: 711 in all, 4 needed a relative tolera
 CHECK DE06 PASS  |rho_vac|/rho_DE = 3.8054e-2 Lambda_UV^4/rho_DE at the cutoffs of the dark-matter scenarios: axion (psi_i = 1) 2.160e116 at 2e-20 eV (Lambda_UV = 6.1494e17 GeV), 1.798e102 at 1e-5 eV, 1.798e97 at 1 eV, 1.798e95 at 100 eV; quasi-particles (HS) 1.981e63 at xi_h = 0.8691 (Lambda_UV = 3.3841e4 GeV), 7.240e63 at xi_h = 0.5, 2.240e64 at xi_h = 0.3 (Lambda_UV = 6.2056e4 GeV); range 1.98e63 to 2.16e116
 CHECK DE09 PASS  for a constant pair amplitude Delta (in units of Lambda_UV) F/Lambda_UV = Delta sqrt(I2til(Delta^2))/(2 pi) is largest, 0.07401, at Delta = 0.6800; with Lambda_UV <= M_Pl the dark-energy condition (m_a/H0)(F/M_Pl) >= 2.0272 needs m_a >= 27.39 H0 (42.15 H0 with the set A value F = 0.04809 Lambda_UV)
 CHECK AMP1 PASS  amplitude mode (HS, set A): m_sigma = 0.3985, F = 0.0481, Gamma(sigma -> a a) = m_sigma^3/(32 pi F^2) = 0.2717, Gamma/m_sigma = 0.682: a broad resonance that decays at once, not a dark-matter particle
-# SUMMARY 28 PASS, 0 FAIL
+# SUMMARY 29 PASS, 0 FAIL

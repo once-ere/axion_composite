@@ -15,7 +15,8 @@
 //!        harmonic limit.
 //!   DE2  axion dark energy (thawing quintessence): CVODE solution of the axion in a flat FLRW universe with matter
 //!        and radiation, shooting on the initial angle so that the axion is today's dark energy; w(a) and its
-//!        CPL parameters (w0, wa), compared with DESI DR2.
+//!        CPL parameters (w0, wa), compared with DESI DR2; (revision 4) the lowest w today among the solutions with
+//!        m_a >= 4 H0 and the smallest scanned decay constant that admits a solution.
 //!   DM2  fermionic quasi-particles as thermal relics (revision 4).  The dark sector has its own temperature T_d and
 //!        its own conserved entropy.  xi_h = T_d/T is fixed at an epoch at which the dark sector is above its
 //!        condensation temperature (g_d = 2 + (7/8) 8 = 9 effective degrees of freedom) and the Standard Model has all
@@ -49,6 +50,7 @@
 //!   (3.36/3.91, 10.75, 17.25, 61.75, 75.75, 86.25, 96.25, 106.75; Kolb & Turner, The Early Universe, 1990);
 //!   Born transfer cross-section of a Yukawa potential (Feng, Kaplinghat & Yu, PRL 104 151301, 2010);
 //!   redshift of last scattering z_* = 1089.9 (Planck 2018 VI, Table 2);
+//!   Standard Model N_eff = 3.044 (Bennett et al., JCAP 04 (2021) 073, arXiv:2012.02726);
 //!   m_t = 172.60 GeV, m_W = 80.3625 GeV, m_Z = 91.1879 GeV, m_H = 125.13 GeV (Particle Data Group, pdgLive,
 //!   2026 release).
 //!
@@ -565,7 +567,8 @@ fn main() {
     rep.note(format!("DE1 zero-point coefficient (n_B - n_F)/(16 pi^2) = ({} - {})/(16 pi^2) = {:.6e}; condensation (CJT, set A) {:.6e}; HS {:.6e}; KS {:.6e}; total {:.6e}",
         nb, nf, czp, ccond, c.hs_vmin, c.ks_vmin, ctot));
     rep.check("DE02", ccond < 0.0 && c.hs_vmin < 0.0 && c.ks_vmin < 0.0 && czp < 0.0 && ctot < 0.0,
-        format!("sign: the condensation energy (CJT, HS, KS) and the dark-sector zero-point energy are both negative; total rho_vac = {:.4e} Lambda^4 < 0 (anti-de Sitter), the opposite sign of the observed rho_DE > 0", ctot));
+        format!("sign: the condensation energy (CJT, HS, KS) and the dark-sector zero-point energy are both negative; total rho_vac = {:.4e} Lambda^4 < 0 (anti-de Sitter), the opposite sign of the observed rho_DE > 0; |condensation|/|zero-point| = {:.4e} (one part in {:.0})",
+            ctot, ccond.abs() / czp.abs(), czp.abs() / ccond.abs()));
     rep.check("DE03", lam_cond > 0.0 && lam_tot > 0.0,
         format!("size: |rho_cond| = rho_DE for Lambda = {:.4} meV; |zero-point + condensation| = rho_DE for Lambda = {:.4} meV", lam_cond * 1e3, lam_tot * 1e3));
     // with the Standard Model: bosons 28, fermions 90 (massless counting)
@@ -691,9 +694,10 @@ fn main() {
     let ratio_of = |ma_ev: f64| ma_ev * 1e-9 / c.cjt_ma_over_m / lam_of(ma_ev);
     let (l_lya, l_ref, l_1ev, l_100) = (lam_of(LYA_MIN_EV), lam_of(1e-5), lam_of(1.0), lam_of(100.0));
     rep.check("DM10", l_1ev > 1e13 && l_100 < l_1ev && l_lya > l_ref,
-        format!("axion dark matter, psi_i = 1, Lambda_UV = F/F_CJT: Lambda_UV = {:.4e} GeV at 2e-20 eV, {:.4e} GeV at 1e-5 eV, {:.4e} GeV at 1 eV, {:.4e} GeV at 100 eV; m_mho/Lambda_UV = {:.3e} (2e-20 eV), {:.3e} (1e-5 eV), {:.3e} (1 eV), {:.3e} (100 eV), i.e. {:.1}, {:.1}, {:.1} and {:.1} orders of magnitude",
+        format!("axion dark matter, psi_i = 1, Lambda_UV = F/F_CJT: Lambda_UV = {:.4e} GeV at 2e-20 eV, {:.4e} GeV at 1e-5 eV, {:.4e} GeV at 1 eV, {:.4e} GeV at 100 eV; m_mho/Lambda_UV = {:.3e} (2e-20 eV), {:.3e} (1e-5 eV), {:.3e} (1 eV), {:.3e} (100 eV), i.e. {:.1}, {:.1}, {:.1} and {:.1} orders of magnitude; at 1e-5 eV m_mho = {:.4e} eV and M_zeta = {:.4e} GeV",
             l_lya, l_ref, l_1ev, l_100, ratio_of(LYA_MIN_EV), ratio_of(1e-5), ratio_of(1.0), ratio_of(100.0),
-            -ratio_of(LYA_MIN_EV).log10(), -ratio_of(1e-5).log10(), -ratio_of(1.0).log10(), -ratio_of(100.0).log10()));
+            -ratio_of(LYA_MIN_EV).log10(), -ratio_of(1e-5).log10(), -ratio_of(1.0).log10(), -ratio_of(100.0).log10(),
+            1e-5 / c.cjt_ma_over_m, c.cjt_mz * l_ref));
     // revision 4 (A12): g_* at the oscillation temperature, step model against free particles (t, W, Z, H)
     let tref = t_osc(ma_ref);
     let (g_step, gs_step) = gstar(tref);
@@ -715,9 +719,13 @@ fn main() {
     let fvals = [0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0];
     let muvals = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0];
     let mut best_pull = f64::INFINITY;
+    let mut best_at = (f64::NAN, f64::NAN); // (F/M_Pl, m_a/H0) of the smallest diagonal chi2
     let mut best_sub_planck_pull = f64::INFINITY;
     let mut nsol = 0;
     let mut min_f_solution = f64::INFINITY;
+    // revision 4: lowest equation of state today among the solutions with m_a/H0 >= 4, and where it occurs
+    let mut min_w_heavy = f64::INFINITY;
+    let mut min_w_heavy_at = (f64::NAN, f64::NAN);
     for &f in fvals.iter() {
         for &mu in muvals.iter() {
             // shoot psi_i in (0, pi/2) so that H^2(a = 1) = 1
@@ -747,10 +755,17 @@ fn main() {
             let wa = (s1 * sxy - sx * sy) / (s1 * sxx - sx * sx);
             let w0 = (sy - wa * sx) / s1;
             let pull = ((w0 - DESI_W0) / DESI_W0_ERR).powi(2) + ((wa - DESI_WA) / if wa > DESI_WA { DESI_WA_ERR_UP } else { DESI_WA_ERR_DN }).powi(2);
-            best_pull = best_pull.min(pull);
+            if pull < best_pull {
+                best_pull = pull;
+                best_at = (f, mu);
+            }
             if f <= 1.0 { best_sub_planck_pull = best_sub_planck_pull.min(pull) }
             nsol += 1;
             min_f_solution = min_f_solution.min(f);
+            if mu >= 4.0 && w[nq - 1] < min_w_heavy {
+                min_w_heavy = w[nq - 1];
+                min_w_heavy_at = (f, mu);
+            }
             rep.note(format!("DE2 f = {}, m_a/H0 = {}: psi_i = {:.6}, Omega_DE(today) = {:.5}, w(today) = {:.4}, CPL fit w0 = {:.4}, wa = {:.4}, chi2 (diagonal, DESI DR2+CMB+DESY5) = {:.2}",
                 f, mu, ps, od[nq - 1], w[nq - 1], w0, wa, pull));
             qrows.push(vec![f, mu, ps, w0, wa, pull]);
@@ -765,8 +780,12 @@ fn main() {
     csv(&format!("{}/data/dmde/quintessence_w_of_a.csv", r), "f_over_MPl,ma_over_H0,a,w,Omega_axion", &wrows);
     let fmin_top = (2.0 * 3.0 * omega_de).sqrt(); // mu f >= sqrt(6 Omega_DE) to reach rho_DE at the top
     rep.check("DE04", nsol > 0 && min_f_solution >= 0.5,
-        format!("axion quintessence: {} of {} scanned (f, m_a/H0) admit Omega_DE today; a solution needs (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = {:.4}; best diagonal chi2 against DESI: {:.2} (all), {:.2} (F <= M_Pl)",
-            nsol, fvals.len() * muvals.len(), fmin_top, best_pull, best_sub_planck_pull));
+        format!("axion quintessence: {} of {} scanned (f, m_a/H0) admit Omega_DE today; a solution needs (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = {:.4}; best diagonal chi2 against DESI: {:.2} (all), {:.2} (F <= M_Pl); the smallest is at F = {} M_Pl, m_a = {} H0",
+            nsol, fvals.len() * muvals.len(), fmin_top, best_pull, best_sub_planck_pull, best_at.0, best_at.1));
+    // revision 4: the heavier scanned axions already oscillate today, and the scan has solutions down to its lower edge
+    rep.check("DE10", min_w_heavy > -0.23 && min_f_solution == fvals[0],
+        format!("every quintessence solution with m_a/H0 >= 4 has w(today) >= {:.4} > -0.23 (lowest at F = {} M_Pl, m_a = {} H0); the smallest scanned F that admits a solution is {} M_Pl, the lower edge of the scan",
+            min_w_heavy, min_w_heavy_at.0, min_w_heavy_at.1, min_f_solution));
     let lam_needed = 1.0 / c.cjt_f; // F = M_Pl -> Lambda_UV / M_Pl
     rep.check("DE05", lam_needed > 1.0 && min_f_solution * lam_needed > 1.0,
         format!("with F = F_CJT Lambda_UV (set A, F_CJT = {:.4e}), F >= M_Pl means Lambda_UV >= {:.2} M_Pl, and the smallest scanned F that admits dark energy, {} M_Pl, means Lambda_UV >= {:.2} M_Pl: the cutoff of the dark sector would lie above the Planck mass", c.cjt_f, lam_needed, min_f_solution, min_f_solution * lam_needed));
