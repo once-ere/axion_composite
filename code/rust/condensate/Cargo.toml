@@ -1,0 +1,8 @@
+[package]
+name = "condensate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Condensation of the dark spinors by the CJT, HS and KS methods (Stage 3 of PROJECT axion_composite)"
+
+[dependencies]
