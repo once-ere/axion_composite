@@ -32,8 +32,8 @@ This document is the supplementary document asked for by item 7 of the task. It 
 The results are these.
 
 1. **Lord's construction holds, with corrections of detail.** Every step of Section 4 follows from Lord's definitions
-   once a few misprints are corrected [C:LORD-S4CONN] [C:LORD-S4XI] [C:LORD-S4GAUGE] [C:LORD-S4AFF] [C:LORD-S4CURV]. The
-   corrected equations are (4·14), (4·16), (4·20), (4·21), (4·23), (4·25), (4·31), (4·32), (4·37), (4·38), (4·42),
+   once a few misprints are corrected [C:LORD-S4CONN] [C:LORD-S4XI] [C:LORD-S4FIELD] [C:LORD-S4GAUGE] [C:LORD-S4AFF]
+   [C:LORD-S4CURV]. The corrected equations are (4·14), (4·16), (4·20), (4·21), (4·23), (4·25), (4·31), (4·32), (4·37), (4·38), (4·42),
    (4·47), (4·48), (4·50) and (4·51); in (4·43) Lord's middle expression is right only when the torsion is absent,
    while his right-hand side is right in general. None of the corrections changes Lord's conclusions, and all of them
    are collected in Section 2.4.
@@ -72,7 +72,8 @@ and the tag Def marks a definition, a convention, or a step of algebra or of rea
 statement itself is always written out in full here, so the reader never needs the ledger to follow the argument.
 Every statement that something is absent was computed in at least two independent programming languages, except where
 the text says that it rests on an argument or on an assumption. How the programs test an equation is explained in
-Section 2.3. The results of this document that were checked in one language only are listed in Section 9.
+Section 2.3. Every computed result of this document was checked in at least two languages; Section 9 lists the
+languages of each.
 
 # 2. Symbols, conventions and the dictionary
 
@@ -250,7 +251,7 @@ $10^{-15}$) in Rust and Python and exactly zero in the Wolfram Language, which u
 the corrected form has a residual at the level of rounding and that the printed form has a residual above $10^{-3}$;
 the check then passes when the finding is confirmed [C:LORD-S4CONN]. The three programs share no code and make
 different random choices: the Python program is `code/python/lord_check.py` (Sections 1, 2 and 4) with
-`code/python/lord_s5_check.py` (Sections 2, 3 and 5); the Rust program is `code/rust/lord/src/main.rs` (Sections 1
+`code/python/lord_s5_check.py` (Sections 2, 3 and 5); the Rust program is `code/rust/lord/src/main.rs` (Sections 1, 2
 and 4); the Wolfram programs are `code/wolfram/lord_check.wl` and `code/wolfram/lord_s5_check.wl`. The derivations
 $d_a$ of Section 4 are realized as $d_a=H_a{}^\mu(x)\partial_\mu$ with a random invertible matrix field $H$, so that
 they do not commute; the space-time dependent matrices $S(x)$ are random unimodular jets [C:LORD-S4FRAME].
@@ -295,14 +296,15 @@ the one index that makes the two sides agree [C:LORD-S2POT] [C:LORD-S3] [C:LORD-
 | (5·21) | third and fourth terms of the bracket $g_{\nu\sigma}j_{\nu\rho}-g_{\nu\sigma}j_{\nu\rho}$, which cancel | $g_{\mu\rho}j^{\rm BW}_{\nu\sigma}-g_{\nu\rho}j^{\rm BW}_{\mu\sigma}+g_{\nu\sigma}j^{\rm BW}_{\mu\rho}-g_{\mu\sigma}j^{\rm BW}_{\nu\rho}$ | Section 6.5 | LORD-S5EIN |
 | (5·26) | last term $D_\rho R_{\mu\sigma}$ | $D^\mu R^{\rm Lo}_{\mu\nu\rho\sigma}=D_\sigma R^{\rm Lo}_{\rho\nu}-D_\rho R^{\rm Lo}_{\sigma\nu}$ | Section 6.6 | LORD-S5EIN |
 
-[Def] Four further points are not corrections of printed equations. (i) In (4·24) the equation is right, but Lord's
+[Def] Five further points are not corrections of printed equations. (i) In (4·24) the equation is right, but Lord's
 reason, $(d_a\gamma_b)\gamma_e=-\gamma_b\,d_a\gamma_e$, holds only under the trace, as shown in Section 5.5
 [C:LORD-S4XI]. (ii) With (4·40) Lord takes the changes of the reference vectors in $\mathrm{SL}(4,\mathbb R)$; the law
 of change holds for every invertible real matrix, so the general linear group suffices, as shown in Section 5.8
 [C:LORD-S4AFF]. (iii) Lord's potential in (5·10) has the sign opposite to that of (2·6), a convention without
 consequence [Def]. (iv) The Clifford relation of the point-dependent Dirac matrices needs Lord's Hermitian matrices
 $\sigma^a(x)$ to form a frame of M31 at each point, while his text allows any linearly independent set; Section 3.5
-proves this and Section 5.1 uses it [C:LORD-S4FRAME].
+proves this and Section 5.1 uses it [C:LORD-S4FRAME]. (v) Lord writes the first step of (4·26) to (4·28) as an
+implication; it is an equivalence, as shown in Section 5.6 [C:LORD-S4FIELD].
 
 # 3. Lord's Section 1: spinors, the Weyl representation and the changes of representation
 
@@ -589,7 +591,7 @@ have for potentials to exist when the field interacts [R:LORD-PAPER]. Section 5 
 that the curvature of Section 4 has exactly this form. In this part matrices act on Dirac spinors in Lord's Weyl
 representation, that is with $\gamma^\mu=\gamma^\mu_{\rm LL}$, $C=C_{\rm LL}$ and $\gamma^5=-\gamma^{\rm ch}_{\rm LL}$
 (Section 3.3); the suffix LL is dropped. The checks of Lord's Section 2 that concern the spinor-tensor correspondence
-(Sections 4.1 to 4.3 here) were made in Python only; those of the potentials (Section 4.4) in Python and in the
+(Sections 4.1 to 4.3 here) were made in Python and Rust; those of the potentials (Section 4.4) in Python and in the
 Wolfram Language [C:LORD-S2BW] [C:LORD-S2POT].
 
 ## 4.1 Spin 1 and Maxwell's equations: (2·1) to (2·6)
@@ -1106,16 +1108,48 @@ that $\Omega^{\rm sp}_aC^{-1}+C^{-1}\Omega^{\rm sp\,\mathsf T}_a=0$, and hence t
 replacing $\partial$ by $D$ in the tensor equations of his Section 2 [R:LORD-PAPER]. For spin 2,
 $$\gamma^{a}{}_{A}{}^{E}\,D_a\psi^{\rm BW}_{EBCD}=0\quad\Longrightarrow\quad D^aA^{\rm BW}_{abcd}=0\quad\Longleftrightarrow\quad
 D_{(a}A^{\rm BW}_{bc)de}=0,\tag*{(4·26)--(4·28)}$$
-[R:LORD-PAPER] and for spin 1 the second Maxwell equation (2·4) becomes
+[C:LORD-S4FIELD] where $D_{(a}A^{\rm BW}_{bc)de}$ is the sum over the three cyclic orders of $a,b,c$, and for spin 1
+the second Maxwell equation (2·4) becomes
 $$D_{(a}f^{\rm em}_{bc)}=0 .\tag*{(4·29)}$$
-[R:LORD-PAPER] *Why the equivalences carry over.* [Def] At one point, $D_aA^{\rm BW}_{bcde}$ is a tensor with the
-symmetries of $A^{\rm BW}$ in $bcde$, because $D_a$ is linear and commutes with $\eta$ and $\epsilon$; the equivalence of the
-divergence equation and the cyclic equation is a statement of linear algebra about such tensors, the same as for
-$\partial_aA^{\rm BW}_{bcde}$ in Section 4.3, where the programs confirm it in Python [C:LORD-S2BW]. The difficulty is
-the potentials: in flat space the cyclic equation (2·25) allows one to write the field through potentials, (2·26),
-because the $\partial_a$ commute (the lemma of Poincare); the $D_a$ do not commute, so (4·28) no longer allows it, and
-the same holds for (4·29) in place of (2·4) [R:LORD-PAPER]. Lord announces the way out: the auxiliary fields
-$\omega_{abc}$ themselves will be the potentials of the spin-2 field (Section 6.3) [R:LORD-PAPER].
+[C:LORD-S4FIELD] *Derivation.* [Def] Fix a point, and let the star denote Lord's dual (1·6) on the first pair of
+indices, as in Section 4.2. The steps are those of Sections 4.1 to 4.3, with $D$ in the place of $\partial$
+[Def].
+
+1. Because $D_e$ commutes with the map (2·7), the derivative $D_e\psi^{\rm BW}_{abcd}$ of the tensor is the tensor of the
+   spinor $D_e\psi^{\rm BW}_{ABCD}$, and this spinor is again totally symmetric with $\gamma^5=+1$, because $\Omega^{\rm sp}_e$
+   is a combination of the matrices $\gamma^{bc}(x)$, which commute with $\gamma^5$ by (1·17) and (4·30)
+   [C:LORD-S4FIELD].
+2. At the point, the four spinors $D_e\psi^{\rm BW}$ can take any values in this space, and both (4·26) and
+   $D^a\psi^{\rm BW}_{abcd}=0$ are linear equations in them. Written for the spinors
+   $\mathsf S^{-1}\cdots\mathsf S^{-1}D_e\psi^{\rm BW}$, with $\mathsf S=\mathsf S(x)$ the change of representation of the point,
+   they are the flat equations (2·16) and (2·17), which have the same solutions (Section 4.2). So (4·26) holds exactly
+   when $D^a\psi^{\rm BW}_{abcd}=0$ [C:LORD-S4FIELD].
+3. The frame connection $\Xi$ is real, so $D_e$ commutes with taking the real part, and it commutes with the dual by
+   (4·25). With (2·23), $D_e\psi^{\rm BW}_{abcd}=D_eA^{\rm BW}_{abcd}+D_eA^{{\rm BW}\star}_{abcd}$, the first term real and the
+   second imaginary. So $D^a\psi^{\rm BW}_{abcd}=0$ holds exactly when $D^aA^{\rm BW}_{abcd}=0$ and
+   $D^aA^{{\rm BW}\star}_{abcd}=0$ [C:LORD-S4FIELD].
+4. The duals of $A^{\rm BW}$ on its first and on its second pair agree, by (2·22). So $D^aA^{{\rm BW}\star}_{abcd}$ is the dual
+   on the pair $cd$ of $D^aA^{\rm BW}_{abcd}$, and the second equation of step 3 follows from the first: (4·26) is
+   equivalent to (4·27) alone [C:LORD-S4FIELD].
+5. For any tensor skew in its first pair, the contraction with $\epsilon$ turns the divergence of the dual into the cyclic
+   sum and back:
+   $$D^aA^{{\rm BW}\star}_{abcd}=\tfrac{i}{6}\,\epsilon^{e}{}_{b}{}^{pq}\,D_{(e}A^{\rm BW}_{pq)cd},\qquad
+   D_{(e}A^{\rm BW}_{pq)cd}=i\,\epsilon_{epq}{}^{r}\,D^aA^{{\rm BW}\star}_{arcd}.$$
+   [C:LORD-S4FIELD] So (4·27) is equivalent to (4·28).
+
+For spin 1 the same steps give that the BW equation of spin 1 with $D$ holds exactly when $D^af^{\rm em}_{ab}=0$ and
+$D^af^{{\rm em}\star}_{ab}=\tfrac{i}{6}\epsilon^{e}{}_{b}{}^{pq}D_{(e}f^{\rm em}_{pq)}=0$, that is, exactly when $D^af^{\rm em}_{ab}=0$ and
+(4·29) hold; unlike the two equations of spin 2, these two are independent [C:LORD-S4FIELD]. The programs confirm
+each step at one point of a random configuration, with the point-dependent Dirac matrices, the spinor connection and
+$\Xi$: steps 1, 3, 4 and 5 to the level of rounding, step 2 by ranks (8 for each system and for the two together, for
+spin 2; 4 for spin 1), while the divergence and the cyclic sum themselves are not small, 0.567 and 0.567 in Python and
+0.939 and 0.939 in Rust for spin 2 [C:LORD-S4FIELD]. Lord writes the first step of (4·26)--(4·28) as an implication; it
+is an equivalence [C:LORD-S4FIELD].
+
+*The potentials.* [Def] In flat space the cyclic equation (2·25) allows one to write the field through
+potentials, (2·26), because the $\partial_a$ commute (the lemma of Poincare); the $D_a$ do not commute, so (4·28) no
+longer allows it, and the same holds for (4·29) in place of (2·4) [R:LORD-PAPER]. Lord announces the way out: the
+auxiliary fields $\omega_{abc}$ themselves will be the potentials of the spin-2 field (Section 6.3) [R:LORD-PAPER].
 
 ## 5.7 The gauge group: (4·30) to (4·32)
 
@@ -1412,12 +1446,13 @@ field equation (Section 6.4) [Def].
 [Def] **Spin 1 as a model.** For a skew tensor, $D_\mu f^{\rm em}_{\rho\sigma}=\partial_\mu f^{\rm em}_{\rho\sigma}-\Gamma^\tau{}_{\rho\mu}f^{\rm em}_{\tau\sigma}-\Gamma^\tau{}_{\sigma\mu}f^{\rm em}_{\rho\tau}$,
 and in the sum over the cyclic orders of $\mu\rho\sigma$ the six connection terms pair into torsion,
 $D_{(\mu}f^{\rm em}_{\rho\sigma)}=\partial_{(\mu}f^{\rm em}_{\rho\sigma)}-\mathbb T_{\rho\mu}{}^\tau f^{\rm em}_{\tau\sigma}-\mathbb T_{\sigma\rho}{}^\tau f^{\rm em}_{\tau\mu}-\mathbb T_{\mu\sigma}{}^\tau f^{\rm em}_{\tau\rho}$,
-so that with zero torsion [R:LORD-PAPER]
+so that with zero torsion [C:LORD-S5CYC]
 $$D_{(\mu}f^{\rm em}_{\rho\sigma)}=\partial_{(\mu}f^{\rm em}_{\rho\sigma)},\qquad f^{\rm em}_{\mu\nu}=\partial_\nu A^{\rm em}_\mu-\partial_\mu A^{\rm em}_\nu .\tag*{(5·9), (5·10)}$$
-[Def] The curved second Maxwell equation (4·29) is then the flat cyclic identity, and the potentials (5·10) exist by the
-lemma of Poincare [R:LORD-PAPER]. Lord's (5·10) is (2·6) with the opposite sign of the potential, a convention without
+[C:LORD-S5CYC] The curved second Maxwell equation (4·29) is then the flat cyclic identity, and the potentials (5·10)
+exist by the lemma of Poincare [R:LORD-PAPER]. Lord's (5·10) is (2·6) with the opposite sign of the potential, a convention without
 consequence [Def]. For a covector, $D_\mu A_\nu-D_\nu A_\mu=\partial_\mu A_\nu-\partial_\nu A_\mu-\mathbb T_{\nu\mu}{}^\tau A_\tau$, so with
-zero torsion the curl needs no connection, as Lord notes [R:LORD-PAPER].
+zero torsion the curl needs no connection, as Lord notes [R:LORD-PAPER]. The programs confirm the two formulas with
+torsion for an arbitrary connection, and that without torsion the connection drops out [C:LORD-S5CYC].
 
 [Def] **The symmetric potentials.** Lord defines a field $B^{\rm BW}$ by the connection itself (his $\Gamma_{\mu\nu\rho}=gB_{\mu\nu\rho}$,
 written here in the project's order of indices), and finds it from the metric:
@@ -1943,7 +1978,9 @@ derived there and checked by the programs; each statement of Section 8.2 is a hy
    matrix $\epsilon$ is invariant under every unimodular change, (1·23) (Section 3) [C:LORD-S1ALG] [C:LORD-S1GEN].
 2. **The free fields of spin 1 and spin 2.** The maps between Bargmann-Wigner spinors and tensors and the equivalent
    forms of the free field equations, (2·1) to (2·25), hold (Sections 4.1 to 4.3) [C:LORD-S2BW], and so do the
-   potentials of the spin-2 field, (2·26) to (2·37), with three corrections (Section 4.4) [C:LORD-S2POT].
+   potentials of the spin-2 field, (2·26) to (2·37), with three corrections (Section 4.4) [C:LORD-S2POT]. With the new
+   derivative the same equivalences hold at every point of a curved space-time, (4·26) to (4·29) (Section 5.6)
+   [C:LORD-S4FIELD].
 3. **The interacting spin-2 field in flat space-time.** The trace relations (3·13) and (3·15), the relations (3·19) to
    (3·21) with the coupling restored, and the inversion (3·22) hold (Section 4.5) [C:LORD-S3].
 4. **The gauge structure.** The derivative (4·13) is covariant under the Lorentz transformations (4·12) when the
@@ -2020,7 +2057,7 @@ a tensor, and the programs test every equation of Section 4 with connections who
    relativity (Section 5.8) [C:LORD-S4AFF].
 4. **The potentials of spin 1.** With zero torsion the curved second Maxwell equation (4·29) is the flat cyclic
    identity, so that the electromagnetic field has potentials, (5·9) and (5·10), and the curl of a covector needs no
-   connection (Section 6.3) [R:LORD-PAPER].
+   connection (Section 6.3) [C:LORD-S5CYC].
 
 [Def] **What the absence of torsion fixes.** A connection that keeps the metric is determined by the metric and the
 torsion, by (4·43); with zero torsion it is the Christoffel symbol, built from $g_{\mu\nu}=\eta_{ab}E^a{}_\mu E^b{}_\nu$
@@ -2078,7 +2115,8 @@ question that the paper does not raise.
 shown in the text, or marked NOT COMPUTED. The table lists the computed claims with the languages of their checks and
 the sections that derive what they test; every check of every claim passes [C:LORD-S1ALG] [C:LORD-S1GEN]
 [C:LORD-S2BW] [C:LORD-S2POT] [C:LORD-S3] [C:LORD-S4FRAME] [C:LORD-S4LOR] [C:LORD-S4CONN] [C:LORD-S4XI]
-[C:LORD-S4GAUGE] [C:LORD-S4AFF] [C:LORD-S4CURV] [C:LORD-S5GAUGE] [C:LORD-S5LIM] [C:LORD-S5POT] [C:LORD-S5EIN]
+[C:LORD-S4FIELD] [C:LORD-S4GAUGE] [C:LORD-S4AFF] [C:LORD-S4CURV] [C:LORD-S5GAUGE] [C:LORD-S5LIM] [C:LORD-S5CYC]
+[C:LORD-S5POT] [C:LORD-S5EIN]
 [C:LORD-SIGN] [C:LORD-ASSOC-GRP] [C:LORD-ASSOC-SIG] [C:LORD-ASSOC-CHI] [C:LORD-ASSOC-SPIN] [C:LORD-ASSOC-CONN]
 [C:LORD-ASSOC-TETRAD].
 
@@ -2086,18 +2124,20 @@ the sections that derive what they test; every check of every claim passes [C:LO
 |:--|:--|:--|:--|
 | LORD-S1ALG | the algebra (1·2) to (1·17) of the Weyl representation, and (1·23) | Python, Rust, Wolfram Language | 3.1, 3.3, 3.5 |
 | LORD-S1GEN | the generators $\tfrac14\theta_{\mu\nu}\sigma^{\mu\nu}$ of (1·8) | Python, Rust, Wolfram Language | 3.2 |
-| LORD-S2BW | the free massless fields of spin 1 and spin 2, (2·1) to (2·25) | Python | 4.1 to 4.3, 5.6 |
+| LORD-S2BW | the free massless fields of spin 1 and spin 2, (2·1) to (2·25) | Python, Rust | 4.1 to 4.3 |
 | LORD-S2POT | the potentials of the spin-2 field, (2·26) to (2·37), and the corrections of (2·26), (2·30), (2·36) | Python, Wolfram Language | 4.4, 4.5 |
 | LORD-S3 | the interacting spin-2 field: (3·13), (3·15), (3·19) to (3·22) | Python, Wolfram Language | 4.5 |
 | LORD-S4FRAME | the point-dependent matrices (4·1) to (4·7a) and the frame condition | Python, Rust, Wolfram Language | 3.5, 5.1, 5.2 |
 | LORD-S4LOR | the Lorentz transformations with point-dependent matrices, (4·8) to (4·12) | Python, Rust, Wolfram Language | 5.3, 7.3 |
 | LORD-S4CONN | the spinor connection, (4·13) to (4·16) | Python, Rust, Wolfram Language | 5.4 |
 | LORD-S4XI | the frame connection, (4·17) to (4·26) | Python, Rust, Wolfram Language | 5.5, 5.6 |
+| LORD-S4FIELD | the curved field equations (4·26) to (4·29) and their equivalences | Python, Rust | 5.6 |
 | LORD-S4GAUGE | the gauge group, (4·30) to (4·32) | Python, Rust, Wolfram Language | 5.7 |
 | LORD-S4AFF | reference vectors, metric, affine connection and torsion, (4·33) to (4·44) | Python, Rust, Wolfram Language | 5.8 |
 | LORD-S4CURV | curvature and the Bianchi identities, (4·45) to (4·51) | Python, Rust, Wolfram Language | 5.9, 6.3 |
 | LORD-S5GAUGE | the special gauge, (5·2) | Python, Wolfram Language | 6.1 |
 | LORD-S5LIM | the limit of a weak coupling, (5·3) to (5·7) | Python, Wolfram Language | 6.2 |
+| LORD-S5CYC | the cyclic derivative and the curl with and without torsion, (5·9), (5·10) | Python, Wolfram Language | 6.3, 8.3 |
 | LORD-S5POT | the potentials of the spin-2 field from the connection, (5·11) to (5·16) | Python, Wolfram Language | 6.3 |
 | LORD-S5EIN | the source, Einstein's equations and the Weyl tensor, (5·20) to (5·30) | Python, Wolfram Language | 6.5, 6.6 |
 | LORD-SIGN | Lord's Ricci tensor is minus the Ricci tensor of Landau and Lifshitz | Python, Wolfram Language | 6.4, 6.5 |
@@ -2108,9 +2148,7 @@ the sections that derive what they test; every check of every claim passes [C:LO
 | LORD-ASSOC-CONN | the auxiliary fields as a gauge field of pure bi-quaternions | Python, Wolfram Language | 7.4 |
 | LORD-ASSOC-TETRAD | the identification of each tangent space with M31 | Python, Wolfram Language | 7.5 |
 
-[Def] **Checked in one language only.** The claim LORD-S2BW, which covers the statements (2·1) to (2·25) on the free
-massless fields of spin 1 and spin 2 and their use at one point in Section 5.6, was checked in Python only
-[C:LORD-S2BW]. Every other computed claim was checked in two or three languages.
+[Def] **Languages.** Every computed claim was checked in two or three languages, as the table shows.
 
 [Def] **Cited.** The claim LORD-PAPER marks what Lord states: his definitions, his hypotheses (Section 8.2), his
 identifications in his Section 5, and his remarks [R:LORD-PAPER].
@@ -2121,15 +2159,10 @@ Section 8.2 and marked as cited.
 [Def] **NOT COMPUTED.** The following are stated or followed without a check by a program.
 
 1. Lord's argument (1·24) to (1·26) on minimal coupling (Section 3.6) [R:LORD-PAPER].
-2. The curved field equations (4·26) to (4·29) and their equivalences: they rest on the linear algebra of the flat
-   case, checked at one point in Python [C:LORD-S2BW], on the commutation of $D_a$ with the algebraic operations
-   [C:LORD-S4XI], and on the argument of Section 5.6.
-3. The identity (5·9) for the cyclic derivative of a skew tensor with zero torsion, which Section 6.3 shows by pairing
-   the connection terms into torsion [Def].
-4. Lord's closing remarks of Section 6.7: the invariance of the formalism under rotations of the vierbein with
+2. Lord's closing remarks of Section 6.7: the invariance of the formalism under rotations of the vierbein with
    point-dependent Lorentz matrices, and his account of Sciama's results [R:LORD-PAPER].
-5. Lord's remark after (5·18) on a massless field of spin $\tfrac12$ [R:LORD-PAPER].
-6. The discussion of Sections 8.3 and 8.4, which reasons from the results above [Def].
+3. Lord's remark after (5·18) on a massless field of spin $\tfrac12$ [R:LORD-PAPER].
+4. The discussion of Sections 8.3 and 8.4, which reasons from the results above [Def].
 
 # Appendix A. Definitions
 

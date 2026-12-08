@@ -62,22 +62,24 @@ def inline(text: str) -> str:
 
     The text is cut into pieces: inline mathematics $...$ (kept as is), inline code
     `...` (escaped, typewriter), and ordinary text (escaped, then emphasis, strong
-    emphasis and links are translated)."""
-    out = []
+    emphasis and links are translated).  Each piece of mathematics or code is first replaced
+    by a placeholder, so that strong emphasis or emphasis around it (a bold heading that
+    begins with a symbol, for instance) is still recognized; the pieces are put back at the end."""
+    kept = []
     pattern = re.compile(r"(\$\$.+?\$\$|(?<!\\)\$(?:\\\$|[^$])+?\$|`[^`]+`)")
-    pos = 0
-    for m in pattern.finditer(text):
-        out.append(_text(text[pos:m.start()]))
+
+    def keep(m):
         tok = m.group(0)
         if tok.startswith("`"):
-            out.append(r"\texttt{" + esc_code(tok[1:-1]) + "}")
+            kept.append(r"\texttt{" + esc_code(tok[1:-1]) + "}")
         elif tok.startswith("$$"):
-            out.append(r"\[" + tok[2:-2] + r"\]")
+            kept.append(r"\[" + tok[2:-2] + r"\]")
         else:
-            out.append(tok)
-        pos = m.end()
-    out.append(_text(text[pos:]))
-    return "".join(out)
+            kept.append(tok)
+        return f"\x01{len(kept)-1}\x01"
+
+    t = _text(pattern.sub(keep, text))
+    return re.sub("\x01(\\d+)\x01", lambda m: kept[int(m.group(1))], t)
 
 
 def _text(t: str) -> str:

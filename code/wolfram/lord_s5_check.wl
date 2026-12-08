@@ -41,7 +41,7 @@
 
    CHECKS (each line "CHECK <id>-wl PASS|FAIL <text>"; the identifiers are those of the Python program):
      LD2.26 LD2.30 LD2.36 LD2.37 | LD3.13 LD3.22 LD3.15 | LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.21
-     LD5.26 LD5.27 LD5.28 LD5.29 LD5.SG
+     LD5.26 LD5.27 LD5.28 LD5.29 LD5.SG LD5.09
    HOW TO RUN:  wolframscript -file code/wolfram/lord_s5_check.wl        (writes reports/lord_s5_wolfram.txt)
 *)
 
@@ -352,6 +352,26 @@ dj30 = Table[cov0[j3, k, {n, r, s}], {k, 4}, {n, 4}, {r, 4}, {s, 4}];
 r530 = Table[Sum[gup0[[k, n]] dj30[[k, n, r, s]], {k, 4}, {n, 4}], {r, 4}, {s, 4}];
 check["LD5.29", zq[r529] && zq[r530] && ! zq[dv0],
   "(5.29), (5.30) at x = 0 for the random metric: D^nu D^mu C_(mu nu rho sigma) = 0 exactly (the single terms D_kappa D^mu C_(mu nu rho sigma) reach " <> fmt[Max[Abs[N[Flatten[dv0]]]]] <> "), and D^nu j_(nu rho sigma) = 0 exactly with j_(nu rho sigma) = D_rho j_(sigma nu) - D_sigma j_(rho nu)"];
+
+(* (5.9), (5.10): the cyclic covariant derivative of a skew tensor and the curl of a covector, as identities in symbols.
+   D_mu f_(rho sigma) = d_mu f_(rho sigma) - G^t_(rho mu) f_(t sigma) - G^t_(sigma mu) f_(rho t), with an arbitrary
+   connection G^t_(rho mu) = gc[t, r, m] (the last index is the direction of the derivative); the torsion is
+   T_(mu nu)^rho = G^rho_(mu nu) - G^rho_(nu mu).  The values of f, A and of their first derivatives at a point are symbols. *)
+fs[r_, s_] := Which[r < s, fsym[r, s], r > s, -fsym[s, r], True, 0];
+dfs[m_, r_, s_] := Which[r < s, dfsym[m, r, s], r > s, -dfsym[m, s, r], True, 0];
+tor509[g_, m_, n_, r_] := g[r, m, n] - g[r, n, m];
+dskew509[g_, m_, r_, s_] := dfs[m, r, s] - Sum[g[t, r, m] fs[t, s] + g[t, s, m] fs[r, t], {t, 4}];
+cycg[g_, m_, r_, s_] := dskew509[g, m, r, s] + dskew509[g, r, s, m] + dskew509[g, s, m, r];
+flat509[m_, r_, s_] := dfs[m, r, s] + dfs[r, s, m] + dfs[s, m, r];
+gsym[t_, r_, m_] := (gc[t, r, m] + gc[t, m, r])/2;                           (* a connection without torsion *)
+r509g = Table[cycg[gc, m, r, s] - (flat509[m, r, s] - Sum[tor509[gc, r, m, t] fs[t, s] + tor509[gc, s, r, t] fs[t, m]
+      + tor509[gc, m, s, t] fs[t, r], {t, 4}]), {m, 4}, {r, 4}, {s, 4}];
+r509z = Table[cycg[gsym, m, r, s] - flat509[m, r, s], {m, 4}, {r, 4}, {s, 4}];
+r509t = Table[cycg[gc, m, r, s] - flat509[m, r, s], {m, 4}, {r, 4}, {s, 4}];
+r510 = Table[(dA[m, n] - Sum[gc[t, n, m] av[t], {t, 4}]) - (dA[n, m] - Sum[gc[t, m, n] av[t], {t, 4}])
+     - (dA[m, n] - dA[n, m] - Sum[tor509[gc, n, m, t] av[t], {t, 4}]), {m, 4}, {n, 4}];
+check["LD5.09", zp[r509g] && zp[r509z] && ! zp[r509t] && zp[r510],
+  "(5.9), (5.10) as identities in symbols: for an arbitrary connection, D_(mu f_(rho sigma)) = d_(mu f_(rho sigma)) - T_(rho mu)^t f_(t sigma) - T_(sigma rho)^t f_(t mu) - T_(mu sigma)^t f_(t rho) with T_(mu nu)^rho = G^rho_(mu nu) - G^rho_(nu mu); with zero torsion D_(mu f_(rho sigma)) = d_(mu f_(rho sigma)), and not with torsion; the curl D_mu A_nu - D_nu A_mu = d_mu A_nu - d_nu A_mu - T_(nu mu)^t A_t"];
 
 AppendTo[out, "# SUMMARY " <> ToString[npass] <> " PASS, " <> ToString[nfail] <> " FAIL; run time " <> ToString[Round[AbsoluteTime[] - t0, 0.1]] <> " s"];
 Print[Last[out]];

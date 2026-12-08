@@ -7,6 +7,27 @@
 \setmainfont{DejaVuSerif.ttf}[Scale=0.90,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
 \setmonofont{DejaVuSansMono.ttf}[Scale=0.78,BoldFont=DejaVuSansMono-Bold.ttf]
 \setmathfont{latinmodern-math.otf}
+% Verbatim blocks (reports quoted word for word) may contain characters that the monospaced font
+% DejaVu Sans Mono lacks: the mho sign, the semidirect-product signs and the mathematical
+% alphanumeric letters such as the script Z.  Inside a verbatim block (where md2tex.py sets
+% \XeTeXinterchartokenstate=1) each such character is printed in Latin Modern Math instead of being
+% dropped.  Outside verbatim blocks the mechanism is off.
+\newfontfamily\VerbFallback{latinmodern-math.otf}[Scale=0.80]
+\newXeTeXintercharclass\VerbFallbackClass
+\XeTeXcharclass"2127=\VerbFallbackClass
+\XeTeXcharclass"22C9=\VerbFallbackClass
+\XeTeXcharclass"22CA=\VerbFallbackClass
+\newcount\VerbFallbackCount
+\VerbFallbackCount="1D400
+\loop\XeTeXcharclass\VerbFallbackCount=\VerbFallbackClass
+  \advance\VerbFallbackCount by 1
+  \ifnum\VerbFallbackCount<"1D800 \repeat
+% (A combining mark after such a character stays in the monospaced font, which prints it in the
+% next cell, as that font does for every combining mark it cannot attach.)
+\XeTeXinterchartoks 0 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks 4095 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks \VerbFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \VerbFallbackClass 4095 = {\endgroup}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
@@ -209,7 +230,7 @@ H=\frac{\sqrt{\pi^2(g_*T^4+g_{{\rm d}\rho}T_{\rm d}^4)/90}}{M_{\rm Pl}},
 
 \textbf{Self-interaction and phase space.} [Def] The quasi-particles scatter by zeugon exchange, which between two slow particles is a \emph{Yukawa potential} $U(r)=-\alpha_{\rm eff}e^{-M_\zeta r}/r$ of range $1/M_\zeta$, with $r$ the distance between them. In the \emph{Born approximation} (first order in the potential) the transfer cross-section, the cross-section weighted with one minus the cosine of the scattering angle, is $\sigma_T=\frac{8\pi\alpha_{\rm eff}^2}{M^2v_{\rm rel}^4}\big[\ln(1+R^2)-\frac{R^2}{1+R^2}\big]$, $R=Mv_{\rm rel}/M_\zeta$ [R:CI-BORN] (J. L. Feng, M. Kaplinghat and H.-B. Yu, Physical Review Letters 104, 151301 (2010)). At $\xi_h=0.5$ and a relative velocity of 1000 km/s, typical of galaxy clusters, $\sigma_T/M=2.52\times10^{-14}\ \mathrm{cm^2/g}$ [C:DD-QP], far below the bound $1\ \mathrm{cm^2/g}$ from the Bullet Cluster [R:CI-SIDM] (M. Markevitch et al., Astrophysical Journal 606, 819 (2004)). The Born parameter $\alpha_{\rm eff}M/M_\zeta$ is $1.134$ at this point [C:DD-QP]; it is of order one, so the Born formula is only an estimate, and a resonant enhancement of the scattering in this non-perturbative regime is NOT COMPUTED. The mass is also far above the phase-space bound $0.13$ keV on fermionic dark matter [R:CI-PAULI] (J. Alvey et al., Monthly Notices of the Royal Astronomical Society 501, 1188 (2021)).
 
-\textbf{Viability.} **The quasi-particles are a viable cold, collisionless dark-matter candidate of mass $6.7$ to $12.4$ TeV for $0.3\le\xi_h\le0.8691$** [C:DD-QP] [C:DD-NEFF], under three conditions that this document assumes or does not compute: the zeugons and amplitude modes leave no relic population [A:AS-ZEQ] (the decays of the zeugon are NOT COMPUTED, Section 7), the axion is relativistic at the release of the microwave background [A:AS-AXREL], and the relic density of the axion itself (from misalignment and from the thermal dark sector) is small, which is NOT COMPUTED.
+\textbf{Viability.} \textbf{The quasi-particles are a viable cold, collisionless dark-matter candidate of mass $6.7$ to $12.4$ TeV for $0.3\le\xi_h\le0.8691$} [C:DD-QP] [C:DD-NEFF], under three conditions that this document assumes or does not compute: the zeugons and amplitude modes leave no relic population [A:AS-ZEQ] (the decays of the zeugon are NOT COMPUTED, Section 7), the axion is relativistic at the release of the microwave background [A:AS-AXREL], and the relic density of the axion itself (from misalignment and from the thermal dark sector) is small, which is NOT COMPUTED.
 
 \textbf{The two scenarios are alternatives.} Axion dark matter needs $\Lambda_{\rm UV}\ge1.04\times10^{13}$ GeV for $m_{\rm ax}\le1$ eV and $3.3\times10^{12}$ GeV at $100$ eV [C:DD-LAMRANGE]; quasi-particle dark matter needs $\Lambda_{\rm UV}$ between $3.4\times10^4$ and $6.2\times10^4$ GeV [C:DD-LAMRANGE]. For a given cutoff only one of the two can supply the observed density [C:DD-LAMRANGE]. In the quasi-particle scenario the axion has $F=0.04809\,\Lambda_{\rm UV}$, $2.25\times10^3$ GeV at the benchmark [C:CS-SETA] [C:DD-QP].
 
@@ -272,7 +293,7 @@ zeugon & NOT COMPUTED & no (massive particle) & C:CS-SETA \\
 \appendix
 \section{Definitions}
 \begin{itemize}
-\item **Adiabatic constant $C(\psi_i)$**: the limit of $\tau^{3/2}$ times the energy of the oscillating axion in units of $m_{\rm ax}^2F^2$; it fixes the number of axions per comoving volume.
+\item \textbf{Adiabatic constant $C(\psi_i)$}: the limit of $\tau^{3/2}$ times the energy of the oscillating axion in units of $m_{\rm ax}^2F^2$; it fixes the number of axions per comoving volume.
 \item \textbf{Anharmonic factor}: $C(\psi_i)$ divided by its value for a parabolic potential.
 \item \textbf{Anomaly}: the breaking of a symmetry of the classical Lagrangian by the quantum theory (by the measure of the path integral).
 \item \textbf{Anti-de Sitter space}: the maximally symmetric space-time of constant negative curvature, produced by a negative vacuum energy.
@@ -281,9 +302,9 @@ zeugon & NOT COMPUTED & no (massive particle) & C:CS-SETA \\
 \item \textbf{CPL parametrization}: $w(a)=w_0+w_a(1-a)$ of the equation of state of dark energy.
 \item \textbf{Critical density}: $3H^2M_{\rm Pl}^2$, the energy density of a flat universe.
 \item \textbf{Dark radiation}: relativistic particles of the dark sector that add to the radiation density.
-\item **Decay constant $F$**: the coefficient of the kinetic term $\tfrac12F^2(\partial\phi)^2$ of the phase $\phi$ of the pair field.
-\item **Diagonal $\chi^2$**: the sum of the squared deviations of $w_0$ and $w_a$ from the DESI values in units of their errors, ignoring their correlation; used here as an indicator only.
-\item **Effective number of neutrino species $N_{\rm eff}$**: the radiation density beyond photons, in units of one neutrino species.
+\item \textbf{Decay constant $F$}: the coefficient of the kinetic term $\tfrac12F^2(\partial\phi)^2$ of the phase $\phi$ of the pair field.
+\item \textbf{Diagonal $\chi^2$}: the sum of the squared deviations of $w_0$ and $w_a$ from the DESI values in units of their errors, ignoring their correlation; used here as an indicator only.
+\item \textbf{Effective number of neutrino species $N_{\rm eff}$}: the radiation density beyond photons, in units of one neutrino species.
 \item \textbf{Freeze-out}: the end of the annihilation of a species when its rate falls below the expansion rate.
 \item \textbf{Gap}: the energy needed to create one excitation; for a constant pair amplitude at $m_\mho=0$ it equals $\Delta$.
 \item \textbf{Hilltop start}: an initial value of the axion field exponentially close to the maximum of its potential.

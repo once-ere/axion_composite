@@ -188,3 +188,33 @@ document says so where it first does it, and the registry now has a row for it.
 
 **Build.** `bash code/scripts/build_docs.sh provenance/MASTER_symbols.md`; the result is recorded in the commit that
 contains this section.
+
+# 12. Revision for the document on Lord's paper (Stage 5)
+
+**Why.** The first dictionary of Lord's symbols (Section 5.6 of the registry) was written when the paper had been read
+but not yet checked; three of its entries said that a relation was to be verified by a program. The document on
+Lord's paper then computed them and introduced local symbols of its own.
+
+**How.** The dictionary of the document (its Section 2.2) and its list of symbols (its Appendix B) were compared, row
+by row, with Sections 5.1 to 5.9 of the registry. Each glyph of the document that the registry or a short form of
+the documents of Stages 2 to 4 uses with another meaning was given a row with its resolution.
+
+**Changes of the registry.**
+
+* Section 5.2: the row XXX now states the decomposition found in the document,
+  $\mathrm{cg}\rtimes\mathrm{ncg}=\mathrm{SL}(2,\mathbb C)\ltimes(\mathrm{cg}\times\mathrm T_4)$; a row for the group
+  $\mathrm T_4$ of the translations.
+* Section 5.6: the dictionary is the computed one. Lord's chirality matrix is $-\gamma^{\rm ch}_{\rm LL}$ and his
+  charge-conjugation matrix is $C_{\rm LL}$ itself (the symbol $C^{\rm Lo}$ of the first version is no longer
+  needed); his $2\times2$ matrices $L$ and $S$ are $M_{\tilde{\mathbf g}}$ and $M_{\tilde{\mathbf h}}$ for unit
+  bi-quaternions; his $4\times4$ matrix $L$ is $\mathsf S_{\rm LL}(\mathbf g)$; his $\lambda_{\mu\nu}$ is
+  $\theta_{\mu\nu}$; his $a_{abc}$ is $\tfrac12\omega_{abc}$; his curvature carries the label Lo, because his Ricci
+  tensor is minus that of Landau and Lifshitz. Rows were added for the complex tensors $\psi_{\mu\nu}$,
+  $\psi_{\mu\nu\rho\sigma}$, the current $j^{\rm em}_\nu$, the trace $j^{\rm BW}$, the skew part $c^{\rm BW}_{\mu\rho}$,
+  and the curvature of Landau and Lifshitz.
+* Section 5.10 (new): the short forms and local symbols of the document on Lord's paper, with their resolutions.
+* Section 7 (the collision table): the row $C$ no longer names $C^{\rm Lo}$.
+* Section 9: the decision "The document on Lord's paper (Stage 5)", with the renames made while it was written.
+
+**Build.** `bash code/scripts/build_docs.sh provenance/MASTER_symbols.md provenance/MASTER_symbols_provenance.md`; the
+result is recorded in the commit that contains this section.

@@ -1,4 +1,4 @@
-# lord (Rust): checks of Section 4 of E. A. Lord (1971), of the Section 1 relations used, and of the
+# lord (Rust): checks of Section 4 of E. A. Lord (1971), of the Section 1 relations used, of the Section 2 statements on the free fields of spin 1 and spin 2, and of the
 # association of Lord's SL(2,C) with the unit bi-quaternions of the project.  Jets of total degree 4 at x = 0.
 CHECK LD1.02-rs PASS sigmabar^mu = -eps sigma^(mu T) eps = (1, -sigma): residual 0.0e0
 CHECK LD1.03-rs PASS (1/2)(sigma^mu sigmabar^nu + sigma^nu sigmabar^mu) = eta^(mu nu): residual 0.0e0
@@ -12,6 +12,12 @@ CHECK LD1.15-rs PASS gamma^(mu nu) = diag(sigma^(mu nu), -sigma^(mu nu dag)): re
 CHECK LD1.17-rs PASS gamma_5 gamma_(mu nu) = gamma_(mu nu) gamma_5 = (1/2) i eps_(mu nu rho sigma) gamma^(rho sigma): residuals 0.0e0, 0.0e0
 CHECK LD1.23-rs PASS eps S = (S^T)^-1 eps for a unimodular S: residual 2.2e-16
 CHECK LD1.08-rs PASS L = 1 + (1/4) lambda_(mu nu) sigma^(mu nu) solves Lambda_nu^mu L sigma^nu L^dag = sigma^mu to first order: residual 0.0e0 (with -1/4: 3.33)
+CHECK LD2.01-rs PASS (2.1): for a self-dual psi_(mu nu) (0.0e0), psi_AB = (1/2) psi_(mu nu)(gamma^(mu nu) C^-1)_AB is symmetric (0.0e0) with gamma_5 psi = psi (0.0e0); psi_(mu nu) = -(1/4)(C gamma_(mu nu))^AB psi_AB recovers it (0.0e0); the image has dimension 3 (3)
+CHECK LD2.02-rs PASS spin 1: the BW equation gamma^(mu E)_A d_mu psi_EB = 0 and (2.2) d^mu psi_(mu nu) = 0 have the same solutions: ranks 4, 4, stacked 4 (4 equations)
+CHECK LD2.04-rs PASS spin 1: (2.2) for psi = f + fbar with f real is equivalent to (2.3) and (2.4) together: ranks 8, 8, stacked 8 (8 real equations)
+CHECK LD2.07-rs PASS (2.7)-(2.15): the tensor of a symmetric spinor with gamma_5 = +1 has the symmetries (2.8) (0.0e0), is self-dual in each pair (2.9) (0.0e0), traceless (2.13) (0.0e0) and cyclic (2.14) (0.0e0); the first line of (2.7) recovers the spinor (0.0e0); 5 independent components (5)
+CHECK LD2.17-rs PASS spin 2: the BW equation (2.16) and (2.17) d^mu psi_(mu nu rho sigma) = 0 have the same solutions: ranks 8, 8, stacked 8 (8 equations)
+CHECK LD2.22-rs PASS real tensor A = Re psi (10 components, found 10): A with both pairs dualized is A (2.22) (0.0e0); psi = A + A_(mu nu dual) (2.23) (0.0e0); (2.24) d^mu A_(mu nu rho sigma) = 0, (2.25) d^mu A_(mu nu dual, rho sigma) = 0 and the cyclic form d_(mu A_(nu rho)) sigma lambda = 0 have the same solutions: ranks 16, 16, 16, stacked 16, 16 (16 equations)
 CHECK LD4.01-rs PASS S(x) is unimodular (all Taylor coefficients of det S - 1): 1.2e-16
 CHECK LD4.04-rs PASS under (4.2) sigma^a -> S sigma^a S^dag, the sigmabar^a of (4.3) go to (S^dag)^-1 sigmabar^a S^-1 (4.4): residual 3.4e-16
 CHECK LD4.05-rs PASS the gamma^a(x) of (4.5) go to S gamma^a S^-1 with S = diag(S, (S^dag)^-1) of (4.1): residual 3.4e-16
@@ -35,6 +41,8 @@ CHECK LD4.23b-rs PASS C_ba^e defined by (4.19) is a tensor under (4.12): C' = (L
 CHECK LD4.24-rs PASS C_bae = -C_eab (residual 6.8e-16); (d_a gamma_b) gamma_e + gamma_b d_a gamma_e has zero trace (2.6e-15) but is not the zero matrix for b != e (0.841): the argument after (4.24) holds under the trace
 CHECK LD4.25-rs PASS for any M_a^f: M_a^f eps_fbcd + M_b^f eps_afcd + M_c^f eps_abfd + M_d^f eps_abcf = M_f^f eps_abcd (residual 0.0e0); for M_a^f = C_ae^f of (4.19) the sum and C_fe^f vanish (4.7e-16), so D_e eps_abcd = 0 (by (4.17) the four terms carry a minus sign, which does not change the conclusion)
 CHECK LD4.26-rs PASS C gamma^a(x) C^-1 = -gamma^a(x)^T (0.0e0); S C^-1 S^T = C^-1 for the gauge group (1.1e-16); Gamma_a C^-1 + C^-1 Gamma_a^T = 0 (1.2e-16); D_a (gamma_bc C^-1) = 0 (1.4e-15): D_a commutes with the spinor-tensor maps (2.1), (2.7)
+CHECK LD4.27-rs PASS (4.26)-(4.28) at x = 0 with the point-dependent gamma^a(x), Gamma_a and C_ba^e, for a random BW field of spin 2: D_e of the tensor (2.7) built with gamma_ab(x) equals the tensor of D_e psi_ABCD (4.7e-16), and D_e psi_ABCD is symmetric with gamma_5 = +1 (4.4e-16); C_ba^e is real (0.0e0) and D_e psi_abcd = D_e A_abcd + i D_e(*A)_abcd, A = Re psi (3.3e-16); D_e A has the symmetries of A and its left and right duals agree (3.5e-16); gamma^a(0) X_a = 0 and eta^ae T(X_e)_abcd = 0 have the same solutions (ranks 8, 8, stacked 8); with div_bcd = D^a A_abcd (size 0.939): D^a(*A)_abcd = (1/2) eps_cd^rs div_brs and div_bcd = -(1/2) eps_cd^rs D^a(*A)_ars (4.2e-16); D^a(*A)_abcd = (1/6) eps^e_b^pq D_(e A_pq)cd (2.2e-16); D_(e A_pq)cd (size 0.939) = -eps_epq^r D^a(*A)_arcd (3.3e-16): (4.26) <=> (4.27) <=> (4.28)
+CHECK LD4.29-rs PASS (4.29) at x = 0, spin 1: D_e of the tensor (2.1) built with gamma_ab(x) equals the tensor of D_e psi_AB (1.8e-16); psi_ab = f_ab + i (*f)_ab and D_e psi_ab = D_e f_ab + i D_e(*f)_ab, f = Re psi (1.1e-16); gamma^a(0) X_a = 0 and eta^ae T(X_e)_ab = 0 have the same solutions (ranks 4, 4, stacked 4); D^a(*f)_ab = (1/6) eps^e_b^pq D_(e f_pq) (1.3e-16); D_(e f_pq) (size 0.382) = -eps_epq^r D^a(*f)_ar (1.7e-16); D^a f_ab has size 0.251: the generalized BW equation of spin 1 holds exactly when D^a f_ab = 0 and D_(a f_bc) = 0
 CHECK LD4.30-rs PASS gamma^5 -> S gamma^5 S^-1 = gamma^5 for S = diag(S, (S^dag)^-1): residual 1.1e-16
 CHECK LD4.31-rs PASS D_a psi -> S D_a psi iff Gamma_a -> S Gamma_a S^-1 + (d_a S) S^-1 (residual 3.3e-16); the printed + S d_a S^-1, read as S (d_a S^-1), fails (0.657)
 CHECK LD4.32-rs PASS a_abc -> a_abc - (1/(4g)) tr[gamma'_bc (d_a S) S^-1] with gamma' = S gamma S^-1 (residual 5.5e-16); the printed a_abc - (1/g) tr[gamma_bc S d_a S^-1] fails with the old gamma (1.860) and with the new gamma (1.235)
@@ -61,4 +69,4 @@ CHECK LA04-rs PASS Lord's gamma^mu of (1.9) are the gamma^mu_LL of the project; 
 CHECK LA05-rs PASS the spinor charges of the super-loop, psi'(b) = E_LL^-1 M_LL(b)^T, change under b -> b gbar by M_LL(g) = (S^dag)^-1: they transform as Lord's chi (lower components): residual 9.1e-15
 CHECK LA06-rs PASS Lord's Lorentz matrix of (1.8) for L = M_LL(gtilde), with entry [mu][nu] = Lambda_nu^mu, is the project's L_LL(g) acting on M31: residual 3.2e-14
 CHECK LA07-rs PASS generators: for a pure bi-quaternion u, M_LL(utilde) = (1/4) lambda_(mu nu) sigma^(mu nu) with lambda_(rho nu) = eta_(rho rho) dL_LL/dt (g = 1 + t u): residual 2.2e-16
-# SUMMARY 61 PASS, 0 FAIL; run time 0.1 s
+# SUMMARY 69 PASS, 0 FAIL; run time 0.1 s

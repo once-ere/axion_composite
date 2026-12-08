@@ -21,4 +21,5 @@ CHECK LD5.SG-py PASS sign dictionary: Lord's Ricci tensor (4.46), (5.17) is minu
 CHECK LD5.26-py PASS (5.26) read as D^mu R_(mu nu rho sigma) = D_sigma R_(rho nu) - D_rho R_(sigma nu) (the printed R_(mu sigma) carries the summed index mu): residual 1.9e-15 (opposite sign 1.987); the twice-contracted identity D^mu(R_(mu nu) - (1/2) g_(mu nu) R) = 0 behind (5.25): residual 1.6e-15
 CHECK LD5.27-py PASS (5.19), (5.27): with A = (2/g) C and j_(mu nu) of (5.23), (1/g) D^mu A_(mu nu rho sigma) = D_rho j_(sigma nu) - D_sigma j_(rho nu) (residual 2.2e-15); (5.25), D^mu(j_(mu nu) - g_(mu nu) j) = 0 (8.9e-16)
 CHECK LD5.29-py PASS (5.29), (5.30) at x = 0: D^nu D^mu C_(mu nu rho sigma) = 0 (residual 3.0e-16; the single terms D_kappa D^mu C_(mu nu rho sigma) reach 0.450) and D^nu j_(nu rho sigma) = 0 (4.8e-16)
-# SUMMARY 21 PASS, 0 FAIL; run time 1.9 s
+CHECK LD5.09-py PASS (5.9), (5.10): for an arbitrary connection, D_(mu f_(rho sigma)) = d_(mu f_(rho sigma)) - T_(rho mu)^t f_(t sigma) - T_(sigma rho)^t f_(t mu) - T_(mu sigma)^t f_(t rho) with T_(mu nu)^rho = G^rho_(mu nu) - G^rho_(nu mu) (residual 4.4e-16); with zero torsion D_(mu f_(rho sigma)) = d_(mu f_(rho sigma)) (2.2e-16), while the torsion here changes it by up to 2.773; the curl D_mu A_nu - D_nu A_mu = d_mu A_nu - d_nu A_mu - T_(nu mu)^t A_t (4.4e-16)
+# SUMMARY 22 PASS, 0 FAIL; run time 1.9 s

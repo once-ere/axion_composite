@@ -40,7 +40,7 @@ R_(mn r)^s; Rl[(m,n,r,s)] = R_(mnrs); C[b][a][e] = C_ba^e of (4.17); a3[a][b][c]
 CHECKS (one line each: CHECK <id>-py PASS|FAIL <text>):
   LD2.26 LD2.30 LD2.36 LD2.37            Section 2: potentials of the linear spin-2 field
   LD3.13 LD3.22 LD3.15                   Section 3: the trace of (3.10), its inversion (3.22), the cyclic identity (3.15)
-  LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.21 LD5.26 LD5.27 LD5.28 LD5.29 LD5.SG
+  LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.21 LD5.26 LD5.27 LD5.28 LD5.29 LD5.SG LD5.09
 Run:    python3 code/python/lord_s5_check.py
 Report: reports/lord_s5_python.txt
 """
@@ -1067,6 +1067,63 @@ r530 = max(abs(jsum(jmul(gupE[k][n], Dj3[(k, n, r, s)]) for k in R4 for n in R4)
 check("LD5.29", r529 < TOL and r530 < TOL and sizeDV > BIG,
       f"(5.29), (5.30) at x = 0: D^nu D^mu C_(mu nu rho sigma) = 0 (residual {e(r529)}; the single terms D_kappa "
       f"D^mu C_(mu nu rho sigma) reach {f3(sizeDV)}) and D^nu j_(nu rho sigma) = 0 ({e(r530)})")
+
+# (5.9), (5.10): the cyclic covariant derivative of a skew tensor and the curl of a covector.  With
+# D_mu f_(rho sigma) = d_mu f_(rho sigma) - G^t_(rho mu) f_(t sigma) - G^t_(sigma mu) f_(rho t) for an arbitrary
+# connection G^t_(rho mu) (its last index is the direction of the derivative), the six connection terms of the cyclic
+# sum pair into the torsion T_(mu nu)^rho = G^rho_(mu nu) - G^rho_(nu mu).  This is algebra at one point, in the values
+# of G, f, A and of the first derivatives of f and A there; the numbers come from a separate generator.
+RNG509 = random.Random(509)
+
+
+def u509():
+    return RNG509.uniform(-1.0, 1.0)
+
+
+G509 = [[[u509() for _ in R4] for _ in R4] for _ in R4]                       # G509[t][r][m] = G^t_(r m)
+G509s = [[[0.5 * (G509[t][r][m] + G509[t][m][r]) for m in R4] for r in R4] for t in R4]   # zero torsion
+f509 = [[0.0] * 4 for _ in R4]
+df509 = [[[0.0] * 4 for _ in R4] for _ in R4]                                 # df509[m][r][s] = d_m f_(r s)
+for r in R4:
+    for s in range(r + 1, 4):
+        f509[r][s] = u509()
+        f509[s][r] = -f509[r][s]
+        for m in R4:
+            df509[m][r][s] = u509()
+            df509[m][s][r] = -df509[m][r][s]
+A509 = [u509() for _ in R4]
+dA509 = [[u509() for _ in R4] for _ in R4]                                    # dA509[m][n] = d_m A_n
+
+
+def tor509(G):    # T_(m n)^r = G^r_(m n) - G^r_(n m), stored [m][n][r]
+    return [[[G[r][m][n] - G[r][n][m] for r in R4] for n in R4] for m in R4]
+
+
+def dskew509(G, m, r, s):
+    return df509[m][r][s] - sum(G[t][r][m] * f509[t][s] + G[t][s][m] * f509[r][t] for t in R4)
+
+
+r509g = r509z = size509 = r510 = 0.0
+for m, r, s in P3:
+    flat = df509[m][r][s] + df509[r][s][m] + df509[s][m][r]
+    cyc_g = dskew509(G509, m, r, s) + dskew509(G509, r, s, m) + dskew509(G509, s, m, r)
+    T = tor509(G509)
+    rhs = flat - sum(T[r][m][t] * f509[t][s] + T[s][r][t] * f509[t][m] + T[m][s][t] * f509[t][r] for t in R4)
+    r509g = max(r509g, abs(cyc_g - rhs))
+    size509 = max(size509, abs(cyc_g - flat))
+    cyc_z = dskew509(G509s, m, r, s) + dskew509(G509s, r, s, m) + dskew509(G509s, s, m, r)
+    r509z = max(r509z, abs(cyc_z - flat))
+T = tor509(G509)
+for m in R4:
+    for n in R4:
+        curl = (dA509[m][n] - sum(G509[t][n][m] * A509[t] for t in R4)) - (dA509[n][m] - sum(G509[t][m][n] * A509[t] for t in R4))
+        r510 = max(r510, abs(curl - (dA509[m][n] - dA509[n][m] - sum(T[n][m][t] * A509[t] for t in R4))))
+check("LD5.09", r509g < TOL and r509z < TOL and r510 < TOL and size509 > BIG,
+      f"(5.9), (5.10): for an arbitrary connection, D_(mu f_(rho sigma)) = d_(mu f_(rho sigma)) - T_(rho mu)^t f_(t sigma) "
+      f"- T_(sigma rho)^t f_(t mu) - T_(mu sigma)^t f_(t rho) with T_(mu nu)^rho = G^rho_(mu nu) - G^rho_(nu mu) "
+      f"(residual {e(r509g)}); with zero torsion D_(mu f_(rho sigma)) = d_(mu f_(rho sigma)) ({e(r509z)}), while the "
+      f"torsion here changes it by up to {f3(size509)}; the curl D_mu A_nu - D_nu A_mu = d_mu A_nu - d_nu A_mu "
+      f"- T_(nu mu)^t A_t ({e(r510)})")
 
 LINES.append(f"# SUMMARY {NPASS[0]} PASS, {NPASS[1]} FAIL; run time {time.time() - T0:.1f} s")
 print(LINES[-1])

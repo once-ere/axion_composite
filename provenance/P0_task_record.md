@@ -1,7 +1,7 @@
 ---
 title: "P0: the task record of PROJECT axion_composite"
 subtitle: "What was asked, how the work is organized, and what has been done"
-date: "2026-12-07"
+date: "2026-12-08"
 gate: process
 ---
 
@@ -143,13 +143,18 @@ The claims ledger, the build gate, the checks in two languages and the independe
 
 # 7. State of the stages
 
+State on 2026-12-08. The commits named here are in the public repository of the project.
+
 | stage | state | what exists |
 |:--|:--|:--|
 | 0 | done | repository layout, exclusions, guide, this record, document builder, claims ledger and build gate |
-| 1 | done | MASTER provenance of the symbols (registry, collision table, discussion of all 35 inputs) and its provenance; survey programs and their outputs |
-| 2 | programs done; document to write | exact checks of the model algebra in Wolfram, Rust and Python |
-| 3 | programs done; document to write | CJT, HS and KS condensation in Rust, Python and Wolfram, seven figures; the competition of all pairing channels (spin zero against spin one) is still to be computed |
-| 4 to 7 | not started | the pure-Rust CVODE and IDA solvers are wired in and validated for stage 4 |
+| 1 | done; revised for Stage 5 | MASTER provenance of the symbols (registry, collision table, discussion of all 35 inputs) and its provenance; survey programs and their outputs; the dictionary of Lord's paper as computed in Stage 5, and the local symbols of the Stage 5 document |
+| 2 | revision 4 done; audit round 4: accepted with revisions; revision 5 to do | the model document (the dark spinor, the group, the potential, the breaking pattern, the zeugon, the composite axion), its provenance, the exact checks of the model algebra in Wolfram, Rust and Python |
+| 3 | revision 4 done; audit round 4: accepted with minor revisions; revision 5 to do | the condensation document (CJT, HS and KS; the competition of all pair channels; the effective Lagrangians), its provenance, programs in Rust, Python and Wolfram, figures |
+| 4 | revision 4 done; audit round 4: not accepted (the stability and relic density of the zeugon, finding A1); revision 5 to do | the dark-matter and dark-energy document, its provenance, the pure-Rust CVODE and IDA solvers and the Wolfram IDA solutions, figures |
+| 5 | parts (i) to (iv) of item 7 done, not yet audited; parts (v) and (vi) to do | the document "Lord's gauge theory of gravitation, read and understood" (56 pages) and its provenance; five programs in Rust, Python and Wolfram that check every equation of Lord's Section 4 and the equations of his Sections 1, 2, 3 and 5 that the project uses, and the association of his group with the unit bi-quaternions |
+| 6 | not started | |
+| 7 | not started | |
 
 # 8. Open questions for the author
 
@@ -157,50 +162,125 @@ The claims ledger, the build gate, the checks in two languages and the independe
   manuscript derives every result in full in either case). This question is asked once, when the bibliography
   is written.
 
-# 9. Dictionary between the symbols of Lord's 1971 paper and the project
+# 9. Lord's 1971 paper: the conventions, the dictionary and the corrected equations
 
-Task item 7 (part iii) asks that this dictionary be recorded here. The paper is E. A. Lord, *General relativity from
-gauge invariance*, Proc. Camb. Phil. Soc. 69 (1971) 423. The first column is the symbol of the project, the second
-Lord's symbol (with his equation number where it is defined), the third the meaning. Labels in upright type (Lo, BW,
-em, gr, sp) are part of the project's names.
+Task item 7 (part iii) asks that the understanding of the paper E. A. Lord, *General relativity from gauge
+invariance*, Proc. Camb. Phil. Soc. 69 (1971) 423 to 442, be recorded here: the dictionary of symbols, the
+conventions and the corrected equations. They were derived and checked by programs in Stage 5; this section repeats
+them in full. Lord's equation numbers are written with a raised dot, (4·14) for his equation 14 of Section 4.
+
+## 9.1 Conventions
+
+* The metric is $\eta_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)$ and the Levi-Civita symbol has $\epsilon_{0123}=+1$, in Lord
+  and in the project. Space-time indices are $\mu,\nu,\rho,\sigma,\tau,\alpha,\beta$ ($\tau$ stands for Lord's index
+  $\lambda$), frame indices $a,\dots,f$, spatial indices $j,k,l$; Dirac-spinor indices are capital letters.
+* Lord's Weyl representation is the chiral basis of the project: $\gamma^\mu=\gamma^\mu_{\rm LL}$. Lord's chirality
+  matrix is $\gamma^5=-\gamma^{\rm ch}_{\rm LL}=\mathrm{diag}(1_2,-1_2)$, and his charge-conjugation matrix is the
+  project's, $C=C_{\rm LL}=i\gamma^2_{\rm LL}\gamma^0_{\rm LL}=\mathrm{diag}(\mathsf E_{\rm LL},-\mathsf E_{\rm LL})$.
+* A unit bi-quaternion $\mathbf g$ acts on M31 by $\mathbf x\mapsto\mathbf g\mathbf x\mathbf g^\dagger$ and on Dirac
+  spinors by $\mathsf S_{\rm LL}(\mathbf g)=\mathrm{diag}(M_{\tilde{\mathbf g}},M_{\mathbf g})$. Lord's $2\times2$
+  Lorentz transformation $L$ is $M_{\tilde{\mathbf g}}$, his $4\times4$ $L$ is $\mathsf S_{\rm LL}(\mathbf g)$, and
+  his $2\times2$ change of representation $S$ is $M_{\tilde{\mathbf h}}$ for a unit bi-quaternion $\mathbf h$; his
+  local group is the group of fields $\mathbf h(x)$.
+* Lord's dual (1·6) is $Q^\star_{\mu\nu}=\tfrac12i\,\epsilon_{\mu\nu\rho\sigma}Q^{\rho\sigma}$; the real dual is $-i$
+  times it.
+* The spinor connection is $\Omega^{\rm sp}_a=\tfrac14g_{\rm gr}\,\omega_{abc}\gamma^{bc}(x)$ with
+  $\omega_{abc}=2a_{abc}$ in Lord's components; $D_a\psi=d_a\psi-\Omega^{\rm sp}_a\psi$ on each spinor index and
+  $D_av_b=d_av_b-\Xi_{ba}{}^ev_e$ on frame vectors.
+* The affine connection $\Gamma^\rho{}_{\mu\nu}$ (Lord's $\Gamma_{\mu\nu}{}^\rho$) has the direction of the derivative
+  as its second lower index, $D_\nu v^\rho=\partial_\nu v^\rho+\Gamma^\rho{}_{\mu\nu}v^\mu$; the torsion is
+  $\mathbb T_{\mu\nu}{}^\rho=\Gamma^\rho{}_{\mu\nu}-\Gamma^\rho{}_{\nu\mu}$.
+* Lord's Ricci tensor contracts the first and the fourth index of his Riemann tensor and is minus that of Landau and
+  Lifshitz, $R^{\rm Lo}_{\mu\nu}=-R_{\mu\nu}$, which the project uses. With this, Lord's result (5·24) is
+  $R_{\mu\nu}-\tfrac12g_{\mu\nu}R=g_{\rm gr}^2\big(j^{\rm BW}_{\mu\nu}-g_{\mu\nu}j^{\rm BW}\big)$, Einstein's equation
+  when the right-hand side is identified with $\kappa_{\rm E}T_{\mu\nu}$, $\kappa_{\rm E}=8\pi G_{\rm N}$.
+* Lord sets the torsion to zero in his Section 5; the identification with Einstein's theory needs this.
+* The Hermitian matrices $\sigma^a(x)$ of Lord's Section 4 must form a frame of M31 at each point (a condition his text
+  does not state); then the point-dependent Dirac matrices obey the Clifford relation.
+
+## 9.2 The dictionary
+
+The labels Lo, BW, em, gr and LL are part of the names of the symbols of the project.
 
 | project symbol | Lord (1971) | meaning |
 |:--|:--|:--|
 | $x^\mu$ | $x^\mu$ | coordinates |
-| $\eta_{\mu\nu}$ | $\eta_{\mu\nu}$ | Minkowski metric, signature $(+,-,-,-)$ in both |
-| $\sigma^\mu$, $\bar\sigma^\mu$ | $\sigma^\mu$, $\bar\sigma^\mu$ | Pauli matrices and partners (the same matrices) |
-| $\mathsf E_{\rm LL}$ | $\epsilon$ ($2\times2$) | $i\sigma_2$ |
-| $\mathsf L$ | $\Lambda_\mu{}^\nu$ | a Lorentz matrix |
-| $\mathbf g\in\mathrm{SL}(2,\mathbb C)$ | $L$ | a spin transformation |
-| $\gamma^\mu_{\rm LL}$ | $\gamma^\mu$ (Weyl representation) | Dirac matrices; the same block form |
-| $-\gamma^{\rm ch}_{\rm LL}$ | $\gamma^5$ | chirality matrix (Lord's sign convention is the opposite one; to be verified by a program in the Lord document) |
-| $C^{\rm Lo}$ | $C=\mathrm{diag}(\epsilon,-\epsilon)$ | Lord's charge-conjugation matrix (its relation to $C_{\rm LL}$ is computed in the Lord document) |
-| $\gamma^{\mu\nu}$ | $\gamma^{\mu\nu}$ | $\tfrac12[\gamma^\mu,\gamma^\nu]$ |
-| $\mathsf S(x)$ | $S(x)$ | a space-time dependent element of $\mathrm{SL}(2,\mathbb C)$ in its $4\times4$ form (Lord's 4.1) |
-| $\sigma^a(x)$ | $\sigma^a(x)$ | space-time dependent Hermitian $2\times2$ matrices (Lord's 4.2) |
-| $\gamma^a(x)$ | $\gamma^a(x)$ | the corresponding Dirac matrices (Lord's 4.5) |
-| $d_a$ | $d_a$ | Lord's derivations (4.6) |
-| $\Upsilon_{ab}{}^c$ | $X_{ab}{}^c$ | the commutator coefficients, $[d_a,d_b]=\Upsilon_{ab}{}^c d_c$ (4.7) |
-| $\tilde\Upsilon_{\mu\nu}{}^\rho$ | $Y_{\mu\nu}{}^\rho$ | the coefficients of $[d_\mu,d_\nu]$ (4.39) |
-| $\Omega^{\rm sp}_a$ | $\Gamma_a$ | the spinor connection (Lord's auxiliary fields, 4.13) |
-| $g_{\rm gr}$ | $g$ (and $f$ of Section 3) | Lord's universal coupling of the auxiliary fields |
-| $\omega_{abc}$ | $a_{abc}$ | the components of the spinor connection, $\Omega^{\rm sp}_a=\tfrac14g_{\rm gr}\,\omega_{abc}\gamma^{bc}$ (4.15) |
-| $\Xi_{ba}{}^e$ | $C_{ba}{}^e$ | the connection acting on frame vectors (4.17 to 4.20) |
-| $E_a{}^\mu$, $E^a{}_\mu$ | $h_a^\mu$ | vierbein (tetrad) and its inverse (4.33) |
-| $\det E$ | $h$ | determinant of the vierbein |
-| $g_{\mu\nu}$, $g^{\mu\nu}$ | $g_{\mu\nu}$, $g^{\mu\nu}$ | metric of curved space-time (4.34) |
-| $\Gamma^\rho{}_{\mu\nu}$ | $\Gamma_{\mu\nu}{}^\rho$ | affine connection (4.37) |
-| $\{{}^{\,\rho}_{\mu\nu}\}$ | $\{{}^{\,\rho}_{\mu\nu}\}$ | Christoffel symbol |
-| $\mathbb T_{\mu\nu}{}^\rho$ | $T_{\mu\nu}{}^\rho$ | torsion (4.44) |
-| $R_{\mu\nu\rho}{}^\sigma$, $R_{\mu\nu}$, $R$ | the same | Riemann tensor, Ricci tensor, scalar curvature (4.45 to 4.48) |
-| $W_{\mu\nu\rho\sigma}$ | $C_{\mu\nu\rho\sigma}$ | Weyl tensor (5.29) |
-| $\mathsf G^\mu{}_\nu$ | $G^\mu_\nu$ | a general coordinate (linear) transformation (4.40) |
+| $\eta_{\mu\nu}$, $\epsilon_{\mu\nu\rho\sigma}$ | the same, (1·1), (1·6) | Minkowski metric, signature $(+,-,-,-)$, and Levi-Civita symbol with $\epsilon_{0123}=+1$, in both |
+| $\sigma^\mu$, $\bar\sigma^\mu$, $\sigma^{\mu\nu}$ | the same, (1·1), (1·4) | Pauli matrices, their partners, and $\tfrac12(\sigma^\mu\bar\sigma^\nu-\sigma^\nu\bar\sigma^\mu)$ |
+| $\mathsf E_{\rm LL}$ | $\epsilon$ ($2\times2$), (1·1) | $i\sigma_2$ |
+| $\mathsf L^a{}_b=[\mathsf L_{\rm LL}(\mathbf g)]_{ab}$ | $\Lambda_\mu{}^\nu$, $\Lambda^a{}_b$, (1·8), (4·8) | a Lorentz matrix; Lord's $\Lambda_\nu{}^\mu$ is the entry $[\mathsf L_{\rm LL}(\mathbf g)]_{\mu\nu}$ |
+| $\theta_{\mu\nu}$ | $\lambda_{\mu\nu}$, (1·8) | real antisymmetric parameters of an infinitesimal Lorentz transformation |
+| $M_{\tilde{\mathbf g}}=M_{\rm LL}(\tilde{\mathbf g})$ | $L$ ($2\times2$), (1·8) | a Lorentz transformation of two-component spinors |
+| $\mathsf S_{\rm LL}(\mathbf g)$ | $L$ ($4\times4$), (1·16), (4·10) | the same transformation of Dirac spinors |
+| $\gamma^\mu_{\rm LL}$, $\gamma^{\mu\nu}$ | $\gamma^\mu$, $\gamma^{\mu\nu}$, (1·9), (1·15) | Dirac matrices of the chiral basis (Lord's Weyl representation) and the generators $\tfrac12[\gamma^\mu,\gamma^\nu]$ |
+| $-\gamma^{\rm ch}_{\rm LL}$ | $\gamma^5$, (1·13) | chirality matrix: Lord's is minus the project's (computed in three languages) |
+| $C_{\rm LL}$ | $C=\mathrm{diag}(\epsilon,-\epsilon)$, (1·14) | charge-conjugation matrix: Lord's is the project's $i\gamma^2_{\rm LL}\gamma^0_{\rm LL}$ (computed in three languages) |
+| $\mathsf S^{\rm Lo}$ | $S$ ($4\times4$, constant), (1·21) | a change of representation of the Dirac matrices in $\mathrm{SL}(4,\mathbb C)$ |
+| $M_{\tilde{\mathbf h}}=M_{\rm LL}(\tilde{\mathbf h})$ | $S$ ($2\times2$), (1·22), (4·1) | a change of representation in $\mathrm{SL}(2,\mathbb C)$, for a unit bi-quaternion $\mathbf h$ |
+| $\mathsf S(x)=\mathsf S_{\rm LL}(\mathbf h(x))$ | $S(x)$ ($4\times4$), (4·1) | the local change of representation |
+| $\psi^{\rm BW}_{A_1\dots A_{2s}}$ | $\psi_{A_1\dots A_{2s}}$, (1·18) | a Bargmann-Wigner spinor of rank $2s$ |
+| $\psi_{\mu\nu}$, $\psi_{\mu\nu\rho\sigma}$ | the same, (2·1), (2·7) | the complex tensors of the massless fields of spin 1 and spin 2 |
+| $\sigma^a(x)$, $\bar\sigma^a(x)$, $\gamma^a(x)$ | the same, (4·2) to (4·5) | point-dependent Pauli matrices, partners and Dirac matrices; the $\sigma^a(x)$ must form a frame of M31 at each point |
+| $d_a$ | $d_a$, (4·6) | Lord's derivations |
+| $\Upsilon_{ab}{}^c$ | $X_{ab}{}^c$, (4·7) | the coefficients of $[d_a,d_b]=\Upsilon_{ab}{}^c d_c$ |
+| $\tilde\Upsilon_{\mu\nu}{}^\rho$ | $Y_{\mu\nu}{}^\rho$, (4·39) | the coefficients of $[d_\mu,d_\nu]=\tilde\Upsilon_{\mu\nu}{}^\rho d_\rho$ |
+| $\Omega^{\rm sp}_a$ | $\Gamma_a$, (4·13) | the spinor connection (Lord's auxiliary fields) |
+| $g_{\rm gr}$ | $g$ (4·15) and $f$ (3·1) | Lord's universal coupling |
+| $\omega_{abc}$ | $2a_{abc}$, (4·15) | the components of the spinor connection, $\Omega^{\rm sp}_a=\tfrac14g_{\rm gr}\,\omega_{abc}\gamma^{bc}$; Lord prints $\tfrac12g\,a_{abc}\gamma^{bc}$, and his later equations hold with $\omega_{abc}=2a_{abc}$ |
+| $\Xi_{ba}{}^e$ | $C_{ba}{}^e$, (4·17) | the frame connection |
+| $E_a{}^\mu$, $E^a{}_\mu$, $\det E$ | $h_a^\mu$, $h_\mu^a$, $h$, (4·33), (5·8) | the reference vectors (vierbein), the inverse matrix, its determinant |
+| $g_{\mu\nu}$, $g^{\mu\nu}$ | the same, (4·34) | metric of the curved space-time and its inverse |
+| $\mathsf G^\mu{}_\nu$ | $G^\mu_\nu$, (4·40) | a linear change of the reference vectors (any invertible real matrix) |
+| $\Gamma^\rho{}_{\mu\nu}$ | $\Gamma_{\mu\nu}{}^\rho$, (4·37) | affine connection; $\nu$ is the direction of the derivative in both |
+| $\{{}^{\,\rho}_{\mu\nu}\}$ | the same | Christoffel symbol |
+| $\mathbb T_{\mu\nu}{}^\rho$ | $T_{\mu\nu}{}^\rho$, (4·44) | torsion |
+| $R^{\rm Lo}_{\mu\nu\rho}{}^\sigma$, $R^{\rm Lo}_{\mu\nu}$, $R^{\rm Lo}$ | $R_{\mu\nu\rho}{}^\sigma$, $R_{\mu\nu}$, $R$, (4·46), (5·17) | Lord's Riemann tensor, Ricci tensor and scalar; $R^{\rm Lo}_{\mu\nu}=-R_{\mu\nu}$ |
+| $R^\rho{}_{\sigma\mu\nu}$, $R_{\mu\nu}$, $R$ | — | Riemann tensor, Ricci tensor and scalar curvature of Landau and Lifshitz, used by the project |
+| $W_{\mu\nu\rho\sigma}$ | $C_{\mu\nu\rho\sigma}$, (5·29) | Weyl tensor |
 | $\kappa_{\rm E}$ | $\kappa$ | the coupling of Einstein's equations, $\kappa_{\rm E}=8\pi G_{\rm N}$ |
 | $G_{\rm N}$ | — | Newton's constant |
 | $T^{\mu\nu}$ | $T_{\mu\nu}$ | energy-momentum tensor (the same object) |
-| $\psi^{\rm BW}_{A_1\dots A_{2s}}$ | $\psi_{A_1\dots A_{2s}}$ | a Bargmann-Wigner spinor of rank $2s$ |
-| $A^{\rm BW}_{\mu\nu\rho\sigma}$, $B^{\rm BW}_{\mu\nu\rho\sigma}$, $A^{\rm BW}_{\mu\nu}$, $B^{\rm BW}_{\mu\nu\rho}$ | $A_{\mu\nu\rho\sigma}$, $B_{\mu\nu\rho\sigma}$, $A_{\mu\nu}$, $B_{\mu\nu\rho}$ | Lord's spin-2 field tensors and potentials (Sections 2, 3, 5) |
-| $a^{\rm BW}{}_a{}^\rho$ | $a_a{}^\rho$ | Lord's change of the reference vectors (5.3) |
-| $j^{\rm BW}_{\nu\rho\sigma}$, $j^{\rm BW}_{\mu\nu}$ | $j_{\nu\rho\sigma}$, $j_{\mu\nu}$ | Lord's spin-2 currents (Section 3) |
-| $e_{\rm em}$, $A^{\rm em}_\mu$, $f^{\rm em}_{\mu\nu}$ | $e$, $A_\mu$, $f_{\mu\nu}$ | Lord's electromagnetic charge, potential, field strength (Sections 1, 2) |
-| $\mathsf S^{\rm Lo}$ | $S$ in (1.21) | a constant element of $\mathrm{SL}(4,\mathbb C)$ (a change of representation of the Dirac matrices) |
+| $e_{\rm em}$, $A^{\rm em}_\mu$, $f^{\rm em}_{\mu\nu}$, $j^{\rm em}_\nu$ | $e$, $A_\mu$, $f_{\mu\nu}$, $j_\nu$, (2·3) to (2·6) | electric charge, potential, field strength and current, in Lord's Sections 1 and 2 |
+| $A^{\rm BW}_{\mu\nu\rho\sigma}$, $B^{\rm BW}_{\mu\nu\rho\sigma}$ | $A_{\mu\nu\rho\sigma}$, $B_{\mu\nu\rho\sigma}$, (2·18), (3·10) | the real spin-2 field tensors, without and with a source |
+| $A^{\rm BW}_{\mu\rho\sigma}$, $A^{\rm BW}_{\mu\nu}$, $B^{\rm BW}_{\mu\nu\rho}$ | $A_{\mu\rho\sigma}$, $A_{\mu\nu}$, $B_{\mu\nu\rho}$, (2·26), (2·28), (2·35) | the primary, secondary and symmetric potentials of the spin-2 field |
+| $j^{\rm BW}_{\nu\rho\sigma}$, $j^{\rm BW}_{\mu\nu}$, $j^{\rm BW}$ | $j_{\nu\rho\sigma}$, $j_{\mu\nu}$, $j$, (3·1), (3·7) | the currents of the spin-2 field |
+| $a^{\rm BW}{}_a{}^\rho$, $c^{\rm BW}_{\mu\rho}$ | $a_a{}^\rho$, $C_{\mu\rho}$, (5·3), (5·16) | the change of the reference vectors in the limit of a weak coupling, and its skew part |
+
+## 9.3 The corrected equations
+
+Each row is an equation of Lord that, as printed, does not follow from his own definitions; the third column is the
+form that does, in the symbols of the project. Each was found and confirmed by the project's own programs, in two or
+three languages, under the claim of the last column. Most corrections concern a sign, an index or a factor, and none
+changes Lord's conclusions. Five further points: in (4·24) the equation is right but Lord's reason holds only under
+the trace; with (4·40) the law of change holds for every invertible real matrix, so the general linear group
+suffices; Lord's potential in (5·10) has the sign opposite to that of (2·6); the Clifford relation needs the frame
+condition of Section 9.1; and the first step of (4·26) to (4·28), written by Lord as an implication, is an
+equivalence.
+
+| Lord | as printed (Lord's symbols) | as it holds (symbols of the project) | claim |
+|:--|:--|:--|:--|
+| (2·26) | the potential $A_{\rho\sigma\tau}$ symmetric in $\sigma\tau$ | skew in $\sigma\tau$: $A^{\rm BW}_{\rho\sigma\tau}=-A^{\rm BW}_{\rho\tau\sigma}$ | LORD-S2POT |
+| (2·30) | last term with the index $\lambda$ | last term $-A_{[\rho\sigma]\mu}$, with the index $\mu$ | LORD-S2POT |
+| (2·36) | $2(\partial_\nu B_{\mu\sigma\rho}-\partial_\mu B_{\nu\sigma\rho})$ | the opposite sign: $2(\partial_\mu B^{\rm BW}_{\nu\sigma\rho}-\partial_\nu B^{\rm BW}_{\mu\sigma\rho})$ | LORD-S2POT |
+| (3·19) to (3·21) | without the coupling $f$ | $g_{\rm gr}j^{\rm BW}$ in the place of $j^{\rm BW}$; as printed they hold only for a coupling equal to 1 | LORD-S3 |
+| (4·14) | first term with $\Gamma_a$; second term $L\,d_aL^{-1}$, without $(\Lambda^{-1})_a{}^b$ | $\Omega'_a=(\mathsf L^{-1})_a{}^b\big[\mathsf S_{\mathbf g}\Omega^{\rm sp}_b\mathsf S_{\mathbf g}^{-1}+(d_b\mathsf S_{\mathbf g})\mathsf S_{\mathbf g}^{-1}\big]$ | LORD-S4CONN |
+| (4·16) | two factors $\Lambda^{-1}$; coefficient $1/g$; trace with $L\,d_aL^{-1}$ | three factors $\mathsf L^{-1}$; trace term $-\frac1{2g_{\rm gr}}\mathrm{tr}\big[\gamma_{bc}(x)(d'_a\mathsf S_{\mathbf g})\mathsf S_{\mathbf g}^{-1}\big]$, that is $-\frac1{4g}$ for Lord's $a_{abc}$ | LORD-S4CONN |
+| (4·20) | $C_{ba}{}^e=g\,a_{ab}{}^e+\tfrac12\mathrm{tr}[(d_a\gamma_b)\gamma^e]$ | $\Xi_{ba}{}^e=g_{\rm gr}\omega_{ab}{}^e+\tfrac14\mathrm{tr}[(d_a\gamma_b)\gamma^e]$; for Lord's $a_{abc}$, $2g\,a_{ab}{}^e+\tfrac14\mathrm{tr}[\dots]$ | LORD-S4XI |
+| (4·21), (4·23) | coefficient $\tfrac12$ of the trace; second term of (4·23) $\tfrac12\mathrm{tr}[\gamma_b{}^eL\,d_aL^{-1}]$ | coefficient $c_{\rm tr}=\tfrac14$; second term $2c_{\rm tr}(\mathsf L^{-1})_a{}^c\,\mathrm{tr}\big[\gamma_b{}^e(d_c\mathsf S_{\mathbf g})\mathsf S_{\mathbf g}^{-1}\big]$ | LORD-S4XI |
+| (4·25) | the four terms with plus signs | minus signs, by (4·17); both forms give $D_e\epsilon_{abcd}=0$, because the four terms add up to 0 | LORD-S4XI |
+| (4·31) | $+S\,d_aS^{-1}$ | $+(d_a\mathsf S)\mathsf S^{-1}$ | LORD-S4GAUGE |
+| (4·32) | $-\tfrac1g\mathrm{tr}[\gamma_{bc}S\,d_aS^{-1}]$ | $-\tfrac1{2g_{\rm gr}}\mathrm{tr}[\gamma'_{bc}(d_a\mathsf S)\mathsf S^{-1}]$; for Lord's $a_{abc}$ the factor is $-\tfrac1{4g}$ | LORD-S4GAUGE |
+| (4·37) | $d_ah_a{}^\rho$ | $d_aE_b{}^\rho$ | LORD-S4AFF |
+| (4·38) | $D_av^\mu$ on the left | $D_av^\rho$ | LORD-S4AFF |
+| (4·42) | first factor $(G^{-1})^\rho{}_\nu$ | $(\mathsf G^{-1})^\beta{}_\nu$, with the summed index $\beta$ | LORD-S4AFF |
+| (4·43) | the middle member, the Christoffel symbol, without condition | the middle member holds only with zero torsion; the right-hand member holds in general | LORD-S4AFF |
+| (4·47), (4·48) | the factor $\tfrac12$ | $\tfrac14$: $F_{\mu\nu}=\tfrac14R^{\rm Lo}_{\mu\nu\alpha\beta}\gamma^{\alpha\beta}(x)$ | LORD-S4CURV |
+| (4·50) | the torsion without the index $\alpha$ | $D_{(\tau}R^{\rm Lo}_{\mu\nu)\rho}{}^\sigma=-\mathbb T_{(\tau\mu}{}^\alpha R^{\rm Lo}_{\nu)\alpha\rho}{}^\sigma$ | LORD-S4CURV |
+| (4·51) | minus signs on both terms of the right side | plus signs: $R^{\rm Lo}_{(\tau\mu\nu)}{}^\sigma=D_{(\tau}\mathbb T_{\mu\nu)}{}^\sigma+\mathbb T_{(\tau\mu}{}^\alpha\mathbb T_{\nu)\alpha}{}^\sigma$ | LORD-S4CURV |
+| (5·2) | $C_{bae}=g\,a_{abe}$ | $\Xi_{bae}=g_{\rm gr}\omega_{abe}$; for Lord's $a_{abc}$, $C_{bae}=2g\,a_{abe}$ | LORD-S5GAUGE |
+| (5·3) | $h_a{}^\rho=\delta_a{}^\rho+g\,a_a{}^\rho$ | $E_a{}^\rho=\delta_a{}^\rho+\tfrac12g_{\rm gr}a^{\rm BW}{}_a{}^\rho$, the form that gives Lord's (5·4) to (5·6) | LORD-S5LIM |
+| (5·7) | first term $a_{b\mu}{}^\rho$ | $g_{\rm gr}\omega_{\mu b}{}^\rho$, whose first index is the direction of the derivative; $2g\,a_{\mu b}{}^\rho$ for Lord's $a_{abc}$ | LORD-S5LIM |
+| (5·14) | $\partial_\nu$ in both derivative terms | $\partial_\nu$ in the first and $\partial_\mu$ in the second | LORD-S5POT |
+| (5·16) | $A_{\nu\mu\rho}=2a_{\nu\mu\rho}+\partial_\nu C_{\mu\rho}$ | $A^{\rm BW}_{\nu\mu\rho}=-2\omega_{\nu\mu\rho}-\partial_\nu c^{\rm BW}_{\mu\rho}$; for Lord's $a_{abc}$ the first term is $-4a_{\nu\mu\rho}$ | LORD-S5POT |
+| (5·21) | third and fourth terms of the bracket $g_{\nu\sigma}j_{\nu\rho}-g_{\nu\sigma}j_{\nu\rho}$, which cancel | $g_{\mu\rho}j^{\rm BW}_{\nu\sigma}-g_{\nu\rho}j^{\rm BW}_{\mu\sigma}+g_{\nu\sigma}j^{\rm BW}_{\mu\rho}-g_{\mu\sigma}j^{\rm BW}_{\nu\rho}$ | LORD-S5EIN |
+| (5·26) | last term $D_\rho R_{\mu\sigma}$ | $D^\mu R^{\rm Lo}_{\mu\nu\rho\sigma}=D_\sigma R^{\rm Lo}_{\rho\nu}-D_\rho R^{\rm Lo}_{\sigma\nu}$ | LORD-S5EIN |

@@ -7,6 +7,27 @@
 \setmainfont{DejaVuSerif.ttf}[Scale=0.90,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
 \setmonofont{DejaVuSansMono.ttf}[Scale=0.78,BoldFont=DejaVuSansMono-Bold.ttf]
 \setmathfont{latinmodern-math.otf}
+% Verbatim blocks (reports quoted word for word) may contain characters that the monospaced font
+% DejaVu Sans Mono lacks: the mho sign, the semidirect-product signs and the mathematical
+% alphanumeric letters such as the script Z.  Inside a verbatim block (where md2tex.py sets
+% \XeTeXinterchartokenstate=1) each such character is printed in Latin Modern Math instead of being
+% dropped.  Outside verbatim blocks the mechanism is off.
+\newfontfamily\VerbFallback{latinmodern-math.otf}[Scale=0.80]
+\newXeTeXintercharclass\VerbFallbackClass
+\XeTeXcharclass"2127=\VerbFallbackClass
+\XeTeXcharclass"22C9=\VerbFallbackClass
+\XeTeXcharclass"22CA=\VerbFallbackClass
+\newcount\VerbFallbackCount
+\VerbFallbackCount="1D400
+\loop\XeTeXcharclass\VerbFallbackCount=\VerbFallbackClass
+  \advance\VerbFallbackCount by 1
+  \ifnum\VerbFallbackCount<"1D800 \repeat
+% (A combining mark after such a character stays in the monospaced font, which prints it in the
+% next cell, as that font does for every combining mark it cannot attach.)
+\XeTeXinterchartoks 0 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks 4095 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks \VerbFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \VerbFallbackClass 4095 = {\endgroup}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
@@ -61,7 +82,7 @@ per stage.
 \end{itemize}
 \section{Decisions}
 \begin{enumerate}
-\item **The dark spinor is written $\mho$** (Unicode U+2127, LaTeX \texttt{\textbackslash{}mho}). The survey counts no occurrence of this glyph in any input. The Greek capital Upsilon was considered and rejected, because it is the name of a family of mesons of the Standard Model. A test document compiled with the project's LaTeX setup showed that \texttt{\textbackslash{}mho} prints correctly with the fonts used (Latin Modern Math).
+\item \textbf{The dark spinor is written $\mho$} (Unicode U+2127, LaTeX \texttt{\textbackslash{}mho}). The survey counts no occurrence of this glyph in any input. The Greek capital Upsilon was considered and rejected, because it is the name of a family of mesons of the Standard Model. A test document compiled with the project's LaTeX setup showed that \texttt{\textbackslash{}mho} prints correctly with the fonts used (Latin Modern Math).
 \item \textbf{The conventions of the conventions document are kept}, and every new object of the project gets a name made of a familiar letter and an upright label (for example $\kappa_{\rm 4f}$, $\Lambda_{\rm UV}$, $\Lambda_{\rm cc}$, $\theta_{\rm ax}$), so that no new name equals an existing one.
 \item \textbf{Lord's symbols are translated into project symbols} through a dictionary (Section 5.6 of the MASTER document), because his paper uses several letters for two or three objects each.
 \item \textbf{Background inputs are recorded but not used}: twenty-three inputs on other subjects; their notation is recorded so that no collision can enter the project.
@@ -110,5 +131,21 @@ per stage.
 \item Section 9: the decision ``Revision 4 of the model and condensation documents''.
 \end{itemize}
 \textbf{Build.} \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh provenance/\allowbreak{}MASTER\_\allowbreak{}symbols.\allowbreak{}md}; the result is recorded in the commit that contains this section.
+
+\section{Revision for the document on Lord's paper (Stage 5)}
+\textbf{Why.} The first dictionary of Lord's symbols (Section 5.6 of the registry) was written when the paper had been read but not yet checked; three of its entries said that a relation was to be verified by a program. The document on Lord's paper then computed them and introduced local symbols of its own.
+
+\textbf{How.} The dictionary of the document (its Section 2.2) and its list of symbols (its Appendix B) were compared, row by row, with Sections 5.1 to 5.9 of the registry. Each glyph of the document that the registry or a short form of the documents of Stages 2 to 4 uses with another meaning was given a row with its resolution.
+
+\textbf{Changes of the registry.}
+
+\begin{itemize}
+\item Section 5.2: the row XXX now states the decomposition found in the document, $\mathrm{cg}\rtimes\mathrm{ncg}=\mathrm{SL}(2,\mathbb C)\ltimes(\mathrm{cg}\times\mathrm T_4)$; a row for the group $\mathrm T_4$ of the translations.
+\item Section 5.6: the dictionary is the computed one. Lord's chirality matrix is $-\gamma^{\rm ch}_{\rm LL}$ and his charge-conjugation matrix is $C_{\rm LL}$ itself (the symbol $C^{\rm Lo}$ of the first version is no longer needed); his $2\times2$ matrices $L$ and $S$ are $M_{\tilde{\mathbf g}}$ and $M_{\tilde{\mathbf h}}$ for unit bi-quaternions; his $4\times4$ matrix $L$ is $\mathsf S_{\rm LL}(\mathbf g)$; his $\lambda_{\mu\nu}$ is $\theta_{\mu\nu}$; his $a_{abc}$ is $\tfrac12\omega_{abc}$; his curvature carries the label Lo, because his Ricci tensor is minus that of Landau and Lifshitz. Rows were added for the complex tensors $\psi_{\mu\nu}$, $\psi_{\mu\nu\rho\sigma}$, the current $j^{\rm em}_\nu$, the trace $j^{\rm BW}$, the skew part $c^{\rm BW}_{\mu\rho}$, and the curvature of Landau and Lifshitz.
+\item Section 5.10 (new): the short forms and local symbols of the document on Lord's paper, with their resolutions.
+\item Section 7 (the collision table): the row $C$ no longer names $C^{\rm Lo}$.
+\item Section 9: the decision ``The document on Lord's paper (Stage 5)'', with the renames made while it was written.
+\end{itemize}
+\textbf{Build.} \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh provenance/\allowbreak{}MASTER\_\allowbreak{}symbols.\allowbreak{}md provenance/\allowbreak{}MASTER\_\allowbreak{}symbols\_\allowbreak{}provenance.\allowbreak{}md}; the result is recorded in the commit that contains this section.
 
 \end{document}

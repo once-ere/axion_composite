@@ -1030,6 +1030,201 @@ def main():
                     r = msub(msub(r, msj(Mbc[e_][c], Cc[b][a][e_])), msj(Mbc[b][e_], Cc[c][a][e_]))
                 e_d = max(e_d, mnorm(r, DEG - 1))
     check("LD4.26", max(e_a, e_b, e_c, e_d) < TOL, "C gamma^a(x) C^-1 = -gamma^a(x)^T (%.1e); S C^-1 S^T = C^-1 (%.1e); Gamma_a C^-1 + C^-1 Gamma_a^T = 0 (%.1e); D_a(gamma_bc C^-1) = 0 (%.1e)" % (e_a, e_b, e_c, e_d))
+    # (4.26)-(4.29) at the point x = 0: the generalized BW equations, written with Lord's point-dependent
+    # Dirac matrices gamma^a(x), his auxiliary fields and the derivative D_a, and their tensor forms.
+    # Only the values and the first derivatives at x = 0 enter, so the jets are reduced to these numbers.
+    I1 = [INDEX[tuple(1 if k == mu else 0 for k in range(4))] for mu in R4]
+    h0 = [[h[a][mu][0] for mu in R4] for a in R4]
+
+    def dfr(j, a):
+        """(d_a f)(0) = h_a^mu(0) (d f / d x^mu)(0) for a jet f"""
+        return sum(h0[a][mu] * j[I1[mu]] for mu in R4)
+    G0 = [[[gsp[a][i][k][0] for k in R4] for i in R4] for a in R4]          # Gamma_a(0)
+    C0 = [[[Cc[b][a][f][0] for f in R4] for a in R4] for b in R4]            # C_ba^f(0)
+    gu0 = [[[gu[a][i][k][0] for k in R4] for i in R4] for a in R4]          # gamma^a(0)
+    CG0 = [[nmul(CC, [[gbd[p][q][i][k][0] for k in R4] for i in R4]) for q in R4] for p in R4]   # (C gamma_pq)(0)
+    dCG = [[[nmul(CC, [[dfr(gbd[p][q][i][k], e_) for k in R4] for i in R4]) for q in R4] for p in R4]
+           for e_ in R4]                                                     # d_e (C gamma_pq) at 0
+    e_re = max(abs(C0[b][a][f].imag) for b in R4 for a in R4 for f in R4)  # C_ba^f is real
+
+    def fl4(X):
+        return [X[a][b][c][d] for a in R4 for b in R4 for c in R4 for d in R4]
+
+    def a4(*Xs):
+        return [[[[sum(X[a][b][c][d] for X in Xs) for d in R4] for c in R4] for b in R4] for a in R4]
+
+    def sc4(X, z):
+        return [[[[z * X[a][b][c][d] for d in R4] for c in R4] for b in R4] for a in R4]
+
+    def re4(X):
+        return [[[[complex(X[a][b][c][d].real) for d in R4] for c in R4] for b in R4] for a in R4]
+
+    def rl4(X):   # the real dual on the first pair, (1/2) eps_ab^pq X_pqcd: -i times Lord's dual (1.6)
+        return sc4(dual_first(X, True), -1j)
+
+    def sym4(v):  # totally symmetric spinor with gamma_5 = +1 from its 5 components (indices 0, 1)
+        return [[[[v[A + B + C + D] if max(A, B, C, D) <= 1 else 0j for D in R4] for C in R4] for B in R4]
+                for A in R4]
+
+    def dspin4(a, P, dPa):
+        """(D_a psi)_ABCD = d_a psi_ABCD - (Gamma_a)_A^E psi_EBCD - (Gamma_a)_B^E psi_AECD - ... (4.13)"""
+        G = G0[a]
+        return [[[[dPa[A][B][C][D] - sum(G[A][E] * P[E][B][C][D] + G[B][E] * P[A][E][C][D]
+                                         + G[C][E] * P[A][B][E][D] + G[D][E] * P[A][B][C][E] for E in R4)
+                   for D in R4] for C in R4] for B in R4] for A in R4]
+
+    def tens4(P, M1, M2):
+        """the map (2.7): (1/16) psi_ABCD (M1_pq)^AB (M2_rs)^CD"""
+        Y = [[[[sum(M1[p][q][A][B] * P[A][B][C][D] for A in R4 for B in R4) for D in R4] for C in R4]
+              for q in R4] for p in R4]
+        return [[[[sum(Y[p][q][C][D] * M2[r][s][C][D] for C in R4 for D in R4) / 16.0 for s in R4]
+                  for r in R4] for q in R4] for p in R4]
+
+    def dframe4(e_, T, dTe):
+        """D_e T_abcd = d_e T_abcd - C_ae^f T_fbcd - C_be^f T_afcd - C_ce^f T_abfd - C_de^f T_abcf (4.18)"""
+        C = C0
+        return [[[[dTe[a][b][c][d] - sum(C[a][e_][f] * T[f][b][c][d] + C[b][e_][f] * T[a][f][c][d]
+                                         + C[c][e_][f] * T[a][b][f][d] + C[d][e_][f] * T[a][b][c][f]
+                                         for f in R4)
+                   for d in R4] for c in R4] for b in R4] for a in R4]
+    # a random BW field of spin 2: five complex polynomial components, drawn from a separate generator so
+    # that the random data of the later checks do not change
+    rng4 = random.Random(19710427)
+
+    def rpoly4(amp):
+        r = jz()
+        for i, d in enumerate(DEGS):
+            r[i] = complex(rng4.uniform(-1.0, 1.0), rng4.uniform(-1.0, 1.0)) * amp / (1.0 + d)
+        return r
+    ps2 = [rpoly4(0.5) for _ in range(5)]
+    P0 = sym4([p[0] for p in ps2])
+    dP = [sym4([dfr(p, e_) for p in ps2]) for e_ in R4]
+    T0 = tens4(P0, CG0, CG0)                                                  # psi_abcd(0)
+    dT = [a4(tens4(dP[e_], CG0, CG0), tens4(P0, dCG[e_], CG0), tens4(P0, CG0, dCG[e_])) for e_ in R4]
+    DT = [dframe4(e_, T0, dT[e_]) for e_ in R4]                               # D_e psi_abcd
+    DP = [dspin4(e_, P0, dP[e_]) for e_ in R4]                                # D_e psi_ABCD
+    e_map = max(abs(x - y) for e_ in R4 for x, y in zip(fl4(DT[e_]), fl4(tens4(DP[e_], CG0, CG0))))
+    e_chi = 0.0
+    for Xd in DP:
+        for A in R4:
+            for B in R4:
+                for C in R4:
+                    for D in R4:
+                        if max(A, B, C, D) > 1:
+                            e_chi = max(e_chi, abs(Xd[A][B][C][D]))
+                        e_chi = max(e_chi, abs(Xd[A][B][C][D] - Xd[B][A][C][D]), abs(Xd[A][B][C][D] - Xd[A][C][B][D]),
+                                    abs(Xd[A][B][C][D] - Xd[A][B][D][C]))
+    # the real tensor A = Re psi, its dual, and their derivatives D_e
+    A0 = re4(T0)
+    DA = [dframe4(e_, A0, re4(dT[e_])) for e_ in R4]
+    DsA = [dframe4(e_, rl4(A0), rl4(re4(dT[e_]))) for e_ in R4]
+    e_dec = max(abs(x - y) for e_ in R4 for x, y in zip(fl4(DT[e_]), fl4(a4(DA[e_], sc4(DsA[e_], 1j)))))
+    e_w = 0.0
+    for Xd in DA:
+        sX = rl4(Xd)
+        rX = sc4(dual_second(Xd), -1j)
+        for a in R4:
+            for b in R4:
+                for c in R4:
+                    for d in R4:
+                        e_w = max(e_w, abs(Xd[a][b][c][d] - Xd[c][d][a][b]), abs(Xd[a][b][c][d] + Xd[b][a][c][d]),
+                                  abs(Xd[a][b][c][d] + Xd[b][c][a][d] + Xd[c][a][b][d]), abs(sX[a][b][c][d] - rX[a][b][c][d]))
+        for b in R4:
+            for c in R4:
+                e_w = max(e_w, abs(sum(ETA[a] * Xd[a][b][c][a] for a in R4)))
+    div = [[[sum(ETA[e_] * DA[e_][e_][b][c][d] for e_ in R4) for d in R4] for c in R4] for b in R4]
+    sdiv = [[[sum(ETA[e_] * DsA[e_][e_][b][c][d] for e_ in R4) for d in R4] for c in R4] for b in R4]
+    cyc = [[[[[DA[e_][p][q][c][d] + DA[p][q][e_][c][d] + DA[q][e_][p][c][d] for d in R4] for c in R4]
+             for q in R4] for p in R4] for e_ in R4]
+    e_al = e_b1 = e_b2 = 0.0
+    for b in R4:
+        for c in R4:
+            for d in R4:
+                rd = 0.5 * sum(levi(c, d, r, s) * ETA[r] * ETA[s] * div[b][r][s] for r in R4 for s in R4)
+                rs_ = 0.5 * sum(levi(c, d, r, s) * ETA[r] * ETA[s] * sdiv[b][r][s] for r in R4 for s in R4)
+                e_al = max(e_al, abs(sdiv[b][c][d] - rd), abs(div[b][c][d] + rs_))
+                ec = sum(ETA[e_] * ETA[p] * ETA[q] * levi(e_, b, p, q) * cyc[e_][p][q][c][d]
+                         for e_ in R4 for p in R4 for q in R4) / 6.0
+                e_b1 = max(e_b1, abs(sdiv[b][c][d] - ec))
+    for e_ in R4:
+        for p in R4:
+            for q in R4:
+                for c in R4:
+                    for d in R4:
+                        e_b2 = max(e_b2, abs(cyc[e_][p][q][c][d] + sum(levi(e_, p, q, r) * ETA[r] * sdiv[r][c][d] for r in R4)))
+    s_div = max(abs(x) for r1 in div for r2 in r1 for x in r2)
+    s_cyc = max(abs(x) for r1 in cyc for r2 in r1 for r3 in r2 for r4 in r3 for x in r4)
+    # the equations at the point as linear equations in X_a = D_a psi (each in the 5-dimensional space of
+    # symmetric spinors with gamma_5 = +1): gamma^a(0)_A^E X_aEBCD = 0 against eta^ae T(X_e)_abcd = 0
+    sp2b = [sym4([1.0 if i == k else 0.0 for i in range(5)]) for k in range(5)]
+    cs_, ct_ = [], []
+    for lam_ in R4:
+        for Pb in sp2b:
+            cs_.append([sum(gu0[lam_][A][E] * Pb[E][B][C][D] for E in R4) for A in R4 for B in R4 for C in R4 for D in R4])
+            Tb = tens4(Pb, CG0, CG0)
+            ct_.append([ETA[lam_] * Tb[lam_][n][r][s] for n in R4 for r in R4 for s in R4])
+    Ms_, Mt_ = nT(cs_), nT(ct_)
+    r2s, r2t, r2b = nrank(Ms_), nrank(Mt_), nrank(Ms_ + Mt_)
+    check("LD4.27", max(e_re, e_map, e_chi, e_dec, e_w, e_al, e_b1, e_b2) < TOL and r2s == r2t == r2b == 8
+          and min(s_div, s_cyc) > BIG,
+          "(4.26)-(4.28) at x = 0 with the point-dependent gamma^a(x) and the auxiliary fields, for a random BW field of spin 2: D_e of the tensor (2.7) built with gamma_ab(x) is the tensor of D_e psi_ABCD (%.1e); D_e psi_ABCD is symmetric with gamma_5 = +1 (%.1e); C_ba^e is real (%.1e) and D_e psi_abcd = D_e A_abcd + i D_e(*A)_abcd for A = Re psi (%.1e); D_e A has the symmetries of A and *(D_e A) = (D_e A)* (%.1e); gamma^a(0)_A^E X_aEBCD = 0 and eta^ae T(X_e)_abcd = 0 have the same solutions (ranks %d, %d, stacked %d); with div_bcd = D^a A_abcd (size %.3f) the dual divergence D^a(*A)_abcd = (1/2) eps_cd^rs div_brs and div_bcd = -(1/2) eps_cd^rs D^a(*A)_ars (%.1e); D^a(*A)_abcd = (1/6) eps^e_b^pq D_(e A_pq)cd (%.1e) and D_(e A_pq)cd (size %.3f) = -eps_epq^r D^a(*A)_arcd (%.1e): (4.26) <=> (4.27) <=> (4.28)"
+          % (e_map, e_chi, e_re, e_dec, e_w, r2s, r2t, r2b, s_div, e_al, e_b1, s_cyc, e_b2))
+    # spin 1: (4.29)
+
+    def sym2(v):
+        return [[v[A + B] if max(A, B) <= 1 else 0j for B in R4] for A in R4]
+
+    def dspin2(a, Q, dQa):
+        G = G0[a]
+        return [[dQa[A][B] - sum(G[A][E] * Q[E][B] + G[B][E] * Q[A][E] for E in R4) for B in R4] for A in R4]
+
+    def tens2(Q, M):   # the map (2.1): psi_ab = -(1/4) (M_ab)^AB psi_AB
+        return [[-0.25 * sum(M[a][b][A][B] * Q[A][B] for A in R4 for B in R4) for b in R4] for a in R4]
+
+    def dframe2(e_, F, dFe):
+        return [[dFe[a][b] - sum(C0[a][e_][f] * F[f][b] + C0[b][e_][f] * F[a][f] for f in R4) for b in R4] for a in R4]
+
+    def add2(X, Y, z=1.0):
+        return [[X[a][b] + z * Y[a][b] for b in R4] for a in R4]
+
+    def rl2(X):   # the real dual (1/2) eps_ab^pq X_pq
+        return [[0.5 * sum(levi(a, b, p, q) * ETA[p] * ETA[q] * X[p][q] for p in R4 for q in R4) for b in R4] for a in R4]
+
+    def re2(X):
+        return [[complex(X[a][b].real) for b in R4] for a in R4]
+    ps1 = [rpoly4(0.5) for _ in range(3)]
+    Q0 = sym2([p[0] for p in ps1])
+    dQ = [sym2([dfr(p, e_) for p in ps1]) for e_ in R4]
+    F0 = tens2(Q0, CG0)
+    dF = [add2(tens2(dQ[e_], CG0), tens2(Q0, dCG[e_])) for e_ in R4]
+    DF = [dframe2(e_, F0, dF[e_]) for e_ in R4]
+    DQ = [dspin2(e_, Q0, dQ[e_]) for e_ in R4]
+    e1_map = max(abs(DF[e_][a][b] - tens2(DQ[e_], CG0)[a][b]) for e_ in R4 for a in R4 for b in R4)
+    f0 = re2(F0)
+    Df = [dframe2(e_, f0, re2(dF[e_])) for e_ in R4]
+    Dsf = [dframe2(e_, rl2(f0), rl2(re2(dF[e_]))) for e_ in R4]
+    e1_dec = max(max(abs(F0[a][b] - f0[a][b] - 1j * rl2(f0)[a][b]) for a in R4 for b in R4),
+                 max(abs(DF[e_][a][b] - Df[e_][a][b] - 1j * Dsf[e_][a][b]) for e_ in R4 for a in R4 for b in R4))
+    div1 = [sum(ETA[e_] * Df[e_][e_][b] for e_ in R4) for b in R4]
+    sdiv1 = [sum(ETA[e_] * Dsf[e_][e_][b] for e_ in R4) for b in R4]
+    cyc1 = [[[Df[e_][p][q] + Df[p][q][e_] + Df[q][e_][p] for q in R4] for p in R4] for e_ in R4]
+    e1_b1 = max(abs(sdiv1[b] - sum(ETA[e_] * ETA[p] * ETA[q] * levi(e_, b, p, q) * cyc1[e_][p][q]
+                                   for e_ in R4 for p in R4 for q in R4) / 6.0) for b in R4)
+    e1_b2 = max(abs(cyc1[e_][p][q] + sum(levi(e_, p, q, r) * ETA[r] * sdiv1[r] for r in R4))
+                for e_ in R4 for p in R4 for q in R4)
+    s1_div, s1_cyc = max(abs(x) for x in div1), max(abs(x) for r1 in cyc1 for r2 in r1 for x in r2)
+    sp1b = [sym2([1.0 if i == k else 0.0 for i in range(3)]) for k in range(3)]
+    cs_, ct_ = [], []
+    for lam_ in R4:
+        for Qb in sp1b:
+            cs_.append([sum(gu0[lam_][A][E] * Qb[E][B] for E in R4) for A in R4 for B in R4])
+            Fb = tens2(Qb, CG0)
+            ct_.append([ETA[lam_] * Fb[lam_][n] for n in R4])
+    Ms_, Mt_ = nT(cs_), nT(ct_)
+    r1s, r1t, r1b = nrank(Ms_), nrank(Mt_), nrank(Ms_ + Mt_)
+    check("LD4.29", max(e_re, e1_map, e1_dec, e1_b1, e1_b2) < TOL and r1s == r1t == r1b == 4 and min(s1_div, s1_cyc) > BIG,
+          "(4.29) at x = 0, spin 1: D_e of the tensor (2.1) built with gamma_ab(x) is the tensor of D_e psi_AB (%.1e); psi_ab = f_ab + i (*f)_ab and D_e psi_ab = D_e f_ab + i D_e(*f)_ab for f = Re psi (%.1e); gamma^a(0)_A^E X_aEB = 0 and eta^ae T(X_e)_ab = 0 have the same solutions (ranks %d, %d, stacked %d); D^a(*f)_ab = (1/6) eps^e_b^pq D_(e f_pq) (%.1e) and D_(e f_pq) (size %.3f) = -eps_epq^r D^a(*f)_ar (%.1e), D^a f_ab of size %.3f: the generalized BW equation of spin 1 holds exactly when D^a f_ab = 0 and D_(a f_bc) = 0"
+          % (e1_map, e1_dec, r1s, r1t, r1b, e1_b1, s1_cyc, e1_b2, s1_div))
     # (4.30)-(4.32)
     g5j = mc(g5)
     e = mnorm(msub(mmul(mmul(SS2, g5j), SS2i), g5j))

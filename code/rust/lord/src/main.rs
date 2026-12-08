@@ -1,8 +1,9 @@
 //! lord -- PROJECT axion_composite, Stage 5: program checks of every equation of Section 4 of
 //! E. A. Lord, "General relativity from gauge invariance", Proc. Camb. Phil. Soc. 69 (1971) 423,
 //! against Lord's own definitions; checks of the relations of his Section 1 that the Stage 5
-//! document uses; and checks of the association of Lord's group SL(2,C) with the SL(2,C) of the
-//! unit bi-quaternions of the project.
+//! document uses and of the statements of his Section 2 on the free fields of spin 1 and spin 2;
+//! and checks of the association of Lord's group SL(2,C) with the SL(2,C) of the unit
+//! bi-quaternions of the project.
 //!
 //! METHOD.  Every field is a polynomial in the coordinates x^0, x^1, x^2, x^3 with random
 //! coefficients (fixed seed).  A field is stored as a "jet": its Taylor coefficients at the point
@@ -781,7 +782,7 @@ const BIG: f64 = 1e-3;
 fn main() {
     let t0 = std::time::Instant::now();
     let mut rep = Rep { text: String::new(), npass: 0, nfail: 0 };
-    rep.note("# lord (Rust): checks of Section 4 of E. A. Lord (1971), of the Section 1 relations used, and of the");
+    rep.note("# lord (Rust): checks of Section 4 of E. A. Lord (1971), of the Section 1 relations used, of the Section 2 statements on the free fields of spin 1 and spin 2, and of the");
     rep.note("# association of Lord's SL(2,C) with the unit bi-quaternions of the project.  Jets of total degree 4 at x = 0.");
     let mut rng = Rng(0x9E37_79B9_7F4A_7C15);
     let pa = pauli();
@@ -952,6 +953,294 @@ fn main() {
     let e18 = first_order(&pa, &sb, 0.25);
     let e18w = first_order(&pa, &sb, -0.25);
     rep.check("LD1.08", e18 < TOL && e18w > BIG, format!("L = 1 + (1/4) lambda_(mu nu) sigma^(mu nu) solves Lambda_nu^mu L sigma^nu L^dag = sigma^mu to first order: residual {e18:.1e} (with -1/4: {e18w:.2})"));
+
+    // ----------------------------------------------------------------------------------
+    // Section 2 (flat space, constant matrices): the maps (2.1) and (2.7) and the equivalences of the
+    // Bargmann-Wigner equations of spin 1 and spin 2 with the tensor equations.  The equivalences are
+    // pointwise linear algebra in the first derivatives X_lam = d_lam psi: two systems of linear
+    // equations have the same solutions exactly when their ranks agree with the rank of the two
+    // stacked together.  No random numbers are drawn here.
+    // ----------------------------------------------------------------------------------
+    {
+        let gl0: Vec<Vec<Cx>> = (0..4).map(|m| gL[m].val()).collect();
+        let cv = cL.val();
+        let cvi = cLi.val();
+        let g5v = g5.val();
+        // (C gamma_mn)^AB with lower frame indices, and (gamma^mn C^-1)_AB with upper ones
+        let cg: Vec<Vec<Vec<Cx>>> = (0..4)
+            .map(|m| {
+                (0..4)
+                    .map(|n| {
+                        let low: Vec<Cx> = gmn[m][n].val().iter().map(|z| z.scale_r(ETA[m] * ETA[n])).collect();
+                        nmul4(&cv, &low)
+                    })
+                    .collect()
+            })
+            .collect();
+        let gc: Vec<Vec<Vec<Cx>>> = (0..4).map(|m| (0..4).map(|n| nmul4(&gmn[m][n].val(), &cvi)).collect()).collect();
+        // Lord's dual (1.6) of a 2-form, (1/2) i eps_mn^rs t_rs
+        let ldual2 = |t: &[Cx]| -> Vec<Cx> {
+            let mut r = vec![Z; 16];
+            for m in 0..4 {
+                for n in 0..4 {
+                    for p in 0..4 {
+                        for q in 0..4 {
+                            r[m * 4 + n] = r[m * 4 + n] + (I * t[p * 4 + q]).scale_r(0.5 * levi(m, n, p, q) * ETA[p] * ETA[q]);
+                        }
+                    }
+                }
+            }
+            r
+        };
+        let unit2 = |a: usize, b: usize| -> Vec<Cx> {
+            let mut t = vec![Z; 16];
+            t[a * 4 + b] = O;
+            t[b * 4 + a] = -O;
+            t
+        };
+        // (2.1): psi_AB = (1/2) psi_mn (gamma^mn C^-1)_AB and psi_mn = -(1/4) (C gamma_mn)^AB psi_AB
+        let psi_ab = |t: &[Cx]| -> Vec<Cx> {
+            let mut r = vec![Z; 16];
+            for m in 0..4 {
+                for n in 0..4 {
+                    for k in 0..16 {
+                        r[k] = r[k] + gc[m][n][k] * t[m * 4 + n].scale_r(0.5);
+                    }
+                }
+            }
+            r
+        };
+        let psi_mn = |p: &[Cx]| -> Vec<Cx> {
+            (0..16)
+                .map(|mn| {
+                    let mut s = Z;
+                    for k in 0..16 {
+                        s = s + cg[mn / 4][mn % 4][k] * p[k];
+                    }
+                    s.scale_r(-0.25)
+                })
+                .collect()
+        };
+        let sd: Vec<Vec<Cx>> = [(0, 1), (0, 2), (0, 3)]
+            .iter()
+            .map(|&(a, b)| {
+                let u = unit2(a, b);
+                let du = ldual2(&u);
+                (0..16).map(|k| (u[k] + du[k]).scale_r(0.5)).collect()
+            })
+            .collect();
+        let (mut e_sym, mut e_ch, mut e_rt, mut e_sd) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
+        let mut img: Vec<Vec<Cx>> = Vec::new();
+        for t in &sd {
+            e_sd = e_sd.max(maxdiff(&ldual2(t), t));
+            let p = psi_ab(t);
+            let pt: Vec<Cx> = (0..16).map(|k| p[(k % 4) * 4 + k / 4]).collect();
+            e_sym = e_sym.max(maxdiff(&p, &pt));
+            e_ch = e_ch.max(maxdiff(&nmul4(&g5v, &p), &p));
+            e_rt = e_rt.max(maxdiff(&psi_mn(&p), t));
+            img.push(p);
+        }
+        let rk = crank(&img, 1e-9);
+        rep.check("LD2.01", [e_sd, e_sym, e_ch, e_rt].iter().all(|&x| x < TOL) && rk == 3,
+            format!("(2.1): for a self-dual psi_(mu nu) ({e_sd:.1e}), psi_AB = (1/2) psi_(mu nu)(gamma^(mu nu) C^-1)_AB is symmetric ({e_sym:.1e}) with gamma_5 psi = psi ({e_ch:.1e}); psi_(mu nu) = -(1/4)(C gamma_(mu nu))^AB psi_AB recovers it ({e_rt:.1e}); the image has dimension {rk} (3)"));
+        // (2.2): gamma^(lam)_A^E X_lam EB = 0 against eta^(lam lam) X_lam(lam nu) = 0
+        let (mut rs_rows, mut rt_rows, mut rb_rows) = (Vec::new(), Vec::new(), Vec::new());
+        for lam in 0..4 {
+            for t in &sd {
+                let out = nmul4(&gl0[lam], &psi_ab(t));
+                let tcol: Vec<Cx> = (0..4).map(|n| t[lam * 4 + n].scale_r(ETA[lam])).collect();
+                let mut both = out.clone();
+                both.extend(tcol.iter().copied());
+                rs_rows.push(out);
+                rt_rows.push(tcol);
+                rb_rows.push(both);
+            }
+        }
+        let (rs, rt, rb) = (crank(&rs_rows, 1e-9), crank(&rt_rows, 1e-9), crank(&rb_rows, 1e-9));
+        rep.check("LD2.02", rs == 4 && rt == 4 && rb == 4,
+            format!("spin 1: the BW equation gamma^(mu E)_A d_mu psi_EB = 0 and (2.2) d^mu psi_(mu nu) = 0 have the same solutions: ranks {rs}, {rt}, stacked {rb} (4 equations)"));
+        // (2.2) for psi = f + (Lord's dual of f), f real, against (2.3) and (2.4) together (8 real equations each)
+        let (mut ra_rows, mut rbb_rows, mut rab_rows) = (Vec::new(), Vec::new(), Vec::new());
+        let pairs = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)];
+        for lam in 0..4 {
+            for &(a, b) in &pairs {
+                let f = unit2(a, b);
+                let df = ldual2(&f);
+                let mut row_a: Vec<Cx> = Vec::new();
+                for n in 0..4 {
+                    row_a.push(Cx::r((f[lam * 4 + n] + df[lam * 4 + n]).re * ETA[lam]));
+                }
+                for n in 0..4 {
+                    row_a.push(Cx::r((f[lam * 4 + n] + df[lam * 4 + n]).im * ETA[lam]));
+                }
+                let mut row_b: Vec<Cx> = (0..4).map(|n| f[lam * 4 + n].scale_r(ETA[lam])).collect();
+                for &(m, r, s) in &[(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)] {
+                    let mut v = Z;
+                    if lam == m {
+                        v = v + f[r * 4 + s];
+                    }
+                    if lam == r {
+                        v = v + f[s * 4 + m];
+                    }
+                    if lam == s {
+                        v = v + f[m * 4 + r];
+                    }
+                    row_b.push(v);
+                }
+                let mut both = row_a.clone();
+                both.extend(row_b.iter().copied());
+                ra_rows.push(row_a);
+                rbb_rows.push(row_b);
+                rab_rows.push(both);
+            }
+        }
+        let (ra, rb2, rab) = (crank(&ra_rows, 1e-9), crank(&rbb_rows, 1e-9), crank(&rab_rows, 1e-9));
+        rep.check("LD2.04", ra == 8 && rb2 == 8 && rab == 8,
+            format!("spin 1: (2.2) for psi = f + fbar with f real is equivalent to (2.3) and (2.4) together: ranks {ra}, {rb2}, stacked {rab} (8 real equations)"));
+        // spin 2: the five symmetric spinors with gamma_5 = +1 and their tensors (2.7)
+        let sp2: Vec<Vec<Cx>> = (0..5).map(|k| sym4(&(0..5).map(|i| if i == k { O } else { Z }).collect::<Vec<Cx>>())).collect();
+        let t2: Vec<Vec<Cx>> = sp2.iter().map(|p| tens4(p, &cg, &cg)).collect();
+        let lord1 = |x: &[Cx]| -> Vec<Cx> { rdual4(x, true).iter().map(|z| I * *z).collect() };
+        let lord2 = |x: &[Cx]| -> Vec<Cx> { rdual4(x, false).iter().map(|z| I * *z).collect() };
+        let (mut e8, mut e9, mut e13, mut e14, mut ert) = (0.0f64, 0.0f64, 0.0f64, 0.0f64, 0.0f64);
+        for (p, t) in sp2.iter().zip(&t2) {
+            e9 = e9.max(maxdiff(&lord1(t), t)).max(maxdiff(&lord2(t), t));
+            for m in 0..4 {
+                for n in 0..4 {
+                    for r in 0..4 {
+                        for s in 0..4 {
+                            let z = t[i4(m, n, r, s)];
+                            e8 = e8.max((z - t[i4(r, s, m, n)]).abs()).max((z + t[i4(m, n, s, r)]).abs());
+                            e14 = e14.max((z + t[i4(n, r, m, s)] + t[i4(r, m, n, s)]).abs());
+                        }
+                    }
+                }
+            }
+            for n in 0..4 {
+                for r in 0..4 {
+                    let mut tr = Z;
+                    for a in 0..4 {
+                        tr = tr + t[i4(a, n, r, a)].scale_r(ETA[a]);
+                    }
+                    e13 = e13.max(tr.abs());
+                }
+            }
+            // the first line of (2.7): psi_ABCD = (1/4) psi_mnrs (gamma^mn C^-1)_AB (gamma^rs C^-1)_CD
+            let mut back = vec![Z; 256];
+            for a in 0..4 {
+                for b in 0..4 {
+                    for c in 0..4 {
+                        for d in 0..4 {
+                            let mut s = Z;
+                            for m in 0..4 {
+                                for n in 0..4 {
+                                    let w = gc[m][n][a * 4 + b];
+                                    if w.abs() == 0.0 {
+                                        continue;
+                                    }
+                                    for r in 0..4 {
+                                        for q in 0..4 {
+                                            s = s + w * gc[r][q][c * 4 + d] * t[i4(m, n, r, q)];
+                                        }
+                                    }
+                                }
+                            }
+                            back[i4(a, b, c, d)] = s.scale_r(0.25);
+                        }
+                    }
+                }
+            }
+            ert = ert.max(maxdiff(&back, p));
+        }
+        let rk2 = crank(&t2, 1e-9);
+        rep.check("LD2.07", [e8, e9, e13, e14, ert].iter().all(|&x| x < TOL) && rk2 == 5,
+            format!("(2.7)-(2.15): the tensor of a symmetric spinor with gamma_5 = +1 has the symmetries (2.8) ({e8:.1e}), is self-dual in each pair (2.9) ({e9:.1e}), traceless (2.13) ({e13:.1e}) and cyclic (2.14) ({e14:.1e}); the first line of (2.7) recovers the spinor ({ert:.1e}); {rk2} independent components (5)"));
+        // (2.16) against (2.17)
+        let (mut rs_rows, mut rt_rows, mut rb_rows) = (Vec::new(), Vec::new(), Vec::new());
+        for lam in 0..4 {
+            for (p, t) in sp2.iter().zip(&t2) {
+                let mut out = vec![Z; 256];
+                for a in 0..4 {
+                    for b in 0..4 {
+                        for c in 0..4 {
+                            for d in 0..4 {
+                                let mut s = Z;
+                                for e in 0..4 {
+                                    s = s + gl0[lam][a * 4 + e] * p[i4(e, b, c, d)];
+                                }
+                                out[i4(a, b, c, d)] = s;
+                            }
+                        }
+                    }
+                }
+                let tcol: Vec<Cx> = (0..64).map(|k| t[lam * 64 + k].scale_r(ETA[lam])).collect();
+                let mut both = out.clone();
+                both.extend(tcol.iter().copied());
+                rs_rows.push(out);
+                rt_rows.push(tcol);
+                rb_rows.push(both);
+            }
+        }
+        let (rs, rt, rb) = (crank(&rs_rows, 1e-9), crank(&rt_rows, 1e-9), crank(&rb_rows, 1e-9));
+        rep.check("LD2.17", rs == 8 && rt == 8 && rb == 8,
+            format!("spin 2: the BW equation (2.16) and (2.17) d^mu psi_(mu nu rho sigma) = 0 have the same solutions: ranks {rs}, {rt}, stacked {rb} (8 equations)"));
+        // (2.18)-(2.25): the real tensor A = Re psi
+        let mut areal: Vec<Vec<Cx>> = Vec::new();
+        for t in &t2 {
+            for z in [O, I] {
+                areal.push(t.iter().map(|x| Cx::r((z * *x).re)).collect());
+            }
+        }
+        let (mut e22, mut e23) = (0.0f64, 0.0f64);
+        for a in &areal {
+            e22 = e22.max(maxdiff(&lord2(&lord1(a)), a));
+        }
+        for t in &t2 {
+            let a = re_v(t);
+            let la = lord1(&a);
+            e23 = e23.max(maxdiff(&(0..256).map(|k| a[k] + la[k]).collect::<Vec<Cx>>(), t));
+        }
+        let rka = crank(&areal, 1e-9);
+        let (mut rd, mut rdd, mut rc_, mut rd_dd, mut rd_c) = (Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new());
+        for lam in 0..4 {
+            for a in &areal {
+                let sa = rdual4(a, true);
+                let d: Vec<Cx> = (0..64).map(|k| a[lam * 64 + k].scale_r(ETA[lam])).collect();
+                let dd: Vec<Cx> = (0..64).map(|k| sa[lam * 64 + k].scale_r(ETA[lam])).collect();
+                let mut cyc: Vec<Cx> = Vec::new();
+                for &(m, n, r) in &[(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)] {
+                    for s in 0..4 {
+                        for q in 0..4 {
+                            let mut v = Z;
+                            if lam == m {
+                                v = v + a[i4(n, r, s, q)];
+                            }
+                            if lam == n {
+                                v = v + a[i4(r, m, s, q)];
+                            }
+                            if lam == r {
+                                v = v + a[i4(m, n, s, q)];
+                            }
+                            cyc.push(v);
+                        }
+                    }
+                }
+                let mut x1 = d.clone();
+                x1.extend(dd.iter().copied());
+                let mut x2 = d.clone();
+                x2.extend(cyc.iter().copied());
+                rd.push(d);
+                rdd.push(dd);
+                rc_.push(cyc);
+                rd_dd.push(x1);
+                rd_c.push(x2);
+            }
+        }
+        let (r1, r2, r3, r12, r13) =
+            (crank(&rd, 1e-9), crank(&rdd, 1e-9), crank(&rc_, 1e-9), crank(&rd_dd, 1e-9), crank(&rd_c, 1e-9));
+        rep.check("LD2.22", e22 < TOL && e23 < TOL && rka == 10 && [r1, r2, r3, r12, r13].iter().all(|&r| r == 16),
+            format!("real tensor A = Re psi (10 components, found {rka}): A with both pairs dualized is A (2.22) ({e22:.1e}); psi = A + A_(mu nu dual) (2.23) ({e23:.1e}); (2.24) d^mu A_(mu nu rho sigma) = 0, (2.25) d^mu A_(mu nu dual, rho sigma) = 0 and the cyclic form d_(mu A_(nu rho)) sigma lambda = 0 have the same solutions: ranks {r1}, {r2}, {r3}, stacked {r12}, {r13} (16 equations)"));
+    }
 
     // ----------------------------------------------------------------------------------
     // The data of Section 4
@@ -1441,6 +1730,343 @@ fn main() {
     }
     rep.check("LD4.26", e426a < TOL && e426b < TOL && e426c < TOL && e426d < TOL,
         format!("C gamma^a(x) C^-1 = -gamma^a(x)^T ({e426a:.1e}); S C^-1 S^T = C^-1 for the gauge group ({e426b:.1e}); Gamma_a C^-1 + C^-1 Gamma_a^T = 0 ({e426c:.1e}); D_a (gamma_bc C^-1) = 0 ({e426d:.1e}): D_a commutes with the spinor-tensor maps (2.1), (2.7)"));
+
+    // (4.26)-(4.29) at the point x = 0: the generalized BW equations with Lord's point-dependent Dirac
+    // matrices gamma^a(x), his auxiliary fields and the derivative D_a, and their tensor forms.  Only the
+    // values and the first derivatives at x = 0 enter.  The random BW fields come from a separate
+    // generator, so that the random data of the later checks do not change.
+    {
+        let h0: Vec<Vec<Cx>> = (0..4).map(|a| (0..4).map(|mu| h[a][mu].v()).collect()).collect();
+        // (d_a f)(0) = h_a^mu(0) (d f / d x^mu)(0) for a jet f, and the same for given partial derivatives
+        let dfr = |f: &Jet, a: usize| -> Cx {
+            let mut s = Z;
+            for mu in 0..4 {
+                s = s + h0[a][mu] * f.d(mu).v();
+            }
+            s
+        };
+        let dfr_n = |grad: &[Cx], a: usize| -> Cx {
+            let mut s = Z;
+            for mu in 0..4 {
+                s = s + h0[a][mu] * grad[mu];
+            }
+            s
+        };
+        let g0: Vec<Vec<Cx>> = (0..4).map(|a| geo.gsp[a].val()).collect();
+        let c0: Vec<Vec<Vec<Cx>>> =
+            (0..4).map(|b| (0..4).map(|a| (0..4).map(|f| geo.c[b][a][f].v()).collect()).collect()).collect();
+        let gu0: Vec<Vec<Cx>> = (0..4).map(|a| geo.gu[a].val()).collect();
+        let cv = cL.val();
+        let cg0: Vec<Vec<Vec<Cx>>> = (0..4).map(|p| (0..4).map(|q| nmul4(&cv, &geo.gbd[p][q].val())).collect()).collect();
+        let dcg: Vec<Vec<Vec<Vec<Cx>>>> = (0..4)
+            .map(|e| {
+                (0..4)
+                    .map(|p| {
+                        (0..4)
+                            .map(|q| {
+                                let dm: Vec<Cx> = geo.gbd[p][q].e.iter().map(|x| dfr(x, e)).collect();
+                                nmul4(&cv, &dm)
+                            })
+                            .collect()
+                    })
+                    .collect()
+            })
+            .collect();
+        let e_re = c0.iter().flat_map(|x| x.iter().flat_map(|y| y.iter())).map(|z| z.im.abs()).fold(0.0, f64::max);
+        let mut rng4 = Rng(0x1971_0427_5EED_0001);
+        // a random BW field of spin 2: values and partial derivatives of its five components at x = 0
+        let v2: Vec<Cx> = (0..5).map(|_| rng4.c().scale_r(0.5)).collect();
+        let grad2: Vec<Vec<Cx>> = (0..5).map(|_| (0..4).map(|_| rng4.c().scale_r(0.25)).collect()).collect();
+        let p0 = sym4(&v2);
+        let dp: Vec<Vec<Cx>> = (0..4).map(|e| sym4(&grad2.iter().map(|g| dfr_n(g, e)).collect::<Vec<Cx>>())).collect();
+        let t0 = tens4(&p0, &cg0, &cg0);
+        let dt: Vec<Vec<Cx>> = (0..4)
+            .map(|e| {
+                let x1 = tens4(&dp[e], &cg0, &cg0);
+                let x2 = tens4(&p0, &dcg[e], &cg0);
+                let x3 = tens4(&p0, &cg0, &dcg[e]);
+                (0..256).map(|k| x1[k] + x2[k] + x3[k]).collect()
+            })
+            .collect();
+        let dtc: Vec<Vec<Cx>> = (0..4).map(|e| dframe4(&c0, e, &t0, &dt[e])).collect();
+        let dpc: Vec<Vec<Cx>> = (0..4).map(|e| dspin4(&g0[e], &p0, &dp[e])).collect();
+        let e_map = (0..4).map(|e| maxdiff(&dtc[e], &tens4(&dpc[e], &cg0, &cg0))).fold(0.0, f64::max);
+        let mut e_chi: f64 = 0.0;
+        for x in &dpc {
+            for a in 0..4 {
+                for b in 0..4 {
+                    for c in 0..4 {
+                        for d in 0..4 {
+                            let z = x[i4(a, b, c, d)];
+                            if a.max(b).max(c).max(d) > 1 {
+                                e_chi = e_chi.max(z.abs());
+                            }
+                            e_chi = e_chi.max((z - x[i4(b, a, c, d)]).abs()).max((z - x[i4(a, c, b, d)]).abs())
+                                .max((z - x[i4(a, b, d, c)]).abs());
+                        }
+                    }
+                }
+            }
+        }
+        // the real tensor A = Re psi, its dual *A, and their derivatives D_e
+        let a0 = re_v(&t0);
+        let da: Vec<Vec<Cx>> = (0..4).map(|e| dframe4(&c0, e, &a0, &re_v(&dt[e]))).collect();
+        let dsa: Vec<Vec<Cx>> = (0..4).map(|e| dframe4(&c0, e, &rdual4(&a0, true), &rdual4(&re_v(&dt[e]), true))).collect();
+        let e_dec = (0..4)
+            .map(|e| {
+                let y: Vec<Cx> = (0..256).map(|k| da[e][k] + I * dsa[e][k]).collect();
+                maxdiff(&dtc[e], &y)
+            })
+            .fold(0.0, f64::max);
+        let mut e_w: f64 = 0.0;
+        for x in &da {
+            let lx = rdual4(x, true);
+            let rx = rdual4(x, false);
+            e_w = e_w.max(maxdiff(&lx, &rx));
+            for a in 0..4 {
+                for b in 0..4 {
+                    for c in 0..4 {
+                        for d in 0..4 {
+                            let z = x[i4(a, b, c, d)];
+                            e_w = e_w.max((z - x[i4(c, d, a, b)]).abs()).max((z + x[i4(b, a, c, d)]).abs())
+                                .max((z + x[i4(b, c, a, d)] + x[i4(c, a, b, d)]).abs());
+                        }
+                    }
+                    let mut tr = Z;
+                    for c in 0..4 {
+                        tr = tr + x[i4(c, a, b, c)].scale_r(ETA[c]);
+                    }
+                    e_w = e_w.max(tr.abs());
+                }
+            }
+        }
+        // div_bcd = D^a A_abcd, sdiv_bcd = D^a (*A)_abcd, cyc_epqcd = D_e A_pqcd + D_p A_qecd + D_q A_epcd
+        let mut div = vec![Z; 64];
+        let mut sdiv = vec![Z; 64];
+        for b in 0..4 {
+            for c in 0..4 {
+                for d in 0..4 {
+                    for e in 0..4 {
+                        div[(b * 4 + c) * 4 + d] = div[(b * 4 + c) * 4 + d] + da[e][i4(e, b, c, d)].scale_r(ETA[e]);
+                        sdiv[(b * 4 + c) * 4 + d] = sdiv[(b * 4 + c) * 4 + d] + dsa[e][i4(e, b, c, d)].scale_r(ETA[e]);
+                    }
+                }
+            }
+        }
+        let cyc = |e: usize, p: usize, q: usize, c: usize, d: usize| -> Cx {
+            da[e][i4(p, q, c, d)] + da[p][i4(q, e, c, d)] + da[q][i4(e, p, c, d)]
+        };
+        let (mut e_al, mut e_b1, mut e_b2, mut s_div, mut s_cyc) = (0.0f64, 0.0f64, 0.0f64, 0.0f64, 0.0f64);
+        for b in 0..4 {
+            for c in 0..4 {
+                for d in 0..4 {
+                    let mut rd = Z;
+                    let mut rs = Z;
+                    for r in 0..4 {
+                        for s in 0..4 {
+                            let w = 0.5 * levi(c, d, r, s) * ETA[r] * ETA[s];
+                            rd = rd + div[(b * 4 + r) * 4 + s].scale_r(w);
+                            rs = rs + sdiv[(b * 4 + r) * 4 + s].scale_r(w);
+                        }
+                    }
+                    e_al = e_al.max((sdiv[(b * 4 + c) * 4 + d] - rd).abs()).max((div[(b * 4 + c) * 4 + d] + rs).abs());
+                    let mut ec = Z;
+                    for e in 0..4 {
+                        for p in 0..4 {
+                            for q in 0..4 {
+                                ec = ec + cyc(e, p, q, c, d).scale_r(ETA[e] * ETA[p] * ETA[q] * levi(e, b, p, q) / 6.0);
+                            }
+                        }
+                    }
+                    e_b1 = e_b1.max((sdiv[(b * 4 + c) * 4 + d] - ec).abs());
+                    s_div = s_div.max(div[(b * 4 + c) * 4 + d].abs());
+                }
+            }
+        }
+        for e in 0..4 {
+            for p in 0..4 {
+                for q in 0..4 {
+                    for c in 0..4 {
+                        for d in 0..4 {
+                            let mut x = cyc(e, p, q, c, d);
+                            s_cyc = s_cyc.max(x.abs());
+                            for r in 0..4 {
+                                x = x + sdiv[(r * 4 + c) * 4 + d].scale_r(levi(e, p, q, r) * ETA[r]);
+                            }
+                            e_b2 = e_b2.max(x.abs());
+                        }
+                    }
+                }
+            }
+        }
+        // the equations at the point as linear equations in X_a = D_a psi, each X_a in the five-dimensional
+        // space of symmetric spinors with gamma_5 = +1: gamma^a(0)_A^E X_aEBCD = 0 against eta^ae T(X_e)_abcd = 0
+        let mut rs_rows: Vec<Vec<Cx>> = Vec::new();
+        let mut rt_rows: Vec<Vec<Cx>> = Vec::new();
+        let mut rb_rows: Vec<Vec<Cx>> = Vec::new();
+        for lam in 0..4 {
+            for k in 0..5 {
+                let pb = sym4(&(0..5).map(|i| if i == k { O } else { Z }).collect::<Vec<Cx>>());
+                let mut out = vec![Z; 256];
+                for a in 0..4 {
+                    for b in 0..4 {
+                        for c in 0..4 {
+                            for d in 0..4 {
+                                let mut s = Z;
+                                for e in 0..4 {
+                                    s = s + gu0[lam][a * 4 + e] * pb[i4(e, b, c, d)];
+                                }
+                                out[i4(a, b, c, d)] = s;
+                            }
+                        }
+                    }
+                }
+                let tb = tens4(&pb, &cg0, &cg0);
+                let tcol: Vec<Cx> = (0..64).map(|k2| tb[lam * 64 + k2].scale_r(ETA[lam])).collect();
+                let mut both = out.clone();
+                both.extend(tcol.iter().copied());
+                rs_rows.push(out);
+                rt_rows.push(tcol);
+                rb_rows.push(both);
+            }
+        }
+        let (r2s, r2t, r2b) = (crank(&rs_rows, 1e-9), crank(&rt_rows, 1e-9), crank(&rb_rows, 1e-9));
+        rep.check("LD4.27", [e_re, e_map, e_chi, e_dec, e_w, e_al, e_b1, e_b2].iter().all(|&x| x < TOL)
+            && r2s == 8 && r2t == 8 && r2b == 8 && s_div.min(s_cyc) > BIG,
+            format!("(4.26)-(4.28) at x = 0 with the point-dependent gamma^a(x), Gamma_a and C_ba^e, for a random BW field of spin 2: D_e of the tensor (2.7) built with gamma_ab(x) equals the tensor of D_e psi_ABCD ({e_map:.1e}), and D_e psi_ABCD is symmetric with gamma_5 = +1 ({e_chi:.1e}); C_ba^e is real ({e_re:.1e}) and D_e psi_abcd = D_e A_abcd + i D_e(*A)_abcd, A = Re psi ({e_dec:.1e}); D_e A has the symmetries of A and its left and right duals agree ({e_w:.1e}); gamma^a(0) X_a = 0 and eta^ae T(X_e)_abcd = 0 have the same solutions (ranks {r2s}, {r2t}, stacked {r2b}); with div_bcd = D^a A_abcd (size {s_div:.3}): D^a(*A)_abcd = (1/2) eps_cd^rs div_brs and div_bcd = -(1/2) eps_cd^rs D^a(*A)_ars ({e_al:.1e}); D^a(*A)_abcd = (1/6) eps^e_b^pq D_(e A_pq)cd ({e_b1:.1e}); D_(e A_pq)cd (size {s_cyc:.3}) = -eps_epq^r D^a(*A)_arcd ({e_b2:.1e}): (4.26) <=> (4.27) <=> (4.28)"));
+
+        // spin 1: (4.29).  psi_AB symmetric with gamma_5 = +1 (three components); the map (2.1),
+        // psi_ab = -(1/4) (C gamma_ab)^AB psi_AB; f = Re psi_ab
+        let v1: Vec<Cx> = (0..3).map(|_| rng4.c().scale_r(0.5)).collect();
+        let grad1: Vec<Vec<Cx>> = (0..3).map(|_| (0..4).map(|_| rng4.c().scale_r(0.25)).collect()).collect();
+        let sym2 = |v: &[Cx]| -> Vec<Cx> {
+            let mut q = vec![Z; 16];
+            for a in 0..2 {
+                for b in 0..2 {
+                    q[a * 4 + b] = v[a + b];
+                }
+            }
+            q
+        };
+        let tens2 = |q: &[Cx], m: &[Vec<Vec<Cx>>]| -> Vec<Cx> {
+            let mut f = vec![Z; 16];
+            for a in 0..4 {
+                for b in 0..4 {
+                    let mut s = Z;
+                    for x in 0..16 {
+                        s = s + m[a][b][x] * q[x];
+                    }
+                    f[a * 4 + b] = s.scale_r(-0.25);
+                }
+            }
+            f
+        };
+        let dframe2 = |e: usize, f: &[Cx], df: &[Cx]| -> Vec<Cx> {
+            let mut r = df.to_vec();
+            for a in 0..4 {
+                for b in 0..4 {
+                    for g in 0..4 {
+                        r[a * 4 + b] = r[a * 4 + b] - c0[a][e][g] * f[g * 4 + b] - c0[b][e][g] * f[a * 4 + g];
+                    }
+                }
+            }
+            r
+        };
+        let rdual2 = |x: &[Cx]| -> Vec<Cx> {
+            let mut r = vec![Z; 16];
+            for a in 0..4 {
+                for b in 0..4 {
+                    for p in 0..4 {
+                        for q in 0..4 {
+                            r[a * 4 + b] = r[a * 4 + b] + x[p * 4 + q].scale_r(0.5 * levi(a, b, p, q) * ETA[p] * ETA[q]);
+                        }
+                    }
+                }
+            }
+            r
+        };
+        let q0 = sym2(&v1);
+        let dq: Vec<Vec<Cx>> = (0..4).map(|e| sym2(&grad1.iter().map(|g| dfr_n(g, e)).collect::<Vec<Cx>>())).collect();
+        let f0c = tens2(&q0, &cg0);
+        let dfc: Vec<Vec<Cx>> = (0..4)
+            .map(|e| {
+                let x1 = tens2(&dq[e], &cg0);
+                let x2 = tens2(&q0, &dcg[e]);
+                (0..16).map(|k| x1[k] + x2[k]).collect()
+            })
+            .collect();
+        let dfcc: Vec<Vec<Cx>> = (0..4).map(|e| dframe2(e, &f0c, &dfc[e])).collect();
+        let dqc: Vec<Vec<Cx>> = (0..4)
+            .map(|e| {
+                let mut r = dq[e].clone();
+                for a in 0..4 {
+                    for b in 0..4 {
+                        for x in 0..4 {
+                            r[a * 4 + b] = r[a * 4 + b] - g0[e][a * 4 + x] * q0[x * 4 + b] - g0[e][b * 4 + x] * q0[a * 4 + x];
+                        }
+                    }
+                }
+                r
+            })
+            .collect();
+        let e1_map = (0..4).map(|e| maxdiff(&dfcc[e], &tens2(&dqc[e], &cg0))).fold(0.0, f64::max);
+        let f0 = re_v(&f0c);
+        let df: Vec<Vec<Cx>> = (0..4).map(|e| dframe2(e, &f0, &re_v(&dfc[e]))).collect();
+        let dsf: Vec<Vec<Cx>> = (0..4).map(|e| dframe2(e, &rdual2(&f0), &rdual2(&re_v(&dfc[e])))).collect();
+        let sf0 = rdual2(&f0);
+        let mut e1_dec = maxdiff(&f0c, &(0..16).map(|k| f0[k] + I * sf0[k]).collect::<Vec<Cx>>());
+        for e in 0..4 {
+            e1_dec = e1_dec.max(maxdiff(&dfcc[e], &(0..16).map(|k| df[e][k] + I * dsf[e][k]).collect::<Vec<Cx>>()));
+        }
+        let div1: Vec<Cx> = (0..4).map(|b| (0..4).fold(Z, |s, e| s + df[e][e * 4 + b].scale_r(ETA[e]))).collect();
+        let sdiv1: Vec<Cx> = (0..4).map(|b| (0..4).fold(Z, |s, e| s + dsf[e][e * 4 + b].scale_r(ETA[e]))).collect();
+        let cyc1 = |e: usize, p: usize, q: usize| -> Cx { df[e][p * 4 + q] + df[p][q * 4 + e] + df[q][e * 4 + p] };
+        let (mut e1_b1, mut e1_b2, mut s1_cyc) = (0.0f64, 0.0f64, 0.0f64);
+        for b in 0..4 {
+            let mut ec = Z;
+            for e in 0..4 {
+                for p in 0..4 {
+                    for q in 0..4 {
+                        ec = ec + cyc1(e, p, q).scale_r(ETA[e] * ETA[p] * ETA[q] * levi(e, b, p, q) / 6.0);
+                    }
+                }
+            }
+            e1_b1 = e1_b1.max((sdiv1[b] - ec).abs());
+        }
+        for e in 0..4 {
+            for p in 0..4 {
+                for q in 0..4 {
+                    let mut x = cyc1(e, p, q);
+                    s1_cyc = s1_cyc.max(x.abs());
+                    for r in 0..4 {
+                        x = x + sdiv1[r].scale_r(levi(e, p, q, r) * ETA[r]);
+                    }
+                    e1_b2 = e1_b2.max(x.abs());
+                }
+            }
+        }
+        let s1_div = div1.iter().map(|z| z.abs()).fold(0.0, f64::max);
+        let mut rs_rows: Vec<Vec<Cx>> = Vec::new();
+        let mut rt_rows: Vec<Vec<Cx>> = Vec::new();
+        let mut rb_rows: Vec<Vec<Cx>> = Vec::new();
+        for lam in 0..4 {
+            for k in 0..3 {
+                let qb = sym2(&(0..3).map(|i| if i == k { O } else { Z }).collect::<Vec<Cx>>());
+                let out = nmul4(&gu0[lam], &qb);
+                let fb = tens2(&qb, &cg0);
+                let tcol: Vec<Cx> = (0..4).map(|n| fb[lam * 4 + n].scale_r(ETA[lam])).collect();
+                let mut both = out.clone();
+                both.extend(tcol.iter().copied());
+                rs_rows.push(out);
+                rt_rows.push(tcol);
+                rb_rows.push(both);
+            }
+        }
+        let (r1s, r1t, r1b) = (crank(&rs_rows, 1e-9), crank(&rt_rows, 1e-9), crank(&rb_rows, 1e-9));
+        rep.check("LD4.29", [e_re, e1_map, e1_dec, e1_b1, e1_b2].iter().all(|&x| x < TOL)
+            && r1s == 4 && r1t == 4 && r1b == 4 && s1_div.min(s1_cyc) > BIG,
+            format!("(4.29) at x = 0, spin 1: D_e of the tensor (2.1) built with gamma_ab(x) equals the tensor of D_e psi_AB ({e1_map:.1e}); psi_ab = f_ab + i (*f)_ab and D_e psi_ab = D_e f_ab + i D_e(*f)_ab, f = Re psi ({e1_dec:.1e}); gamma^a(0) X_a = 0 and eta^ae T(X_e)_ab = 0 have the same solutions (ranks {r1s}, {r1t}, stacked {r1b}); D^a(*f)_ab = (1/6) eps^e_b^pq D_(e f_pq) ({e1_b1:.1e}); D_(e f_pq) (size {s1_cyc:.3}) = -eps_epq^r D^a(*f)_ar ({e1_b2:.1e}); D^a f_ab has size {s1_div:.3}: the generalized BW equation of spin 1 holds exactly when D^a f_ab = 0 and D_(a f_bc) = 0"));
+    }
 
     // (4.30): gamma^5 invariant under block-diagonal S
     let e430 = ss2.mul(&g5).mul(&ss2i).sub(&g5).nrm(DEG);
@@ -2082,4 +2708,185 @@ fn curvature(ga: &[Vec<Vec<Jet>>]) -> Vec<Vec<Vec<Vec<Jet>>>> {
         }
     }
     r
+}
+
+// ======================================================================================
+// Numbers at the point x = 0 for the checks of (4.26)-(4.29): four-index arrays of complex numbers
+// stored flat with the index ((a*4 + b)*4 + c)*4 + d, and 4x4 matrices stored row-major.
+// ======================================================================================
+fn i4(a: usize, b: usize, c: usize, d: usize) -> usize {
+    ((a * 4 + b) * 4 + c) * 4 + d
+}
+/// totally symmetric spinor with gamma_5 = +1 (all indices 0 or 1) from its five components
+fn sym4(v: &[Cx]) -> Vec<Cx> {
+    let mut p = vec![Z; 256];
+    for a in 0..2 {
+        for b in 0..2 {
+            for c in 0..2 {
+                for d in 0..2 {
+                    p[i4(a, b, c, d)] = v[a + b + c + d];
+                }
+            }
+        }
+    }
+    p
+}
+/// (D_a psi)_ABCD = d_a psi_ABCD - (Gamma_a)_A^E psi_EBCD - ... on each of the four spinor indices (4.13)
+fn dspin4(g: &[Cx], p: &[Cx], dp: &[Cx]) -> Vec<Cx> {
+    let mut r = dp.to_vec();
+    for a in 0..4 {
+        for b in 0..4 {
+            for c in 0..4 {
+                for d in 0..4 {
+                    let mut s = Z;
+                    for e in 0..4 {
+                        s = s + g[a * 4 + e] * p[i4(e, b, c, d)] + g[b * 4 + e] * p[i4(a, e, c, d)]
+                            + g[c * 4 + e] * p[i4(a, b, e, d)] + g[d * 4 + e] * p[i4(a, b, c, e)];
+                    }
+                    r[i4(a, b, c, d)] = r[i4(a, b, c, d)] - s;
+                }
+            }
+        }
+    }
+    r
+}
+/// the map (2.7): T_pqrs = (1/16) psi_ABCD (M1_pq)^AB (M2_rs)^CD
+fn tens4(p: &[Cx], m1: &[Vec<Vec<Cx>>], m2: &[Vec<Vec<Cx>>]) -> Vec<Cx> {
+    let mut y = vec![Z; 256];
+    for pp in 0..4 {
+        for q in 0..4 {
+            for c in 0..4 {
+                for d in 0..4 {
+                    let mut s = Z;
+                    for a in 0..4 {
+                        for b in 0..4 {
+                            s = s + m1[pp][q][a * 4 + b] * p[i4(a, b, c, d)];
+                        }
+                    }
+                    y[i4(pp, q, c, d)] = s;
+                }
+            }
+        }
+    }
+    let mut t = vec![Z; 256];
+    for pp in 0..4 {
+        for q in 0..4 {
+            for r in 0..4 {
+                for ss in 0..4 {
+                    let mut s = Z;
+                    for c in 0..4 {
+                        for d in 0..4 {
+                            s = s + y[i4(pp, q, c, d)] * m2[r][ss][c * 4 + d];
+                        }
+                    }
+                    t[i4(pp, q, r, ss)] = s.scale_r(1.0 / 16.0);
+                }
+            }
+        }
+    }
+    t
+}
+/// D_e T_abcd = d_e T_abcd - C_ae^f T_fbcd - C_be^f T_afcd - C_ce^f T_abfd - C_de^f T_abcf (4.18); c0[b][a][f] = C_ba^f
+fn dframe4(c0: &[Vec<Vec<Cx>>], e: usize, t: &[Cx], dt: &[Cx]) -> Vec<Cx> {
+    let mut r = dt.to_vec();
+    for a in 0..4 {
+        for b in 0..4 {
+            for c in 0..4 {
+                for d in 0..4 {
+                    let mut s = Z;
+                    for f in 0..4 {
+                        s = s + c0[a][e][f] * t[i4(f, b, c, d)] + c0[b][e][f] * t[i4(a, f, c, d)]
+                            + c0[c][e][f] * t[i4(a, b, f, d)] + c0[d][e][f] * t[i4(a, b, c, f)];
+                    }
+                    r[i4(a, b, c, d)] = r[i4(a, b, c, d)] - s;
+                }
+            }
+        }
+    }
+    r
+}
+/// the real dual on the first pair, (1/2) eps_ab^pq X_pqcd (first = true), or on the second pair
+fn rdual4(x: &[Cx], first: bool) -> Vec<Cx> {
+    let mut r = vec![Z; 256];
+    for a in 0..4 {
+        for b in 0..4 {
+            for c in 0..4 {
+                for d in 0..4 {
+                    let mut s = Z;
+                    for p in 0..4 {
+                        for q in 0..4 {
+                            let w = 0.5 * ETA[p] * ETA[q];
+                            if first {
+                                s = s + x[i4(p, q, c, d)].scale_r(w * levi(a, b, p, q));
+                            } else {
+                                s = s + x[i4(a, b, p, q)].scale_r(w * levi(c, d, p, q));
+                            }
+                        }
+                    }
+                    r[i4(a, b, c, d)] = s;
+                }
+            }
+        }
+    }
+    r
+}
+/// real part, kept as complex numbers
+fn re_v(x: &[Cx]) -> Vec<Cx> {
+    x.iter().map(|z| Cx::r(z.re)).collect()
+}
+/// largest modulus of the difference of two arrays
+fn maxdiff(x: &[Cx], y: &[Cx]) -> f64 {
+    x.iter().zip(y).map(|(a, b)| (*a - *b).abs()).fold(0.0, f64::max)
+}
+/// numeric product of two 4x4 matrices (row-major)
+fn nmul4(a: &[Cx], b: &[Cx]) -> Vec<Cx> {
+    let mut r = vec![Z; 16];
+    for i in 0..4 {
+        for j in 0..4 {
+            let mut s = Z;
+            for k in 0..4 {
+                s = s + a[i * 4 + k] * b[k * 4 + j];
+            }
+            r[i * 4 + j] = s;
+        }
+    }
+    r
+}
+/// rank of a complex matrix given by its rows (Gaussian elimination with full pivot search per column,
+/// relative tolerance rel)
+fn crank(rows: &[Vec<Cx>], rel: f64) -> usize {
+    let mut m: Vec<Vec<Cx>> = rows.to_vec();
+    let scale = m.iter().flat_map(|r| r.iter()).map(|z| z.abs()).fold(0.0, f64::max);
+    if scale == 0.0 {
+        return 0;
+    }
+    let ncol = m[0].len();
+    let mut rank = 0;
+    for c in 0..ncol {
+        if rank == m.len() {
+            break;
+        }
+        let mut piv = rank;
+        for r in rank..m.len() {
+            if m[r][c].abs() > m[piv][c].abs() {
+                piv = r;
+            }
+        }
+        if m[piv][c].abs() <= rel * scale {
+            continue;
+        }
+        m.swap(rank, piv);
+        let pv = m[rank][c].inv();
+        for r in (rank + 1)..m.len() {
+            let f = m[r][c] * pv;
+            if f.abs() != 0.0 {
+                for k in 0..ncol {
+                    let y = m[rank][k];
+                    m[r][k] = m[r][k] - f * y;
+                }
+            }
+        }
+        rank += 1;
+    }
+    rank
 }

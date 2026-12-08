@@ -7,6 +7,27 @@
 \setmainfont{DejaVuSerif.ttf}[Scale=0.90,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
 \setmonofont{DejaVuSansMono.ttf}[Scale=0.78,BoldFont=DejaVuSansMono-Bold.ttf]
 \setmathfont{latinmodern-math.otf}
+% Verbatim blocks (reports quoted word for word) may contain characters that the monospaced font
+% DejaVu Sans Mono lacks: the mho sign, the semidirect-product signs and the mathematical
+% alphanumeric letters such as the script Z.  Inside a verbatim block (where md2tex.py sets
+% \XeTeXinterchartokenstate=1) each such character is printed in Latin Modern Math instead of being
+% dropped.  Outside verbatim blocks the mechanism is off.
+\newfontfamily\VerbFallback{latinmodern-math.otf}[Scale=0.80]
+\newXeTeXintercharclass\VerbFallbackClass
+\XeTeXcharclass"2127=\VerbFallbackClass
+\XeTeXcharclass"22C9=\VerbFallbackClass
+\XeTeXcharclass"22CA=\VerbFallbackClass
+\newcount\VerbFallbackCount
+\VerbFallbackCount="1D400
+\loop\XeTeXcharclass\VerbFallbackCount=\VerbFallbackClass
+  \advance\VerbFallbackCount by 1
+  \ifnum\VerbFallbackCount<"1D800 \repeat
+% (A combining mark after such a character stays in the monospaced font, which prints it in the
+% next cell, as that font does for every combining mark it cannot attach.)
+\XeTeXinterchartoks 0 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks 4095 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks \VerbFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \VerbFallbackClass 4095 = {\endgroup}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
@@ -129,7 +150,7 @@ E1 dark-energy conclusion & ``on the computed range''; analytic bound $27.39\,H_
 E2 axion conditions & $\psi_i$ in the headline; $\psi_i>0.0147$ at the bound; heavy quasi-particles; post-inflation excluded; isocurvature NOT COMPUTED; 101 computed masses & DM03, DM09, DP13, DM11, DP18, WD08 \\
 E3 quasi-particle conditions & three conditions stated; $\mathcal Z\to aa$ excluded by an argument & none \\
 E4 ranges & $2\times10^{63}$ to $2\times10^{116}$; cutoff at least $10^{13}$ GeV for $m_{\rm ax}\le1$ eV & DE06, DP12, DM10 \\
-E5, E7, E8 & missing assumptions listed; "using $\Sigma(0)$ as an estimate"; $\chi^2$ an indicator only & none \\
+E5, E7, E8 & missing assumptions listed; ``using $\Sigma(0)$ as an estimate''; $\chi^2$ an indicator only & none \\
 \bottomrule
 \end{longtable}
 \end{small}
