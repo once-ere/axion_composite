@@ -97,7 +97,9 @@
               Rust masses there (two-component and quasi-particles alone); the zeugon mass, the decay constant, the
               unitarity bound and the Born transfer cross-section of zeugon exchange at the two-component benchmark;
               with IDA, the relic at the Rust mass obtained with the zero-velocity Sommerfeld factors on both rates
-              (factors compared with ZR11-wl).
+              (factors compared with ZR11-wl); from the IDA relics of ZR09-wl, the share of the dark entropy that the
+              relic quasi-particles and zeugons keep when the microwave background is released (bound: the
+              Sackur-Tetrode entropy of a non-relativistic gas at the dark temperature), against Rust.
    CITED INPUTS: the asymptotic series of K_n (Abramowitz & Stegun, Handbook of Mathematical Functions, 1964, 9.7.2);
      Dirac matrices in the chiral representation (Peskin & Schroeder, An Introduction to Quantum Field Theory, 1995,
      Section 3.2); thermal average (Gondolo & Gelmini, Nucl. Phys. B 360 (1991) 145); reduced Planck mass
@@ -105,7 +107,8 @@
      1 GeV = 1.78266192e-24 g, c = 299792.458 km/s, T0 = 2.7255 K (Review of Particle Physics, PDG 2024,
      Astrophysical constants); h = 0.674, Omega_m = 0.315 (Planck 2018 VI, A&A 641 A6); k_B = 8.617333262e-5 eV/K
      (exact in the SI); Standard Model N_eff = 3.044 (Bennett et al., JCAP 04 (2021) 073); N_eff = 2.86 +- 0.13, and
-     2.89 +- 0.11 with BBN data (Calabrese et al., ACT DR6 extended models, arXiv:2503.14454); Born transfer
+     2.89 +- 0.11 with BBN data (Calabrese et al., ACT DR6 extended models, arXiv:2503.14454); redshift of last
+     scattering z_* = 1089.9 (Planck 2018 VI, Table 2); Born transfer
      cross-section of a Yukawa potential (Feng, Kaplinghat & Yu, Phys. Rev. Lett. 104 (2010) 151301); the
      Standard-Model g and g_s as cited plateaus joined by tanh steps (the model of the Stage 4 freeze-out).
    INPUTS FROM THE PROJECT: data/condensate/summary.csv (HS vacuum and CJT condensation energy of set A);
@@ -707,7 +710,10 @@ p12 = <|
      g12["of the tree-level value, zeugon fraction " ~~ x : nstr ~~ ")" :> x]},
    "rat" -> g12["GeV (" ~~ x : nstr ~~ " of the tree-level value" :> x],
    "born" -> g12["sigma_T/M = " ~~ x : nstr ~~ " cm^2/g" :> x], "bpar" -> g12["alpha_eff M/M_zeta = " ~~ x : nstr ~~ ";" :> x],
-   "bornQ" -> g12["GeV " ~~ x : nstr ~~ " cm^2/g, as printed" :> x]|>;
+   "bornQ" -> g12["GeV " ~~ x : nstr ~~ " cm^2/g, as printed" :> x],
+   "tRec" -> g12["T = " ~~ x : nstr ~~ " eV, g_s" :> x], "nrat" -> g12["number at most " ~~ x : nstr ~~ " times the axions" :> x],
+   "frac" -> g12["keep at most the fraction " ~~ x : nstr ~~ " of the dark" :> x],
+   "fracs" -> StringSplit[g12["per solution " ~~ x : Shortest[__] ~~ ")" ~~ EndOfString :> x], ", "]|>;
 okPrint = And[
    And @@ MapThread[sciOK, {lamW[[1 ;; 5]], p12["lam"]}], sciOK[rhoDE, p12["rho"]],
    And @@ MapThread[sciOK, {ovW[[1 ;; 5]], p12["ov"]}], And @@ MapThread[decOK, {xiAct, p12["xi"]}],
@@ -717,7 +723,25 @@ okPrint = And[
    (* the zeugon fractions come from two different integrations (IDA here, CVODE in Rust): agreement to 1e-6
       beyond the printed 4 digits *)
    And @@ MapThread[Abs[#1 - toNum[#2]] <= 0.5*^-4 + 1*^-6 &, {res13[[{1, 2, 5}, 2]], p12["fr"]}]];
-check["ZR13-wl", devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && devSf < 1*^-5 && dev13 < 2*^-4 && okPrint && nFail == 0 && cVac < 0 && bornB2 < 1,
+(* the share of the dark entropy that the relic quasi-particles and zeugons keep.  Delta N_eff = 0.5012 xi_h^4 counts
+   the whole dark entropy in the axion; the relic particles, once out of equilibrium, keep at most the entropy of the
+   same non-relativistic gas in equilibrium at the dark temperature, n [5/2 + ln(g (m T_d/(2 pi))^(3/2)/n)]
+   (Sackur-Tetrode), which grows as T_d falls; evaluated at the release of the microwave background (z_* = 1089.9),
+   with T_d from g_ds T_d^3/(g_s T^3) = 9 xi_h^3/106.75 and g_ds = 1.  The relic densities are those of the IDA
+   solves of ZR09-wl at the five two-component masses (with the conversion). *)
+tRec = t0 (1 + 1089.9); gsRec = gsL[Log[tRec]]; sRec = 2 Pi^2/45 gsRec tRec^3;
+entW = Table[Module[{m = r2C[[i, 6]], rat = 9 r2C[[i, 1]]^3/106.75, oq, oz, yq, yz, td, st},
+     oq = tot2[[i, 1]] (1 - tot2[[i, 3]]); oz = tot2[[i, 1]] tot2[[i, 3]];
+     yq = oq/(4 m s0O); yz = oz/(mZ m s0O); td = tRec (gsRec rat)^(1/3);
+     st[y_, g_, mass_] := y sRec (5/2 + Log[g (mass td/(2 Pi))^(3/2)/(y sRec)]);
+     {(4 yq + yz) sRec/(Zeta[3]/Pi^2 td^3), (4 st[yq, 2, m] + st[yz, 3, mZ m])/(rat sRec)}], {i, Length[r2C]}];
+(* agreement with a printed number 1.234e-9 to half a unit of its last digit, plus 1e-6 of the value for the
+   different integrators (IDA here, CVODE in Rust) *)
+relOK[val_, str_String] := Module[{p = StringSplit[str, "e"]},
+   Abs[val - toNum[str]] <= 0.5 10.^(toNum[p[[2]]] - StringLength[Last[StringSplit[p[[1]], "."]]]) + 1*^-6 Abs[val]];
+entOK = And[Max[entW[[All, 2]]] < 1*^-6, relOK[tRec 10.^9, p12["tRec"]], relOK[Max[entW[[All, 1]]], p12["nrat"]],
+   relOK[Max[entW[[All, 2]]], p12["frac"]], Length[p12["fracs"]] == 5, And @@ MapThread[relOK, {entW[[All, 2]], p12["fracs"]}]];
+check["ZR13-wl", devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && devSf < 1*^-5 && dev13 < 2*^-4 && okPrint && nFail == 0 && cVac < 0 && bornB2 < 1 && entOK,
   "two-component dark matter with the conversion: Lambda_UV = M/Delta = " <> fl[lamW[[1 ;; 5]], 6] <> " GeV; rho_DE = " <>
    fe[rhoDE, 5] <> " eV^4; the vacuum energy " <> fe[cVac, 5] <> " Lambda_UV^4 exceeds it in size by " <> fl[ovW[[1 ;; 5]], 4] <>
    "; ACT DR6 (Solve on the quartic): xi_h <= " <> fl[xiAct, 6] <> "; with IDA at the Rust masses there, quasi-particles " <>
@@ -731,7 +755,11 @@ check["ZR13-wl", devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && devSf < 1*^
    fl[{sZQ, sZZ}, 7] <> "; Rust used " <> fl[r2X[[10, {4, 5}]], 7] <> ") the relic at the Rust mass " <> fe[r2X[[10, 6]], 6] <>
    " GeV is " <> fe[res13[[5, 1]], 8] <> " (zeugon fraction " <> fe[res13[[5, 2]], 5] <> "); largest relative differences " <>
    "from the Rust table: Lambda_UV " <> fe[devLam, 2] <> ", overshoot " <> fe[devOv, 2] <> ", xi_h " <> fe[devXi, 2] <>
-   " (absolute); from 0.120: " <> fe[dev13, 2] <> "; every number printed by Rust in ZR12-rs is reproduced: " <> tf[okPrint]];
+   " (absolute); from 0.120: " <> fe[dev13, 2] <> "; every number printed by Rust in ZR12-rs is reproduced: " <> tf[okPrint] <>
+   "; when the microwave background is released (T = " <> fe[tRec 10.^9, 5] <> " eV, g_s = " <> fe[gsRec, 5] <> ") the relic " <>
+   "quasi-particles and zeugons of the IDA solutions number at most " <> fe[Max[entW[[All, 1]]], 4] <> " times the axions and " <>
+   "keep at most the fraction " <> fe[Max[entW[[All, 2]]], 4] <> " of the dark entropy (per solution " <> fl[entW[[All, 2]], 4] <>
+   "; Rust " <> p12["nrat"] <> ", " <> p12["frac"] <> "): " <> tf[entOK]];
 lap["ZR13"];
 
 (* ================================================================== figure: yields at the benchmark *)
