@@ -56,9 +56,22 @@
      SW07d  C-parities of states of axions and amplitude modes; the zeugon is the lightest C-odd state
      SW07e  BesselK and FindRoot: the stable zeugon of the axion scenario needs x0 = M_zeta/T_d >= 54.64, after
             the same method reproduces the quasi-particle start x0 = 56.711
-     SW08a  symbolic: the spectrum does not depend on the axion angle if m_1 = 0 or m_2 = 0
-     SW08b  NIntegrate at 30 digits: the height of the axion potential is proportional to m_1 m_2
+     SW08a  symbolic: the spectrum does not depend on the axion angle if m_mho1 = 0 or m_mho2 = 0
+     SW08b  NIntegrate at 30 digits: the height of the axion potential is proportional to m_mho1 m_mho2
      SW09a  Solve: xi_h bounds for the Planck and ACT DR6 values of N_eff
+     SW10a  Import of the Stage 3 data file: pair amplitude / F for set A (CJT, HS, KS), each between 1 and
+            4 Pi; for HS and KS equal to 2 Pi / Sqrt[I2t] with I2t = NIntegrate[x/(x + Delta^2)^2, {x, 0, 1}]
+     SW10b  DSolve of d alpha/dt = b alpha^2/(2 Pi), b = Total[(2/3) zeta^2] over the four Weyl fields: the
+            Landau pole of the zeugon coupling of set A lies at t = ln(mu/Lambda) = 4 (Solve)
+     SW10c  Integrate (symbolic) of x/(x + u) on [0, 1] and the gap condition K I~ = 1: K - 1 at
+            Delta/Lambda = 1e-2, 1e-3, 1e-4 at 30 digits, and its leading term u Log[1/u] (Series)
+     SW11a  symbolic a, b, c: the gravitational anomaly coefficient of PQ + a A3 + b D3 + c zeta is 4 and the
+            coefficient with two zeugons is 10 + 6 a; 3 PQ - 5 A3 has zeugon coefficient 0 and gravitational 12
+     SW11b  Kim's content (N,3) + (Nbar,3bar) + (N,1) + (Nbar,1) with symbolic N: vector-like; no SU(N)^3 or SU(3)^3
+            anomaly (explicit diagonal generators, N = 3 .. 10); the coefficients (gravity, SU(N)^2, SU(3)^2) of the
+            traceless axial current are (0, 0, N), of the flavour-singlet current (8 N, 4, N)
+     SW11c  the bound of SW03d with Lambda_UV in place of M_Pl at the four benchmarks: it equals the Planck bound times
+            (Lambda_UV/M_Pl)^2; the first harmless power j
 
    HOW TO RUN
        wolframscript -file code/wolfram/papers_check.wl
@@ -365,7 +378,7 @@ check["SW07e", Abs[omQP/0.120 - 1] < 0.02 && Abs[x0zW - 54.641] < 0.01,
 cpm = CharacteristicPolynomial[mfs.mfsDag, lmb];
 dth = D[cpm /. {dl -> d Exp[I th], dlc -> d Exp[-I th], dr -> d, drc -> d}, th];
 check["SW08a", Simplify[dth /. m1 -> 0] === 0 && Simplify[dth /. m2 -> 0] === 0 && Simplify[dth] =!= 0,
-  "symbolic: the derivative of CharacteristicPolynomial[M.M^dag] with respect to the axion angle vanishes identically for m_1 = 0 and for m_2 = 0 and not otherwise: either massless species leaves the axion massless"];
+  "symbolic: the derivative of CharacteristicPolynomial[M.M^dag] with respect to the axion angle vanishes identically for m_mho1 = 0 and for m_mho2 = 0 and not otherwise: either massless species leaves the axion massless"];
 
 vTh[th_?NumericQ, dd_, a1_, a2_] := Module[{mm = mf[dd Exp[2 I th], dd, a1, a2], m0 = mf[dd, dd, a1, a2]},
    -NIntegrate[k2 Log[Re[Det[k2 IdentityMatrix[4] + mm.ConjugateTranspose[mm]]]/Re[Det[k2 IdentityMatrix[4] + m0.ConjugateTranspose[m0]]]],
@@ -375,8 +388,8 @@ dW = 1992/10000; mW = dW/1000;
 bRef = hgt[dW, mW, mW];
 rat = Table[hgt[dW, p[[1]] mW, p[[2]] mW]/bRef/(p[[1]] p[[2]]), {p, {{1, 4}, {4, 1}, {2, 2}, {1, 9}}}];
 check["SW08b", Max[Abs[rat - 1]] < 2*^-3 && hgt[dW, mW, 0] < 10^-20 bRef,
-  "NIntegrate (30 digits): height of the axion potential / (m_1 m_2), relative to equal masses: " <>
-   StringRiffle[dec[#, 5] & /@ rat, ", "] <> " at (m_1, m_2) = (1,4), (4,1), (2,2), (1,9) x 1e-3 Delta; zero for m_2 = 0: m_ax -> 2 sqrt(m_1 m_2)"];
+  "NIntegrate (30 digits): height of the axion potential / (m_mho1 m_mho2), relative to equal masses: " <>
+   StringRiffle[dec[#, 5] & /@ rat, ", "] <> " at (m_mho1, m_mho2) = (1,4), (4,1), (2,2), (1,9) x 1e-3 Delta; zero for m_mho2 = 0: m_ax -> 2 sqrt(m_mho1 m_mho2)"];
 
 (* ---------- SW09a: xi_h with the ACT DR6 values of N_eff, by Solve on the quartic ---------- *)
 c9W = 4/7 (9 1075/10675)^(4/3);
@@ -384,6 +397,100 @@ xiW[ne_, er_] := xx /. First[Solve[c9W xx^4 == ne + 2 er - 3044/1000 && xx > 0, 
 xiVals = N[{xiW[299/100, 17/100], xiW[286/100, 13/100], xiW[289/100, 11/100]}];
 check["SW09a", Max[Abs[xiVals - {0.8691, 0.6240, 0.6024}]] < 1*^-4,
   "Solve: xi_h <= " <> StringRiffle[dec[#, 4] & /@ xiVals, ", "] <> " for N_eff = 2.99 +/- 0.17 (Planck), 2.86 +/- 0.13 (ACT DR6), 2.89 +/- 0.11 (ACT DR6 with BBN)"];
+
+(* ---------- SW10a: pair amplitude / F of set A (the strong-coupling ratio of naive dimensional analysis) ---------- *)
+csvA = Import[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "data", "condensate", "summary.csv"}], "CSV"];
+hdr = First[csvA]; rowW = csvA[[2]];
+colW[name_] := rowW[[First[First[Position[hdr, name]]]]];
+gW = {colW["CJT_Sigma0"]/colW["CJT_F"], colW["HS_Delta"]/colW["HS_F"], colW["KS_Delta"]/colW["KS_F"]};
+i2t[d_] := NIntegrate[x/(x + d^2)^2, {x, 0, 1}, WorkingPrecision -> 30, PrecisionGoal -> 15];
+closedW = {2 Pi/Sqrt[i2t[colW["HS_Delta"]]], 2 Pi/Sqrt[i2t[colW["KS_Delta"]]]};
+check["SW10a", colW["kappa"] == 0.9 && colW["lambda"] == 0.15 && And @@ Thread[1 < gW < 4 Pi] &&
+   Max[Abs[closedW/gW[[2 ;; 3]] - 1]] < 1*^-4 && Max[Abs[gW - {4.841, 4.140, 4.037}]] < 1*^-3,
+  "Import of summary.csv, set A: pair amplitude / F = " <> StringRiffle[dec[#, 4] & /@ gW, ", "] <>
+   " (CJT, HS, KS), all in (1, 4 Pi); 2 Pi/Sqrt[NIntegrate I~_2] = " <> StringRiffle[dec[#, 4] & /@ closedW, ", "] <> " (HS, KS)"];
+
+(* ---------- SW10b: the Landau pole of U(1)_zeta at one loop ---------- *)
+bW = Total[(2/3) {2, 2, -1, -1}^2];
+solA = First[DSolve[{al'[t] == bW al[t]^2/(2 Pi), al[0] == 3 Pi/40}, al, t]];
+tPole = t /. First[Solve[1/(al[t] /. solA) == 0, t]];
+check["SW10b", bW === 20/3 && tPole === 4,
+  "DSolve: alpha_zeta(t) = " <> str[Simplify[al[t] /. solA]] <> " with b = " <> str[bW] <>
+   "; Solve[1/alpha == 0] gives t = ln(mu/Lambda) = " <> str[tPole] <> ", mu = E^4 Lambda = " <> dec[E^4, 3] <> " Lambda"];
+
+(* ---------- SW10c: tuning of the contact coupling for a pair amplitude far below the cutoff ---------- *)
+itW[u_] = Integrate[x/(x + u), {x, 0, 1}, Assumptions -> u > 0];
+kmin1[u_] := 1/itW[u] - 1;
+tuneW = Table[N[kmin1[r^2], 30], {r, {1/100, 1/1000, 1/10000}}];
+leadW = Normal[Series[kmin1[u], {u, 0, 1}]];
+check["SW10c", Abs[tuneW[[3]] - 1.8421*^-7] < 1*^-11 && (Simplify[leadW - (u Log[1/u])] === 0 || Simplify[leadW - (-u Log[u])] === 0),
+  "Integrate: I~(u) = " <> str[Simplify[itW[u]]] <> "; K - 1 = " <> StringRiffle[sci[#, 5] & /@ tuneW, ", "] <>
+   " at Delta/Lambda = 1e-2, 1e-3, 1e-4; leading term (Series) " <> str[leadW]];
+
+(* ---------- SW11a: no mixture of the global U(1) with PQ removes the gravitational anomaly of PQ ----------
+   genMix is the generator of PQ + a A3 + b D3 + c zeta with the symbols aMix, bMix, cMix.  Its gravitational
+   coefficient is (1/2) Tr[-g5 genMix]; its coefficient with two zeugons is (1/2) Tr[-g5 genMix T_zeta T_zeta]. *)
+genMix = gen[3] + aMix gen[4] + bMix gen[2] + cMix gen[1];
+grMix = Simplify[Tr[-g5big.genMix]/2];
+zzMix = Simplify[Tr[-g5big.genMix.gen[1].gen[1]]/2];
+gen35 = 3 gen[3] - 5 gen[4];
+zz35 = Tr[-g5big.gen35.gen[1].gen[1]]/2;
+gr35 = Tr[-g5big.gen35]/2;
+check["SW11a", grMix === 4 && Simplify[zzMix - (10 + 6 aMix)] === 0 && zz35 == 0 && gr35 == 12,
+  "symbolic a, b, c: gravitational coefficient of PQ + a A3 + b D3 + c zeta = " <> str[grMix] <>
+   "; with two zeugons " <> str[zzMix] <> "; 3 PQ - 5 A3: two zeugons " <> str[zz35] <> ", two gravitons " <> str[gr35]];
+
+(* ---------- SW11b: anomaly coefficients of the axial currents of Kim's composite-axion model ----------
+   The model's left-handed Weyl fields, each written {SU(N) representation, SU(3) representation, axial charge}:
+   (N, 3) and (Nbar, 3bar) with charge xQ, (N, 1) and (Nbar, 1) with charge xq.  The traceless current
+   Qbar gamma gamma5 Q - 3 qbar gamma gamma5 q has xQ = 1, xq = -3; the flavour-singlet current has xQ = xq = 1.
+   The SU(N) indices come from the 2 x 2 block diag(1/2, -1/2) of a fundamental generator (an antifundamental
+   generator is minus the transpose); the SU(3) indices from the Gell-Mann matrix lambda_3/2; the dimension N of
+   the SU(N) representations stays the symbol nN.  Coefficients: gravity Sum x dimN dim3, SU(N)^2 Sum x T_N dim3,
+   SU(3)^2 Sum x T_3 dimN.  The cubic anomalies use explicit traceless diagonal generators for N = 3 .. 10
+   (SU(2) has no cubic invariant: Tr of the cube of diag(1, -1) is 0). *)
+tF = {{1/2, 0}, {0, -1/2}};
+idxN = <|"F" -> Tr[tF.tF], "A" -> Tr[(-Transpose[tF]).(-Transpose[tF])]|>;
+l3 = DiagonalMatrix[{1, -1, 0}]/2;
+idx3 = <|"3" -> Tr[l3.l3], "3b" -> Tr[(-Transpose[l3]).(-Transpose[l3])], "1" -> 0|>;
+dim3 = <|"3" -> 3, "3b" -> 3, "1" -> 1|>;
+kimW[xQ_, xq_] := {{"F", "3", xQ}, {"A", "3b", xQ}, {"F", "1", xq}, {"A", "1", xq}};
+anomW[fs_] := Simplify[{Total[(#[[3]] nN dim3[#[[2]]]) & /@ fs], Total[(#[[3]] idxN[#[[1]]] dim3[#[[2]]]) & /@ fs],
+    Total[(#[[3]] idx3[#[[2]]] nN) & /@ fs]}];
+conjR[{r1_, r2_}] := {r1 /. {"F" -> "A", "A" -> "F"}, r2 /. {"3" -> "3b", "3b" -> "3"}};
+vecW = Sort[kimW[1, -3][[All, 1 ;; 2]]] === Sort[conjR /@ kimW[1, -3][[All, 1 ;; 2]]];
+tnW[n_] := DiagonalMatrix[Append[ConstantArray[1, n - 1], 1 - n]];
+t8W = DiagonalMatrix[{1, 1, -2}];
+repN[r_, n_] := If[r === "F", tnW[n], -Transpose[tnW[n]]];
+rep3[r_] := Switch[r, "3", t8W, "3b", -Transpose[t8W], "1", ConstantArray[0, {1, 1}]];
+cubicN[fs_, n_] := Total[(dim3[#[[2]]] Tr[MatrixPower[repN[#[[1]], n], 3]]) & /@ fs];
+cubic3[fs_, n_] := Total[(n Tr[MatrixPower[rep3[#[[2]]], 3]]) & /@ fs];
+cubics = Table[{cubicN[kimW[1, -3], n], cubic3[kimW[1, -3], n]}, {n, 3, 10}];
+chiralN = Table[cubicN[{{"F", "3", 1}}, n], {n, 3, 10}];           (* contrast: (N, 3) alone is not anomaly free *)
+anTL = anomW[kimW[1, -3]]; anSG = anomW[kimW[1, 1]];
+check["SW11b", vecW && Union[Flatten[cubics]] === {0} && FreeQ[chiralN, 0] && anTL === {0, 0, nN} &&
+   anSG === {8 nN, 4, nN} && idxN["F"] == 1/2 && idx3["3"] == 1/2,
+  "Kim's content (N,3)+(Nbar,3bar)+(N,1)+(Nbar,1) is vector-like (" <> str[vecW] <> "); its SU(N)^3 and SU(3)^3 " <>
+   "anomalies vanish for N = 3..10 (a lone (N,3) gives " <> str[chiralN[[1 ;; 3]]] <> " at N = 3, 4, 5); " <>
+   "(gravity, SU(N)^2, SU(3)^2) of the traceless current: " <> str[anTL] <> "; of the singlet current: " <> str[anSG] <>
+   " (N = nN symbolic)"];
+
+(* ---------- SW11c: PQ violation suppressed by the cutoff Lambda_UV instead of the Planck mass ----------
+   For c Delta_LL Delta_RR^dag / Lambda_UV^2 with Delta = v Lambda_UV^3 and f = F Lambda_UV (v and F in cutoff units)
+   the largest harmless |c| is m_ax^2 F^2 / (8 v^2 Lambda_UV^2); it must equal the Planck bound of SW03d times
+   (Lambda_UV/M_Pl)^2.  For (Delta_LL Delta_RR^dag)^j / Lambda_UV^(6 j - 4) the bound is
+   m_ax^2 F^2 / (2 (2 j)^2 v^(2 j) Lambda_UV^2); the first harmless j is the first with a bound of at least 1. *)
+rows11 = Table[Module[{bb = bench[[i]], cuv, viaPl, juv},
+    cuv = bb[[1]]^2 N[fpsA]^2/(8 vcut^2 bb[[2]]^2);
+    viaPl = rows3d[[i, 2]] (bb[[2]]/mPl)^2;
+    juv = SelectFirst[Range[400], bb[[1]]^2 N[fpsA]^2/(2 (2 #)^2 vcut^(2 #) bb[[2]]^2) >= 1 &];
+    {bb[[1]] 10^9, cuv, viaPl, juv}], {i, 4}];
+dev11 = Max[Abs[rows11[[All, 2]]/rows11[[All, 3]] - 1]];
+check["SW11c", dev11 < 1*^-9 && rows11[[All, 4]] === {19, 12, 10, 9} && Abs[rows11[[2, 2]]/1.738*^-55 - 1] < 1*^-3,
+  "cutoff-suppressed bound {m_ax, |c|, first harmless j}: " <>
+   StringRiffle[(sci[#[[1]], 2] <> " eV: " <> sci[#[[2]], 3] <> ", j = " <> str[#[[4]]] <> " (dimension " <>
+      str[6 #[[4]]] <> ")") & /@ rows11, "; "] <>
+   "; largest relative difference from the Planck bound times (Lambda_UV/M_Pl)^2: " <> sci[dev11, 2]];
 
 npass = Count[out, s_String /; StringContainsQ[s, " PASS "]];
 nfail = Count[out, s_String /; StringContainsQ[s, " FAIL "]];

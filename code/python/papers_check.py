@@ -38,7 +38,7 @@ Checks (one line each: CHECK <id>-py PASS|FAIL <text>):
          both condensates the unbroken internal group is U(1)_D3.
   SP02a  the axion phase: the configuration (theta_+, theta_ax + pi) is the zeugon gauge rotation by pi of
          (theta_+, theta_ax) (checked on 50 points), so the physical range of theta_ax is [0, pi).
-  SP02b  the lowest term in the bare masses that the four U(1) allow is m_1 m_2 Delta_LL Delta_RR^*, of period pi
+  SP02b  the lowest term in the bare masses that the four U(1) allow is m_mho1 m_mho2 Delta_LL Delta_RR^*, of period pi
          in theta_ax (exhaustive search over small integer exponents); no term linear in the masses exists.
   SP02c  V(theta_ax) = 1 - cos(2 theta_ax) has exactly one minimum on [0, pi): domain-wall number N_DW = 1.
   SP03a  the pair condensate of set A: v = |<Delta_LL>| = Delta I~(Delta^2)/(8 pi^2) in units of the cutoff cubed,
@@ -95,16 +95,41 @@ Checks (one line each: CHECK <id>-py PASS|FAIL <text>):
   SP07e  a stable zeugon in the axion scenario: the equilibrium yield at the start x0 = M_zeta/T_d stays below the
          observed density only for x0 >= 54.64 (T_d <= 2.81e11 GeV at m_ax = 1e-5 eV), after the same method
          reproduces the quasi-particle threshold x0 = 56.711 of Stage 4.
-  SP08a  unequal bare masses (exact): the quasi-particle spectrum does not depend on the axion angle if m_1 = 0 or
-         m_2 = 0.
-  SP08b  the height of the axion potential is proportional to m_1 m_2 for small masses (four mass ratios), so
-         m_ax -> 2 sqrt(m_1 m_2).
+  SP08a  unequal bare masses (exact): the quasi-particle spectrum does not depend on the axion angle if m_mho1 = 0 or
+         m_mho2 = 0.
+  SP08b  the height of the axion potential is proportional to m_mho1 m_mho2 for small masses (four mass ratios), so
+         m_ax -> 2 sqrt(m_mho1 m_mho2).
   SP09a  the bound on xi_h with the ACT DR6 values of N_eff (2.86 +/- 0.13; 2.89 +/- 0.11 with BBN data) by the rule
          of Stage 4: xi_h <= 0.6240 and 0.6024, against 0.8691 with the Planck value.
+  SP10a  the strong-coupling ratio of naive dimensional analysis, g* = (pair amplitude)/F, for set A: Sigma(0)/F
+         (CJT), Delta/F (HS) and Delta/F (KS) from the data file of Stage 3, each between 1 and 4 pi; for HS and KS
+         the ratio equals the constant-gap closed form 2 pi / sqrt(I~_2(Delta^2)) of the Pagels-Stokar formula.
+  SP10b  the one-loop running of the zeugon coupling with the two dark spinors as the only charged fields:
+         d alpha/d ln(mu) = b alpha^2/(2 pi), b = (2/3) times the sum of zeta^2 over the four Weyl fields = 20/3;
+         from alpha_zeta = (pi/2) lambda = 0.075 pi at the cutoff (set A), the coupling diverges (Landau pole) at
+         ln(mu/Lambda) = 4 exactly, mu = e^4 Lambda = 54.6 Lambda.
+  SP10c  the tuning of a hierarchy: with the constant-gap condition K I~(Delta^2) = 1, a pair amplitude Delta far
+         below the cutoff needs K - 1 = u ln(1 + 1/u)/(1 - u ln(1 + 1/u)), u = (Delta/Lambda)^2, which is
+         1.84e-7 for Delta = 1e-4 Lambda (closed form and log-space quadrature).
+  SP11a  the coefficient of R Rtilde (two gravitons) in the divergence of the axion current does not depend on the
+         admixture: the gravitational anomaly of PQ + a A3 + b D3 + c zeta is 4 for every rational a, b, c of a
+         grid, because the gravitational anomalies of A3, D3 and zeta are 0; the coefficient with two zeugons, 10 + 6a,
+         does depend on it, and 3 PQ - 5 A3 has zeugon coefficient 0 and gravity coefficient 12.
+  SP11b  Kim's composite axion as the reviews describe it: fermions Q in (N,3) and q in (N,1) of SU(N) x SU(3)_c,
+         each with a partner in the conjugate representation (left-handed content (N,3), (Nbar,3bar), (N,1),
+         (Nbar,1)).  For N = 2 .. 10 (exact): the content is closed under conjugation (vector-like) and its SU(N)^3
+         and SU(3)^3 anomalies are 0; the flavour-traceless axial current Qbar g g5 Q - 3 qbar g g5 q has anomaly
+         coefficients 0 with two gravitons, 0 with two SU(N) bosons and N with two gluons; the flavour-singlet axial
+         current has 8N, 4 and N.  The Dynkin indices are computed from explicit generator matrices.
+  SP11c  PQ violation suppressed by the cutoff instead of the Planck mass: c Delta_LL Delta_RR^dag/Lambda_UV^2 + h.c.
+         leaves the axion masses of the four benchmarks unchanged only if |c| is below the SP03d bounds times
+         (Lambda_UV/M_Pl)^2; the first power (Delta_LL Delta_RR^dag)^j, with coefficient c/Lambda_UV^(6j-4), that is
+         harmless with |c| = 1, computed directly in the cutoff units of set A.
 
 Writes reports/papers_python.txt.   Run: python3 code/python/papers_check.py
 """
 from fractions import Fraction as F
+import csv
 import math
 import os
 import time
@@ -348,7 +373,7 @@ check("SP02a", maxdev < 1e-12,
       f"(theta_+, theta_ax + pi) equals the zeugon rotation by alpha = pi of (theta_+, theta_ax) on 50 points "
       f"(max deviation {maxdev:.1e}): the physical range of theta_ax is [0, pi)")
 
-# spurion search: m_1 carries minus the charges of mho_1R^dag mho_1L, m_2 likewise; terms m_1^a m_2^b Delta_LL^c
+# spurion search: m_mho1 carries minus the charges of mho_1R^dag mho_1L, m_mho2 likewise; terms m_mho1^a m_mho2^b Delta_LL^c
 # Delta_RR^d (a negative exponent stands for the complex conjugate) that are neutral under all four U(1).
 qm1, qm2 = neg(BIL["D1R1L"][0]), neg(BIL["D2R2L"][0])
 sols = []
@@ -942,10 +967,10 @@ check("SP07e", abs(om_qp / 0.120 - 1) < 0.02 and 50 < x0z < 60 and om_z_at_qp > 
       f"Omega h^2 = {om_z_at_qp:.3e}")
 
 # ----------------------------------------------------------------------------------------------------------------
-# SP08: unequal bare masses m_1, m_2 of the two species.  The quasi-particle spectrum (SP07c matrix) depends on the
-# axion angle only through the combination m_1 m_2 D_L D_R^*: exact, it does not depend on the angle when m_1 m_2 = 0.
+# SP08: unequal bare masses m_mho1, m_mho2 of the two species.  The quasi-particle spectrum (SP07c matrix) depends on the
+# axion angle only through the combination m_mho1 m_mho2 D_L D_R^*: exact, it does not depend on the angle when m_mho1 m_mho2 = 0.
 # Numerically, the height of the axion potential (fermion loop with a sharp four-momentum cutoff 1) is proportional
-# to m_1 m_2 for small masses, so with m_ax -> 2 m at equal masses [C:CS-AXMASS], m_ax -> 2 sqrt(m_1 m_2).
+# to m_mho1 m_mho2 for small masses, so with m_ax -> 2 m at equal masses [C:CS-AXMASS], m_ax -> 2 sqrt(m_mho1 m_mho2).
 # ----------------------------------------------------------------------------------------------------------------
 units = [G(F(3, 5), F(4, 5)), G(F(5, 13), F(12, 13)), G(F(-8, 17), F(15, 17)), G(F(7, 25), F(-24, 25))]
 dlt = G(F(1, 5))
@@ -1001,15 +1026,15 @@ rat8 = {(a_, b_): height(DELTA_HS_A, a_ * mref, b_ * mref) / b_ref / (a_ * b_) f
 b_zero = height(DELTA_HS_A, mref, 0.0)
 ok8b = all(abs(r - 1) < 2e-3 for r in rat8.values()) and b_zero < 1e-12 * b_ref
 check("SP08a", ok8a and depends,
-      "exact: the characteristic polynomial of M M^dagger is the same at four axion angles when m_1 = 0, when m_2 = 0 "
+      "exact: the characteristic polynomial of M M^dagger is the same at four axion angles when m_mho1 = 0, when m_mho2 = 0 "
       f"and when both vanish ({ok8a}), and depends on the angle when both are nonzero ({depends}): the axion potential "
       "vanishes identically if either species is massless")
 check("SP08b", ok8b,
       f"set A pair amplitude Delta_HS = {DELTA_HS_A}, masses of order 1e-3 Delta: the height of the axion potential "
-      "divided by m_1 m_2 (relative to equal masses) is "
-      + ", ".join(f"{r:.5f} at (m_1, m_2) = ({a_}, {b_}) m" for (a_, b_), r in rat8.items())
-      + f"; with m_2 = 0 it is {b_zero / b_ref:.1e} of the equal-mass value; so m_ax^2 is proportional to m_1 m_2 and, "
-      "with m_ax -> 2 m at equal masses [CS-AXMASS], m_ax -> 2 sqrt(m_1 m_2): equal masses are a choice, not a "
+      "divided by m_mho1 m_mho2 (relative to equal masses) is "
+      + ", ".join(f"{r:.5f} at (m_mho1, m_mho2) = ({a_}, {b_}) m" for (a_, b_), r in rat8.items())
+      + f"; with m_mho2 = 0 it is {b_zero / b_ref:.1e} of the equal-mass value; so m_ax^2 is proportional to m_mho1 m_mho2 and, "
+      "with m_ax -> 2 m at equal masses [CS-AXMASS], m_ax -> 2 sqrt(m_mho1 m_mho2): equal masses are a choice, not a "
       "requirement, and either mass alone gives no axion mass")
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -1024,6 +1049,157 @@ xi_planck, xi_act, xi_actbbn = xi_of(2.99, 0.17), xi_of(2.86, 0.13), xi_of(2.89,
 check("SP09a", abs(xi_planck - 0.8691) < 1e-4 and abs(xi_act - 0.6240) < 1e-4 and abs(xi_actbbn - 0.6024) < 1e-4,
       f"Delta N_eff = {c9:.5f} xi_h^4; xi_h <= {xi_planck:.4f} (Planck 2.99 +/- 0.17), {xi_act:.4f} (ACT DR6 2.86 +/- 0.13), "
       f"{xi_actbbn:.4f} (ACT DR6 with BBN, 2.89 +/- 0.11)")
+
+# ----------------------------------------------------------------------------------------------------------------
+# SP10: three numbers that the comparison with the seven papers quotes.
+# ----------------------------------------------------------------------------------------------------------------
+# SP10a: naive dimensional analysis (one scale, one coupling) writes a decay constant as f = Lambda/g* with
+# 1 < g* < 4 pi.  For set A the analogue of g* is the pair amplitude divided by F.  The values are read from the
+# data file of Stage 3 (first row = set A); for the constant-gap methods HS and KS, F^2 = 4 Delta^2 I_2(Delta^2)
+# with I_2 = I~_2/(16 pi^2) (Pagels-Stokar with d_PS = 1), so Delta/F = 2 pi/sqrt(I~_2(Delta^2)).
+def itil2(m2):
+    """16 pi^2 times the Euclidean integral of 1/(k^2 + m2)^2 over k^2 <= 1 (cutoff units), closed form."""
+    return math.log1p(1.0 / m2) - 1.0 / (1.0 + m2)
+
+
+with open(os.path.join(ROOT, "data", "condensate", "summary.csv"), newline="") as fh:
+    rowA = next(csv.DictReader(fh))
+assert abs(float(rowA["kappa"]) - 0.9) < 1e-12 and abs(float(rowA["lambda"]) - 0.15) < 1e-12
+gstar = {"CJT": float(rowA["CJT_Sigma0"]) / float(rowA["CJT_F"]),
+         "HS": float(rowA["HS_Delta"]) / float(rowA["HS_F"]),
+         "KS": float(rowA["KS_Delta"]) / float(rowA["KS_F"])}
+closed = {m: 2 * math.pi / math.sqrt(itil2(float(rowA[m + "_Delta"]) ** 2)) for m in ("HS", "KS")}
+ok10a = (all(1 < g < 4 * math.pi for g in gstar.values())
+         and all(abs(closed[m] / gstar[m] - 1) < 1e-4 for m in closed)
+         and abs(gstar["CJT"] - 4.841) < 1e-3 and abs(gstar["HS"] - 4.140) < 1e-3 and abs(gstar["KS"] - 4.037) < 1e-3)
+check("SP10a", ok10a,
+      "set A: pair amplitude / F = " + ", ".join(f"{g:.4f} ({m})" for m, g in gstar.items())
+      + f", all between 1 and 4 pi = {4 * math.pi:.4f}; constant-gap closed form 2 pi/sqrt(I~_2(Delta^2)) = "
+      + ", ".join(f"{c:.4f} ({m})" for m, c in closed.items()))
+
+# SP10b: one-loop running of alpha_zeta.  A Weyl fermion of charge q adds (2/3) q^2 to b in
+# d alpha/d ln(mu) = b alpha^2/(2 pi) (a Dirac fermion of unit charge gives the familiar 2 alpha^2/(3 pi)).
+# Exact rational arithmetic in units of pi: alpha/pi = lambda/2 at the cutoff (lambda = 2 alpha_zeta/pi).
+ZETA_WEYL = (2, 2, -1, -1)                                   # zeta charges of 1L, 1R, 2L, 2R
+b_run = sum(F(2, 3) * q * q for q in ZETA_WEYL)
+alpha_over_pi = F(15, 100) / 2                               # set A: lambda = 0.15
+t_pole = 2 / (b_run * alpha_over_pi)                         # ln(mu/Lambda) at which 1/alpha reaches 0
+alpha_at = lambda t: float(alpha_over_pi) * math.pi / (1 - float(b_run * alpha_over_pi) * t / 2)
+check("SP10b", b_run == F(20, 3) and t_pole == 4 and abs(math.exp(t_pole) - 54.598) < 1e-3,
+      f"b = (2/3) sum_Weyl zeta^2 = {b_run}; alpha_zeta(Lambda) = {float(alpha_over_pi) * math.pi:.5f}; "
+      f"1/alpha reaches zero at ln(mu/Lambda) = {t_pole} exactly, mu = e^4 Lambda = {math.exp(t_pole):.3f} Lambda "
+      f"(alpha_zeta = {alpha_at(1.0):.4f} at e Lambda, {alpha_at(3.0):.4f} at e^3 Lambda)")
+
+# SP10c: tuning.  I~(u) = Int_0^1 dx x/(x + u) = 1 - u ln(1 + 1/u); the gap condition K I~(Delta^2) = 1 gives
+# K - 1 = (1 - I~)/I~.  Second method: 1 - I~(u) = Int_0^1 u/(x + u) dx, by Simpson's rule in y = ln x on [-80, 0].
+def one_minus_itil_quad(u, n=40000):
+    """Int_0^1 u/(x + u) dx with x = e^y (Simpson's rule, y from -80 to 0); the part below e^-80 is negligible."""
+    a_, b_ = -80.0, 0.0
+    h = (b_ - a_) / n
+    f = lambda y: u * math.exp(y) / (math.exp(y) + u)
+    s_ = f(a_) + f(b_) + sum((4 if j % 2 else 2) * f(a_ + j * h) for j in range(1, n))
+    return s_ * h / 3
+
+
+rows10c = []
+for ratio in (1e-2, 1e-3, 1e-4):
+    u = ratio ** 2
+    om_closed = u * math.log1p(1 / u)
+    om_quad = one_minus_itil_quad(u)
+    rows10c.append((ratio, om_closed / (1 - om_closed), om_quad / (1 - om_quad), u * math.log(1 / u)))
+ok10c = all(abs(r[2] / r[1] - 1) < 1e-6 for r in rows10c) and abs(rows10c[2][1] - 1.842e-7) < 1e-10
+check("SP10c", ok10c,
+      "K - 1 needed for a pair amplitude Delta far below the cutoff (constant gap): "
+      + "; ".join(f"Delta = {r:g} Lambda: {k:.4e} (quadrature {kq:.4e}; leading term u ln(1/u) = {lead:.4e})"
+                  for r, k, kq, lead in rows10c))
+
+# ----------------------------------------------------------------------------------------------------------------
+# SP11: the comparison with Kim's composite axion (1985), as three later accounts describe it, and the quality of PQ
+# when the completion at the cutoff produces the PQ-violating operator.
+# ----------------------------------------------------------------------------------------------------------------
+# SP11a: the gravitational anomaly of the axion current with any admixture of A3, D3 and zeta.  The function
+# anomaly() of SP05 sums over the left-handed Dirac components minus the right-handed ones, with the charges of the
+# table at the top of this file; Q[k] = (zeta, D3, PQ, A3).
+GRID11 = [F(n, 3) for n in range(-9, 10)]                     # a, b, c in {-3, -8/3, ..., 3}
+grav_mix = {anomaly(lambda k, a=a, b=b, c=c: Q[k][2] + a * Q[k][3] + b * Q[k][1] + c * Q[k][0])
+            for a in GRID11 for b in GRID11 for c in GRID11}
+zz_mix = {a: anomaly(lambda k, a=a: (Q[k][2] + a * Q[k][3]) * Q[k][0] ** 2) for a in GRID11}
+zz_3m5 = anomaly(lambda k: (3 * Q[k][2] - 5 * Q[k][3]) * Q[k][0] ** 2)
+gr_3m5 = anomaly(lambda k: 3 * Q[k][2] - 5 * Q[k][3])
+ok11a = (grav_mix == {4} and a_gr[0] == 0 and a_gr[1] == 0 and a_gr[3] == 0
+         and all(zz_mix[a] == 10 + 6 * a for a in GRID11) and zz_3m5 == 0 and gr_3m5 == 12)
+check("SP11a", ok11a,
+      f"gravitational anomaly of PQ + a A3 + b D3 + c zeta over {len(GRID11) ** 3} rational (a, b, c): the set of values "
+      f"is {sorted(str(x) for x in grav_mix)} (zeta, D3, A3 alone: {a_gr[0]}, {a_gr[1]}, {a_gr[3]}); the zeugon "
+      f"coefficient of PQ + a A3 is 10 + 6a (checked on the grid); 3 PQ - 5 A3: zeugon {zz_3m5}, gravity {gr_3m5}")
+
+
+# SP11b: Kim's model.  A left-handed Weyl field is described by (rep of SU(N), rep of SU(3)_c, axial charge); a rep is
+# 'F' (fundamental), 'A' (antifundamental) or '1' (singlet).  The Dynkin index T(r) is Tr(t t) for one generator t
+# in the representation, from an explicit matrix: t = diag(1/2, -1/2, 0, ..., 0) in the fundamental and -t^T in the
+# antifundamental; the cubic index A(r) is +1 for F, -1 for A, 0 for the singlet.
+def dynkin_n(rep, n):
+    """Exact Dynkin index of rep of SU(n) from the explicit Cartan generator diag(1/2, -1/2, 0, ...)."""
+    if rep == "1":
+        return F(0)
+    t = [F(1, 2), F(-1, 2)] + [F(0)] * (n - 2)
+    if rep == "A":
+        t = [-x for x in t]                        # -t^T of a diagonal matrix
+    return sum(x * x for x in t)
+
+
+def dim_rep(rep, n):
+    """Dimension of rep of SU(n)."""
+    return 1 if rep == "1" else n
+
+
+CUBIC = {"F": 1, "A": -1, "1": 0}
+CONJ = {"F": "A", "A": "F", "1": "1"}
+rows11b, ok11b = [], True
+for n_ax in range(2, 11):
+    def kim_fields(x_q, x_l):
+        """Left-handed content: Q_L (N,3), (Q_R)^c (Nbar,3bar) with charge x_q; q_L (N,1), (q_R)^c (Nbar,1) with x_l."""
+        return [("F", "F", x_q), ("A", "A", x_q), ("F", "1", x_l), ("A", "1", x_l)]
+
+    content = [(a, b) for a, b, _ in kim_fields(1, 1)]
+    vectorlike = sorted(content) == sorted((CONJ[a], CONJ[b]) for a, b in content)
+    cub_n = sum(CUBIC[a] * dim_rep(b, 3) for a, b in content)
+    cub_3 = sum(CUBIC[b] * dim_rep(a, n_ax) for a, b in content)
+
+    def anomalies(fields):
+        """(gravity, SU(N)^2, SU(3)^2) coefficients: signed sums of X dim, X T_N dim_3, X T_3 dim_N."""
+        gr = sum(x * dim_rep(a, n_ax) * dim_rep(b, 3) for a, b, x in fields)
+        nn = sum(x * dynkin_n(a, n_ax) * dim_rep(b, 3) for a, b, x in fields)
+        cc = sum(x * dynkin_n(b, 3) * dim_rep(a, n_ax) for a, b, x in fields)
+        return gr, nn, cc
+
+    trl = anomalies(kim_fields(1, -3))             # the axion current Qbar g g5 Q - 3 qbar g g5 q
+    sgl = anomalies(kim_fields(1, 1))              # the flavour-singlet axial current
+    ok11b = ok11b and vectorlike and cub_n == 0 and cub_3 == 0 and trl == (0, 0, n_ax) \
+        and sgl == (8 * n_ax, 4, n_ax)
+    rows11b.append((n_ax, vectorlike, trl, sgl))
+check("SP11b", ok11b,
+      "Kim's content (N,3)+(Nbar,3bar)+(N,1)+(Nbar,1): vector-like and free of SU(N)^3, SU(3)^3 anomalies for N = 2..10; "
+      "(gravity, SU(N)^2, SU(3)^2) of the traceless axial current and of the singlet one: "
+      + "; ".join(f"N={n}: {tuple(int(x) for x in t)}, {tuple(int(x) for x in s)}" for n, v, t, s in rows11b[:3])
+      + f"; ... N=10: {tuple(int(x) for x in rows11b[-1][2])}, {tuple(int(x) for x in rows11b[-1][3])}")
+
+# SP11c: suppression by the cutoff.  In units of the cutoff, F = F_PS_A Lambda and v = v_cut Lambda^3, so the largest
+# harmless |c| of c (Delta_LL Delta_RR^dag)^j / Lambda^(6j-4) is m_ax^2 F_PS_A^2 / (2 (2j)^2 v_cut^(2j) Lambda^2),
+# with m_ax and Lambda in GeV.  Second route for j = 1: the SP03d bound times (Lambda/M_Pl)^2.
+rows11c = []
+for (m_b, lam_b), (_, c_pl, _) in zip(BENCH, rows3d):
+    lg_uv = lambda j: (2 * math.log10(m_b / lam_b) + 2 * math.log10(F_PS_A)
+                       - math.log10(2 * (2 * j) ** 2) - 2 * j * math.log10(v_cut))
+    c_uv = 10 ** lg_uv(1)
+    c_route2 = c_pl * (lam_b / M_PL) ** 2
+    j_uv = next(j for j in range(1, 400) if lg_uv(j) >= 0)
+    rows11c.append((m_b * 1e9, c_uv, c_route2, j_uv))
+ok11c = all(abs(r[1] / r[2] - 1) < 1e-9 for r in rows11c) and abs(rows11c[1][1] - 1.74e-55) / 1.74e-55 < 1e-2
+check("SP11c", ok11c,
+      "largest harmless |c| of c Delta_LL Delta_RR^dag/Lambda_UV^2 (m_ax, psi_i = 1): "
+      + "; ".join(f"{m:g} eV: {c:.3e} (SP03d bound x (Lambda/M_Pl)^2 = {c2:.3e}), first harmless power j = {j} "
+                  f"(dimension {6 * j})" for m, c, c2, j in rows11c))
 
 note(f"# SUMMARY: {npass} PASS, {nfail} FAIL; run time {time.time() - T0:.1f} s")
 os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)

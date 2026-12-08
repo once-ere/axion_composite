@@ -32,7 +32,13 @@ CHECK SW07b PASS Dirac basis: the pairs psi_1^T Cc P_L,R psi_2 are Lorentz scala
 CHECK SW07c PASS symbolic: at m_mho = 0 CharacteristicPolynomial[M.M^dag] = (dl*dlc - lmb)^2*(-(dr*drc) + lmb)^2: the left- and right-handed pairs decouple, so the relative amplitude mode has the mass of the amplitude mode
 CHECK SW07d PASS C-parities of all states of up to 8 axions and amplitude modes: {1} (never -1); M_zeta = 0.08276 < {0.3984, 0.3984, 0.4656} (relative amplitude mode, two quasi-particles HS, CJT): the zeugon is the lightest C-odd state and is stable
 CHECK SW07e PASS BesselK: the quasi-particle start x0 = 56.711 gives Omega h^2 = 0.1200; a stable zeugon (M_zeta = 1.537e13 GeV) needs x0 = M_zeta/T_d >= 54.641, T_d <= 2.813e11 GeV
-CHECK SW08a PASS symbolic: the derivative of CharacteristicPolynomial[M.M^dag] with respect to the axion angle vanishes identically for m_1 = 0 and for m_2 = 0 and not otherwise: either massless species leaves the axion massless
-CHECK SW08b PASS NIntegrate (30 digits): height of the axion potential / (m_1 m_2), relative to equal masses: 1.00000, 1.00000, 1.00000, 0.99999 at (m_1, m_2) = (1,4), (4,1), (2,2), (1,9) x 1e-3 Delta; zero for m_2 = 0: m_ax -> 2 sqrt(m_1 m_2)
+CHECK SW08a PASS symbolic: the derivative of CharacteristicPolynomial[M.M^dag] with respect to the axion angle vanishes identically for m_mho1 = 0 and for m_mho2 = 0 and not otherwise: either massless species leaves the axion massless
+CHECK SW08b PASS NIntegrate (30 digits): height of the axion potential / (m_mho1 m_mho2), relative to equal masses: 1.00000, 1.00000, 1.00000, 0.99999 at (m_mho1, m_mho2) = (1,4), (4,1), (2,2), (1,9) x 1e-3 Delta; zero for m_mho2 = 0: m_ax -> 2 sqrt(m_mho1 m_mho2)
 CHECK SW09a PASS Solve: xi_h <= 0.8691, 0.6240, 0.6024 for N_eff = 2.99 +/- 0.17 (Planck), 2.86 +/- 0.13 (ACT DR6), 2.89 +/- 0.11 (ACT DR6 with BBN)
-# SUMMARY: 30 PASS, 0 FAIL
+CHECK SW10a PASS Import of summary.csv, set A: pair amplitude / F = 4.8411, 4.1398, 4.0371 (CJT, HS, KS), all in (1, 4 Pi); 2 Pi/Sqrt[NIntegrate I~_2] = 4.1398, 4.0371 (HS, KS)
+CHECK SW10b PASS DSolve: alpha_zeta(t) = (-3*Pi)/(10*(-4 + t)) with b = 20/3; Solve[1/alpha == 0] gives t = ln(mu/Lambda) = 4, mu = E^4 Lambda = 54.598 Lambda
+CHECK SW10c PASS Integrate: I~(u) = 1 + u*Log[u] - u*Log[1 + u]; K - 1 = 9.2189e-4, 1.3816e-5, 1.8421e-7 at Delta/Lambda = 1e-2, 1e-3, 1e-4; leading term (Series) -(u*Log[u])
+CHECK SW11a PASS symbolic a, b, c: gravitational coefficient of PQ + a A3 + b D3 + c zeta = 4; with two zeugons 10 + 6*aMix; 3 PQ - 5 A3: two zeugons 0, two gravitons 12
+CHECK SW11b PASS Kim's content (N,3)+(Nbar,3bar)+(N,1)+(Nbar,1) is vector-like (True); its SU(N)^3 and SU(3)^3 anomalies vanish for N = 3..10 (a lone (N,3) gives {-18, -72, -180} at N = 3, 4, 5); (gravity, SU(N)^2, SU(3)^2) of the traceless current: {0, 0, nN}; of the singlet current: {8*nN, 4, nN} (N = nN symbolic)
+CHECK SW11c PASS cutoff-suppressed bound {m_ax, |c|, first harmless j}: 2.0e-20 eV: 6.34e-92, j = 19 (dimension 114); 1.0e-5 eV: 1.74e-55, j = 12 (dimension 72); 1.0e0 eV: 5.49e-43, j = 10 (dimension 60); 1.0e2 eV: 5.49e-38, j = 9 (dimension 54); largest relative difference from the Planck bound times (Lambda_UV/M_Pl)^2: 2.2e-16
+# SUMMARY: 36 PASS, 0 FAIL
