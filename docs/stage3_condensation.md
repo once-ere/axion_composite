@@ -58,7 +58,7 @@ $$\mathcal L=\sum_{i=1,2}\bar\mho_i\big(i\gamma^\mu D_\mu-m_\mho\big)\mho_i-\tfr
 +G_{\rm 4f}\big(\bar\mho_1\gamma^\mu\mho_1\big)\big(\bar\mho_2\gamma_\mu\mho_2\big),\qquad
 D_\mu=\partial_\mu+ig_\zeta q_i\mathcal Z_\mu ,$$
 with $\mathcal Z_{\mu\nu}=\partial_\mu\mathcal Z_\nu-\partial_\nu\mathcal Z_\mu$, metric $\eta=\mathrm{diag}(1,-1,-1,-1)$
-and units $c=\hbar=1$. The charges are $q_1=2$ and $q_2=-1$, so the pair $\mho_1\mho_2$ has charge
+and natural units, in which the reduced Planck constant $\hbar$ and the speed of light are one. The charges are $q_1=2$ and $q_2=-1$, so the pair $\mho_1\mho_2$ has charge
 $q_\Delta=q_1+q_2=1$ and the product that enters one-zeugon exchange between the two species is $q_1q_2=-2$. The
 positive sign of $G_{\rm 4f}$ is the one that attracts in the scalar pair channel; it is an assumption of the model
 [A:AS-ATTR]. The mass term is the quadratic part and the current-current term the quartic part of the
@@ -126,8 +126,9 @@ the zeugon (Section 6.4) do not depend on the gauge.
 
 **Loop integrals.** [Def] We write $\int_k f=\int d^4k\,f/(2\pi)^4$ for the Euclidean momentum integral; for an
 integrand that does not depend on the direction of $k$ it reduces to $\int k^2\,dk^2\,f/(16\pi^2)$. Define
-$$\mathcal I(M^2)=\int d\mu\,\frac1{k^2+M^2},\qquad \mathcal I_2(M^2)=\int d\mu\,\frac1{(k^2+M^2)^2},\qquad
-\mathrm{Loop}(M^2)=4\int d\mu\,\ln\!\Big(1+\frac{M^2}{k^2}\Big).$$
+$$\mathcal I(M^2)=\int_k\frac1{k^2+M^2},\qquad \mathcal I_2(M^2)=\int_k\frac1{(k^2+M^2)^2},\qquad
+\mathrm{Loop}(M^2)=4\int_k\ln\!\Big(1+\frac{M^2}{k^2}\Big),$$
+where $M^2\ge0$ is a squared mass.
 With $\Lambda_{\rm UV}=1$ their closed forms are
 $$16\pi^2\,\mathcal I=\tilde I(M^2)=1-M^2\ln\!\big(1+M^{-2}\big),\qquad
 16\pi^2\,\mathcal I_2=\tilde I_2(M^2)=\ln\!\big(1+M^{-2}\big)-\frac1{1+M^2},$$
@@ -138,12 +139,12 @@ $$\mathrm{Loop}(M^2)=\frac1{8\pi^2}\Big[\ln(1+M^2)+M^2-M^4\ln\!\big(1+M^{-2}\big
 $1/((p-k)^2+M_\zeta^2)$ averaged over the angle between the four-vectors $p$ and $k$. With
 $(p-k)^2=p^2+k^2-2|p||k|\cos\vartheta$ and the four-dimensional angular weight $\tfrac2\pi\sin^2\vartheta\,d\vartheta$
 the standard integral gives
-$$\bar D(p,k;M_\zeta^2)=\frac{2}{a+\sqrt{a^2-4p^2k^2}},\qquad a=p^2+k^2+M_\zeta^2 .$$
-[Def] For $M_\zeta=0$ one has $a=p^2+k^2$ and $\sqrt{a^2-4p^2k^2}=|p^2-k^2|$, so the denominator is
+$$\bar D(p,k;M_\zeta^2)=\frac{2}{\omega_{pk}+\sqrt{\omega_{pk}^2-4p^2k^2}},\qquad \omega_{pk}=p^2+k^2+M_\zeta^2 .$$
+[Def] For $M_\zeta=0$ one has $\omega_{pk}=p^2+k^2$ and $\sqrt{\omega_{pk}^2-4p^2k^2}=|p^2-k^2|$, so the denominator is
 $2\max(p^2,k^2)$ and $\bar D=1/\max(p^2,k^2)$.
 
 **Worked example 1 (the critical contact coupling).** Differentiating under the integral sign,
-$\frac{d}{dM^2}\mathrm{Loop}(M^2)=4\int d\mu\,\frac1{k^2+M^2}=4\,\mathcal I(M^2)$, and differentiating once more,
+$\frac{d}{dM^2}\mathrm{Loop}(M^2)=4\int_k\frac1{k^2+M^2}=4\,\mathcal I(M^2)$, and differentiating once more,
 $\frac{d\mathcal I}{dM^2}=-\mathcal I_2$, that is $\tilde I\,'=-\tilde I_2$. At $M=0$ the closed form gives
 $\tilde I(0)=1$, so $\mathcal I(0)=1/(16\pi^2)$. In Section 4 the gap condition of the contact interaction alone is
 $G_{\rm 4f}\cdot4\mathcal I(\Delta^2)=1$; it has a solution $\Delta>0$ exactly when $G_{\rm 4f}$ exceeds
@@ -167,8 +168,8 @@ exchange of one zeugon, which falls off for large momentum. The equation always 
 normal (unpaired) vacuum; a superfluid is a solution with $\Sigma\ne0$.
 
 **The CJT potential.** [Def] The CJT potential, measured from the normal vacuum, is the functional
-$$V_{\rm CJT}[\Sigma]=\int d\mu\Big[-4\ln\!\Big(1+\frac{\Sigma^2}{k^2}\Big)+\frac{8\Sigma^2}{k^2+\Sigma^2}\Big]
--4\int d\mu\;s(k)\,(\mathcal K s)(k).$$
+$$V_{\rm CJT}[\Sigma]=\int_k\Big[-4\ln\!\Big(1+\frac{\Sigma^2}{k^2}\Big)+\frac{8\Sigma^2}{k^2+\Sigma^2}\Big]
+-4\int_k s(k)\,(\mathcal K s)(k).$$
 Here $S_0$ is the free propagator, $S$ the propagator with the gap, and Tr the trace over momenta and over all
 components of the paired fields. The first term is $-\mathrm{Tr}\ln(S^{-1}S_0)$, the logarithm of the fermion
 determinant measured from the free one; the second term is $-\mathrm{Tr}(S_0^{-1}S-1)$; the minus signs in front of
@@ -181,7 +182,7 @@ Adding the three gives
 $$\frac{\delta V_{\rm CJT}}{\delta\Sigma(k)}\propto\frac{8(k^2-\Sigma^2)}{(k^2+\Sigma^2)^2}\big[\Sigma(k)-(\mathcal K s)(k)\big],$$
 so the potential is stationary exactly on the gap equation [C:CS-CJTSTAT]; on a solution $s\,\mathcal K s=s\Sigma=\Sigma^2/(k^2+\Sigma^2)$
 and the value of the potential reduces to
-$$V_{\rm CJT}\big|_{\rm stat}=-4\int d\mu\Big[\ln\!\Big(1+\frac{\Sigma^2}{k^2}\Big)-\frac{\Sigma^2}{k^2+\Sigma^2}\Big]$$
+$$V_{\rm CJT}\big|_{\rm stat}=-4\int_k\Big[\ln\!\Big(1+\frac{\Sigma^2}{k^2}\Big)-\frac{\Sigma^2}{k^2+\Sigma^2}\Big]$$
 [C:CS-CJTSTAT]. The bracket is positive for every $\Sigma\ne0$ (because $\ln(1+x)>x/(1+x)$ for $x>0$), so a nonzero
 solution lies below the normal vacuum.
 
@@ -449,7 +450,7 @@ the phase, $Z_\Delta=2\mathcal I_2$ [A:AS-DERIV], this is $m_\sigma^2=V''(\rho_0
 minimum have $m_{\rm ax}^2=V_{\rm ax}''(\pi/2)/F^2$ [C:CS-EFT], which for a constant gap gives
 $$\frac{m_{\rm ax}}{m_\mho}=2\sqrt{\frac{\mathcal I_2(\Delta^2+m_\mho^2)}{\mathcal I_2(\Delta^2)}}\;\xrightarrow{\;m_\mho\to0\;}\;2$$
 [C:CS-AXMASS]. For the momentum-dependent CJT gap the same procedure gives, to leading order in $m_\mho$,
-$$m_{\rm ax}^2=\frac{16\,m_\mho^2\,J_\Sigma}{F^2},\qquad J_\Sigma=\int d\mu\,\frac{\Sigma^2}{(k^2+\Sigma^2)^2},$$
+$$m_{\rm ax}^2=\frac{16\,m_\mho^2\,J_\Sigma}{F^2},\qquad J_\Sigma=\int_k\frac{\Sigma^2}{(k^2+\Sigma^2)^2},$$
 which the programs confirm against finite differences of $V_{\rm ax}(\theta)$ and which gives $m_{\rm ax}/m_\mho=1.959$
 in set A [C:CS-CJTAX]. For a constant gap $J_\Sigma=\Delta^2\mathcal I_2$ and $F^2=4\Delta^2\mathcal I_2$, so the CJT
 formula reduces to $m_{\rm ax}=2m_\mho$, the limit of the constant-gap formula. Vertex corrections to the axion mass
@@ -562,9 +563,9 @@ $$E_\pm^2=\Delta^2+\tfrac{\tau_m}{2}\mp\sqrt{\tfrac{\delta_m^2}{4}+\Delta^2(m_1-
 each four times [C:MC-NAMBU2]. Per Euclidean momentum the fermion determinant is therefore
 $\mathcal P=(k^2+E_+^2)(k^2+E_-^2)=(k^2+\Delta^2+\tau_m/2)^2-\delta_m^2/4-\Delta^2(m_1-m_2)^2$, and with
 $\mathcal W=2\ln\mathcal P$ the ladder gap equations become
-$$\Sigma(p)=\int dk^2\,k^2\,[\kappa+\lambda_g\bar D]\,\tfrac18\partial_\Delta\mathcal W,\qquad
-m_1(p)=\int dk^2\,k^2\,2\lambda_g\bar D\,\tfrac14\partial_{m_1}\mathcal W,\qquad
-m_2(p)=\int dk^2\,k^2\,\tfrac{\lambda_g}2\bar D\,\tfrac14\partial_{m_2}\mathcal W .$$
+$$\begin{gathered}\Sigma(p)=\int_0^{\Lambda_{\rm UV}^2}dk^2\,k^2\,[\kappa+\lambda_g\bar D]\,\tfrac18\partial_\Delta\mathcal W,\\
+m_1(p)=\int_0^{\Lambda_{\rm UV}^2}dk^2\,k^2\,2\lambda_g\bar D\,\tfrac14\partial_{m_1}\mathcal W,\qquad
+m_2(p)=\int_0^{\Lambda_{\rm UV}^2}dk^2\,k^2\,\tfrac{\lambda_g}2\bar D\,\tfrac14\partial_{m_2}\mathcal W .\end{gathered}$$
 Linearized in the masses at fixed $\Delta$, with $\Omega_k=k^2+\Delta^2$,
 $$\tfrac14\partial_{m_1}\mathcal W=\frac{m_1}{\Omega_k}-\frac{\Delta^2(m_1-m_2)}{\Omega_k^2},\qquad
 \tfrac14\partial_{m_2}\mathcal W=\frac{m_2}{\Omega_k}+\frac{\Delta^2(m_1-m_2)}{\Omega_k^2}$$
@@ -646,6 +647,16 @@ neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the en
 | who mediates | the zeugon (set A) | C:CS-MEDIATE |
 | viable couplings | eleven of twelve grid points, including set A; the excluded point lies on the constant-gap critical line | C:MC-WINDOW, C:MC-WINDOWX |
 
+**Results checked in one language only.** Most results are computed in Rust and checked in Python or in the Wolfram
+Language. The following were computed in one language only: the completeness of the structure lists of the pair
+channels, the normalization of the contact operator and the equality of each channel with its $\gamma_5$ partner
+[C:CH-CLOSURE] [C:CH-CONTACT] [C:CH-G5], the grid convergence of set A [C:CS-GRID], the unboundedness of the
+constant-gap CJT functional [C:CS-KSBOUND] and the viable window [C:MC-WINDOW], in Rust; the axion mass of the
+momentum-dependent CJT gap [C:CS-CJTAX], in Python; and the symbolic results of Section 6, namely the relation between
+the mixing angle and the axion phase, the effective field equations, the axion decay constant, the equality of KS and
+HS at a stationary point and the Pagels-Stokar formula for a constant gap [C:CS-ANGLE] [C:CS-EFT] [C:CS-FAX]
+[C:CS-KSHS] [C:CS-PS], in the Wolfram Language.
+
 **Assumptions.** The ladder truncation with a sharp cutoff, solved in the Feynman and the Landau gauge
 [A:AS-LADDER]; the attractive sign of the contact interaction [A:AS-ATTR]; the kinetic coefficient of the modulus of
 the pair field, used only for the amplitude mode [A:AS-DERIV]; that channels with $J\ge3$ bind more weakly
@@ -671,13 +682,15 @@ with dark matter or dark energy is also NOT COMPUTED here.
 
 * **Admit a superfluid**: [Def] a method admits a superfluid when its self-consistent pair amplitude is at least
   $0.01\Lambda_{\rm UV}$.
+* **Amplitude mode**: the oscillation of the modulus $|\Delta|$ of the pair field about its value in the ground state.
 * **Anomaly**: the failure of a classical symmetry to survive quantization, measured by traces of products of charges
   over the left-handed Weyl fields.
 * **Axion**: the parity-odd phase of the pair condensate, a composite pseudoscalar Nambu-Goldstone boson of the PQ
   rotation, made massive by the bare mass of the dark spinor.
-* **Amplitude mode**: the oscillation of the modulus $|\Delta|$ of the pair field about its value in the ground state.
 * **Benchmark set**: a choice of the couplings $(\kappa,\lambda)$ at which the programs report full results: A
   $(0.9,0.15)$, R $(0.45,0.3)$, Z $(0,0.3)$; only A survives every requirement.
+* **Charge-conjugate field**: the field $\mho^c$ that describes the antiparticle of $\mho$ as a particle; it carries
+  the opposite charges. A pair $\mho_1\mho_2$ is described as a self-energy between $\mho_1$ and $\mho_2^c$.
 * **CJT potential**: the effective potential of Cornwall, Jackiw and Tomboulis, a functional of the full propagator
   that is stationary at the physical propagator.
 * **Coherence factors**: the factors by which the pair amplitude modifies the response of the paired vacuum to an
@@ -697,10 +710,10 @@ with dark matter or dark energy is also NOT COMPUTED here.
   of a non-interacting reference system, without further correlation terms; here the CJT potential evaluated on free
   quasi-particles with a constant pair amplitude.
 * **Feynman and Landau gauges**: the choices $\xi=1$ and $\xi=0$ of the gauge parameter in the zeugon propagator.
+* **$\gamma_5$ partner**: the pair channel obtained by multiplying every Dirac structure of a channel by $\gamma_5$.
 * **Gap**: the least energy needed to create one fermionic excitation at rest in the paired vacuum,
   $\sqrt{\Delta^2+m_\mho^2}$; equal to the pair amplitude when $m_\mho=0$.
 * **Gap equation**: the condition that the effective potential be stationary; it determines the pair amplitude.
-* **$\gamma_5$ partner**: the pair channel obtained by multiplying every Dirac structure of a channel by $\gamma_5$.
 * **Hartree and Fock terms**: the two ways of contracting one pair of fields of a four-fermion term in the
   mean-field approximation: the direct (Hartree) term contracts the two fields of one bilinear, the exchange (Fock) term
   one field of each bilinear.
@@ -709,10 +722,10 @@ with dark matter or dark energy is also NOT COMPUTED here.
   the paired phase of this document, which is called a superfluid by common usage.
 * **Hubbard-Stratonovich identity**: the rewriting of a four-fermion interaction with an auxiliary boson field, by a
   Gaussian integral.
-* **Kohn-Sham method**: the replacement of an interacting system by a reference system of free (quasi-)particles in an
-  effective potential chosen to minimize the energy functional.
 * **Instanton**: a configuration of a gauge or gravitational field of finite action with a nonzero integral of the
   Pontryagin density; through an anomaly it can change the charge of a symmetry.
+* **Kohn-Sham method**: the replacement of an interacting system by a reference system of free (quasi-)particles in an
+  effective potential chosen to minimize the energy functional.
 * **Ladder (rainbow) truncation**: the approximation in which the fermion self-energy is the one-loop diagram with the
   full fermion propagator and the bare interaction.
 * **Linear stability**: a vacuum is linearly stable in a channel when the linearized gap equation of that channel has
@@ -727,6 +740,11 @@ with dark matter or dark energy is also NOT COMPUTED here.
 * **Pair amplitude**: the off-diagonal (particle-particle) entry $\Delta$ or $\Sigma(p)$ of the fermion self-energy.
 * **Pair channel**: the set of pair states of given $O(4)$ spin $J$, parity and behaviour under $\gamma_5$.
 * **Pair field**: a field of the effective description that represents a pair operator, with its charges and parity.
+* **Pair of one species**: a pair $\mho_i\mho_i$ of two dark spinors of the same species.
+* **Particle-antiparticle channel**: a channel of a condensate $\langle\bar\mho_i\Gamma\mho_j\rangle$ of a dark spinor
+  and an antiparticle; for $i=j$ its Lorentz-scalar member is a Dirac mass.
+* **Pauli principle**: the amplitude of a pair of identical fermions changes sign when the two fermions are exchanged;
+  it allows a pair of one species only part of the Dirac structures.
 * **Peccei-Quinn rotation**: the chiral phase rotation $\mho_i\to e^{+ia\gamma^{\rm ch}}\mho_i$ of both species, which
   turns the scalar pair into the pseudoscalar one.
 * **Pontryagin density**: the density $\mathcal Z_{\mu\nu}\tilde{\mathcal Z}^{\mu\nu}$ of a gauge field, with
@@ -735,54 +753,100 @@ with dark matter or dark energy is also NOT COMPUTED here.
 * **Proca equation**: the field equation $\partial_\mu\mathcal Z^{\mu\nu}+M^2\mathcal Z^\nu=0$ of a massive spin-one
   field.
 * **Quasi-particle**: the elementary fermionic excitation of the paired vacuum, a mixture of a particle and a hole.
-* **Superfluid**: a phase with a pair condensate; here the vacuum with $\Delta\ne0$.
-* **Unitary gauge**: the gauge in which the condensate is real.
 * **$R_\xi$ gauges and the would-be Goldstone boson**: the family of gauges with parameter $\xi$ for a massive gauge
   boson; in them the phase absorbed by the gauge boson remains as an unphysical scalar of mass squared $\xi M_\zeta^2$.
+* **Self-energy**: the part of the inverse propagator produced by the interactions; its pairing (off-diagonal) part
+  connects a field with the charge conjugate of another field.
+* **Superfluid**: a phase with a pair condensate; here the vacuum with $\Delta\ne0$.
+* **Unitary gauge**: the gauge in which the condensate is real.
 * **Viable window**: the set of couplings at which every requirement of Section 8 holds.
 
 # Appendix B. Symbols
 
 | symbol | meaning |
 |:--|:--|
-| $\mho_1,\mho_2$ | the two species of dark spinor |
-| $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$ | zeugon field and its field strength |
+| $\mho_1,\mho_2$; $\mho_i$ | the two species of dark spinor; $i$ (and $j$) $=1,2$ labels the species |
+| $i$ | also the imaginary unit |
+| $\bar\mho_i$ | Dirac conjugate, $\mho_i^\dagger\gamma^0$ |
+| $\mho^c$, $\mho_i^c$ | charge-conjugate field (of species $i$), which carries the opposite charges |
+| $\mho_L,\mho_R$; $\mho_{iL},\mho_{iR}$ | left- and right-handed parts (upper and lower two components) of a dark spinor; of species $i$ |
+| ${}^{\mathsf T}$, ${}^\dagger$, ${}^*$ | transpose, Hermitian conjugate, complex conjugate |
+| $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$, $\tilde{\mathcal Z}^{\mu\nu}$ | zeugon field, its field strength, and the dual field strength $\tfrac12\epsilon^{\mu\nu\rho\sigma}\mathcal Z_{\rho\sigma}$ |
+| $\epsilon^{\mu\nu\rho\sigma}$ | totally antisymmetric symbol |
+| $\mu,\nu,\rho,\sigma$ | space-time indices: $0,\dots,3$ in Minkowski space, $1,\dots,4$ in Euclidean space |
+| $\partial_\mu$, $D_\mu$ | partial derivative; covariant derivative $\partial_\mu+ig_\zeta q\,\mathcal Z_\mu$, $q$ the charge of the field it acts on |
+| $\eta$ | Minkowski metric $\mathrm{diag}(1,-1,-1,-1)$ |
+| $\hbar$ | reduced Planck constant, set to one |
+| $\gamma^\mu$ | Dirac matrices of Minkowski space, chiral basis |
+| $\gamma^{\rm ch}$ | chirality matrix $i\gamma^0\gamma^1\gamma^2\gamma^3=\mathrm{diag}(-1,-1,1,1)$ |
+| $\gamma_\mu$, $\gamma_5$ | Euclidean Dirac matrices, $\gamma_4=\gamma^0$, $\gamma_j=i\gamma^j$; $\gamma_5$ is $\gamma^{\rm ch}$ in Euclidean formulas |
+| $\sigma_2$ | second Pauli matrix |
+| $\delta_{\mu\nu}$ | Kronecker symbol |
+| $\Gamma$, $\sigma_{\mu\nu}$ | one of the sixteen Dirac matrices $1,\gamma_\mu,\sigma_{\mu\nu},\gamma_\mu\gamma_5,\gamma_5$; $\sigma_{\mu\nu}=\tfrac i2[\gamma_\mu,\gamma_\nu]$ |
+| $\mathcal L$, $\mathcal L_{\rm kin}$ | Lagrangian density; its kinetic part |
+| $X$; $\mathcal L^X$, $\mathcal L^X_{\rm kin}$ | a method, $X\in\{\mathrm{CJT},\mathrm{HS},\mathrm{KS}\}$; its effective Lagrangian and kinetic part |
 | $g_\zeta$, $\alpha_\zeta$ | zeugon gauge coupling, $\alpha_\zeta=g_\zeta^2/(4\pi)$ |
 | $\alpha_{\rm eff}$ | $\lvert q_1q_2\rvert\alpha_\zeta=2\alpha_\zeta$ |
-| $q_1,q_2$, $q_\Delta$ | zeugon charges of the species, $2$ and $-1$; charge of the pair, $1$ |
-| $m_\mho$ | mass parameter of the dark spinor |
+| $q_1,q_2$; $q_i$; $q_\Delta$ | zeugon charges of the species, $2$ and $-1$; charge of species $i$; charge of the pair, $1$ |
+| $\mathrm U(1)_\zeta$ | gauge group of the zeugon |
+| $m_\mho$ | bare mass of the dark spinor |
 | $m_1,m_2$ | dynamical Dirac masses of the two species (Section 7.2) |
 | $G_{\rm 4f}$ | strength of the four-fermion contact interaction |
 | $\Lambda_{\rm UV}$ | momentum cutoff, the unit of all numbers |
-| $\kappa$ | $G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$ |
-| $\lambda$, $\lambda_g$ | $\alpha_{\rm eff}/\pi=2\alpha_\zeta/\pi$; zeugon kernel strength, $\lambda$ (Feynman) or $\tfrac34\lambda$ (Landau) |
-| $\xi$, $D_{\mu\nu}$ | gauge parameter and zeugon propagator |
-| $d\mu$ | $d^4k/(2\pi)^4$ |
-| $\mathcal I$, $\mathcal I_2$, $\tilde I$, $\tilde I_2$ | loop integrals; $\tilde I=16\pi^2\mathcal I$, $\tilde I_2=16\pi^2\mathcal I_2$ |
-| $\mathrm{Loop}$ | $4\int d\mu\ln(1+M^2/k^2)$ |
-| $\bar D$, $a$ | angle-averaged zeugon propagator; $a=p^2+k^2+M_\zeta^2$ |
+| $\kappa$ | $G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$, dimensionless contact coupling |
+| $\kappa_c$ | critical value of $\kappa$ at given $\lambda$: on the CJT critical line (Section 3) or on the constant-gap line $\kappa_c=1-2\lambda$ (Section 4) |
+| $\lambda$, $\lambda_g$ | $\alpha_{\rm eff}/\pi=2\alpha_\zeta/\pi$, dimensionless zeugon coupling; zeugon kernel strength, $\lambda$ (Feynman) or $\tfrac34\lambda$ (Landau) |
+| $\xi$, $R_\xi$ | gauge parameter ($1$ Feynman, $0$ Landau); the family of covariant gauges with parameter $\xi$ |
+| $k^0$, $k_4$ | time component of a Minkowski momentum; its Euclidean counterpart, $k^0=ik_4$ |
+| $p$, $k$ | external and loop Euclidean momenta (four-vectors), and their lengths |
+| $\hat p$ | unit vector $p/\lvert p\rvert$ |
+| $\ell$, $\hat\ell$ | momentum transfer $p-k$ and its unit vector |
+| $D_{\mu\nu}$ | Euclidean zeugon propagator |
+| $\int_k$ | Euclidean momentum integral $\int d^4k/(2\pi)^4$ |
+| $M$ | a mass, the argument of the loop integrals |
+| $\mathcal I$, $\mathcal I_2$, $\tilde I$, $\tilde I_2$ | loop integrals; $\tilde I=16\pi^2\mathcal I$, $\tilde I_2=16\pi^2\mathcal I_2$; $\tilde I\,'$ is the derivative with respect to $M^2$ |
+| $\mathrm{Loop}$ | $4\int_k\ln(1+M^2/k^2)$ |
+| $\bar D$, $\omega_{pk}$ | angle-averaged zeugon propagator; $\omega_{pk}=p^2+k^2+M_\zeta^2$ |
 | $\vartheta$ | angle between $p$ and $k$ |
-| $\Sigma(p)$ | CJT pair amplitude (gap function) |
+| $t$ | $\ln k^2$, the variable of the momentum grid |
+| $\Sigma(p)$ | CJT pair amplitude (the pairing part of the self-energy, the gap function) |
 | $s(k)$ | $\Sigma/(k^2+\Sigma^2)$ |
 | $\mathcal K$ | ladder kernel of the gap equation |
 | $S_0$, $S$ | free fermion propagator and propagator with the gap |
+| $\mathrm{Tr}$ | trace over momenta and over all components of the paired fields |
+| $x$ | space-time point (in Section 3 also a positive number in an inequality) |
+| $G$, $G_c$ | coupling of the Hubbard-Stratonovich identity; critical contact coupling $1/(4\mathcal I(0))$ |
 | $\Phi$, $\mathcal C$ | pair operator and the matrix that makes it a Lorentz scalar |
-| $\Delta$, $\Delta_s$ | constant pair amplitude of HS and KS; pair field in Section 6; KS reference potential |
-| $\Delta_{LL},\Delta_{RR}$, $v$ | left- and right-handed pair fields and their common modulus |
-| $\Delta_S,\Delta_P$ | Lorentz-scalar and pseudoscalar pair combinations |
+| $\mathcal D\Delta\,\mathcal D\Delta^*$, $\mathcal N$ | integration measure of the auxiliary field; a constant factor |
+| $\Delta$ | constant pair amplitude of HS and KS; in Section 6 the pair field $\Delta(x)$ |
+| $\Delta_s$ | constant pairing potential of the KS reference system |
+| $\Delta_{LL},\Delta_{RR}$, $v$ | left- and right-handed Lorentz-scalar pair fields and their common modulus |
+| $\Delta_S,\Delta_P$ | scalar ($0^+$) and pseudoscalar ($0^-$) pair combinations |
+| $J^P$ | spin and parity |
+| $a$ | angle of the Peccei-Quinn rotation |
 | $K$ | projected total coupling of the constant-gap methods |
 | $\langle\!\langle\bar D\rangle\!\rangle$, $w(k)$ | weighted average of $\bar D$ and its weight |
 | $V_{\rm CJT}$, $V_{\rm HS}$, $V_{\rm KS}$ | the three effective potentials |
-| $V_{\rm ax}$, $M_\pm$ | axion potential and the two pair-sector masses in it |
+| $V^X$, $V^X_{\rm ax}$ | potential of the pair modulus and axion potential of method $X$ (also written $V^{\rm HS}$, $V^{\rm KS}$) |
+| $V''$ | second derivative of a potential with respect to the pair modulus |
+| $V_{\rm min}$ | value of the effective potential in the ground state (the condensation energy density) |
+| $V_{\rm ax}$, $M_\pm$ | axion potential and the masses of the two pair sectors in it |
 | $M_\zeta$ | zeugon mass |
-| $F$, $f_{\rm ax}$ | decay constant of the pair phase (Pagels-Stokar); axion decay constant, equal to $F$ |
-| $Z_\Delta$ | kinetic coefficient of the pair field |
+| $F$, $F_X$, $f_{\rm ax}$ | decay constant of the pair phase (Pagels-Stokar); that of method $X$ ($F_{\rm CJT}$, $F_{\rm HS}$); axion decay constant, equal to $F$ |
+| $Z_\Delta$, $Z_\Delta^X$ | kinetic coefficient of the pair field; that of method $X$ |
 | $\rho,\phi$, $\rho_0$ | modulus and phase of $\Delta$; modulus in the ground state |
-| $\theta$, $\theta_{\rm ax}$, $\theta_\pm$, $\theta_L,\theta_R$ | axion angle of $V_{\rm ax}$; axion phase $=\theta_-$; half sum and half difference of $\theta_L,\theta_R$; phases of $\Delta_{LL},\Delta_{RR}$ |
-| $\varphi$ | mixing angle of scalar and pseudoscalar pairing |
+| $\theta_{\rm ax}$ | axion phase, $\theta_-$ |
+| $\theta$ | shifted variable $\pi/2-\theta_{\rm ax}$, through which $V_{\rm ax}$ depends on the axion phase |
+| $\theta_L,\theta_R$; $\theta_\pm$ | phases of $\Delta_{LL},\Delta_{RR}$; $\tfrac12(\theta_L\pm\theta_R)$ |
+| $\varphi$ | mixing angle of scalar and pseudoscalar pairing (Section 6.2) |
 | $m_{\rm ax}$, $m_\sigma$ | axion mass, amplitude-mode mass |
-| $J_\Sigma$ | $\int d\mu\,\Sigma^2/(k^2+\Sigma^2)^2$ |
-| $J$ | $O(4)$ spin of a pair channel |
-| $\mathcal A_c$, $\mu_c$, $\lambda_c$, $s_c$ | linearized operator of channel $c$, its leading eigenvalue, critical zeugon coupling and critical scaling |
-| $\mu$ | largest eigenvalue of a linearized operator in units where $\mu>1$ means instability (Section 7.2) |
-| $E_\pm$, $s$, $d$, $P$, $L$, $A$ | Nambu quasi-particle masses with two Dirac masses and the auxiliary quantities of Section 7.2 |
+| $J_\Sigma$ | $\int_k\Sigma^2/(k^2+\Sigma^2)^2$ |
+| $O(4)$ | rotation group of Euclidean four-vectors |
+| $J$, $c$ | $O(4)$ spin of a pair channel; label of a channel |
+| $\chi(p)$ | $4\times4$ matrix amplitude of a pair |
+| $\mathcal A_c$, $\mathcal A^{\rm contact}_c$ | linearized zeugon operator and contact operator of channel $c$ |
+| $\varepsilon_c$, $\lambda_c$, $r_c$ | leading eigenvalue of $\mathcal A_c$, critical zeugon coupling $1/\varepsilon_c$, critical scaling of both couplings |
+| $\varepsilon_m$ | largest eigenvalue of the linearized mass operator; $\varepsilon_m>1$ means instability (Section 7.2) |
+| $E_\pm$ | Nambu quasi-particle masses with two Dirac masses |
+| $\tau_m$, $\delta_m$ | $m_1^2+m_2^2$ and $m_1^2-m_2^2$ |
+| $\mathcal P$, $\mathcal W$, $\Omega_k$ | fermion determinant per momentum, $2\ln\mathcal P$, and $k^2+\Delta^2$ |

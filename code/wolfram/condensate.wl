@@ -184,14 +184,14 @@ gk = rd["gap_vs_kappa_lambda015.csv"];
 f4 = ListPlot[{gk[[All, {1, 2}]], gk[[All, {1, 3}]], gk[[All, {1, 4}]]}, Joined -> True,
    PlotMarkers -> {{"\[FilledCircle]", 7}, {"\[FilledSquare]", 7}, {"\[FilledDiamond]", 8}},
    PlotStyle -> {oi[[1]], oi[[2]], oi[[3]]}, PlotLegends -> Placed[{"CJT  \[CapitalSigma](0)", "HS  \[CapitalDelta]", "KS  \[CapitalDelta]"}, {Left, Top}],
-   FrameLabel -> {"\[Kappa] (contact coupling, \[Lambda] = 0.15)", "gap / \[CapitalLambda]"},
+   FrameLabel -> {"\[Kappa] (contact coupling, \[Lambda] = 0.15)", "pair amplitude / \[CapitalLambda]"},
    GridLines -> {{1}, None}, Evaluate[Sequence @@ style]];
 Export[FileNameJoin[{figDir, "fig_gap_vs_kappa.pdf"}], f4];
 
 (* F5: axion potential *)
 ap5 = rd["axion_potential_D0.2_m0.02.csv"];
 f5 = ListPlot[ap5, Joined -> True, PlotStyle -> {oi[[1]], Thick},
-   FrameLabel -> {"\[Theta] (phase of the pair field relative to the bare mass)", "V(\[Theta]) - V(\[Pi]/2)  [\[CapitalLambda]^4]"},
+   FrameLabel -> {Row[{"\[Theta] = \[Pi]/2 - ", Subscript["\[Theta]", "ax"], " (shifted variable; ", Subscript["\[Theta]", "ax"], " = axion phase)"}], "V(\[Theta]) - V(\[Pi]/2)  [\[CapitalLambda]^4]"},
    FrameTicks -> {{Automatic, None}, {{{0, "0"}, {Pi/2, "\[Pi]/2"}, {Pi, "\[Pi]"}, {3 Pi/2, "3\[Pi]/2"}, {2 Pi, "2\[Pi]"}}, None}},
    PlotLabel -> "\[CapitalDelta] = 0.2 \[CapitalLambda], m = 0.02 \[CapitalLambda]", Evaluate[Sequence @@ style]];
 Export[FileNameJoin[{figDir, "fig_axion_potential.pdf"}], f5];
@@ -208,7 +208,7 @@ rl = rd["recursion_log.csv"];
 f7 = ListLogPlot[{Select[rl[[All, {1, 3}]], #[[2]] > 0 &], Select[rl[[All, {1, 4}]], #[[2]] > 0 &], Select[rl[[All, {1, 5}]], #[[2]] > 0 &]},
    Joined -> True, PlotMarkers -> {{"\[FilledCircle]", 7}, {"\[FilledSquare]", 7}, {"\[FilledDiamond]", 8}},
    PlotStyle -> {oi[[1]], oi[[2]], oi[[3]]}, PlotLegends -> Placed[{"CJT", "HS", "KS"}, {Left, Top}],
-   GridLines -> {None, {0.01}}, FrameLabel -> {"\[Kappa] (recursion step, \[Lambda] = 0.3)", "gap / \[CapitalLambda]"},
+   GridLines -> {None, {0.01}}, FrameLabel -> {"\[Kappa] (recursion step, \[Lambda] = 0.3)", "pair amplitude / \[CapitalLambda]"},
    Evaluate[Sequence @@ style]];
 Export[FileNameJoin[{figDir, "fig_recursion.pdf"}], f7];
 AppendTo[out, "# figures written: " <> StringRiffle[FileNames["*.pdf", figDir] /. s_String :> FileNameTake[s], ", "]];

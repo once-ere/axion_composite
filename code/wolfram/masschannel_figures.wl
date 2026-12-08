@@ -22,9 +22,9 @@ bars = Table[Style[r[[6]], If[r[[6]] < 1, oi[[3]], oi[[2]]]], {r, ps}];
 f1 = BarChart[bars, ChartLabels -> Placed[Rotate[#, Pi/2] & /@ (lab /@ ps), Below],
    ChartStyle -> (If[#[[6]] < 1, Directive[oi[[3]], EdgeForm[Black]], Directive[oi[[2]], EdgeForm[Black], HatchFilling[]]] & /@ ps),
    GridLines -> {None, {{1, Directive[Black, Dashed, Thick]}}}, PlotRange -> {0, 2.1},
-   FrameLabel -> {None, "largest eigenvalue \[Mu] of the Dirac-mass operator"}, ImageSize -> 520, ImagePadding -> {{60, 10}, {75, 20}},
-   Epilog -> {Text[Style["\[Mu] = 1: threshold", 10], Scaled[{0.82, 0.5}]]},
-   PlotLabel -> Style["paired vacua: stable (solid, \[Mu] < 1) or unstable to a mass (hatched)", 10], Evaluate[Sequence @@ style]];
+   FrameLabel -> {None, Row[{"largest eigenvalue ", Subscript["\[CurlyEpsilon]", "m"], " of the Dirac-mass operator"}]}, ImageSize -> 520, ImagePadding -> {{60, 10}, {75, 20}},
+   Epilog -> {Text[Style[Row[{Subscript["\[CurlyEpsilon]", "m"], " = 1: threshold"}], 10], Scaled[{0.82, 0.5}]]},
+   PlotLabel -> Style[Row[{"paired vacua: stable (solid, ", Subscript["\[CurlyEpsilon]", "m"], " < 1) or unstable to a mass (hatched)"}], 10], Evaluate[Sequence @@ style]];
 Export[FileNameJoin[{figDir, "fig_mass_channel_stability.pdf"}], f1];
 
 (* F2: viable window.  columns: kappa, lambda, min_gap, max_mu_mass, paired_below_mass_phase, viable *)
