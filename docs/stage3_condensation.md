@@ -1,6 +1,6 @@
 ---
 title: "Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham"
-subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 2, after the first independent audit)"
+subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 3, after the second independent audit)"
 date: "2026-12-08"
 ---
 
@@ -16,8 +16,11 @@ potential of the model) and by the exchange of a zeugon. This document answers f
    methods: the two-particle-irreducible effective potential of Cornwall, Jackiw and Tomboulis (CJT), the
    Hubbard-Stratonovich auxiliary field (HS), and a Kohn-Sham construction (KS). For each we give the ground state,
    the first excited states and the gap.
-2. **Which pair condenses?** We compare all pair channels of $O(4)$ spin $J\le2$ and find that the pair doublet of
-   $J=0$ condenses; the bare mass of the dark spinor then selects its Lorentz-scalar member, of spin $S=0$.
+2. **Which pair condenses?** We compare the pair channels of one $\mho_1$ and one $\mho_2$ (the mixed-species
+   channels) of $O(4)$ spin $J\le2$ and find that the pair doublet of $J=0$ condenses; the bare mass of the dark spinor
+   then selects its Lorentz-scalar member, of spin zero. Pairs of one species and the particle-antiparticle channels
+   are computed as well: in set A none of them is unstable except the Dirac-mass channel, which the pair condensate
+   suppresses (Section 7.2).
 3. **Does the pairing beat the competing dynamical Dirac mass?** The same zeugon also attracts a dark spinor and its
    own antiparticle, which would give the dark spinor a mass instead of pairing it. We compute this competition.
 4. **What are the effective Lagrangians?** For each method we write $\mathcal L=\mathcal L_{\rm kin}-V$, a kinetic
@@ -26,7 +29,9 @@ potential of the model) and by the exchange of a zeugon. This document answers f
    step (a recursion) until all three methods admit the superfluid, in two gauges, and the superfluid is stable
    against the Dirac mass.
 
-The answer to the last question is the benchmark set A, $(\kappa,\lambda)=(0.9,0.15)$, defined in Section 2
+The answer to the last question is a window of couplings: eleven of the twelve points of the grid of Section 8
+satisfy every requirement [C:MC-WINDOW]. The benchmark set A, $(\kappa,\lambda)=(0.9,0.15)$, defined in Section 2, is an
+interior point of this window, chosen by convention; its four neighbours on the grid also satisfy every requirement
 [C:MC-WINDOW]. Two other sets that were studied on the way, R and Z, are reported because they show why the
 requirements are needed; both are excluded.
 
@@ -39,9 +44,11 @@ form C:ID means that the statement was *computed* by programs of the project, an
 project's claims ledger, which records the checks that test it, the programming languages of those checks and the
 programs that run them; every such check passes. The statement itself is always written out in full here, so the
 reader never needs the ledger to follow the argument. A tag A:ID marks an *assumption*, and the tag Def marks a
-definition, a convention or a step of algebra shown in the text. Every statement that something is absent was
-computed in at least two independent programming languages. The equations are solved by programs in Rust and checked
-independently by programs in Python and in the Wolfram Language.
+definition, a convention or a step of algebra or of reasoning shown in the text; a tag R:ID marks a result cited from
+the literature, whose reference is given in the text. Every statement that something is absent was computed in at
+least two independent programming languages, except where the text says that it rests on an argument or on an
+assumption. Most results are computed by programs in Rust and checked independently by programs in Python or in the
+Wolfram Language; the results that were checked in one language only are listed in Section 9.
 
 # 2. The setting: couplings, units, loop integrals and the truncation
 
@@ -57,6 +64,27 @@ positive sign of $G_{\rm 4f}$ is the one that attracts in the scalar pair channe
 [A:AS-ATTR]. The mass term is the quadratic part and the current-current term the quartic part of the
 self-interaction potential of the dark spinor.
 
+**Chirality, the pair fields and the Peccei-Quinn rotation.** [Def] The Dirac matrices $\gamma^\mu$ of Minkowski space are
+taken in the chiral basis, in which the chirality matrix is $\gamma^{\rm ch}=i\gamma^0\gamma^1\gamma^2\gamma^3=
+\mathrm{diag}(-1,-1,1,1)$; the upper two components of a dark spinor form its left-handed part $\mho_L$
+($\gamma^{\rm ch}=-1$) and the lower two its right-handed part $\mho_R$. With the second Pauli matrix $\sigma_2$, the
+Lorentz-scalar pair operators of the two species are $\Delta_{LL}=\mho_{1L}^{\mathsf T}(i\sigma_2)\mho_{2L}$ and
+$\Delta_{RR}=\mho_{1R}^{\mathsf T}(i\sigma_2)\mho_{2R}$, and their combinations $\Delta_S=-(\Delta_{LL}+\Delta_{RR})$ and
+$\Delta_P=\Delta_{LL}-\Delta_{RR}$ are the scalar ($J^P=0^+$) and the pseudoscalar ($0^-$) pair [C:MA-PARITY]. [Def] The
+Peccei-Quinn (PQ) rotation by an angle $a$ acts on both species as $\mho_i\to e^{+ia\gamma^{\rm ch}}\mho_i$. It
+multiplies $\mho_L$ by $e^{-ia}$ and $\mho_R$ by $e^{+ia}$, hence $\Delta_{LL}$ by $e^{-2ia}$ and $\Delta_{RR}$ by $e^{+2ia}$,
+so that $\Delta_S\to\cos(2a)\,\Delta_S+i\sin(2a)\,\Delta_P$: it rotates the scalar pair into the pseudoscalar one. The
+zeugon coupling and the contact term contain the dark spinors only through vector currents, which do not change under
+it; the mass term does. In the effective description of Section 6 the pair operators are represented by pair fields
+with the same charges and parity, denoted by the same letters.
+
+**A remark on the word superfluid.** The pair carries the charge $q_\Delta$ of the gauged $\mathrm U(1)_\zeta$. A gauge
+symmetry cannot be broken spontaneously in the strict sense (Elitzur's theorem): without a fixed gauge only
+gauge-invariant operators can have nonzero expectation values [R:LIT-ELITZUR] (S. Elitzur, Physical Review D 12, 3978
+(1975)). A nonzero pair amplitude is therefore a statement made in a fixed gauge, and the paired phase is, strictly, a
+*Higgs phase*; its gauge-invariant content, the massive zeugon and the gap of the fermions, is the same in every gauge.
+Following common usage we call it a superfluid.
+
 **Dimensionless couplings.** [Def] All momenta are Euclidean (after the rotation $k^0=ik_4$) and bounded by a sharp
 cutoff, $k^2\le\Lambda_{\rm UV}^2$; the cutoff is the unit of every number in this document, $\Lambda_{\rm UV}=1$. The
 contact coupling is measured by $\kappa=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$ and the zeugon coupling by
@@ -65,25 +93,39 @@ and $\alpha_\zeta=g_\zeta^2/(4\pi)$.
 
 **Benchmark sets.** [Def] The programs report full results at three choices of $(\kappa,\lambda)$: set A
 $(0.9,0.15)$, set R $(0.45,0.3)$ and set Z $(0,0.3)$. Set R is the end point of the first step of the recursion of
-Section 8, set Z has the zeugon alone, and set A is the end point of the second step and the only set that survives.
+Section 8, set Z has the zeugon alone, and set A is the end point of the second step, chosen by convention as an
+interior point of the window of viable couplings found there, and the only one of the three sets that survives
+[C:MC-WINDOW]. The gap equations of Sections 3 to 5 are solved at $m_\mho=0$, where the pair amplitude (the pairing
+part of the self-energy) equals the gap (the least energy of a fermionic excitation; Section 6.2), so there the two
+words mean the same.
 
 **The truncation and the gauge.** All three methods are solved in the ladder (rainbow) truncation: the fermion
 self-energy is the one-loop diagram with the full (gapped) fermion propagator and the bare interaction, the
-wave-function factor of the fermion is set to one, and the cutoff is sharp. Every result is computed in two gauges of
-the zeugon propagator, the Feynman gauge and the Landau gauge, and a conclusion is drawn only when it holds in both
-[A:AS-LADDER]. The ladder is the standard first approximation of the theory of dynamical symmetry breaking; its
+wave-function factor of the fermion is set to one, and the cutoff is sharp. Every conclusion about the existence and
+the stability of the superfluid is tested in two gauges of the zeugon propagator, the Feynman gauge and the Landau
+gauge, and is drawn only when it holds in both; the derived quantities (the decay constant, the amplitude-mode mass,
+the axion mass), set R and the first step of the recursion are given in the Feynman gauge only [A:AS-LADDER]. The
+truncation omits the would-be Goldstone boson that accompanies a massive gauge boson in a general ($R_\xi$) gauge,
+whose mass squared is $\xi M_\zeta^2$ and which couples to the fermions, and a wave-function factor of one is
+self-consistent in the rainbow truncation only in the Landau gauge. Agreement between the two gauges is therefore a
+test within the truncation, not a check of gauge invariance [A:AS-LADDER]. The ladder is the standard first approximation of the theory of dynamical symmetry breaking; its
 results depend on the gauge, which is why both are used, and the corrections beyond it are not computed (Section 9).
 
-**How the gauge enters.** [Def] The Euclidean zeugon propagator of mass $M_\zeta$ is
-$D_{\mu\nu}(q)=\big[\delta_{\mu\nu}-(1-\xi)\hat q_\mu\hat q_\nu\big]/(q^2+M_\zeta^2)$, with $\hat q=q/|q|$, $\xi=1$ in
-the Feynman gauge and $\xi=0$ in the Landau gauge. In the gap equation of a Lorentz-scalar self-energy the propagator
+**How the gauge enters.** [Def] The Euclidean Dirac matrices are $\gamma_4=\gamma^0$ and $\gamma_j=i\gamma^j$
+($j=1,2,3$); they obey $\{\gamma_\mu,\gamma_\nu\}=2\delta_{\mu\nu}$, and in Euclidean formulas the chirality matrix
+$\gamma^{\rm ch}$, which squares to one and anticommutes with every $\gamma_\mu$, is written $\gamma_5$. The Euclidean
+zeugon propagator of mass $M_\zeta$ is
+$D_{\mu\nu}(\ell)=\big[\delta_{\mu\nu}-(1-\xi)\hat\ell_\mu\hat\ell_\nu\big]/(\ell^2+M_\zeta^2)$, with the momentum
+transfer $\ell=p-k$ between the external momentum $p$ and the loop momentum $k$, $\hat\ell=\ell/|\ell|$, $\xi=1$ in the
+Feynman gauge and $\xi=0$ in the Landau gauge. In the gap equation of a Lorentz-scalar self-energy the propagator
 enters between two vertices as $\gamma_\mu\gamma_\nu D_{\mu\nu}$. Since $\gamma_\mu\gamma_\mu=4$ and
-$\gamma_\mu\gamma_\nu\hat q_\mu\hat q_\nu=\hat q^2=1$ (Euclidean Dirac matrices), this is $4/(q^2+M_\zeta^2)$ in the
-Feynman gauge and $3/(q^2+M_\zeta^2)$ in the Landau gauge. Hence the Landau-gauge ladder kernel of the zeugon is the
+$\gamma_\mu\gamma_\nu\hat\ell_\mu\hat\ell_\nu=\hat\ell^2=1$, this is $4/(\ell^2+M_\zeta^2)$ in the Feynman gauge and
+$3/(\ell^2+M_\zeta^2)$ in the Landau gauge. Hence the Landau-gauge ladder kernel of the zeugon is the
 Feynman-gauge kernel with $\lambda$ replaced by $\tfrac34\lambda$ [C:MC-LANDAU]. The contact term and the Higgs mass of
 the zeugon (Section 6.4) do not depend on the gauge.
 
-**Loop integrals.** [Def] With the Euclidean measure $d\mu=d^4k/(2\pi)^4=k^2\,dk^2/(16\pi^2)$ define
+**Loop integrals.** [Def] We write $\int_k f=\int d^4k\,f/(2\pi)^4$ for the Euclidean momentum integral; for an
+integrand that does not depend on the direction of $k$ it reduces to $\int k^2\,dk^2\,f/(16\pi^2)$. Define
 $$\mathcal I(M^2)=\int d\mu\,\frac1{k^2+M^2},\qquad \mathcal I_2(M^2)=\int d\mu\,\frac1{(k^2+M^2)^2},\qquad
 \mathrm{Loop}(M^2)=4\int d\mu\,\ln\!\Big(1+\frac{M^2}{k^2}\Big).$$
 With $\Lambda_{\rm UV}=1$ their closed forms are
@@ -127,9 +169,10 @@ normal (unpaired) vacuum; a superfluid is a solution with $\Sigma\ne0$.
 **The CJT potential.** [Def] The CJT potential, measured from the normal vacuum, is the functional
 $$V_{\rm CJT}[\Sigma]=\int d\mu\Big[-4\ln\!\Big(1+\frac{\Sigma^2}{k^2}\Big)+\frac{8\Sigma^2}{k^2+\Sigma^2}\Big]
 -4\int d\mu\;s(k)\,(\mathcal K s)(k).$$
-The first term is the logarithm of the fermion determinant, $-\mathrm{Tr}\ln(S_0^{-1}S)$, where $S_0$ is the free
-propagator and $S$ the propagator with the gap; the second term is the term $\mathrm{Tr}(S_0^{-1}S-1)$ of the CJT
-functional; and the third is the two-particle-irreducible ladder interaction.
+Here $S_0$ is the free propagator, $S$ the propagator with the gap, and Tr the trace over momenta and over all
+components of the paired fields. The first term is $-\mathrm{Tr}\ln(S^{-1}S_0)$, the logarithm of the fermion
+determinant measured from the free one; the second term is $-\mathrm{Tr}(S_0^{-1}S-1)$; the minus signs in front of
+both are those of a closed fermion loop. The third term is the two-particle-irreducible ladder interaction.
 
 **Worked example 2 (stationarity and the value at the stationary point).** Vary $\Sigma$ at one momentum $k$. The
 derivative of the first term is $-8s$; that of the second is $16\Sigma k^2/(k^2+\Sigma^2)^2$; the kernel of the third
@@ -146,10 +189,12 @@ solution lies below the normal vacuum.
 phases. In the ladder, in the Feynman gauge and with a massless zeugon, it is the line
 $\kappa_c(\lambda)=\tfrac14\big(1+\sqrt{1-4\lambda}\big)^2$ for $\lambda\le\tfrac14$ [C:CS-CJTCRIT]. For
 $\lambda>\tfrac14$ the line ends: in the Feynman gauge the zeugon alone is then strong enough, and set Z
-($\kappa=0$, $\lambda=0.3$) has a paired CJT solution whose gap scales as an essential singularity,
-$\Sigma(0)\,e^{\pi/\sqrt{4\lambda-1}}=4.03$ [C:CS-SETZ]. The same zeugon coupling does not pair in the Landau gauge,
-whose massless critical coupling is $\tfrac13$ instead of $\tfrac14$ [C:CH-GAUGE]; the statement "for $\lambda>\tfrac14$
-the zeugon alone pairs" is therefore a statement about the Feynman-gauge ladder only.
+($\kappa=0$, $\lambda=0.3$) has a paired CJT solution with $\Sigma(0)\,e^{\pi/\sqrt{4\lambda-1}}=4.03$, a value consistent
+with the essential-singularity (Miransky) scaling expected above $\lambda=\tfrac14$; a single value of $\lambda$ cannot
+test that scaling [C:CS-SETZ]. In the Landau gauge, whose massless critical coupling is $\tfrac13$ instead of $\tfrac14$,
+the normal vacuum of set Z is linearly stable: its critical scaling (Section 7.1) is $r_c=1.148>1$ [C:CH-GAUGE], so no
+CJT gap bifurcates from it; a solution far from the normal vacuum is not excluded by this test. The statement "for
+$\lambda>\tfrac14$ the zeugon alone pairs" is therefore a statement about the Feynman-gauge ladder only.
 
 **How it is solved.** [Def] The Rust program discretizes $t=\ln k^2$ on $[-40,0]$ with 400 Gauss-Legendre nodes and
 solves the gap equation by Picard iteration at a fixed zeugon mass; the zeugon mass is then made self-consistent
@@ -227,12 +272,16 @@ Section 4, gives
 $$V_{\rm KS}(\Delta)=-\mathrm{Loop}(\Delta^2)+\frac{\Delta^2\,\tilde I(\Delta^2)}{2\pi^2}
 -\frac{K(\Delta,M_\zeta)\,\Delta^2\,\tilde I(\Delta^2)^2}{4\pi^2}.$$
 For a constant coupling $K$ its derivative is
-$dV_{\rm KS}/d\Delta^2=\big(\tilde I+2\Delta^2\tilde I\,'\big)\big(1-K\tilde I\big)/(4\pi^2)$, so it has the same
-stationary point as the HS potential, and there the two potentials are equal [C:CS-KSHS]. The two methods differ only
+$dV_{\rm KS}/d\Delta^2=\big(\tilde I+2\Delta^2\tilde I\,'\big)\big(1-K\tilde I\big)/(4\pi^2)$, so the stationary point
+of the HS potential, $K\tilde I=1$, is also stationary for KS, and there the two potentials are equal [C:CS-KSHS]. KS
+has a second stationary point, where the first factor vanishes, $\tilde I=2\Delta^2\tilde I_2$ (using
+$\tilde I\,'=-\tilde I_2$): it lies at $\Delta=0.74187\,\Lambda_{\rm UV}$ for every $K$ and is a maximum, so it does not
+compete with the minimum that the KS method looks for [C:CS-KSMAX]. The two methods differ only
 through the dependence of the projected coupling $K$ on $\Delta$, which enters them differently.
 
 **A limit of the KS method.** The constant-gap CJT functional is unbounded below for $\Delta>\Lambda_{\rm UV}$: with
-$\kappa=0.9$ and $\lambda=0$ it is positive at $\Delta=0.5$ but negative at $\Delta=5$ [C:CS-KSBOUND]. This is an artifact
+$\kappa=0.9$ and $\lambda=0$ it is $V_{\rm KS}(0.5)=8.15\times10^{-4}>0$ but $V_{\rm KS}(5)=-2.30\times10^{-2}<0$
+[C:CS-KSBOUND]. This is an artifact
 of the sharp cutoff (a gap larger than the cutoff has no meaning), and the KS minimum is therefore searched for in
 $0<\Delta\le\Lambda_{\rm UV}$ only.
 
@@ -245,12 +294,12 @@ $0<\Delta\le\Lambda_{\rm UV}$ only.
 [Def] The *ground state* of each method is the superfluid vacuum of that method: for HS and KS the lowest minimum of
 the potential at a nonzero gap; for CJT the solution of the gap equation at which the CJT potential is stationary and
 lowest (the CJT potential is a functional whose stationary points need not be minima). [Def] A method is said to
-*admit a superfluid* when its gap is at least $0.01\,\Lambda_{\rm UV}$; smaller gaps are reported but not counted,
-because they are exponentially sensitive to the couplings and to the gauge.
+*admit a superfluid* when its pair amplitude is at least $0.01\,\Lambda_{\rm UV}$; smaller amplitudes are reported but
+not counted, because they are exponentially sensitive to the couplings and to the gauge.
 
 [Def] The zeugon mass in the ground state is fixed self-consistently by the Higgs relation
-$M_\zeta^2=g_\zeta^2q_\Delta^2F^2=2\pi^2\lambda F^2$, derived in Section 6.4 [C:CS-EFT] on the assumption
-[A:AS-DERIV] stated there, where $F$ is the decay constant of the pair phase; the programs solve this condition
+$M_\zeta^2=g_\zeta^2q_\Delta^2F^2=2\pi^2\lambda F^2$, derived in Section 6.4 [C:CS-EFT], where $F$ is the decay
+constant of the pair phase; the programs solve this condition
 together with the gap equation. [Def] For a momentum-dependent gap $F$ is given by the formula of Pagels and Stokar,
 $$F^2=\frac1{4\pi^2}\int_0^{\Lambda_{\rm UV}^2}dk^2\,k^2\,\frac{\Sigma^2-\tfrac{k^2}{4}\,d\Sigma^2/dk^2}{(k^2+\Sigma^2)^2},$$
 which for a constant gap reduces to $F^2=4\Delta^2\mathcal I_2(\Delta^2)$ [C:CS-PS].
@@ -268,7 +317,7 @@ The pair amplitude is $\Sigma(0)$ for CJT and $\Delta$ for HS and KS; the pair a
 units of $\Lambda_{\rm UV}$ and $V_{\rm min}$ in units of $\Lambda_{\rm UV}^4$; the HS value of $m_\sigma/\Delta$ uses
 $K$ frozen at the solution (Worked example 3) [C:CS-HSAMP]; the HS and KS values of $m_{\rm ax}/m_\mho$ are the limit
 $m_\mho\to0$ of the constant-gap formula of Section 6.4 [C:CS-AXMASS], and the CJT value is the leading order in
-$m_\mho$ [C:CS-CJTAX]; the entry n.c. means NOT COMPUTED [C:CS-SETA]. The three amplitudes agree to within
+$m_\mho$ [C:CS-CJTAX]; the entry n.c. means NOT COMPUTED. The three amplitudes agree to within
 twenty-five per cent and the zeugon masses to within four per cent [C:CS-SETA].
 
 **Benchmark set A, Landau gauge.** With the zeugon kernel multiplied by $\tfrac34$ all three methods still admit a
@@ -292,9 +341,11 @@ is therefore excluded.
 
 **Benchmark set Z** ($\kappa=0$, $\lambda=0.3$: zeugon only; excluded): in the Feynman gauge the CJT gap is
 $\Sigma(0)=3.58\times10^{-3}$, below the threshold of $0.01$, and HS and KS do not condense because
-$\kappa+2\lambda=0.6<1$ [C:CS-SETZ]; in the Landau gauge there is no CJT gap either [C:CH-GAUGE]. Its CJT vacuum is
-also unstable towards a Dirac mass [C:MC-STAB]. Set Z is excluded: the zeugon alone does not produce a superfluid in
-this model.
+$\kappa+2\lambda=0.6<1$ [C:CS-SETZ]; in the Landau gauge the normal vacuum is linearly stable (critical scaling
+$r_c=1.148>1$), so no CJT gap bifurcates from it [C:CH-GAUGE]. Its Feynman-gauge CJT vacuum is also unstable towards a
+Dirac mass [C:MC-STAB]. Set Z is excluded: at $\lambda=0.3$ the zeugon alone gives no superfluid in the sense of
+Section 6.1 [C:CS-SETZ] [C:MC-STAB]; larger zeugon couplings, at which the Feynman-gauge ladder gap grows, were not
+computed.
 
 ## 6.2 The excitations and the gap
 
@@ -311,7 +362,8 @@ fermionic excitation at rest. They are equal when $m_\mho=0$. There are four kin
 2. **The axion.** It is the pseudoscalar phase of the pair (Sections 6.3 and 6.4). Its mass is proportional to
    $m_\mho$; for a constant gap the ratio $m_{\rm ax}/m_\mho$ tends to $2$ as $m_\mho\to0$ [C:CS-AXMASS], and for
    the momentum-dependent CJT gap of set A it is $1.959$ at leading order in $m_\mho$ [C:CS-CJTAX]. When $m_\mho=0$
-   the axion is an exact Nambu-Goldstone boson and has no mass at this order [C:CS-AXMASS].
+   the axion is an exact Nambu-Goldstone boson and has no mass at this order [C:CS-AXMASS], provided that the
+   instanton and Pontryagin-density effects of the anomaly of the PQ rotation are neglected [A:AS-NOINST].
 3. **The zeugon.** It is a massive spin-one particle of mass $M_\zeta$ (Section 6.4). In set A its mass is below the
    pair amplitude in every method and gauge [C:CS-SETA] [C:MC-SETA-L], so it cannot decay into two quasi-particles.
 4. **The amplitude mode.** It is the oscillation of the modulus of the pair field. In HS with $K$ frozen its mass is
@@ -319,9 +371,10 @@ fermionic excitation at rest. They are equal when $m_\mho=0$. There are four kin
    $\Delta$-dependent coupling, and gives $m_\sigma=1.961\Delta$ in set A [C:CS-SETA]. For CJT the amplitude mode is
    NOT COMPUTED.
 
-[Def] **Which excitation is lightest.** Compare the masses of set A: the quasi-particle has at least the pair
-amplitude, the amplitude mode about twice that, and the zeugon less than the pair amplitude. The axion is lighter
-than all of these when $m_{\rm ax}<M_\zeta$, that is, for a bare mass $m_\mho$ below about half the zeugon mass. In
+**Which excitation is lightest.** Compare the masses of set A: the quasi-particle has at least the pair
+amplitude, the amplitude mode about twice that, and the zeugon less than the pair amplitude [C:CS-SETA]
+[C:MC-SETA-L]. The axion, with $m_{\rm ax}\approx2m_\mho$ [C:CS-AXMASS], is lighter than all of these when
+$m_{\rm ax}<M_\zeta$, that is, for a bare mass $m_\mho$ below about half the zeugon mass. In
 that case the one-axion state at rest is the first excited state of the whole theory; for a larger bare mass the
 zeugon is.
 
@@ -336,7 +389,8 @@ $\cos\varphi\,S+i\sin\varphi\,P$ of the two they are $\sqrt{\Delta^2+m_\mho^2\mp
 ## 6.3 The effective Lagrangians: kinetic plus potential
 
 At low momentum the condensed phase is described by a field theory of its light modes: the pair field
-$\Delta(x)=\rho(x)\,e^{i\phi(x)}$, which carries zeugon charge $q_\Delta=1$, the axion angle $\theta(x)$, and the zeugon.
+$\Delta(x)=\rho(x)\,e^{i\phi(x)}$, which carries zeugon charge $q_\Delta=1$, the axion phase $\theta_{\rm ax}(x)$,
+written below through the shifted variable $\theta=\pi/2-\theta_{\rm ax}$, and the zeugon.
 [Def] The derivative expansion of each method gives, in Minkowski space,
 $$\mathcal L^{X}=\underbrace{Z_\Delta^X\,(D_\mu\Delta)^*(D^\mu\Delta)+\tfrac12F_X^2\,\partial_\mu\theta\,\partial^\mu\theta
 -\tfrac14\mathcal Z_{\mu\nu}\mathcal Z^{\mu\nu}}_{\mathcal L^X_{\rm kin}}
@@ -354,12 +408,14 @@ The three methods differ in the potential and in the decay constant:
   constant of the momentum-dependent gap [C:CS-SETA]. The kinetic coefficient of the modulus of a momentum-dependent
   gap is NOT COMPUTED; only the phase part of $\mathcal L^{\rm CJT}_{\rm kin}$ is.
 
-**The two pair fields and the axion angle.** [Def] The Lorentz-scalar pairs of the model come in two chiral forms, a
-left-handed pair $\Delta_{LL}=v\,e^{i\theta_L}$ and a right-handed pair $\Delta_{RR}=v\,e^{i\theta_R}$ of equal modulus
-$v$. Write $\theta_\pm=\tfrac12(\theta_L\pm\theta_R)$ and call $\theta_{\rm ax}=\theta_-$ the axion phase. The
-Lorentz-scalar and pseudoscalar combinations are then $\Delta_S=-2v\,e^{i\theta_+}\cos\theta_{\rm ax}$ and
-$\Delta_P=2iv\,e^{i\theta_+}\sin\theta_{\rm ax}$, and the mixing angle $\varphi$ of Section 6.2 and the angle $\theta$
-of the axion potential below are related by $\theta=\tfrac\pi2-\theta_{\rm ax}$ [C:CS-ANGLE]. The common phase
+**The two pair fields and the axion phase.** [Def] The Lorentz-scalar pair fields of Section 2 come in two chiral
+forms, a left-handed pair $\Delta_{LL}=v\,e^{i\theta_L}$ and a right-handed pair $\Delta_{RR}=v\,e^{i\theta_R}$ of equal
+modulus $v$. They are normalized so that $|\Delta_{LL}|^2+|\Delta_{RR}|^2=|\Delta|^2=\rho^2$; hence $\rho_0^2=2v^2$ in the
+vacuum, where $\rho_0$ is the pair amplitude $\Delta$ of HS and KS. Write $\theta_\pm=\tfrac12(\theta_L\pm\theta_R)$ and
+call $\theta_{\rm ax}=\theta_-$ the axion phase. The Lorentz-scalar and pseudoscalar combinations are then
+$\Delta_S=-2v\,e^{i\theta_+}\cos\theta_{\rm ax}$ and $\Delta_P=2iv\,e^{i\theta_+}\sin\theta_{\rm ax}$, and the
+quasi-particle masses of the mixture of Section 6.2 with $\varphi=\theta_{\rm ax}$ agree with those of the axion
+potential below for $\theta=\tfrac\pi2-\theta_{\rm ax}$ [C:CS-ANGLE]. The common phase
 $\theta_+$ is the phase $\phi$ of the charged pair, which the zeugon absorbs; the relative phase $\theta_{\rm ax}$ is
 neutral and is the axion. The kinetic term $Z_\Delta\big(|\partial\Delta_{LL}|^2+|\partial\Delta_{RR}|^2\big)$ equals
 $2Z_\Delta v^2\big[(\partial\theta_+)^2+(\partial\theta_{\rm ax})^2\big]$ [C:CS-FAX], so the axion has the same decay
@@ -382,12 +438,14 @@ where the phase $\phi$ has been absorbed into $\mathcal Z_\mu$). The right side 
 $-2g_\zeta^2q_\Delta^2Z_\Delta\rho_0^2\,\mathcal Z^\nu$, so the zeugon obeys the Proca equation of a massive spin-one
 field,
 $$\partial_\mu\mathcal Z^{\mu\nu}+M_\zeta^2\,\mathcal Z^\nu=0,\qquad M_\zeta^2=2g_\zeta^2q_\Delta^2Z_\Delta\rho_0^2=g_\zeta^2q_\Delta^2F^2$$
-for $Z_\Delta=2\mathcal I_2$ and $F^2=4\rho_0^2\mathcal I_2$ [C:CS-EFT] [A:AS-DERIV]. This is the Higgs mechanism, and
-it is the self-consistency condition that the programs solve. With $q_\Delta=1$ and $g_\zeta^2=4\pi\alpha_\zeta=2\pi^2\lambda$
-it reads $M_\zeta^2=2\pi^2\lambda F^2$ in either gauge. Writing $\Delta=\rho e^{i\phi}$ shows that
-$Z_\Delta|\partial\Delta|^2=Z_\Delta(\partial\rho)^2+Z_\Delta\rho^2(\partial\phi)^2$: the phase term is
-$\tfrac12F^2(\partial\phi)^2$, and small oscillations of $\rho$ about $\rho_0$ have
-$m_\sigma^2=V''(\rho_0)/(2Z_\Delta)=V''(\rho_0)/(4\mathcal I_2)$ [C:CS-EFT]. Small oscillations of $\theta$ about the
+[C:CS-EFT]. The second equality needs only the phase part of the kinetic term: writing $\Delta=\rho e^{i\phi}$ gives
+$Z_\Delta|\partial\Delta|^2=Z_\Delta(\partial\rho)^2+Z_\Delta\rho^2(\partial\phi)^2$, and at $\rho=\rho_0$ the phase term is
+$\tfrac12F^2(\partial\phi)^2$ by the definition of the decay constant, so $2Z_\Delta\rho_0^2=F^2$ [Def], with $F$ from the
+formula of Pagels and Stokar; no assumption about the kinetic coefficient of the modulus enters. This is the Higgs
+mechanism, and it is the self-consistency condition that the programs solve. With $q_\Delta=1$ and
+$g_\zeta^2=4\pi\alpha_\zeta=2\pi^2\lambda$ it reads $M_\zeta^2=2\pi^2\lambda F^2$ in either gauge. Small oscillations of
+$\rho$ about $\rho_0$ have $m_\sigma^2=V''(\rho_0)/(2Z_\Delta)$; with the coefficient of the modulus taken equal to that of
+the phase, $Z_\Delta=2\mathcal I_2$ [A:AS-DERIV], this is $m_\sigma^2=V''(\rho_0)/(4\mathcal I_2)$ [C:CS-EFT]. Small oscillations of $\theta$ about the
 minimum have $m_{\rm ax}^2=V_{\rm ax}''(\pi/2)/F^2$ [C:CS-EFT], which for a constant gap gives
 $$\frac{m_{\rm ax}}{m_\mho}=2\sqrt{\frac{\mathcal I_2(\Delta^2+m_\mho^2)}{\mathcal I_2(\Delta^2)}}\;\xrightarrow{\;m_\mho\to0\;}\;2$$
 [C:CS-AXMASS]. For the momentum-dependent CJT gap the same procedure gives, to leading order in $m_\mho$,
@@ -407,18 +465,21 @@ section tests that assumption against every other pair channel and against the c
 ## 7.1 Pair channels
 
 **The method.** [Def] A pair of $\mho_1$ and the charge conjugate of $\mho_2$ is described by a $4\times4$ matrix
-amplitude $\chi(p)$ in Euclidean momentum space. In Euclidean space the Lorentz group becomes the rotation group
-$O(4)$ of four-vectors. [Def] A pair channel of *$O(4)$ spin* $J$ is a set of amplitudes built from a Dirac matrix
-structure and the unit vector $\hat p$ that transform together under $O(4)$ like a symmetric traceless tensor of rank
-$J$ (for $J=2$ the antisymmetric rank-two structures form a separate set, labelled J2a, the symmetric ones J2s). Its
+amplitude $\chi(p)$ in Euclidean momentum space. Pairs of one species and particle-antiparticle channels are treated
+in Section 7.2 with the same operators. In Euclidean space the Lorentz group becomes the
+rotation group $O(4)$ of four-vectors. [Def] A pair channel of *$O(4)$ spin* $J$ is a set of amplitudes built from a
+Dirac matrix structure and the unit vector $\hat p=p/|p|$ that transform together under $O(4)$ like an irreducible
+tensor of rank $J$ (for $J=2$ there are two such sets: the symmetric traceless tensors, labelled J2s, and the
+antisymmetric ones, labelled J2a). Its
 *parity* is its behaviour under the reflection of the spatial components of $p$, and its *$\gamma_5$ partner* is the
 channel obtained by multiplying every structure by $\gamma_5$; for each $J$ the two members of a $\gamma_5$ pair are
 labelled even and odd. Each structure is multiplied by a function of $|p|$. Linearizing the gap equation in $\chi$
-gives, for each channel $c$, an integral operator $\mathcal A_c$ acting on these functions. [Def] Let $\mu_c$ be the
-largest eigenvalue of $\mathcal A_c$; the channel becomes unstable (pairs) with the zeugon alone when $\lambda\mu_c>1$,
-so its critical zeugon coupling is $\lambda_c=1/\mu_c$. With the contact interaction included the operator is
-$\kappa\mathcal A^{\rm contact}_c+\lambda\mathcal A_c$, and a set of couplings is unstable in channel $c$ when the
-factor $s_c$ by which both couplings must be scaled to reach the threshold is below one. Twelve channels with
+gives, for each channel $c$, an integral operator $\mathcal A_c$ acting on these functions. [Def] Let $\varepsilon_c$ be the
+largest eigenvalue of $\mathcal A_c$; the channel becomes unstable (pairs) with the zeugon alone when
+$\lambda\varepsilon_c>1$, so its critical zeugon coupling is $\lambda_c=1/\varepsilon_c$. With the contact interaction
+included the operator is $\kappa\mathcal A^{\rm contact}_c+\lambda\mathcal A_c$, and a set of couplings is unstable in
+channel $c$ when the factor $r_c$ by which both couplings must be scaled to reach the threshold, the *critical
+scaling*, is below one. Twelve channels with
 $J=0,1,2$ were computed. Channels with $J\ge3$ are not computed and are assumed to bind more weakly [A:AS-JMAX].
 
 **Checks.** The lists of structures are closed under the ladder kernel [C:CH-CLOSURE]; the operators agree element by
@@ -427,61 +488,91 @@ Rust eigen-solver and Wolfram [C:CH-EIG]; the scalar channel reproduces the know
 (Feynman gauge) and $\tfrac13$ (Landau gauge) [C:CH-LIMITS]; each channel and its $\gamma_5$ partner have the same
 critical coupling [C:CH-G5]; and the contact operator is normalized so that its scalar channel has $\kappa_c=1$ at
 $\lambda=0$ [C:CH-CONTACT], the same normalization as in Worked example 1. On the finite momentum grid of the
-programs the critical scalings at $M_\zeta=0$ correspond to critical couplings about three per cent above the exact
-$\tfrac14$ and $\tfrac13$, because the grid cannot reach arbitrarily small momenta [C:CH-GAUGE].
+programs the critical scalings $r_c$ at $M_\zeta=0$ correspond to critical couplings about three per cent above the
+exact $\tfrac14$ and $\tfrac13$, because the grid cannot reach arbitrarily small momenta [C:CH-GAUGE].
 
-**Result with the zeugon alone.** The $J=0$ channel has the smallest critical coupling in the Feynman and in the
-Landau gauge for $M_\zeta^2=0$, $0.0064$ and $0.04$; the next channel needs a coupling $3.2$ to $4.1$ times larger
+**Result with the zeugon alone.** Among the mixed-species pair channels the $J=0$ channel has the smallest
+critical coupling in the Feynman and in the Landau gauge for $M_\zeta^2=0$, $0.0064$ and $0.04$; the next channel needs a coupling $3.2$ to $4.1$ times larger
 [C:CH-ZEUGON].
 
 **Result with the contact interaction and the zeugon.** The contact interaction attracts also in the vector and
 axial-vector pair channels, with half the weight of the scalar channel, and not in the tensor channels
 [C:MA-FIERZALL], so it must be included. With both, for sets A, R and Z, both gauges and $M_\zeta^2=0$ and $0.0064$,
-the $J=0$ doublet needs the smallest scaling of the couplings among the pair channels; in set A (Feynman gauge,
-$M_\zeta^2=0.0064$) its leading eigenvalue is $1.197$, above one, and every other pair channel has an eigenvalue at
-most $0.327$, below one [C:CH-COMB]. Among the pair channels, therefore, only the $J=0$ doublet
-$\{0^+,0^-\}$ condenses in set A; Section 6.2 showed that the bare mass then selects its $0^+$ member, of spin
-$S=0$ [C:CS-SELS].
+the $J=0$ doublet needs the smallest scaling of the couplings among the mixed-species pair channels; in set A
+(Feynman gauge, $M_\zeta^2=0.0064$) its leading eigenvalue is $1.197$, above one, and every other such channel has an
+eigenvalue at most $0.327$, below one [C:CH-COMB]. Among the mixed-species pair channels, therefore, only the $J=0$
+doublet $\{0^+,0^-\}$ condenses in set A; Section 6.2 showed that the bare mass then selects its $0^+$ member, of spin
+zero [C:CS-SELS].
 
 ![Leading eigenvalue of each pair channel, for zeugon exchange alone (left) and for set A with the contact interaction (right). The channel J0-even is first in every case, and its $\gamma_5$ partner J0-odd is degenerate with it; the dashed line marks $\lambda=0.15$ of set A [C:CH-ZEUGON] [C:CH-COMB] [C:CH-G5].](../figures/channels/fig_channel_ranking.pdf)
 
 ## 7.2 The competing Dirac mass
 
 **Why it competes.** The zeugon attracts not only two dark spinors of different species, but also a dark spinor and
-its own antiparticle. [Def] In one-zeugon exchange the strength of the ladder is proportional to $-q_aq_b$ in the
-particle-particle channel and to $+q_aq_b$ in the particle-antiparticle channel. With $q_1=2$, $q_2=-1$ this gives
-$-4$, $-1$ (repulsive) for the same-species pairs $\mho_1\mho_1$, $\mho_2\mho_2$ and $+2$ (attractive) for the mixed
-pair $\mho_1\mho_2$; and $+4$, $+1$ (attractive) for $\bar\mho_1\mho_1$, $\bar\mho_2\mho_2$ and $-2$ (repulsive) for
-$\bar\mho_1\mho_2$ [C:MA-SAMESP]. An attractive particle-antiparticle channel can produce a *dynamical Dirac mass*,
+its own antiparticle. [Def] In one-zeugon exchange the ladder carries the charge factor $-q_iq_j$ in the
+particle-particle channel $\mho_i\mho_j$ and $+q_iq_j$ in the particle-antiparticle channel $\bar\mho_i\mho_j$. With
+$q_1=2$, $q_2=-1$ this gives $-4$, $-1$ for the same-species pairs $\mho_1\mho_1$, $\mho_2\mho_2$ and $+2$ for the mixed
+pair $\mho_1\mho_2$; and $+4$, $+1$ for $\bar\mho_1\mho_1$, $\bar\mho_2\mho_2$ and $-2$ for $\bar\mho_1\mho_2$
+[C:MA-SAMESP]. In the Lorentz-scalar channel a positive factor means attraction and a negative one repulsion; in other
+channels the Dirac structure can reverse the sign, as the computation of the other channels below shows. An
+attractive particle-antiparticle channel can produce a *dynamical Dirac mass*,
 a condensate $\langle\bar\mho_i\mho_i\rangle$ that gives the dark spinor a mass without pairing. In units of the
 pairing coupling $\lambda$ the mass channel of $\mho_1$ has the ladder strength $2\lambda$ and that of $\mho_2$ the
-strength $\lambda/2$. [Def] The contact term contributes to no diagonal mass channel: its direct (Hartree) term needs
-a nonzero vacuum current, which Lorentz invariance forbids, and its exchange (Fock) term contains only the mixed
-bilinears $\bar\mho_1\Gamma\mho_2$.
+strength $\lambda/2$. The contact term contributes to no diagonal mass channel [C:MA-FIERZPA]. Its direct (Hartree) term would need the
+expectation value of a vector current, which a Lorentz-invariant vacuum does not have, because it would single out a
+direction [Def]. Its exchange (Fock) terms in the particle-antiparticle channels are read off from its exact Fierz
+rearrangement, which contains only the mixed bilinears $\bar\mho_1\Gamma\mho_2$ and $\bar\mho_2\Gamma\mho_1$, with
+$\Gamma$ running over the sixteen Dirac matrices [C:MA-FIERZPA].
 
-**In the normal vacuum.** [Def] Let $\mu$ denote the largest eigenvalue of the linearized ladder operator of a channel,
-in the units in which $\mu>1$ means that the trivial vacuum is unstable in that channel. With a massless zeugon the
-mass channel of $\mho_1$ has $\mu=1.18$ in set A in the Feynman gauge but $\mu=0.88$ in the Landau gauge, and for
+**The other channels.** [Def] In the ladder the kernel of an off-diagonal self-energy between two fields is the kernel
+of the mixed pair multiplied by the ratio of the products of the couplings of the two fields. With the zeugon operator
+$\mathcal A_c$ and the contact operator $\mathcal A^{\rm contact}_c$ of a channel $c$ (Section 7.1) this gives three
+further classes of channels. (a) The pairs of one species have the operator $-2\lambda\mathcal A_c$ ($\mho_1\mho_1$) or
+$-\tfrac12\lambda\mathcal A_c$ ($\mho_2\mho_2$) and no contact part, because the contact term contains one field and one
+conjugate field of each species and so has no matrix element between pairs of one species. (b) The mixed
+particle-antiparticle channels $\bar\mho_2\Gamma\mho_1$ have the operator
+$-(\kappa\mathcal A^{\rm contact}_c+\lambda\mathcal A_c)$, because the zeugon charge and the vector current of $\mho_2$
+are the negatives of those of its charge conjugate. (c) The particle-antiparticle channels of one species other than
+the Dirac mass have the operator $2\lambda\mathcal A_c$ ($\mho_1$) or $\tfrac12\lambda\mathcal A_c$ ($\mho_2$); the
+contact term enters them only through its Hartree term, which needs a vector-current condensate. A channel is unstable
+when its operator has the eigenvalue one. For identical fermions the Pauli principle allows only part of the
+structures in (a); their eigenvalues are among those of $\mathcal A_c$, so testing all eigenvalues is sufficient.
+
+**Result for the other channels.** The operator $\mathcal A_c$ has negative eigenvalues in the channels J0-odd, J1-odd,
+J2s-odd (with their $\gamma_5$ partners) and J2a-even, so in these channels the zeugon repels the mixed pair and
+attracts a pair of one species [C:CH-SAMESP]. The attraction is weak: over both gauges and $M_\zeta^2=0$, $0.0064$ and
+$0.04$, a pair $\mho_1\mho_1$ would form only for $\lambda\ge1.006$ (channel J0-odd, Feynman gauge, massless zeugon)
+and a pair $\mho_2\mho_2$ only for $\lambda\ge4.03$ [C:CH-SAMESP]. In set A the lowest eigenvalue of
+$0.15\,\mathcal A_c+0.9\,\mathcal A^{\rm contact}_c$ is $-0.0745$, far above the value $-1$ at which a mixed
+particle-antiparticle channel would become unstable, and a particle-antiparticle channel of $\mho_1$ other than the
+Dirac mass would need $\lambda\ge0.4125$ [C:CH-SAMESP]. Set A is therefore stable in all three classes [C:CH-SAMESP],
+and the only competitor that remains is the Dirac mass.
+
+**In the normal vacuum.** [Def] Let $\varepsilon_m$ denote the largest eigenvalue of the linearized ladder operator of
+a mass channel, in the units in which $\varepsilon_m>1$ means that the vacuum is unstable in that channel. With a
+massless zeugon the mass channel of $\mho_1$ has $\varepsilon_m=1.18$ in set A in the Feynman gauge but
+$\varepsilon_m=0.88$ in the Landau gauge, and for
 $\lambda=0.3$ (sets R and Z) it is unstable in both gauges [C:MC-NORMAL]. The trivial vacuum is therefore unstable
 towards a mass in some cases; the question is whether the *paired* vacuum is.
 
 **The Nambu spectrum with two masses.** [Def] To answer it, let both a scalar pair amplitude $\Delta$ and Dirac masses
 $m_1,m_2$ be present. The $16\times16$ Nambu Hamiltonian of the two species has, at rest, the quasi-particle masses
-$$E_\pm^2=\Delta^2+\tfrac{s}{2}\mp\sqrt{\tfrac{d^2}{4}+\Delta^2(m_1-m_2)^2},\qquad s=m_1^2+m_2^2,\quad d=m_1^2-m_2^2,$$
+$$E_\pm^2=\Delta^2+\tfrac{\tau_m}{2}\mp\sqrt{\tfrac{\delta_m^2}{4}+\Delta^2(m_1-m_2)^2},\qquad \tau_m=m_1^2+m_2^2,\quad
+\delta_m=m_1^2-m_2^2,$$
 each four times [C:MC-NAMBU2]. Per Euclidean momentum the fermion determinant is therefore
-$P=(k^2+E_+^2)(k^2+E_-^2)=(k^2+\Delta^2+s/2)^2-d^2/4-\Delta^2(m_1-m_2)^2$, and with $L=2\ln P$ the ladder gap
-equations become
-$$\Sigma(p)=\int dk^2\,k^2\,[\kappa+\lambda_g\bar D]\,\tfrac18\partial_\Delta L,\qquad
-m_1(p)=\int dk^2\,k^2\,2\lambda_g\bar D\,\tfrac14\partial_{m_1}L,\qquad
-m_2(p)=\int dk^2\,k^2\,\tfrac{\lambda_g}2\bar D\,\tfrac14\partial_{m_2}L .$$
-Linearized in the masses at fixed $\Delta$, with $A=k^2+\Delta^2$,
-$$\tfrac14\partial_{m_1}L=\frac{m_1}{A}-\frac{\Delta^2(m_1-m_2)}{A^2},\qquad
-\tfrac14\partial_{m_2}L=\frac{m_2}{A}+\frac{\Delta^2(m_1-m_2)}{A^2}$$
+$\mathcal P=(k^2+E_+^2)(k^2+E_-^2)=(k^2+\Delta^2+\tau_m/2)^2-\delta_m^2/4-\Delta^2(m_1-m_2)^2$, and with
+$\mathcal W=2\ln\mathcal P$ the ladder gap equations become
+$$\Sigma(p)=\int dk^2\,k^2\,[\kappa+\lambda_g\bar D]\,\tfrac18\partial_\Delta\mathcal W,\qquad
+m_1(p)=\int dk^2\,k^2\,2\lambda_g\bar D\,\tfrac14\partial_{m_1}\mathcal W,\qquad
+m_2(p)=\int dk^2\,k^2\,\tfrac{\lambda_g}2\bar D\,\tfrac14\partial_{m_2}\mathcal W .$$
+Linearized in the masses at fixed $\Delta$, with $\Omega_k=k^2+\Delta^2$,
+$$\tfrac14\partial_{m_1}\mathcal W=\frac{m_1}{\Omega_k}-\frac{\Delta^2(m_1-m_2)}{\Omega_k^2},\qquad
+\tfrac14\partial_{m_2}\mathcal W=\frac{m_2}{\Omega_k}+\frac{\Delta^2(m_1-m_2)}{\Omega_k^2}$$
 [C:MC-COHER]. The pair amplitude couples the two masses and suppresses their response at momenta below $\Delta$ (the
 *coherence factors* of the paired state). [Def] The paired vacuum is stable against masses when the largest
-eigenvalue $\mu$ of this linear operator is below one.
+eigenvalue $\varepsilon_m$ of this linear operator is below one.
 
-**Result.** The largest eigenvalue $\mu$ in the paired vacua is [C:MC-STAB]:
+**Result.** The largest eigenvalue $\varepsilon_m$ in the paired vacua is [C:MC-STAB]:
 
 | set | gauge | CJT | HS | KS |
 |:--|:--|:--|:--|:--|
@@ -500,9 +591,11 @@ question of which vacuum is lower. In set A in the Feynman gauge the mass phase 
 energy $-2.89\times10^{-12}$, far above the paired vacuum at $-5.833\times10^{-5}$, and in the Landau gauge there is
 no mass phase at all [C:MC-MASSPH]. For $\lambda=0.3$ the mass phase has $m_1(0)=0.320$ and energy $-2.930\times10^{-5}$ in the
 Feynman gauge, below the paired vacua of sets R and Z [C:MC-MASSPH]. In sets R and Z the dark spinor would therefore
-acquire a mass instead of pairing; in set A it pairs.
+acquire a mass instead of pairing; in set A it pairs. A phase with both a pair condensate and a Dirac mass, which a
+first-order transition could reach, was not studied: the linear stability of the paired vacuum and the comparison with
+the pure mass phase do not exclude it, and its energy is NOT COMPUTED.
 
-![Largest eigenvalue $\mu$ of the Dirac-mass operator in each paired vacuum (set, gauge F or L, method). Solid bars: stable ($\mu<1$); hatched bars: unstable towards a dynamical mass. Only set A is stable [C:MC-STAB].](../figures/masschannel/fig_mass_channel_stability.pdf)
+![Largest eigenvalue $\varepsilon_m$ of the Dirac-mass operator in each paired vacuum (set, gauge F or L, method). Solid bars: stable ($\varepsilon_m<1$); hatched bars: unstable towards a dynamical mass. Only set A is stable [C:MC-STAB].](../figures/masschannel/fig_mass_channel_stability.pdf)
 
 # 8. The recursion: adjusting the couplings until all three methods admit the superfluid
 
@@ -520,15 +613,18 @@ still below $0.01\Lambda_{\rm UV}$ [C:CS-RECUR]. Its end point is set R.
 **Step 2.** Set R fails two requirements that step 1 did not test: in the Landau gauge HS and KS find no superfluid
 [C:MC-SETR-L], and its paired vacuum is unstable towards a Dirac mass [C:MC-STAB]. Both failures come from the large
 zeugon coupling: the mass channel of $\mho_1$ grows like $2\lambda$. [Def] The second step therefore lowered
-$\lambda$ below $\tfrac14$ and raised $\kappa$ towards, but below, one, and tested every requirement on the grid
+$\lambda$ to at most $\tfrac14$ and raised $\kappa$ towards, but below, one, and tested every requirement on the grid
 $\kappa\in\{0.8,0.9,0.95\}$, $\lambda\in\{0.10,0.15,0.20,0.25\}$. Every point of this grid except
-$(\kappa,\lambda)=(0.8,0.10)$ satisfies all requirements [C:MC-WINDOW]; set A, $(0.9,0.15)$, lies inside this viable
-window and is the end point of the recursion. At the excluded point the Feynman-gauge constant-gap line
-$\kappa_c=1-2\lambda=0.8$ is reached, so HS and KS do not condense there [C:MC-WINDOW] [C:CS-CONSTCRIT].
+$(\kappa,\lambda)=(0.8,0.10)$ satisfies all requirements [C:MC-WINDOW]. The excluded point lies on the Feynman-gauge
+constant-gap critical line $\kappa_c=1-2\lambda=0.8$ [C:CS-CONSTCRIT]. In the Landau gauge none of the three methods
+has a pair amplitude there; in the Feynman gauge CJT has one, while HS and KS have only marginal amplitudes that
+depend on the momentum grid, between $1.48\times10^{-3}$ and $6.81\times10^{-3}$, below the threshold of Section 6.1
+[C:MC-WINDOWX]. Set A, $(0.9,0.15)$, is an interior point of the viable window, chosen by convention: its four
+neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the end point of the recursion.
 
-![Gap of each method along step 1 of the recursion at $\lambda=0.3$, Feynman gauge [C:CS-RECUR]. The CJT gap is nonzero at every step; the HS and KS gaps appear between $\kappa=0.40$ and $\kappa=0.45$ [C:CS-RECUR].](../figures/condensate/fig_recursion.pdf)
+![Pair amplitude of each method along step 1 of the recursion at $\lambda=0.3$, Feynman gauge [C:CS-RECUR]. The CJT amplitude is nonzero at every step; the HS and KS amplitudes reach the threshold $0.01$ between $\kappa=0.40$ and $\kappa=0.45$ [C:CS-RECUR].](../figures/condensate/fig_recursion.pdf)
 
-![Gap of each method as a function of the contact coupling at $\lambda=0.15$, Feynman gauge [C:CS-CJTCRIT]. The CJT gap appears near $\kappa=0.67$, the critical value of the line of Section 3, and the HS and KS gaps near $\kappa=0.70$, that of the line of Section 4 [C:CS-CJTCRIT] [C:CS-CONSTCRIT].](../figures/condensate/fig_gap_vs_kappa.pdf)
+![Pair amplitude of each method as a function of the contact coupling at $\lambda=0.15$, Feynman gauge [C:CS-ONSET]. The CJT amplitude appears between $\kappa=0.65$ and $0.675$, near the critical value $0.666$ of the line of Section 3, and the HS and KS amplitudes between $\kappa=0.675$ and $0.70$, the critical value of the line of Section 4 [C:CS-ONSET] [C:CS-CJTCRIT] [C:CS-CONSTCRIT].](../figures/condensate/fig_gap_vs_kappa.pdf)
 
 ![Step 2 of the recursion: the viable window in the plane of $\lambda$ and $\kappa$. Filled circles: all requirements hold; open square: excluded. The lines are the critical lines of the CJT ladder and of the constant-gap methods in the two gauges; set A lies inside the window, sets R and Z outside [C:MC-WINDOW].](../figures/masschannel/fig_viable_window.pdf)
 
@@ -538,7 +634,8 @@ $\kappa_c=1-2\lambda=0.8$ is reached, so HS and KS do not condense there [C:MC-W
 |:--|:--|:--|
 | ground state of CJT, HS, KS | superfluid in set A, both gauges | C:CS-SETA, C:MC-SETA-L |
 | sets R and Z | excluded (Landau gauge, Dirac mass) | C:MC-SETR-L, C:MC-STAB |
-| pair that condenses | $J=0$ doublet among pair channels; $0^+$, $S=0$, selected by $m_\mho$ | C:CH-COMB, C:CS-SELS |
+| pair that condenses | $J=0$ doublet among the mixed-species pair channels; $0^+$, spin zero, selected by $m_\mho$ | C:CH-COMB, C:CS-SELS |
+| other channels | pairs of one species and particle-antiparticle channels other than the Dirac mass are stable in set A | C:CH-SAMESP |
 | competing Dirac mass | stable in set A | C:MC-STAB, C:MC-MASSPH |
 | gap (one quasi-particle) | $\sqrt{\Delta^2+m_\mho^2}$ | C:CS-BDGS |
 | amplitude mode | $2\Delta$ (HS, frozen $K$) | C:CS-HSAMP |
@@ -547,30 +644,37 @@ $\kappa_c=1-2\lambda=0.8$ is reached, so HS and KS do not condense there [C:MC-W
 | zeugon mass | $M_\zeta^2=g_\zeta^2q_\Delta^2F^2$ | C:CS-EFT |
 | field equations | Section 6.4 | C:CS-EFT |
 | who mediates | the zeugon (set A) | C:CS-MEDIATE |
-| viable couplings | eleven of twelve grid points, including set A | C:MC-WINDOW |
+| viable couplings | eleven of twelve grid points, including set A; the excluded point lies on the constant-gap critical line | C:MC-WINDOW, C:MC-WINDOWX |
 
 **Assumptions.** The ladder truncation with a sharp cutoff, solved in the Feynman and the Landau gauge
 [A:AS-LADDER]; the attractive sign of the contact interaction [A:AS-ATTR]; the kinetic coefficient of the modulus of
-the pair field [A:AS-DERIV]; that channels with $J\ge3$ bind more weakly [A:AS-JMAX]; the background used for the
-mass response of the constant-gap methods [A:AS-MASSBG]; and that the dark spinor couples to the Standard Model only
-through gravity [A:AS-NOSM].
+the pair field, used only for the amplitude mode [A:AS-DERIV]; that channels with $J\ge3$ bind more weakly
+[A:AS-JMAX]; the background used for the mass response of the constant-gap methods [A:AS-MASSBG]; that instanton and
+Pontryagin-density effects of the anomalies of the PQ rotation are left out, so that the axion is massless at
+$m_\mho=0$ [A:AS-NOINST]; and that the dark spinor couples to the Standard Model only through gravity [A:AS-NOSM].
 
 **The limits of the ladder.** The ladder sets the wave-function factor of the fermion to one and uses the bare
 zeugon vertex. Both approximations make the results depend on the gauge, which this document shows directly: the
 critical zeugon coupling of the scalar channel is $\tfrac14$ in the Feynman gauge and $\tfrac13$ in the Landau gauge
-[C:CH-LIMITS], and set R pairs in one gauge and not in the other [C:MC-SETR-L]. A physical conclusion is therefore
-drawn here only when it holds in both gauges. Corrections beyond the ladder would reduce the gauge dependence; they
-are NOT COMPUTED.
+[C:CH-LIMITS], and set R pairs in one gauge and not in the other [C:MC-SETR-L]. The ladder also omits the would-be Goldstone boson of the $R_\xi$ gauges, and a wave-function factor of one is
+self-consistent only in the Landau gauge [A:AS-LADDER]. A physical conclusion is therefore drawn here only when it
+holds in both gauges, which is a test within the truncation and not a proof of gauge invariance. Corrections beyond
+the ladder would reduce the gauge dependence; they are NOT COMPUTED.
 
 **Not computed.** The pole mass of the CJT quasi-particle, the CJT amplitude mode, the effect of the
 $\Delta$-dependence of the projected coupling on the HS amplitude mode, the vertex corrections to the axion mass, the
-corrections beyond the ladder, channels with $J\ge3$, the physical value of the cutoff $\Lambda_{\rm UV}$, and the
-coupling to gravity are NOT COMPUTED in this document. The identification of the condensate, the axion and the zeugon
+corrections beyond the ladder, channels with $J\ge3$, a phase with both a pair condensate and a Dirac mass, the physical value of the cutoff $\Lambda_{\rm UV}$, and the coupling to gravity are NOT
+COMPUTED in this document. The identification of the condensate, the axion and the zeugon
 with dark matter or dark energy is also NOT COMPUTED here.
 
 # Appendix A. Definitions
 
-* **Admit a superfluid**: [Def] a method admits a superfluid when its self-consistent gap is at least $0.01\Lambda_{\rm UV}$.
+* **Admit a superfluid**: [Def] a method admits a superfluid when its self-consistent pair amplitude is at least
+  $0.01\Lambda_{\rm UV}$.
+* **Anomaly**: the failure of a classical symmetry to survive quantization, measured by traces of products of charges
+  over the left-handed Weyl fields.
+* **Axion**: the parity-odd phase of the pair condensate, a composite pseudoscalar Nambu-Goldstone boson of the PQ
+  rotation, made massive by the bare mass of the dark spinor.
 * **Amplitude mode**: the oscillation of the modulus $|\Delta|$ of the pair field about its value in the ground state.
 * **Benchmark set**: a choice of the couplings $(\kappa,\lambda)$ at which the programs report full results: A
   $(0.9,0.15)$, R $(0.45,0.3)$, Z $(0,0.3)$; only A survives every requirement.
@@ -580,33 +684,61 @@ with dark matter or dark energy is also NOT COMPUTED here.
   external perturbation, here to Dirac masses.
 * **Condensate**: a nonzero vacuum expectation value of a product of fields, here of a pair of dark spinors or of a
   dark spinor and its antiparticle.
-* **Critical coupling**: the value of a coupling above which a nonzero gap exists.
+* **Critical coupling**: the value of a coupling above which a nonzero pair amplitude exists.
+* **Critical scaling**: the factor by which both couplings of a set must be multiplied to reach the threshold of a
+  channel; below one the channel is unstable.
 * **Derivative expansion**: the expansion of an effective action in powers of derivatives of the fields; its leading
   terms are the potential and the kinetic terms.
 * **Dynamical Dirac mass**: a mass of the dark spinor generated by a condensate $\langle\bar\mho_i\mho_i\rangle$ of a
   particle and its own antiparticle.
+* **Essential-singularity (Miransky) scaling**: the behaviour $\Sigma(0)\propto\exp(-\pi/\sqrt{4\lambda-1})$ of the ladder
+  gap with the zeugon alone, just above $\lambda=\tfrac14$.
+* **Exact-exchange approximation**: the evaluation of the energy functional of an interacting system on the propagator
+  of a non-interacting reference system, without further correlation terms; here the CJT potential evaluated on free
+  quasi-particles with a constant pair amplitude.
 * **Feynman and Landau gauges**: the choices $\xi=1$ and $\xi=0$ of the gauge parameter in the zeugon propagator.
 * **Gap**: the least energy needed to create one fermionic excitation at rest in the paired vacuum,
   $\sqrt{\Delta^2+m_\mho^2}$; equal to the pair amplitude when $m_\mho=0$.
 * **Gap equation**: the condition that the effective potential be stationary; it determines the pair amplitude.
 * **$\gamma_5$ partner**: the pair channel obtained by multiplying every Dirac structure of a channel by $\gamma_5$.
+* **Hartree and Fock terms**: the two ways of contracting one pair of fields of a four-fermion term in the
+  mean-field approximation: the direct (Hartree) term contracts the two fields of one bilinear, the exchange (Fock) term
+  one field of each bilinear.
 * **Higgs mechanism**: a gauge boson becomes massive by absorbing the phase of a charged condensate.
+* **Higgs phase**: the phase of a gauge theory with a charged condensate (in a fixed gauge) and a massive gauge boson;
+  the paired phase of this document, which is called a superfluid by common usage.
 * **Hubbard-Stratonovich identity**: the rewriting of a four-fermion interaction with an auxiliary boson field, by a
   Gaussian integral.
 * **Kohn-Sham method**: the replacement of an interacting system by a reference system of free (quasi-)particles in an
   effective potential chosen to minimize the energy functional.
+* **Instanton**: a configuration of a gauge or gravitational field of finite action with a nonzero integral of the
+  Pontryagin density; through an anomaly it can change the charge of a symmetry.
 * **Ladder (rainbow) truncation**: the approximation in which the fermion self-energy is the one-loop diagram with the
   full fermion propagator and the bare interaction.
+* **Linear stability**: a vacuum is linearly stable in a channel when the linearized gap equation of that channel has
+  no solution, that is, when the leading eigenvalue of its linear operator is below one.
+* **Mixed-species channel**: a pair channel of one $\mho_1$ and one $\mho_2$, or a particle-antiparticle channel
+  $\bar\mho_1\Gamma\mho_2$.
+* **Nambu-Goldstone boson**: the massless spin-zero mode that appears when a continuous global symmetry is broken
+  spontaneously.
 * **$O(4)$ spin**: the rank $J$ of the $O(4)$ tensor by which a pair amplitude transforms in Euclidean space.
 * **Pagels-Stokar formula**: the expression of the decay constant of a composite Goldstone boson in terms of the gap
   function.
 * **Pair amplitude**: the off-diagonal (particle-particle) entry $\Delta$ or $\Sigma(p)$ of the fermion self-energy.
 * **Pair channel**: the set of pair states of given $O(4)$ spin $J$, parity and behaviour under $\gamma_5$.
+* **Pair field**: a field of the effective description that represents a pair operator, with its charges and parity.
+* **Peccei-Quinn rotation**: the chiral phase rotation $\mho_i\to e^{+ia\gamma^{\rm ch}}\mho_i$ of both species, which
+  turns the scalar pair into the pseudoscalar one.
+* **Pontryagin density**: the density $\mathcal Z_{\mu\nu}\tilde{\mathcal Z}^{\mu\nu}$ of a gauge field, with
+  $\tilde{\mathcal Z}^{\mu\nu}=\tfrac12\epsilon^{\mu\nu\rho\sigma}\mathcal Z_{\rho\sigma}$, or its analogue built from the
+  curvature of space-time.
 * **Proca equation**: the field equation $\partial_\mu\mathcal Z^{\mu\nu}+M^2\mathcal Z^\nu=0$ of a massive spin-one
   field.
 * **Quasi-particle**: the elementary fermionic excitation of the paired vacuum, a mixture of a particle and a hole.
 * **Superfluid**: a phase with a pair condensate; here the vacuum with $\Delta\ne0$.
 * **Unitary gauge**: the gauge in which the condensate is real.
+* **$R_\xi$ gauges and the would-be Goldstone boson**: the family of gauges with parameter $\xi$ for a massive gauge
+  boson; in them the phase absorbed by the gauge boson remains as an unphysical scalar of mass squared $\xi M_\zeta^2$.
 * **Viable window**: the set of couplings at which every requirement of Section 8 holds.
 
 # Appendix B. Symbols

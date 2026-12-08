@@ -132,17 +132,23 @@ the model offers no reason for that cancellation, and no mechanism for it is com
 
 # 4. The axion as dark matter
 
-**The axion potential.** [Def] Write the axion field as $a=F\psi$, where $\psi=\theta-\pi/2$ is the axion angle
-measured from the vacuum ($\theta$ is the angle between the phase of the pair and
-that of the bare mass; the vacuum is at $\theta=\pi/2$). For a bare mass small compared with the gap the vacuum energy
-as a function of $\psi$, computed from the fermion loop of the condensed phase, is
+**The axion potential.** [Def] The pair condensate has a left-handed and a right-handed part, and the *axion phase*
+$\theta_{\rm ax}$ is half the difference of their phases. The vacuum energy depends on it through the *shifted
+variable* $\theta=\pi/2-\theta_{\rm ax}$, which enters the quasi-particle masses $\sqrt{\Delta^2+m_\mho^2\mp2\Delta
+m_\mho\cos\theta}$ [C:CS-ANGLE]; the vacuum is at $\theta_{\rm ax}=0$, that is $\theta=\pi/2$. [Def] Write the axion
+field as $a=F\psi$, where $\psi=\theta-\pi/2=-\theta_{\rm ax}$ measures the axion phase from the vacuum. The bare mass
+$m_\mho$ is taken to be the only source of the axion potential: the contributions of instantons and of Pontryagin
+densities through the anomalies of the Peccei-Quinn rotation are left out [A:AS-NOINST]. For a bare mass small
+compared with the gap the vacuum energy as a function of $\psi$, computed from the fermion loop of the condensed
+phase, is
 $$V(\psi)=\frac{m_{\rm ax}^2F^2}{4}\big(1-\cos2\psi\big)$$
 to $1.5\times10^{-5}$ of its height for $m_\mho/\Delta\le0.01$ [C:DD-AXSHAPE]. For small $\psi$ it is
 $\tfrac12m_{\rm ax}^2a^2$, a free field of mass $m_{\rm ax}$; its period in $\psi$ is $\pi$, and its height is
 $m_{\rm ax}^2F^2/2$.
 
 **Misalignment.** [Def] In the early universe the axion field is constant in space and starts at an angle $\psi_i$,
-set by whatever happened before (it need not be zero, because the potential is negligible at early times: this is the
+set by whatever happened before (it need not be zero, because at early times, while the Hubble rate is much larger
+than the axion mass, the friction of the expansion holds the field at its initial value: this is the
 "misalignment"). A homogeneous scalar in an expanding universe obeys $\ddot a+3H\dot a+V'(a)=0$. In the radiation era
 $H=1/(2t)$; with $\tau=m_{\rm ax}t$ the equation becomes
 $$\psi''+\frac{3}{2\tau}\,\psi'+\tfrac12\sin2\psi=0,\qquad \psi(0)=\psi_i,\ \psi'(0)=0 .$$
@@ -201,7 +207,8 @@ $$\frac{m_{\rm ax}}{H_0}\,\frac{F}{M_{\rm Pl}}\ \ge\ \sqrt{6\,\Omega_{\rm DE}}=2
 order one to a few, and then $F$ must be of the order of the Planck mass.
 
 **Result.** The programs solve the axion equation together with the Friedmann equation in a flat universe with matter
-and radiation, from scale factor $10^{-6}$ to today, and adjust $\psi_i$ so that the axion is today's dark energy. On
+and radiation, from scale factor $10^{-6}$ to today, and adjust $\psi_i$ so that the axion is today's dark energy
+[C:DD-QUINT]. On
 the scan $F/M_{\rm Pl}\in\{0.5,\dots,5\}$, $m_{\rm ax}/H_0\in\{1,\dots,5\}$, 34 of 49 points admit a solution, the smallest
 decay constant with a solution is $0.5\,M_{\rm Pl}$, and the best agreement with DESI has a diagonal $\chi^2$ of $4.04$
 (all points) and $4.95$ (points with $F\le M_{\rm Pl}$) [C:DD-QUINT]. The axion can therefore mimic the observed
@@ -260,7 +267,8 @@ viable cold, collisionless dark-matter candidate for $\xi\le0.690$** [C:DD-QP] [
 **The two scenarios are alternatives.** Axion dark matter needs $\Lambda_{\rm UV}$ of order $10^{14}$ GeV or more; quasi-
 particle dark matter needs $\Lambda_{\rm UV}$ of order $10^5$ GeV [C:DD-OVERSHOOT]. For a given cutoff, only one of the two
 can supply the observed density. In the quasi-particle scenario the axion has $F=0.04809\,\Lambda_{\rm UV}$, of order
-$3\times10^3$ GeV, and its own relic density (from misalignment and from the thermal dark sector) is NOT COMPUTED.
+$3\times10^3$ GeV at the cutoff $\Lambda_{\rm UV}=6.92\times10^4$ GeV of $\xi=0.5$ [C:CS-SETA] [C:DD-QP], and its own
+relic density (from misalignment and from the thermal dark sector) is NOT COMPUTED.
 
 ![Relic density of the quasi-particles against their mass, for four temperature ratios of the dark sector; the dotted line is the observed dark-matter density [C:DD-QP].](../figures/dmde/fig_freezeout.pdf)
 
@@ -298,8 +306,10 @@ several axions whose potentials combine to an effective decay constant above the
 **Assumptions.** The dark spinor couples to the Standard Model only through gravity [A:AS-NOSM]; the zero-point energy
 is counted with a three-momentum cutoff and massless degrees of freedom [A:AS-ZPCUT]; the axion mass does not depend on
 temperature once the condensate exists [A:AS-TINDEP]; the dark sector was thermal at a temperature $\xi T$ with its
-own conserved entropy [A:AS-DARKT]; and the quasi-particles annihilate with an s-wave cross-section
-[A:AS-SVFORM]. The results of the condensed phase rest on the ladder truncation of the gap equations, which keeps only the exchange of single zeugons and contact interactions between the dark spinors [A:AS-LADDER].
+own conserved entropy [A:AS-DARKT]; the quasi-particles annihilate with an s-wave cross-section
+[A:AS-SVFORM]; and the bare mass of the dark spinor is the only source of the axion potential, the contributions of
+instantons and of Pontryagin densities through the anomalies of the Peccei-Quinn rotation being left out
+[A:AS-NOINST]. The results of the condensed phase rest on the ladder truncation of the gap equations, which keeps only the exchange of single zeugons and contact interactions between the dark spinors [A:AS-LADDER].
 
 **Not computed.** The production of axions by strings and domain walls (relevant if the axion field formed after
 inflation), the relic density of the axion in the quasi-particle scenario, the decays and the relic density of the
@@ -344,7 +354,10 @@ vacuum energy are NOT COMPUTED in this document.
 | $M_\zeta$ | zeugon mass |
 | $V_{\rm min}$ | condensation energy density |
 | $M$ | quasi-particle mass |
-| $m_{\rm ax}$, $a$, $\theta$, $\psi$, $\psi_i$ | axion mass, axion field $a=F\psi$, angle between the phase of the pair and that of the bare mass, $\psi=\theta-\pi/2$, initial angle |
+| $m_{\rm ax}$, $a$ | axion mass, axion field $a=F\psi$ |
+| $\theta_{\rm ax}$ | axion phase: half the difference of the phases of the left-handed and the right-handed parts of the pair condensate |
+| $\theta$ | shifted variable $\theta=\pi/2-\theta_{\rm ax}$ |
+| $\psi$, $\psi_i$ | $\psi=\theta-\pi/2=-\theta_{\rm ax}$, the axion phase measured from the vacuum; its initial value |
 | $m_\sigma$, $\Gamma$ | amplitude-mode mass and width |
 | $\tau$ | $m_{\rm ax}t$ |
 | $C$, $C_{\rm harm}$ | adiabatic constant and its harmonic value |

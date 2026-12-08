@@ -25,6 +25,18 @@
      CHW5  benchmark set A (contact coupling kappa = 0.9 AND zeugon lambda = 0.15): the eigenvalues of the 12 exported
            combined operators kappa A_contact + lambda A_zeugon equal Rust, and the scalar gap channel leads with
            mu_max > 1 while every other channel has mu_max < 1 (the contact operator is the current-current operator, the zeugon kernel with D_{mu nu} = delta)
+     CHW6  the channels outside the competition of the mixed pairs, at the couplings of set A (kappa = 0.9, lambda = 0.15),
+           from the Wolfram eigenvalues of the exported operators (Feynman and Landau gauge, M2 = 0.0064).  In the ladder
+           the kernel of an off-diagonal self-energy is that of the mixed pair times the ratio of the products of the
+           couplings of its two fields, so (a) a pair of ONE species has the zeugon operator -2 A (mho_1 mho_1) or -A/2
+           (mho_2 mho_2) and no contact part: it would form when A has the real eigenvalue -1/(2 lambda); (b) a mixed
+           particle-antiparticle channel has the operator -(lambda A + kappa A_contact): it would form when the set-A
+           operator has the real eigenvalue -1; (c) a particle-antiparticle channel of one species other than the
+           Dirac mass (J0-even) has the zeugon operator 2 A or A/2: it would form when A has the real eigenvalue
+           1/(2 lambda).  The most negative and the largest real eigenvalues equal the Rust values in
+           data/channels/same_species.csv, critical_couplings.csv and combined_sets.csv (relative 1e-9; values below
+           0.05 in size belong to clusters of ill-conditioned eigenvalues near zero and are compared only as small), and
+           none of (a), (b), (c) forms.
    FIGURE (colour-blind-safe Okabe-Ito palette): figures/channels/fig_channel_ranking.pdf, the critical coupling of every
      channel for both gauges and M2 = 0, 0.0064, 0.04, read from data/channels/critical_couplings.csv.
 
@@ -102,6 +114,41 @@ othersA = Select[resA, ! StringStartsQ[#[[1]], "J0-even"] &];
 check["CHW5", Length[filesA] == 12 && devA < 10^-9 && StringStartsQ[leadA[[1]], "J0-even"] && leadA[[2]] > 1 && Max[othersA[[All, 2]]] < 1,
   "set A (kappa 0.9, lambda 0.15, contact + zeugon, Feynman, M2 = 0.0064): Wolfram eigenvalues equal Rust (worst relative difference " <> sci[devA, 2] <>
    "); the leading channel is " <> leadA[[1]] <> " with mu_max = " <> sci[leadA[[2]], 6] <> " > 1 (unstable: it pairs); every other channel has mu_max < 1 (largest " <> sci[Max[othersA[[All, 2]]], 6] <> ")"];
+
+(* CHW6: the channels outside the competition of the mixed pairs (header) *)
+ss = Import[FileNameJoin[{dataDir, "same_species.csv"}], "CSV"];
+h3 = First[ss]; rows3 = Rest[ss];
+c3[name_] := First[FirstPosition[h3, name]];
+rustMin[ch_, xi_] := Select[rows3, #[[c3["channel"]]] == ch && #[[c3["xi"]]] == xi && Abs[#[[c3["M2"]]] - 0.0064] < 10^-12 &][[1, c3["mu_min"]]];
+rustMax[ch_, xi_] := Select[rows, #[[col["channel"]]] == ch && #[[col["xi"]]] == xi && Abs[#[[col["M2"]]] - 0.0064] < 10^-12 &][[1, col["mu_max"]]];
+rustMinA[ch_] := Select[rows2, #[[c2["set"]]] == "A" && #[[c2["xi"]]] == 1 && Abs[#[[c2["M2"]]] - 0.0064] < 10^-12 && #[[c2["channel"]]] == ch &][[1, c2["mu_min"]]];
+realEx[a_] := Module[{ev = Eigenvalues[N[a]], re},
+   re = Re[Select[ev, Abs[Im[#]] <= 10^-10 Max[Abs[ev]] &]];
+   If[re === {}, {Missing[], Missing[]}, {Max[re], Min[re]}]];
+agree6[x_, y_] := If[MissingQ[x], Abs[y] < 0.05, Abs[x - y] <= 10^-9 Max[Abs[y], 1] || (Abs[x] < 0.05 && Abs[y] < 0.05)];
+res6 = Flatten[Table[
+    Module[{f, ch, ex},
+     ch = chn;
+     f = FileNameJoin[{dataDir, "operator_" <> ch <> "_xi" <> ToString[xi] <> "_M2_0.0064.csv"}];
+     ex = realEx[Import[f, "CSV"]];
+     {ch, xi, ex[[1]], rustMax[ch, xi], ex[[2]], rustMin[ch, xi]}],
+    {chn, {"J0-even", "J0-even-g5", "J0-odd", "J0-odd-g5", "J1-even", "J1-odd", "J1-odd-g5", "J2a-even", "J2a-odd", "J2s-even", "J2s-odd", "J2s-odd-g5"}}, {xi, {1, 0}}], 1];
+Do[AppendTo[out, "  " <> r[[1]] <> " xi=" <> ToString[r[[2]]] <> " M2=0.0064: mu_max Wolfram " <> If[MissingQ[r[[3]]], "none", sci[r[[3]], 10]] <> " Rust " <> sci[r[[4]], 10] <>
+     "; mu_min Wolfram " <> If[MissingQ[r[[5]]], "none", sci[r[[5]], 10]] <> " Rust " <> sci[r[[6]], 10]]; Print[Last[out]], {r, res6}];
+resA6 = Table[Module[{ch, ex},
+    ch = StringReplace[FileNameTake[f], {"operator_setA_" -> "", "_xi1_M2_0.0064.csv" -> ""}];
+    ex = realEx[Import[f, "CSV"]];
+    {ch, ex[[2]], rustMinA[ch]}], {f, filesA}];
+Do[AppendTo[out, "  set A " <> r[[1]] <> ": most negative real eigenvalue Wolfram " <> If[MissingQ[r[[2]]], "none", sci[r[[2]], 10]] <> " Rust " <> sci[r[[3]], 10]]; Print[Last[out]], {r, resA6}];
+agreeAll = And @@ (agree6[#[[3]], #[[4]]] && agree6[#[[5]], #[[6]]] & /@ res6) && And @@ (agree6[#[[2]], #[[3]]] & /@ resA6);
+negs = Select[res6[[All, 5]], ! MissingQ[#] && # < 0 &];
+l11W = If[negs === {}, Infinity, 1/(2 Abs[Min[negs]])];
+paW = Min[Select[resA6[[All, 2]], ! MissingQ[#] &]];
+others6 = Select[res6, ! StringStartsQ[#[[1]], "J0-even"] && ! MissingQ[#[[3]]] && #[[3]] > 0 &];
+lpaW = If[others6 === {}, Infinity, 1/(2 Max[others6[[All, 3]]])];
+check["CHW6", Length[res6] == 24 && Length[resA6] == 12 && agreeAll && l11W > 0.15 && paW > -1 && lpaW > 0.15,
+  "set A, M2 = 0.0064, Wolfram eigenvalues of the exported operators (Feynman and Landau for the zeugon operator, Feynman for the set-A operator) equal Rust (relative 1e-9; below 0.05 in size compared as small), and no channel outside the mixed-pair competition forms: (a) a pair of one species needs lambda >= " <>
+   sci[l11W, 4] <> "; (b) the lowest eigenvalue of 0.15 A + 0.9 A_contact is " <> sci[paW, 4] <> " > -1; (c) a particle-antiparticle channel of one species other than the Dirac mass needs lambda >= " <> sci[lpaW, 4]];
 
 (* FIGURE: ranking of the channels *)
 oi = {RGBColor[0, 114/255, 178/255], RGBColor[213/255, 94/255, 0], RGBColor[0, 158/255, 115/255],

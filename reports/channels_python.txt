@@ -1,31 +1,93 @@
 # channels_check (Python 3): independent kernel of the channel competition on the small grid
 CHECK CHP0-py PASS  the exported grid equals an independently built Gauss-Legendre grid (max relative node/weight difference 0.0e+00/0.0e+00)
-  J0-even      max |A_py - A_rs| / max|A_rs| = 2.1e-16;  leading eigenvalue py 1.927252536048e+00  rs 1.927252536048e+00
-  J0-even-g5   max |A_py - A_rs| / max|A_rs| = 2.1e-16;  leading eigenvalue py 1.927252536048e+00  rs 1.927252536048e+00
-  J0-odd       max |A_py - A_rs| / max|A_rs| = 1.4e-15;  leading eigenvalue py 5.379991831834e-02  rs 5.379991831834e-02
-  J0-odd-g5    max |A_py - A_rs| / max|A_rs| = 1.4e-15;  leading eigenvalue py 5.379991831834e-02  rs 5.379991831834e-02
+  J0-even      max |A_py - A_rs| / max|A_rs| = 4.2e-16;  leading eigenvalue py 1.927252536048e+00  rs 1.927252536048e+00
+  J0-even-g5   max |A_py - A_rs| / max|A_rs| = 4.2e-16;  leading eigenvalue py 1.927252536048e+00  rs 1.927252536048e+00
+  J0-odd       max |A_py - A_rs| / max|A_rs| = 1.3e-15;  leading eigenvalue py 5.379991831834e-02  rs 5.379991831834e-02
+  J0-odd-g5    max |A_py - A_rs| / max|A_rs| = 1.3e-15;  leading eigenvalue py 5.379991831834e-02  rs 5.379991831834e-02
   J1-even      max |A_py - A_rs| / max|A_rs| = 5.4e-16;  leading eigenvalue py 5.148072143326e-01  rs 5.148072143326e-01
-  J1-odd       max |A_py - A_rs| / max|A_rs| = 1.2e-15;  leading eigenvalue py 3.610452919296e-01  rs 3.610452919296e-01
-  J1-odd-g5    max |A_py - A_rs| / max|A_rs| = 1.2e-15;  leading eigenvalue py 3.610452919296e-01  rs 3.610452919296e-01
-  J2a-even     max |A_py - A_rs| / max|A_rs| = 3.6e-15;  leading eigenvalue py -9.516709791768e-06  rs -9.516707541124e-06
-  J2a-odd      max |A_py - A_rs| / max|A_rs| = 9.8e-16;  leading eigenvalue py 3.241475279372e-01  rs 3.241475279372e-01
+  J1-odd       max |A_py - A_rs| / max|A_rs| = 1.1e-15;  leading eigenvalue py 3.610452919296e-01  rs 3.610452919296e-01
+  J1-odd-g5    max |A_py - A_rs| / max|A_rs| = 1.1e-15;  leading eigenvalue py 3.610452919296e-01  rs 3.610452919296e-01
+  J2a-even     max |A_py - A_rs| / max|A_rs| = 1.1e-15;  leading eigenvalue py -9.516709857937e-06  rs -9.516707541124e-06
+  J2a-odd      max |A_py - A_rs| / max|A_rs| = 6.5e-16;  leading eigenvalue py 3.241475279372e-01  rs 3.241475279372e-01
   J2s-even     max |A_py - A_rs| / max|A_rs| = 5.9e-16;  leading eigenvalue py 2.263921016256e-01  rs 2.263921016256e-01
-  J2s-odd      max |A_py - A_rs| / max|A_rs| = 8.0e-15;  leading eigenvalue py 7.049265043588e-02  rs 7.049265043588e-02
-  J2s-odd-g5   max |A_py - A_rs| / max|A_rs| = 8.0e-15;  leading eigenvalue py 7.049265043588e-02  rs 7.049265043588e-02
+  J2s-odd      max |A_py - A_rs| / max|A_rs| = 6.8e-15;  leading eigenvalue py 7.049265043588e-02  rs 7.049265043588e-02
+  J2s-odd-g5   max |A_py - A_rs| / max|A_rs| = 6.8e-15;  leading eigenvalue py 7.049265043588e-02  rs 7.049265043588e-02
   contact J0-even      max |A_py - A_rs| / max|A_rs| = 0.0e+00
   contact J0-even-g5   max |A_py - A_rs| / max|A_rs| = 0.0e+00
-  contact J0-odd       max |A_py - A_rs| / max|A_rs| = 0.0e+00
-  contact J0-odd-g5    max |A_py - A_rs| / max|A_rs| = 0.0e+00
-  contact J1-even      max |A_py - A_rs| / max|A_rs| = 0.0e+00
-  contact J1-odd       max |A_py - A_rs| / max|A_rs| = 2.1e-17
-  contact J1-odd-g5    max |A_py - A_rs| / max|A_rs| = 2.1e-17
-  contact J2a-even     max |A_py - A_rs| / max|A_rs| = 0.0e+00
-  contact J2a-odd      max |A_py - A_rs| / max|A_rs| = 3.6e-17
-  contact J2s-even     max |A_py - A_rs| / max|A_rs| = 2.0e-17
-  contact J2s-odd      max |A_py - A_rs| / max|A_rs| = 2.3e-17
-  contact J2s-odd-g5   max |A_py - A_rs| / max|A_rs| = 2.3e-17
-CHECK CHP4-py PASS  every element of every contact (four-fermion) operator agrees with Rust (worst relative difference 3.6e-17, J2a-odd)
-CHECK CHP1-py PASS  every element of every channel operator agrees with Rust (worst relative difference 8.0e-15, J2s-odd; xi = 0.3, M2 = 0.01)
-CHECK CHP2-py PASS  the projected kernels are real in the Python evaluation (largest imaginary part 1.2e-14)
-CHECK CHP3-py PASS  leading eigenvalues of the attractive small operators agree (worst relative difference 2.0e-14)
-# 5 PASS, 0 FAIL
+  contact J0-odd       max |A_py - A_rs| / max|A_rs| = 5.2e-18
+  contact J0-odd-g5    max |A_py - A_rs| / max|A_rs| = 5.2e-18
+  contact J1-even      max |A_py - A_rs| / max|A_rs| = 2.1e-18
+  contact J1-odd       max |A_py - A_rs| / max|A_rs| = 4.9e-17
+  contact J1-odd-g5    max |A_py - A_rs| / max|A_rs| = 4.9e-17
+  contact J2a-even     max |A_py - A_rs| / max|A_rs| = 4.7e-17
+  contact J2a-odd      max |A_py - A_rs| / max|A_rs| = 4.0e-17
+  contact J2s-even     max |A_py - A_rs| / max|A_rs| = 1.4e-17
+  contact J2s-odd      max |A_py - A_rs| / max|A_rs| = 1.3e-17
+  contact J2s-odd-g5   max |A_py - A_rs| / max|A_rs| = 1.3e-17
+CHECK CHP4-py PASS  every element of every contact (four-fermion) operator agrees with Rust (worst relative difference 4.9e-17, J1-odd)
+CHECK CHP1-py PASS  every element of every channel operator agrees with Rust (worst relative difference 6.8e-15, J2s-odd; xi = 0.3, M2 = 0.01)
+CHECK CHP2-py PASS  the projected kernels are real in the Python evaluation (largest imaginary part 1.1e-14)
+CHECK CHP3-py PASS  leading eigenvalues of the attractive small operators agree (worst relative difference 5.1e-15)
+  setA   J0-even      xi=0.0 M2=0.0: mu_max py 1.1402662961e+00 rs 1.1402662961e+00;  mu_min py 4.1418598869e-03 rs 4.1418598869e-03
+  setA   J0-even      xi=1.0 M2=0.0: mu_max py 1.2261196974e+00 rs 1.2261196974e+00;  mu_min py 5.5224798205e-03 rs 5.5224798205e-03
+  setA   J0-even-g5   xi=0.0 M2=0.0: mu_max py 1.1402662961e+00 rs 1.1402662961e+00;  mu_min py 4.1418598869e-03 rs 4.1418598869e-03
+  setA   J0-even-g5   xi=1.0 M2=0.0: mu_max py 1.2261196974e+00 rs 1.2261196974e+00;  mu_min py 5.5224798205e-03 rs 5.5224798205e-03
+  setA   J0-odd       xi=0.0 M2=0.0: mu_max py 1.1539277221e-06 rs 1.1539277222e-06;  mu_min py -1.1537645748e-06 rs -1.1537645746e-06
+  setA   J0-odd       xi=1.0 M2=0.0: mu_max py -2.7199442834e-03 rs -2.7199442834e-03;  mu_min py -7.0236931778e-02 rs -7.0236931778e-02
+  setA   J0-odd-g5    xi=0.0 M2=0.0: mu_max py 1.1539277221e-06 rs 1.1539277222e-06;  mu_min py -1.1537645748e-06 rs -1.1537645746e-06
+  setA   J0-odd-g5    xi=1.0 M2=0.0: mu_max py -2.7199442834e-03 rs -2.7199442834e-03;  mu_min py -7.0236931778e-02 rs -7.0236931778e-02
+  setA   J1-even      xi=0.0 M2=0.0: mu_max py 1.0535539767e-01 rs 1.0535539767e-01;  mu_min py 1.3607103691e-03 rs 1.3607103691e-03
+  setA   J1-even      xi=1.0 M2=0.0: mu_max py 1.4047386356e-01 rs 1.4047386356e-01;  mu_min py -1.6700873462e-18 rs 0.0000000000e+00
+  setA   J1-odd       xi=0.0 M2=0.0: mu_max py 2.6567834811e-01 rs 2.6567834811e-01;  mu_min py -1.3021811302e-02 rs -1.3021811302e-02
+  setA   J1-odd       xi=1.0 M2=0.0: mu_max py 3.4347449806e-01 rs 3.4347449806e-01;  mu_min py -5.4861640567e-02 rs -5.4861640567e-02
+  setA   J1-odd-g5    xi=0.0 M2=0.0: mu_max py 2.6567834811e-01 rs 2.6567834811e-01;  mu_min py -1.3021811302e-02 rs -1.3021811302e-02
+  setA   J1-odd-g5    xi=1.0 M2=0.0: mu_max py 3.4347449806e-01 rs 3.4347449806e-01;  mu_min py -5.4861640567e-02 rs -5.4861640567e-02
+  setA   J2a-even     xi=0.0 M2=0.0: mu_max py 4.8355878660e-04 rs 6.5070772907e-04;  mu_min py -6.0908217522e-04 rs -9.3789517751e-04
+  setA   J2a-even     xi=1.0 M2=0.0: mu_max py 3.8737167082e-17 rs 0.0000000000e+00;  mu_min py -3.0668578081e-19 rs 0.0000000000e+00
+  setA   J2a-odd      xi=0.0 M2=0.0: mu_max py 7.0236803317e-02 rs 7.0236803317e-02;  mu_min py 2.7203133990e-03 rs 2.7203133990e-03
+  setA   J2a-odd      xi=1.0 M2=0.0: mu_max py 7.0236931778e-02 rs 7.0236931778e-02;  mu_min py 2.7199442834e-03 rs 2.7199442834e-03
+  setA   J2s-even     xi=0.0 M2=0.0: mu_max py 5.0671377164e-02 rs 5.0671377164e-02;  mu_min py 1.3282139901e-03 rs 1.3282139901e-03
+  setA   J2s-even     xi=1.0 M2=0.0: mu_max py 6.7561836219e-02 rs 6.7561836219e-02;  mu_min py -3.8053670128e-19 rs 0.0000000000e+00
+  setA   J2s-odd      xi=0.0 M2=0.0: mu_max py 1.0236566736e-02 rs 1.0236566736e-02;  mu_min py -1.8283954547e-02 rs -1.8283954547e-02
+  setA   J2s-odd      xi=1.0 M2=0.0: mu_max py 4.6911240711e-02 rs 4.6911240711e-02;  mu_min py -3.0250254631e-02 rs -3.0250254631e-02
+  setA   J2s-odd-g5   xi=0.0 M2=0.0: mu_max py 1.0236566736e-02 rs 1.0236566736e-02;  mu_min py -1.8283954547e-02 rs -1.8283954547e-02
+  setA   J2s-odd-g5   xi=1.0 M2=0.0: mu_max py 4.6911240711e-02 rs 4.6911240711e-02;  mu_min py -3.0250254631e-02 rs -3.0250254631e-02
+  zeugon J0-even      xi=0.0 M2=0.0: mu_max py 2.3462532918e+00 rs 2.3462532918e+00;  mu_min py 2.7612395228e-02 rs 2.7612395228e-02
+  zeugon J0-even      xi=0.3 M2=0.01: mu_max py 1.9272525360e+00 rs 1.9272525360e+00;  mu_min py 1.6431746435e-11 rs 1.6431569534e-11
+  zeugon J0-even      xi=1.0 M2=0.0: mu_max py 3.1283377225e+00 rs 3.1283377225e+00;  mu_min py 3.6816526971e-02 rs 3.6816526971e-02
+  zeugon J0-even-g5   xi=0.0 M2=0.0: mu_max py 2.3462532918e+00 rs 2.3462532918e+00;  mu_min py 2.7612395228e-02 rs 2.7612395228e-02
+  zeugon J0-even-g5   xi=0.3 M2=0.01: mu_max py 1.9272525360e+00 rs 1.9272525360e+00;  mu_min py 1.6431746435e-11 rs 1.6431569534e-11
+  zeugon J0-even-g5   xi=1.0 M2=0.0: mu_max py 3.1283377225e+00 rs 3.1283377225e+00;  mu_min py 3.6816526971e-02 rs 3.6816526971e-02
+  zeugon J0-odd       xi=0.0 M2=0.0: mu_max py 7.6928514805e-06 rs 7.6928514814e-06;  mu_min py -7.6917638319e-06 rs -7.6917638309e-06
+  zeugon J0-odd       xi=0.3 M2=0.01: mu_max py 5.3799918318e-02 rs 5.3799918318e-02;  mu_min py -6.4356380534e-02 rs -6.4356380534e-02
+  zeugon J0-odd       xi=1.0 M2=0.0: mu_max py -1.8132961889e-02 rs -1.8132961889e-02;  mu_min py -4.6824621185e-01 rs -4.6824621185e-01
+  zeugon J0-odd-g5    xi=0.0 M2=0.0: mu_max py 7.6928514805e-06 rs 7.6928514814e-06;  mu_min py -7.6917638319e-06 rs -7.6917638309e-06
+  zeugon J0-odd-g5    xi=0.3 M2=0.01: mu_max py 5.3799918318e-02 rs 5.3799918318e-02;  mu_min py -6.4356380534e-02 rs -6.4356380534e-02
+  zeugon J0-odd-g5    xi=1.0 M2=0.0: mu_max py -1.8132961889e-02 rs -1.8132961889e-02;  mu_min py -4.6824621185e-01 rs -4.6824621185e-01
+  zeugon J1-even      xi=0.0 M2=0.0: mu_max py 7.0236931778e-01 rs 7.0236931778e-01;  mu_min py 9.0714024606e-03 rs 9.0714024606e-03
+  zeugon J1-even      xi=0.3 M2=0.01: mu_max py 5.1480721433e-01 rs 5.1480721433e-01;  mu_min py 2.4173680319e-12 rs 2.4173686514e-12
+  zeugon J1-even      xi=1.0 M2=0.0: mu_max py 9.3649242371e-01 rs 9.3649242371e-01;  mu_min py -3.3080878020e-18 rs 0.0000000000e+00
+  zeugon J1-odd       xi=0.0 M2=0.0: mu_max py 3.0200335604e-01 rs 3.0200335604e-01;  mu_min py -8.6791412815e-02 rs -8.6791412815e-02
+  zeugon J1-odd       xi=0.3 M2=0.01: mu_max py 3.6104529193e-01 rs 3.6104529193e-01;  mu_min py -5.5726475674e-02 rs -5.5726475674e-02
+  zeugon J1-odd       xi=1.0 M2=0.0: mu_max py 1.0150242350e+00 rs 1.0150242350e+00;  mu_min py -3.4562343256e-01 rs -3.4562343256e-01
+  zeugon J1-odd-g5    xi=0.0 M2=0.0: mu_max py 3.0200335604e-01 rs 3.0200335604e-01;  mu_min py -8.6791412815e-02 rs -8.6791412815e-02
+  zeugon J1-odd-g5    xi=0.3 M2=0.01: mu_max py 3.6104529193e-01 rs 3.6104529193e-01;  mu_min py -5.5726475674e-02 rs -5.5726475674e-02
+  zeugon J1-odd-g5    xi=1.0 M2=0.0: mu_max py 1.0150242350e+00 rs 1.0150242350e+00;  mu_min py -3.4562343256e-01 rs -3.4562343256e-01
+  zeugon J2a-even     xi=0.0 M2=0.0: mu_max py 3.1741659960e-03 rs 4.3380182604e-03;  mu_min py -4.0996412326e-03 rs -6.2526014224e-03
+  zeugon J2a-even     xi=0.3 M2=0.01: mu_max py -8.7481135596e-03 rs -1.4355829253e-02;  mu_min py -2.9000140665e-02 rs -2.9000140665e-02
+  zeugon J2a-even     xi=1.0 M2=0.0: mu_max py 1.3895379329e-16 rs 0.0000000000e+00;  mu_min py -2.0440292275e-18 rs 0.0000000000e+00
+  zeugon J2a-odd      xi=0.0 M2=0.0: mu_max py 4.6824535545e-01 rs 4.6824535545e-01;  mu_min py 1.8135422660e-02 rs 1.8135422660e-02
+  zeugon J2a-odd      xi=0.3 M2=0.01: mu_max py 3.2414752794e-01 rs 3.2414752794e-01;  mu_min py 2.6589568053e-05 rs 2.6589568053e-05
+  zeugon J2a-odd      xi=1.0 M2=0.0: mu_max py 4.6824621185e-01 rs 4.6824621185e-01;  mu_min py 1.8132961889e-02 rs 1.8132961889e-02
+  zeugon J2s-even     xi=0.0 M2=0.0: mu_max py 3.3780918109e-01 rs 3.3780918109e-01;  mu_min py 8.8547599341e-03 rs 8.8547599341e-03
+  zeugon J2s-even     xi=0.3 M2=0.01: mu_max py 2.2639210163e-01 rs 2.2639210163e-01;  mu_min py 2.4118301705e-13 rs 2.4118313410e-13
+  zeugon J2s-even     xi=1.0 M2=0.0: mu_max py 4.5041224146e-01 rs 4.5041224146e-01;  mu_min py -2.5401444144e-18 rs 0.0000000000e+00
+  zeugon J2s-odd      xi=0.0 M2=0.0: mu_max py 6.8243778238e-02 rs 6.8243778238e-02;  mu_min py -1.2189303031e-01 rs -1.2189303031e-01
+  zeugon J2s-odd      xi=0.3 M2=0.01: mu_max py 7.0492650436e-02 rs 7.0492650436e-02;  mu_min py -5.0572015065e-02 rs -5.0572015065e-02
+  zeugon J2s-odd      xi=1.0 M2=0.0: mu_max py 3.1274160474e-01 rs 3.1274160474e-01;  mu_min py -2.0166836421e-01 rs -2.0166836421e-01
+  zeugon J2s-odd-g5   xi=0.0 M2=0.0: mu_max py 6.8243778238e-02 rs 6.8243778238e-02;  mu_min py -1.2189303031e-01 rs -1.2189303031e-01
+  zeugon J2s-odd-g5   xi=0.3 M2=0.01: mu_max py 7.0492650436e-02 rs 7.0492650436e-02;  mu_min py -5.0572015065e-02 rs -5.0572015065e-02
+  zeugon J2s-odd-g5   xi=1.0 M2=0.0: mu_max py 3.1274160474e-01 rs 3.1274160474e-01;  mu_min py -2.0166836421e-01 rs -2.0166836421e-01
+CHECK CHP5-py PASS  largest and most negative real eigenvalues of the 36 zeugon operators (xi, M2 = 0.3, 0.01; 1, 0; 0, 0) and the 24 set-A operators 0.15 A + 0.9 A_contact (1, 0; 0, 0) on the small grid, from the Python operators and the Python QR solver, agree with Rust (relative 1e-9; values below 0.05 in size, members of clusters near zero, compared as small)
+CHECK CHP6-py PASS  small grid, massless zeugon, both gauges, set A (kappa 0.9, lambda 0.15): (a) a pair of one species needs lambda >= 1.0678 (J0-odd xi=1.0); (b) the lowest eigenvalue of 0.15 A + 0.9 A_contact is -7.0237e-02 > -1 (J0-odd xi=1.0); (c) a particle-antiparticle channel of one species other than the Dirac mass needs lambda >= 0.4926 (J1-odd xi=1.0)
+# 7 PASS, 0 FAIL

@@ -28,5 +28,42 @@ CHECK CHW4 PASS the largest mu_max (smallest critical coupling) belongs to J0-ev
   set A J2s-odd-g5: mu_max Wolfram = 0.0309837266546, Rust = 0.0309837266546
   set A J2s-odd: mu_max Wolfram = 0.0309837266546, Rust = 0.0309837266546
 CHECK CHW5 PASS set A (kappa 0.9, lambda 0.15, contact + zeugon, Feynman, M2 = 0.0064): Wolfram eigenvalues equal Rust (worst relative difference 1.10e-13); the leading channel is J0-even with mu_max = 1.196760 > 1 (unstable: it pairs); every other channel has mu_max < 1 (largest 0.326660)
+  J0-even xi=1 M2=0.0064: mu_max Wolfram 2.4647446470 Rust 2.4647446470; mu_min Wolfram -6.6889042360e-17 Rust -3.6153275680e-17
+  J0-even xi=0 M2=0.0064: mu_max Wolfram 1.8485584860 Rust 1.8485584860; mu_min Wolfram -3.5569491440e-17 Rust -3.6115219030e-17
+  J0-even-g5 xi=1 M2=0.0064: mu_max Wolfram 2.4647446470 Rust 2.4647446470; mu_min Wolfram -6.6889042360e-17 Rust -3.6153275680e-17
+  J0-even-g5 xi=0 M2=0.0064: mu_max Wolfram 1.8485584860 Rust 1.8485584860; mu_min Wolfram -3.5569491440e-17 Rust -3.6115219030e-17
+  J0-odd xi=1 M2=0.0064: mu_max Wolfram 3.9056858160e-18 Rust 7.8885052850e-18; mu_min Wolfram -0.3319629249 Rust -0.3319629249
+  J0-odd xi=0 M2=0.0064: mu_max Wolfram 0.1131827162 Rust 0.1131827162; mu_min Wolfram 8.3049319250e-17 Rust 8.3103640110e-17
+  J0-odd-g5 xi=1 M2=0.0064: mu_max Wolfram 3.9056858160e-18 Rust 7.8885052850e-18; mu_min Wolfram -0.3319629249 Rust -0.3319629249
+  J0-odd-g5 xi=0 M2=0.0064: mu_max Wolfram 0.1131827162 Rust 0.1131827162; mu_min Wolfram 8.3049319250e-17 Rust 8.3103640110e-17
+  J1-even xi=1 M2=0.0064: mu_max Wolfram 0.6639258499 Rust 0.6639258499; mu_min Wolfram -2.7034361990e-17 Rust -1.6471140800e-17
+  J1-even xi=0 M2=0.0064: mu_max Wolfram 0.4979443874 Rust 0.4979443874; mu_min Wolfram -1.1804928610e-17 Rust -1.4923181960e-17
+  J1-odd xi=1 M2=0.0064: mu_max Wolfram 0.7537535057 Rust 0.7537535057; mu_min Wolfram -0.2235776532 Rust -0.2235776532
+  J1-odd xi=0 M2=0.0064: mu_max Wolfram 0.2024595142 Rust 0.2024595142; mu_min Wolfram 2.8338239580e-17 Rust 2.6273497460e-17
+  J1-odd-g5 xi=1 M2=0.0064: mu_max Wolfram 0.7537535057 Rust 0.7537535057; mu_min Wolfram -0.2235776532 Rust -0.2235776532
+  J1-odd-g5 xi=0 M2=0.0064: mu_max Wolfram 0.2024595142 Rust 0.2024595142; mu_min Wolfram 2.8338239580e-17 Rust 2.6273497460e-17
+  J2a-even xi=1 M2=0.0064: mu_max Wolfram 0.0000000000 Rust 0.0000000000; mu_min Wolfram 0.0000000000 Rust 0.0000000000
+  J2a-even xi=0 M2=0.0064: mu_max Wolfram 9.8884572240e-9 Rust 9.8884571940e-9; mu_min Wolfram -0.0416625588 Rust -0.0416625588
+  J2a-odd xi=1 M2=0.0064: mu_max Wolfram 0.3319629249 Rust 0.3319629249; mu_min Wolfram -4.9084132460e-18 Rust -1.5636349050e-18
+  J2a-odd xi=0 M2=0.0064: mu_max Wolfram 0.3467097523 Rust 0.3467097523; mu_min Wolfram 2.7673265220e-17 Rust 2.7701295830e-17
+  J2s-even xi=1 M2=0.0064: mu_max Wolfram 0.2951096935 Rust 0.2951096935; mu_min Wolfram -6.0517464120e-18 Rust -1.7662907480e-18
+  J2s-even xi=0 M2=0.0064: mu_max Wolfram 0.2213322701 Rust 0.2213322701; mu_min Wolfram -6.9012909080e-18 Rust -9.5361419310e-19
+  J2s-odd xi=1 M2=0.0064: mu_max Wolfram 0.2065581777 Rust 0.2065581777; mu_min Wolfram -0.1243375083 Rust -0.1243375083
+  J2s-odd xi=0 M2=0.0064: mu_max Wolfram 0.0290266147 Rust 0.0290266147; mu_min Wolfram 2.7464633840e-17 Rust 2.7480628010e-17
+  J2s-odd-g5 xi=1 M2=0.0064: mu_max Wolfram 0.2065581777 Rust 0.2065581777; mu_min Wolfram -0.1243375083 Rust -0.1243375083
+  J2s-odd-g5 xi=0 M2=0.0064: mu_max Wolfram 0.0290266147 Rust 0.0290266147; mu_min Wolfram 2.7464633840e-17 Rust 2.7480628010e-17
+  set A J0-even-g5: most negative real eigenvalue Wolfram -1.0265431530e-17 Rust -9.0895764490e-18
+  set A J0-even: most negative real eigenvalue Wolfram -1.0265431530e-17 Rust -9.0895764490e-18
+  set A J0-odd-g5: most negative real eigenvalue Wolfram -0.0497944387 Rust -0.0497944387
+  set A J0-odd: most negative real eigenvalue Wolfram -0.0497944387 Rust -0.0497944387
+  set A J1-even: most negative real eigenvalue Wolfram -1.6465101670e-18 Rust -3.9082097750e-19
+  set A J1-odd-g5: most negative real eigenvalue Wolfram -0.0388282414 Rust -0.0388282414
+  set A J1-odd: most negative real eigenvalue Wolfram -0.0388282414 Rust -0.0388282414
+  set A J2a-even: most negative real eigenvalue Wolfram 0.0000000000 Rust 0.0000000000
+  set A J2a-odd: most negative real eigenvalue Wolfram -6.8092399490e-19 Rust -2.2454083090e-19
+  set A J2s-even: most negative real eigenvalue Wolfram -4.4319510830e-19 Rust -2.6510108320e-19
+  set A J2s-odd-g5: most negative real eigenvalue Wolfram -0.0186506262 Rust -0.0186506262
+  set A J2s-odd: most negative real eigenvalue Wolfram -0.0186506262 Rust -0.0186506262
+CHECK CHW6 PASS set A, M2 = 0.0064, Wolfram eigenvalues of the exported operators (Feynman and Landau for the zeugon operator, Feynman for the set-A operator) equal Rust (relative 1e-9; below 0.05 in size compared as small), and no channel outside the mixed-pair competition forms: (a) a pair of one species needs lambda >= 1.5060; (b) the lowest eigenvalue of 0.15 A + 0.9 A_contact is -0.0498 > -1; (c) a particle-antiparticle channel of one species other than the Dirac mass needs lambda >= 0.6633
 # figure written: figures/channels/fig_channel_ranking.pdf (channels with mu_max <= 0.01 do not bind and are not drawn; dashed line: lambda = 0.15 of benchmark set A)
-# SUMMARY 5 PASS, 0 FAIL
+# SUMMARY 6 PASS, 0 FAIL

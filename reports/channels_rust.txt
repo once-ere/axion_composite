@@ -121,4 +121,82 @@ CHECK CH07-rs PASS contact operator, scalar channel: largest eigenvalue 1.000000
   set Z (kappa=0, lambda=0.3) xi=0 M2=0.0064: s_c lead J0-even 1.8032; next J1-even 6.6942 (ratio 3.712); all: J0-even 1.803, J0-even-g5 1.803, J1-even 6.694, J2a-odd 9.614, J2s-even 15.060, J1-odd 16.464, J1-odd-g5 16.464, J0-odd 29.451, J0-odd-g5 29.451, J2s-odd 114.837, J2s-odd-g5 114.837, J2a-even 337093369.621
 CHECK CH08-rs PASS with the contact operator AND the zeugon (benchmark sets A, R, Z; both gauges; M2 = 0, 0.0064) the Lorentz-scalar gap channel needs the smallest coupling scale s_c
   no channel other than the Lorentz-scalar gap is unstable (s_c < 1) at the couplings of the sets
-# 9 PASS, 0 FAIL; run time 30.0 s
+  (a) J0-even      xi=1 M2=0       most negative real eigenvalue of A: mu_min=  2.265553e-3
+  (a) J0-even-g5   xi=1 M2=0       most negative real eigenvalue of A: mu_min=  2.265553e-3
+  (a) J0-odd       xi=1 M2=0       most negative real eigenvalue of A: mu_min= -4.968494e-1
+  (a) J0-odd-g5    xi=1 M2=0       most negative real eigenvalue of A: mu_min= -4.968494e-1
+  (a) J1-even      xi=1 M2=0       most negative real eigenvalue of A: mu_min=   0.000000e0
+  (a) J1-odd       xi=1 M2=0       most negative real eigenvalue of A: mu_min= -3.557665e-1
+  (a) J1-odd-g5    xi=1 M2=0       most negative real eigenvalue of A: mu_min= -3.557665e-1
+  (a) J2a-even     xi=1 M2=0       most negative real eigenvalue of A: mu_min=   0.000000e0
+  (a) J2a-odd      xi=1 M2=0       most negative real eigenvalue of A: mu_min=  1.131620e-3
+  (a) J2s-even     xi=1 M2=0       most negative real eigenvalue of A: mu_min=   0.000000e0
+  (a) J2s-odd      xi=1 M2=0       most negative real eigenvalue of A: mu_min= -1.962428e-1
+  (a) J2s-odd-g5   xi=1 M2=0       most negative real eigenvalue of A: mu_min= -1.962428e-1
+  (a) J0-even      xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min=-3.615328e-17
+  (a) J0-even-g5   xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min=-3.615328e-17
+  (a) J0-odd       xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min= -3.319629e-1
+  (a) J0-odd-g5    xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min= -3.319629e-1
+  (a) J1-even      xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min=-1.647114e-17
+  (a) J1-odd       xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min= -2.235777e-1
+  (a) J1-odd-g5    xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min= -2.235777e-1
+  (a) J2a-even     xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min=   0.000000e0
+  (a) J2a-odd      xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min=-1.563635e-18
+  (a) J2s-even     xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min=-1.766291e-18
+  (a) J2s-odd      xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min= -1.243375e-1
+  (a) J2s-odd-g5   xi=1 M2=0.0064  most negative real eigenvalue of A: mu_min= -1.243375e-1
+  (a) J0-even      xi=1 M2=0.04    most negative real eigenvalue of A: mu_min=-2.434209e-17
+  (a) J0-even-g5   xi=1 M2=0.04    most negative real eigenvalue of A: mu_min=-2.434209e-17
+  (a) J0-odd       xi=1 M2=0.04    most negative real eigenvalue of A: mu_min= -2.304112e-1
+  (a) J0-odd-g5    xi=1 M2=0.04    most negative real eigenvalue of A: mu_min= -2.304112e-1
+  (a) J1-even      xi=1 M2=0.04    most negative real eigenvalue of A: mu_min=-2.844793e-18
+  (a) J1-odd       xi=1 M2=0.04    most negative real eigenvalue of A: mu_min= -1.421382e-1
+  (a) J1-odd-g5    xi=1 M2=0.04    most negative real eigenvalue of A: mu_min= -1.421382e-1
+  (a) J2a-even     xi=1 M2=0.04    most negative real eigenvalue of A: mu_min=   0.000000e0
+  (a) J2a-odd      xi=1 M2=0.04    most negative real eigenvalue of A: mu_min=-2.107357e-18
+  (a) J2s-even     xi=1 M2=0.04    most negative real eigenvalue of A: mu_min=-1.683509e-18
+  (a) J2s-odd      xi=1 M2=0.04    most negative real eigenvalue of A: mu_min= -7.368046e-2
+  (a) J2s-odd-g5   xi=1 M2=0.04    most negative real eigenvalue of A: mu_min= -7.368046e-2
+  (a) J0-even      xi=0 M2=0       most negative real eigenvalue of A: mu_min=  1.699164e-3
+  (a) J0-even-g5   xi=0 M2=0       most negative real eigenvalue of A: mu_min=  1.699164e-3
+  (a) J0-odd       xi=0 M2=0       most negative real eigenvalue of A: mu_min= -1.371490e-8
+  (a) J0-odd-g5    xi=0 M2=0       most negative real eigenvalue of A: mu_min= -1.371490e-8
+  (a) J1-even      xi=0 M2=0       most negative real eigenvalue of A: mu_min=  5.658191e-4
+  (a) J1-odd       xi=0 M2=0       most negative real eigenvalue of A: mu_min= -7.790252e-2
+  (a) J1-odd-g5    xi=0 M2=0       most negative real eigenvalue of A: mu_min= -7.790252e-2
+  (a) J2a-even     xi=0 M2=0       most negative real eigenvalue of A: mu_min= -6.500148e-2
+  (a) J2a-odd      xi=0 M2=0       most negative real eigenvalue of A: mu_min=  1.131625e-3
+  (a) J2s-even     xi=0 M2=0       most negative real eigenvalue of A: mu_min=  5.648599e-4
+  (a) J2s-odd      xi=0 M2=0       most negative real eigenvalue of A: mu_min= -1.246879e-1
+  (a) J2s-odd-g5   xi=0 M2=0       most negative real eigenvalue of A: mu_min= -1.246879e-1
+  (a) J0-even      xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min=-3.611522e-17
+  (a) J0-even-g5   xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min=-3.611522e-17
+  (a) J0-odd       xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min= 8.310364e-17
+  (a) J0-odd-g5    xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min= 8.310364e-17
+  (a) J1-even      xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min=-1.492318e-17
+  (a) J1-odd       xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min= 2.627350e-17
+  (a) J1-odd-g5    xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min= 2.627350e-17
+  (a) J2a-even     xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min= -4.166256e-2
+  (a) J2a-odd      xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min= 2.770130e-17
+  (a) J2s-even     xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min=-9.536142e-19
+  (a) J2s-odd      xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min= 2.748063e-17
+  (a) J2s-odd-g5   xi=0 M2=0.0064  most negative real eigenvalue of A: mu_min= 2.748063e-17
+  (a) J0-even      xi=0 M2=0.04    most negative real eigenvalue of A: mu_min=-1.949429e-17
+  (a) J0-even-g5   xi=0 M2=0.04    most negative real eigenvalue of A: mu_min=-1.949429e-17
+  (a) J0-odd       xi=0 M2=0.04    most negative real eigenvalue of A: mu_min= 1.329662e-17
+  (a) J0-odd-g5    xi=0 M2=0.04    most negative real eigenvalue of A: mu_min= 1.329662e-17
+  (a) J1-even      xi=0 M2=0.04    most negative real eigenvalue of A: mu_min=-6.615374e-18
+  (a) J1-odd       xi=0 M2=0.04    most negative real eigenvalue of A: mu_min= 2.319128e-18
+  (a) J1-odd-g5    xi=0 M2=0.04    most negative real eigenvalue of A: mu_min= 2.319128e-18
+  (a) J2a-even     xi=0 M2=0.04    most negative real eigenvalue of A: mu_min= -4.158971e-2
+  (a) J2a-odd      xi=0 M2=0.04    most negative real eigenvalue of A: mu_min= 4.432195e-18
+  (a) J2s-even     xi=0 M2=0.04    most negative real eigenvalue of A: mu_min=-1.196428e-18
+  (a) J2s-odd      xi=0 M2=0.04    most negative real eigenvalue of A: mu_min= 4.396926e-18
+  (a) J2s-odd-g5   xi=0 M2=0.04    most negative real eigenvalue of A: mu_min= 4.396926e-18
+  (a) 45 of 72 (channel, gauge, M2) operators A have a negative real eigenvalue: in those channels the zeugon attracts a pair of one species; the smallest zeugon coupling at which mho_1 mho_1 would pair is 1.0063 (J0-odd (xi=1, M2=0)), and mho_2 mho_2 needs four times more
+  (b) set R: most negative real eigenvalue of lambda A + kappa A_contact over all channels, both gauges, M2 = 0, 0.0064: -1.4905e-1
+  (b) set Z: most negative real eigenvalue of lambda A + kappa A_contact over all channels, both gauges, M2 = 0, 0.0064: -1.4905e-1
+  (b) set A: most negative real eigenvalue of 0.15 A + 0.9 A_contact over all channels, both gauges, M2 = 0, 0.0064: -7.4527e-2 (J0-odd (xi=1, M2=0)); a mixed particle-antiparticle channel would need -1
+  (c) smallest critical coupling lambda_c = 1/mu_max of A among the channels other than J0-even: 0.8251 (J1-odd (xi=1, M2=0)); the particle-antiparticle channel of mho_1 in that channel needs lambda_c/2 = 0.4125
+CHECK CH09-rs PASS set A (kappa 0.9, lambda 0.15) is stable, in both gauges and for M2 = 0, 0.0064, 0.04 (0, 0.0064 for (b)), in the channels outside the mixed-pair competition: (a) pairs of one species need lambda >= 1.0063 (mho_1 mho_1, J0-odd (xi=1, M2=0)); (b) the mixed particle-antiparticle channels have the lowest eigenvalue -7.4527e-2 > -1 (J0-odd (xi=1, M2=0)); (c) the particle-antiparticle channels of one species other than the Dirac mass need lambda >= 0.4125 (J1-odd (xi=1, M2=0))
+# 10 PASS, 0 FAIL; run time 30.9 s

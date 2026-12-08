@@ -153,11 +153,14 @@ def check_doc(path, ledger, ok):
     paras, cur, in_math = [], [], False   # (d), (e): sentences
     for n, ln in enumerate(clean, 1):
         s = ln.strip()
-        if s.startswith("$$"):
-            if not (len(s) > 3 and s.endswith("$$")):
+        # A line that contains "$$" opens or closes a display equation; an odd number of "$$" on it
+        # toggles the state.  (Before revision 3 the state was toggled only by a line that *began*
+        # with "$$", so a display whose closing "$$" ended a line that began with other text left
+        # the rest of the document in "math" and unchecked.)
+        cnt = s.count("$$")
+        if in_math or cnt:
+            if cnt % 2 == 1:
                 in_math = not in_math
-            continue
-        if in_math:
             continue
         if not s or s.startswith("#") or s.startswith("|") or s.startswith("---") or (re.match(r"^\w+:\s", s) and n < 8):
             if cur:

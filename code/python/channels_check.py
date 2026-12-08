@@ -13,10 +13,27 @@ WHAT IS CHECKED
   precomputed angular tables (the Feynman part and the three pieces of q Y q).  THIS program evaluates instead, at every
   (|p|, |k|, psi), the full double sum over mu, nu with the explicit tensor D_{mu nu}(q), with its own Dirac matrices,
   its own structure lists and its own Gauss-Legendre nodes, and compares every matrix element of A on the small grid
-  that Rust exported (xi = 0.3, M^2 = 0.01, 16 psi nodes; grid nodes in data/channels/small_grid.csv).  It then
+  that Rust exported (xi = 0.3, M^2 = 0.01, 16 psi nodes; grid nodes in data/channels/small_grid.csv); the Dirac
+  traces of the 16 terms (mu, nu) are formed once per angle node, and the double sum with D_{mu nu}(q) at every
+  (|p|, |k|, psi).  It then
   computes the largest real eigenvalue of each small operator by the power method on A + s I, for both matrices.
   CHP4 does the same for the contact (four-fermion) operator, the current-current operator whose ladder kernel is the
   one above with D_{mu nu} = delta_{mu nu} (no momentum dependence), exported as data/channels/small_contact_<channel>.csv.
+  CHP5 and CHP6 check the channels that the competition of the mixed pairs does not contain.  In the ladder the kernel
+  of an off-diagonal self-energy between two fields is the kernel of the mixed pair (mho_1 with mho_2c) times the ratio
+  of the products of their couplings, so that, with A the zeugon operator and A_contact the contact operator of a
+  channel:  (a) a pair of ONE species has the operator -2 A (mho_1 mho_1) or -A/2 (mho_2 mho_2) and no contact part, and
+  is unstable when A has the real eigenvalue -1/(2 lambda); (b) a mixed particle-antiparticle channel has the operator
+  -(lambda A + kappa A_contact), unstable when lambda A + kappa A_contact has the real eigenvalue -1; (c) a
+  particle-antiparticle channel of one species other than the Dirac mass (J0-even) has the zeugon operator 2 A (mho_1)
+  or A/2 (mho_2), unstable when A has the real eigenvalue 1/(2 lambda).  CHP5: all eigenvalues of the Python operators
+  are computed with this program's own QR eigenvalue solver (elmhes + hqr), and the largest and the most negative real
+  eigenvalues agree with those Rust wrote to data/channels/small_extremes.csv for the zeugon operator at
+  (xi, M2) = (0.3, 0.01), (1, 0), (0, 0) and for the operator 0.15 A + 0.9 A_contact of set A at (1, 0), (0, 0);
+  extremes below 0.05 in size belong to clusters of ill-conditioned eigenvalues near zero and are compared only as
+  small (every instability threshold is at least 1 in size).
+  CHP6: with these Python eigenvalues, (a), (b) and (c) are stable at the couplings of set A (kappa 0.9, lambda 0.15) in
+  both gauges with a massless zeugon on the small grid.
 
 NAMES: M2 -> M_zeta^2 (zeugon mass squared, cutoff units); xi -> gauge parameter; gE[m] -> Euclidean Dirac matrices
   gamma^E_{m+1} built from the chiral basis gamma^mu_LL (gamma^E_4 = gamma^0_LL, gamma^E_j = -i gamma^j_LL);
@@ -221,6 +238,23 @@ def build_operator(name, k2s, wk2s, m2, xi, npsi, contact=False):
         khs = slash(kh)
         Y = [[mul(mul(khs, tk[j][c]), khs) for c in range(ncomp)] for j in range(n)]
         angles.append((0.5 * math.pi * w * (2 / math.pi) * math.sin(psi) ** 2, kh, Y))
+    # The trace is linear in D_{mu nu}: for every angle node and every pair (mu, nu) the number
+    #     TR[j][i][mu][nu] = sum_free tr( T_i(phat)^dagger gamma_mu khat T_j(khat) khat gamma_nu )
+    # is computed once; at every (|p|, |k|, psi) the full double sum over mu, nu with the explicit tensor D_{mu nu}(q)
+    # is then a sum of numbers (before revision 3 the same sum was formed from 4x4 matrices at every (|p|, |k|, psi),
+    # which gives identical values and took about ten times longer).
+    tr_tabs = []
+    for w, kh, Y in angles:
+        TR = [[[[0j] * 4 for _ in range(4)] for _ in range(n)] for _ in range(n)]
+        for j in range(n):
+            for c in range(ncomp):
+                for mu in range(4):
+                    gy = mul(gE[mu], Y[j][c])
+                    for nu in range(4):
+                        gyg = mul(gy, gE[nu])
+                        for i in range(n):
+                            TR[j][i][mu][nu] += trdag(tp[i][c], gyg)
+        tr_tabs.append(TR)
     N = len(k2s)
     A = [[0.0] * (n * N) for _ in range(n * N)]
     imag = 0.0
@@ -230,29 +264,183 @@ def build_operator(name, k2s, wk2s, m2, xi, npsi, contact=False):
         for b in range(N):
             km = math.sqrt(k2s[b])
             K = [[0.0] * n for _ in range(n)]
-            for w, kh, Y in angles:
+            for (w, kh, Y), TR in zip(angles, tr_tabs):
                 q = [p[m] - km * kh[m] for m in range(4)]
                 q2 = sum(x * x for x in q)
                 if contact:  # current-current contact operator: D_{mu nu} = delta_{mu nu}
                     D = [[delta(mu, nu) for nu in range(4)] for mu in range(4)]
                 else:
                     D = [[(delta(mu, nu) - (1 - xi) * q[mu] * q[nu] / q2) / (q2 + m2) for nu in range(4)] for mu in range(4)]
+                pairs = [(mu, nu, D[mu][nu]) for mu in range(4) for nu in range(4) if D[mu][nu] != 0.0]
                 for j in range(n):
-                    for c in range(ncomp):
-                        out = Z()
-                        for mu in range(4):
-                            gy = mul(gE[mu], Y[j][c])
-                            for nu in range(4):
-                                if D[mu][nu] != 0.0:
-                                    out = add(out, sc(mul(gy, gE[nu]), D[mu][nu]))
-                        for i in range(n):
-                            z = trdag(tp[i][c], out)
-                            K[i][j] += w * z.real
-                            imag = max(imag, abs(w * z.imag))
+                    for i in range(n):
+                        t = TR[j][i]
+                        z = sum(d * t[mu][nu] for mu, nu, d in pairs)
+                        K[i][j] += w * z.real
+                        imag = max(imag, abs(w * z.imag))
             for i in range(n):
                 for j in range(n):
                     A[i * N + a][j * N + b] = 0.25 * wk2s[b] * sum(Gi[i][l] * K[l][j] for l in range(n))
     return A, imag
+
+
+def eigenvalues_general(a0):
+    """All eigenvalues (re, im) of a real general matrix.
+
+    Step 1 reduces the matrix to upper Hessenberg form by Gaussian elimination with pivoting (EISPACK elmhes); step 2
+    runs the Francis double-shift QR iteration on it (EISPACK hqr).  Both follow W. H. Press et al., Numerical Recipes in
+    C, 2nd ed. (1992), Sections 11.5 and 11.6; the arrays are padded by one row and one column so that the 1-based
+    indices of that text can be kept.
+    """
+    n = len(a0)
+    a = [[0.0] * (n + 1)] + [[0.0] + [float(x) for x in row] for row in a0]
+    # ---- elmhes: for m = 2 .. n-1, eliminate the elements below the subdiagonal in column m-1
+    for m in range(2, n):
+        x, i = 0.0, m
+        for j in range(m, n + 1):
+            if abs(a[j][m - 1]) > abs(x):
+                x, i = a[j][m - 1], j
+        if i != m:
+            for j in range(m - 1, n + 1):
+                a[i][j], a[m][j] = a[m][j], a[i][j]
+            for j in range(1, n + 1):
+                a[j][i], a[j][m] = a[j][m], a[j][i]
+        if x != 0.0:
+            for i2 in range(m + 1, n + 1):
+                y = a[i2][m - 1]
+                if y != 0.0:
+                    y /= x
+                    a[i2][m - 1] = y
+                    for j in range(m, n + 1):
+                        a[i2][j] -= y * a[m][j]
+                    for j in range(1, n + 1):
+                        a[j][m] += y * a[j][i2]
+    for i in range(1, n + 1):          # the multipliers left below the subdiagonal are not part of the Hessenberg form
+        for j in range(1, i - 1):
+            a[i][j] = 0.0
+    # ---- hqr
+    wr = [0.0] * (n + 1)
+    wi = [0.0] * (n + 1)
+    anorm = 0.0
+    for i in range(1, n + 1):
+        for j in range(max(i - 1, 1), n + 1):
+            anorm += abs(a[i][j])
+    nn, t = n, 0.0
+    while nn >= 1:
+        its = 0
+        while True:
+            l = 1
+            for ll in range(nn, 1, -1):   # look for a single small subdiagonal element
+                s = abs(a[ll - 1][ll - 1]) + abs(a[ll][ll])
+                if s == 0.0:
+                    s = anorm
+                if abs(a[ll][ll - 1]) + s == s:
+                    a[ll][ll - 1] = 0.0
+                    l = ll
+                    break
+            x = a[nn][nn]
+            if l == nn:                    # one root found
+                wr[nn], wi[nn] = x + t, 0.0
+                nn -= 1
+            else:
+                y = a[nn - 1][nn - 1]
+                w = a[nn][nn - 1] * a[nn - 1][nn]
+                if l == nn - 1:            # two roots found
+                    p = 0.5 * (y - x)
+                    q = p * p + w
+                    z = math.sqrt(abs(q))
+                    x += t
+                    if q >= 0.0:           # a real pair
+                        z = p + (z if p >= 0.0 else -z)
+                        wr[nn - 1] = wr[nn] = x + z
+                        if z != 0.0:
+                            wr[nn] = x - w / z
+                        wi[nn - 1] = wi[nn] = 0.0
+                    else:                  # a complex pair
+                        wr[nn - 1] = wr[nn] = x + p
+                        wi[nn - 1], wi[nn] = -z, z
+                    nn -= 2
+                else:                      # no root yet: a double-shift QR step
+                    if its == 60:
+                        raise RuntimeError("too many iterations in hqr")
+                    if its == 10 or its == 20:   # exceptional shift
+                        t += x
+                        for i in range(1, nn + 1):
+                            a[i][i] -= x
+                        s = abs(a[nn][nn - 1]) + abs(a[nn - 1][nn - 2])
+                        y = x = 0.75 * s
+                        w = -0.4375 * s * s
+                    its += 1
+                    m = nn - 2
+                    while True:            # look for two consecutive small subdiagonal elements
+                        z = a[m][m]
+                        r = x - z
+                        s = y - z
+                        p = (r * s - w) / a[m + 1][m] + a[m][m + 1]
+                        q = a[m + 1][m + 1] - z - r - s
+                        r = a[m + 2][m + 1]
+                        s = abs(p) + abs(q) + abs(r)
+                        p, q, r = p / s, q / s, r / s
+                        if m == l:
+                            break
+                        u = abs(a[m][m - 1]) * (abs(q) + abs(r))
+                        v = abs(p) * (abs(a[m - 1][m - 1]) + abs(z) + abs(a[m + 1][m + 1]))
+                        if u + v == v:
+                            break
+                        m -= 1
+                    for i in range(m + 2, nn + 1):
+                        a[i][i - 2] = 0.0
+                        if i != m + 2:
+                            a[i][i - 3] = 0.0
+                    for k in range(m, nn):     # the double QR step on rows l .. nn and columns m .. nn
+                        if k != m:
+                            p = a[k][k - 1]
+                            q = a[k + 1][k - 1]
+                            r = a[k + 2][k - 1] if k != nn - 1 else 0.0
+                            x = abs(p) + abs(q) + abs(r)
+                            if x != 0.0:
+                                p, q, r = p / x, q / x, r / x
+                        s = math.sqrt(p * p + q * q + r * r)
+                        if p < 0.0:
+                            s = -s
+                        if s != 0.0:
+                            if k == m:
+                                if l != m:
+                                    a[k][k - 1] = -a[k][k - 1]
+                            else:
+                                a[k][k - 1] = -s * x
+                            p += s
+                            x, y, z = p / s, q / s, r / s
+                            q, r = q / p, r / p
+                            for j in range(k, nn + 1):
+                                p = a[k][j] + q * a[k + 1][j]
+                                if k != nn - 1:
+                                    p += r * a[k + 2][j]
+                                    a[k + 2][j] -= p * z
+                                a[k + 1][j] -= p * y
+                                a[k][j] -= p * x
+                            mmin = nn if nn < k + 3 else k + 3
+                            for i in range(l, mmin + 1):
+                                p = x * a[i][k] + y * a[i][k + 1]
+                                if k != nn - 1:
+                                    p += z * a[i][k + 2]
+                                    a[i][k + 2] -= p * r
+                                a[i][k + 1] -= p * q
+                                a[i][k] -= p
+            if not (l < nn - 1):
+                break
+    return [(wr[i], wi[i]) for i in range(1, n + 1)]
+
+
+def real_extremes(A):
+    """The largest and the smallest real eigenvalue of A (None, None if A has no real eigenvalue).  An eigenvalue counts
+    as real when its imaginary part is below 1e-10 times the largest eigenvalue modulus."""
+    ev = eigenvalues_general(A)
+    scale = max(max(abs(e[0]), abs(e[1])) for e in ev)
+    re = [e[0] for e in ev if abs(e[1]) <= 1e-10 * max(scale, 1e-300)]
+    if not re:
+        return None, None
+    return max(re), min(re)
 
 
 def leading_power(A):
@@ -292,10 +480,12 @@ def main():
     check('CHP0', dk < 1e-13 and dw < 1e-13 and len(mine) == len(k2s),
           f"the exported grid equals an independently built Gauss-Legendre grid (max relative node/weight difference {dk:.1e}/{dw:.1e})")
     worst, wname, imag_all, eig_worst = 0.0, '', 0.0, 0.0
+    zops = {}   # (channel, xi, M2) -> the Python zeugon operator on the small grid
     for name in CHANNELS:
         with open(os.path.join(DDIR, f'small_{name}.csv')) as f:
             R = [[float(x) for x in row.split(',')] for row in f.read().strip().split('\n')]
         A, imag = build_operator(name, k2s, wk2s, 0.01, 0.3, 16)
+        zops[(name, 0.3, 0.01)] = A
         imag_all = max(imag_all, imag)
         scale = max(abs(x) for row in R for x in row)
         d = max(abs(A[i][j] - R[i][j]) for i in range(len(R)) for j in range(len(R)))
@@ -307,10 +497,12 @@ def main():
         if mu_r > 1e-6:
             eig_worst = max(eig_worst, de)
     cworst, cname = 0.0, ''
+    cops = {}   # channel -> the Python contact operator on the small grid
     for name in CHANNELS:
         with open(os.path.join(DDIR, f'small_contact_{name}.csv')) as f:
             R = [[float(x) for x in row.split(',')] for row in f.read().strip().split('\n')]
         A, _ = build_operator(name, k2s, wk2s, 0.0, 1.0, 16, contact=True)
+        cops[name] = A
         # an operator that vanishes identically (the contact kernel of some channels) is compared on the absolute scale
         # of the grid weights (the scalar contact operator has entries wk2 <= 1)
         scale = max(max(abs(x) for row in R for x in row), max(wk2s))
@@ -322,6 +514,57 @@ def main():
     check('CHP1', worst < 1e-12, f"every element of every channel operator agrees with Rust (worst relative difference {worst:.1e}, {wname}; xi = 0.3, M2 = 0.01)")
     check('CHP2', imag_all < 1e-12, f"the projected kernels are real in the Python evaluation (largest imaginary part {imag_all:.1e})")
     check('CHP3', eig_worst < 1e-9, f"leading eigenvalues of the attractive small operators agree (worst relative difference {eig_worst:.1e})")
+
+    # ---- CHP5, CHP6: the channels outside the competition of the mixed pairs (docstring)
+    with open(os.path.join(DDIR, 'small_extremes.csv')) as f:
+        rx = {(r['operator'], r['channel'], float(r['xi']), float(r['M2'])): (float(r['mu_max']), float(r['mu_min']))
+              for r in csv.DictReader(f)}
+    for name in CHANNELS:
+        for xi in (1.0, 0.0):
+            zops[(name, xi, 0.0)], _ = build_operator(name, k2s, wk2s, 0.0, xi, 16)
+
+    def agree(x, y):
+        # Near zero the eigenvalues form clusters (in J2a-even the whole spectrum lies within 0.07 of zero) whose
+        # members are ill-conditioned: two solvers may return different members, or call a member real in one case and
+        # complex in the other.  Values below 0.05 in size are therefore compared only as "small"; every instability
+        # threshold of (a), (b), (c) is at least 1 in size, twenty times larger.
+        if x is None or y is None:
+            return (x is None or abs(x) < 0.05) and (y is None or abs(y) < 0.05)
+        return abs(x - y) <= 1e-9 * max(abs(y), 1.0) or (abs(x) < 0.05 and abs(y) < 0.05)
+
+    ext_ok, ext_bad = True, []
+    py_ext = {}
+    for (op, name, xi, m2), (mx_r, mn_r) in sorted(rx.items()):
+        A = zops[(name, xi, m2)]
+        if op == 'setA':
+            A = [[0.15 * x + 0.9 * y for x, y in zip(r1, r2)] for r1, r2 in zip(A, cops[name])]
+        mx_p, mn_p = real_extremes(A)
+        py_ext[(op, name, xi, m2)] = (mx_p, mn_p)
+        ok = agree(mx_p, mx_r) and agree(mn_p, mn_r)
+        fx = (lambda v: 'none' if v is None else f"{v:.10e}")
+        note(f"  {op:6} {name:12} xi={xi} M2={m2}: mu_max py {fx(mx_p)} rs {mx_r:.10e};  mu_min py {fx(mn_p)} rs {mn_r:.10e}")
+        if not ok:
+            ext_ok = False
+            ext_bad.append(f"{op} {name} xi={xi} M2={m2}")
+    check('CHP5', ext_ok and len(rx) == 60,
+          f"largest and most negative real eigenvalues of the 36 zeugon operators (xi, M2 = 0.3, 0.01; 1, 0; 0, 0) and the 24 "
+          f"set-A operators 0.15 A + 0.9 A_contact (1, 0; 0, 0) on the small grid, from the Python operators and the Python "
+          f"QR solver, agree with Rust (relative 1e-9; values below 0.05 in size, members of clusters near zero, compared as small){'' if ext_ok else ': ' + ', '.join(ext_bad)}")
+    l11, l11w, pa, paw, lpa, lpaw = math.inf, '', math.inf, '', math.inf, ''
+    for name in CHANNELS:
+        for xi in (1.0, 0.0):
+            mx, mn = py_ext[('zeugon', name, xi, 0.0)]
+            if mn is not None and mn < 0.0 and 0.5 / (-mn) < l11:
+                l11, l11w = 0.5 / (-mn), f"{name} xi={xi}"
+            if not name.startswith('J0-even') and mx is not None and mx > 0.0 and 1.0 / mx < lpa:
+                lpa, lpaw = 1.0 / mx, f"{name} xi={xi}"
+            mxa, mna = py_ext[('setA', name, xi, 0.0)]
+            if mna is not None and mna < pa:
+                pa, paw = mna, f"{name} xi={xi}"
+    check('CHP6', l11 > 0.15 and pa > -1.0 and 0.5 * lpa > 0.15,
+          f"small grid, massless zeugon, both gauges, set A (kappa 0.9, lambda 0.15): (a) a pair of one species needs "
+          f"lambda >= {l11:.4f} ({l11w}); (b) the lowest eigenvalue of 0.15 A + 0.9 A_contact is {pa:.4e} > -1 ({paw}); "
+          f"(c) a particle-antiparticle channel of one species other than the Dirac mass needs lambda >= {0.5 * lpa:.4f} ({lpaw})")
     note(f"# {npass} PASS, {nfail} FAIL")
     with open(os.path.join(ROOT, 'reports', 'channels_python.txt'), 'w') as f:
         f.write('\n'.join(lines) + '\n')

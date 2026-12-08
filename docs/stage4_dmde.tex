@@ -101,14 +101,14 @@ The HS method gives $\Delta=0.1992$, $F=0.04813$, $M_\zeta=0.08282$ and an ampli
 \caption{Size of the vacuum energy of the dark sector against the cutoff: condensation energy alone (solid) and zero-point plus condensation (dashed), both negative, compared with the observed, positive dark-energy density (dotted) [C:DD-VAC] [C:DD-RHODE].}
 \end{figure}
 \section{The axion as dark matter}
-\textbf{The axion potential.} [Def] Write the axion field as $a=F\psi$, where $\psi=\theta-\pi/2$ is the axion angle measured from the vacuum ($\theta$ is the angle between the phase of the pair and that of the bare mass; the vacuum is at $\theta=\pi/2$). For a bare mass small compared with the gap the vacuum energy as a function of $\psi$, computed from the fermion loop of the condensed phase, is
+\textbf{The axion potential.} [Def] The pair condensate has a left-handed and a right-handed part, and the \emph{axion phase} $\theta_{\rm ax}$ is half the difference of their phases. The vacuum energy depends on it through the \emph{shifted variable} $\theta=\pi/2-\theta_{\rm ax}$, which enters the quasi-particle masses $\sqrt{\Delta^2+m_\mho^2\mp2\Delta m_\mho\cos\theta}$ [C:CS-ANGLE]; the vacuum is at $\theta_{\rm ax}=0$, that is $\theta=\pi/2$. [Def] Write the axion field as $a=F\psi$, where $\psi=\theta-\pi/2=-\theta_{\rm ax}$ measures the axion phase from the vacuum. The bare mass $m_\mho$ is taken to be the only source of the axion potential: the contributions of instantons and of Pontryagin densities through the anomalies of the Peccei-Quinn rotation are left out [A:AS-NOINST]. For a bare mass small compared with the gap the vacuum energy as a function of $\psi$, computed from the fermion loop of the condensed phase, is
 
 \begin{equation*}
 V(\psi)=\frac{m_{\rm ax}^2F^2}{4}\big(1-\cos2\psi\big)
 \end{equation*}
 to $1.5\times10^{-5}$ of its height for $m_\mho/\Delta\le0.01$ [C:DD-AXSHAPE]. For small $\psi$ it is $\tfrac12m_{\rm ax}^2a^2$, a free field of mass $m_{\rm ax}$; its period in $\psi$ is $\pi$, and its height is $m_{\rm ax}^2F^2/2$.
 
-\textbf{Misalignment.} [Def] In the early universe the axion field is constant in space and starts at an angle $\psi_i$, set by whatever happened before (it need not be zero, because the potential is negligible at early times: this is the ``misalignment''). A homogeneous scalar in an expanding universe obeys $\ddot a+3H\dot a+V'(a)=0$. In the radiation era $H=1/(2t)$; with $\tau=m_{\rm ax}t$ the equation becomes
+\textbf{Misalignment.} [Def] In the early universe the axion field is constant in space and starts at an angle $\psi_i$, set by whatever happened before (it need not be zero, because at early times, while the Hubble rate is much larger than the axion mass, the friction of the expansion holds the field at its initial value: this is the ``misalignment''). A homogeneous scalar in an expanding universe obeys $\ddot a+3H\dot a+V'(a)=0$. In the radiation era $H=1/(2t)$; with $\tau=m_{\rm ax}t$ the equation becomes
 
 \begin{equation*}
 \psi''+\frac{3}{2\tau}\,\psi'+\tfrac12\sin2\psi=0,\qquad \psi(0)=\psi_i,\ \psi'(0)=0 .
@@ -142,7 +142,7 @@ Both solvers reproduce this at $\psi_i=10^{-3}$, with relative deviations below 
 \end{equation*}
 [C:DD-QUINT]. A field much heavier than $H_0$ would have rolled and oscillated long ago, so $m_{\rm ax}/H_0$ must be of order one to a few, and then $F$ must be of the order of the Planck mass.
 
-\textbf{Result.} The programs solve the axion equation together with the Friedmann equation in a flat universe with matter and radiation, from scale factor $10^{-6}$ to today, and adjust $\psi_i$ so that the axion is today's dark energy. On the scan $F/M_{\rm Pl}\in\{0.5,\dots,5\}$, $m_{\rm ax}/H_0\in\{1,\dots,5\}$, 34 of 49 points admit a solution, the smallest decay constant with a solution is $0.5\,M_{\rm Pl}$, and the best agreement with DESI has a diagonal $\chi^2$ of $4.04$ (all points) and $4.95$ (points with $F\le M_{\rm Pl}$) [C:DD-QUINT]. The axion can therefore mimic the observed evolving dark energy, at the price of a Planck-scale decay constant.
+\textbf{Result.} The programs solve the axion equation together with the Friedmann equation in a flat universe with matter and radiation, from scale factor $10^{-6}$ to today, and adjust $\psi_i$ so that the axion is today's dark energy [C:DD-QUINT]. On the scan $F/M_{\rm Pl}\in\{0.5,\dots,5\}$, $m_{\rm ax}/H_0\in\{1,\dots,5\}$, 34 of 49 points admit a solution, the smallest decay constant with a solution is $0.5\,M_{\rm Pl}$, and the best agreement with DESI has a diagonal $\chi^2$ of $4.04$ (all points) and $4.95$ (points with $F\le M_{\rm Pl}$) [C:DD-QUINT]. The axion can therefore mimic the observed evolving dark energy, at the price of a Planck-scale decay constant.
 
 \textbf{Worked example 3 (why this fails in the model).} In the condensed phase the decay constant is not free: $F=0.04809\,\Lambda_{\rm UV}$ [C:CS-SETA]. A decay constant of $0.5\,M_{\rm Pl}$ needs $\Lambda_{\rm UV}\ge10.40\,M_{\rm Pl}$, and one of $M_{\rm Pl}$ needs $\Lambda_{\rm UV}\ge20.79\,M_{\rm Pl}$ [C:DD-PLANCKF]. A cutoff above the Planck mass means that the dark spinors would be described by flat-space field theory at energies where gravity itself is strongly coupled and the model cannot be used. \textbf{The axion of this model cannot be the dark energy} [C:DD-PLANCKF] [C:DD-QUINT].
 
@@ -166,7 +166,7 @@ with $Y_{\rm eq}$ the equilibrium yield of a non-relativistic particle with two 
 
 \textbf{Self-interaction and phase space.} [Def] The quasi-particles scatter by zeugon exchange, a Yukawa potential of range $1/M_\zeta$. In the Born approximation the transfer cross-section is $\sigma_T=\frac{8\pi\alpha_{\rm eff}^2}{M^2v^4}\big[\ln(1+R^2)-\frac{R^2}{1+R^2}\big]$, $R=Mv/M_\zeta$ [R:CI-BORN] (J. L. Feng, M. Kaplinghat and H.-B. Yu, Physical Review Letters 104, 151301 (2010)). At $\xi=0.5$ and a relative velocity of 1000 km/s, typical of galaxy clusters, $\sigma_T/M=7.78\times10^{-15}\ \mathrm{cm^2/g}$ [C:DD-QP], far below the bound $1\ \mathrm{cm^2/g}$ from the Bullet Cluster [R:CI-SIDM] (M. Markevitch et al., Astrophysical Journal 606, 819 (2004)). The Born parameter $\alpha_{\rm eff}M/M_\zeta$ is $1.134$ at this point [C:DD-QP]; it is of order one, so the Born formula is only an estimate, and a resonant enhancement of the scattering in this non-perturbative regime is NOT COMPUTED. The mass is also far above the phase-space bound $0.13$ keV on fermionic dark matter [R:CI-PAULI] (J. Alvey et al., Monthly Notices of the Royal Astronomical Society 501, 1188 (2021)). **The quasi-particles are a viable cold, collisionless dark-matter candidate for $\xi\le0.690$** [C:DD-QP] [C:DD-NEFF].
 
-\textbf{The two scenarios are alternatives.} Axion dark matter needs $\Lambda_{\rm UV}$ of order $10^{14}$ GeV or more; quasi- particle dark matter needs $\Lambda_{\rm UV}$ of order $10^5$ GeV [C:DD-OVERSHOOT]. For a given cutoff, only one of the two can supply the observed density. In the quasi-particle scenario the axion has $F=0.04809\,\Lambda_{\rm UV}$, of order $3\times10^3$ GeV, and its own relic density (from misalignment and from the thermal dark sector) is NOT COMPUTED.
+\textbf{The two scenarios are alternatives.} Axion dark matter needs $\Lambda_{\rm UV}$ of order $10^{14}$ GeV or more; quasi- particle dark matter needs $\Lambda_{\rm UV}$ of order $10^5$ GeV [C:DD-OVERSHOOT]. For a given cutoff, only one of the two can supply the observed density. In the quasi-particle scenario the axion has $F=0.04809\,\Lambda_{\rm UV}$, of order $3\times10^3$ GeV at the cutoff $\Lambda_{\rm UV}=6.92\times10^4$ GeV of $\xi=0.5$ [C:CS-SETA] [C:DD-QP], and its own relic density (from misalignment and from the thermal dark sector) is NOT COMPUTED.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.92\linewidth]{../figures/dmde/fig_freezeout.pdf}
@@ -199,7 +199,7 @@ zeugon & NOT COMPUTED & no (massive particle) & C:CS-SETA \\
 \textbf{Is a change of the model required?} The task asks for a change of the potential or of the group if no identification is viable. Two dark-matter identifications are viable, so the model is kept. No dark-energy identification is viable; the model, like every model of a composite axion whose decay constant is a fixed fraction of a sub-Planckian cutoff, cannot supply an evolving dark energy, and the cosmological constant needs a bare term that cancels the computed vacuum energy [C:DD-PLANCKF] [C:DD-VAC]. Changes that could provide dark energy (for example several axions whose potentials combine to an effective decay constant above the Planck mass) are NOT COMPUTED.
 
 \section{What is computed, what is assumed, and what is not computed}
-\textbf{Assumptions.} The dark spinor couples to the Standard Model only through gravity [A:AS-NOSM]; the zero-point energy is counted with a three-momentum cutoff and massless degrees of freedom [A:AS-ZPCUT]; the axion mass does not depend on temperature once the condensate exists [A:AS-TINDEP]; the dark sector was thermal at a temperature $\xi T$ with its own conserved entropy [A:AS-DARKT]; and the quasi-particles annihilate with an s-wave cross-section [A:AS-SVFORM]. The results of the condensed phase rest on the ladder truncation of the gap equations, which keeps only the exchange of single zeugons and contact interactions between the dark spinors [A:AS-LADDER].
+\textbf{Assumptions.} The dark spinor couples to the Standard Model only through gravity [A:AS-NOSM]; the zero-point energy is counted with a three-momentum cutoff and massless degrees of freedom [A:AS-ZPCUT]; the axion mass does not depend on temperature once the condensate exists [A:AS-TINDEP]; the dark sector was thermal at a temperature $\xi T$ with its own conserved entropy [A:AS-DARKT]; the quasi-particles annihilate with an s-wave cross-section [A:AS-SVFORM]; and the bare mass of the dark spinor is the only source of the axion potential, the contributions of instantons and of Pontryagin densities through the anomalies of the Peccei-Quinn rotation being left out [A:AS-NOINST]. The results of the condensed phase rest on the ladder truncation of the gap equations, which keeps only the exchange of single zeugons and contact interactions between the dark spinors [A:AS-LADDER].
 
 \textbf{Not computed.} The production of axions by strings and domain walls (relevant if the axion field formed after inflation), the relic density of the axion in the quasi-particle scenario, the decays and the relic density of the zeugon, the annihilation cross-section of the quasi-particles beyond the s-wave form, gravitational production of dark particles, the temperature of the phase transition of the dark sector, and any mechanism that would cancel the vacuum energy are NOT COMPUTED in this document.
 
@@ -223,7 +223,7 @@ zeugon & NOT COMPUTED & no (massive particle) & C:CS-SETA \\
 \end{itemize}
 \section{Appendix B. Symbols}
 \begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.292\linewidth}>{\raggedright\arraybackslash}p{0.618\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.322\linewidth}>{\raggedright\arraybackslash}p{0.588\linewidth}}
 \toprule
 \textbf{symbol} & \textbf{meaning} \\
 \midrule
@@ -240,7 +240,10 @@ $F$ & decay constant of the pair phase and of the axion \\
 $M_\zeta$ & zeugon mass \\
 $V_{\rm min}$ & condensation energy density \\
 $M$ & quasi-particle mass \\
-$m_{\rm ax}$, $a$, $\theta$, $\psi$, $\psi_i$ & axion mass, axion field $a=F\psi$, angle between the phase of the pair and that of the bare mass, $\psi=\theta-\pi/2$, initial angle \\
+$m_{\rm ax}$, $a$ & axion mass, axion field $a=F\psi$ \\
+$\theta_{\rm ax}$ & axion phase: half the difference of the phases of the left-handed and the right-handed parts of the pair condensate \\
+$\theta$ & shifted variable $\theta=\pi/2-\theta_{\rm ax}$ \\
+$\psi$, $\psi_i$ & $\psi=\theta-\pi/2=-\theta_{\rm ax}$, the axion phase measured from the vacuum; its initial value \\
 $m_\sigma$, $\Gamma$ & amplitude-mode mass and width \\
 $\tau$ & $m_{\rm ax}t$ \\
 $C$, $C_{\rm harm}$ & adiabatic constant and its harmonic value \\
