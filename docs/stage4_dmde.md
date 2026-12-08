@@ -366,7 +366,7 @@ vacuum energy are NOT COMPUTED in this document.
 | $H$, $H_0$, $h$ | Hubble rate, its present value, $H_0=100h$ km/s/Mpc |
 | $M_{\rm Pl}$, $G_{\rm N}$ | reduced Planck mass, Newton's constant |
 | $\rho_{\rm crit}$, $\rho_{\rm DE}$, $\rho_{\rm vac}$ | critical, dark-energy and vacuum energy densities |
-| $\Omega_{\rm m}$, $\Omega_{\rm r}$, $\Omega_{\rm DE}$, $\Omega_c$ | density fractions of matter, radiation, dark energy, cold dark matter |
+| $\Omega$; $\Omega_{\rm m}$, $\Omega_{\rm r}$, $\Omega_{\rm DE}$, $\Omega_c$ | relic density of one species as a fraction of the critical density; density fractions of matter, radiation, dark energy, cold dark matter |
 | $n_B$, $n_F$ | numbers of bosonic and fermionic degrees of freedom |
 | $\omega_{\mathbf k}$, $\mathbf k$ | mode frequency and three-momentum |
 | $w$, $w_0$, $w_a$, $p$, $\rho$ | equation of state, CPL parameters, pressure, energy density |

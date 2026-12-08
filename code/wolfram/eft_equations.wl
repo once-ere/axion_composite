@@ -16,7 +16,7 @@
      EF05  Axion: L_ax = (1/2) F^2 (d theta)^2 - V(theta) gives F^2 box theta + V'(theta) = 0, and about a minimum
            theta0 the mass m_a^2 = V''(theta0)/F^2.
      EF06  The parity-odd and parity-even phases of (Delta_LL, Delta_RR) have the same kinetic coefficient.
-     EF07  Delta_S, Delta_P in terms of theta_ax, and the map theta = pi/2 - theta_ax between the two axion angles.
+     EF07  Delta_S, Delta_P in terms of theta_ax, and the map theta = pi/2 - theta_ax between the shifted variable theta and the axion phase theta_ax.
 
    INPUTS: none.   OUTPUT: reports/eft_equations_wolfram.txt.
    RUN:    wolframscript -file code/wolfram/eft_equations.wl   (from any folder)

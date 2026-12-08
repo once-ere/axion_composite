@@ -183,7 +183,7 @@ $$\frac{\delta V_{\rm CJT}}{\delta\Sigma(k)}\propto\frac{8(k^2-\Sigma^2)}{(k^2+\
 so the potential is stationary exactly on the gap equation [C:CS-CJTSTAT]; on a solution $s\,\mathcal K s=s\Sigma=\Sigma^2/(k^2+\Sigma^2)$
 and the value of the potential reduces to
 $$V_{\rm CJT}\big|_{\rm stat}=-4\int_k\Big[\ln\!\Big(1+\frac{\Sigma^2}{k^2}\Big)-\frac{\Sigma^2}{k^2+\Sigma^2}\Big]$$
-[C:CS-CJTSTAT]. The bracket is positive for every $\Sigma\ne0$ (because $\ln(1+x)>x/(1+x)$ for $x>0$), so a nonzero
+[C:CS-CJTSTAT]. The bracket is positive for every $\Sigma\ne0$ (because $\ln(1+y)>y/(1+y)$ for $y>0$), so a nonzero
 solution lies below the normal vacuum.
 
 **The critical line.** Linearizing the gap equation in $\Sigma$ gives the boundary between the normal and the paired
@@ -204,7 +204,7 @@ a common grid of 120 nodes, and the two agree to a relative deviation of at most
 Z [C:CS-XCHECK]. Doubling the number of nodes changes the values of set A by at most $1.6\times10^{-7}$ (relative)
 [C:CS-GRID].
 
-![CJT gap functions $\Sigma(p)$ of the three benchmark sets A, R and Z in the Feynman gauge, in units of the cutoff. The gap is nearly constant at low momentum and falls off near the cutoff; in set Z (zeugon only) it is about sixty-five times smaller than in set A [C:CS-SETZ].](../figures/condensate/fig_cjt_gap_profiles.pdf)
+![CJT pair amplitudes (gap functions) $\Sigma(p)$ of the three benchmark sets A, R and Z in the Feynman gauge, in units of the cutoff. The pair amplitude is nearly constant at low momentum and falls off near the cutoff; in set Z (zeugon only) it is about sixty-five times smaller than in set A [C:CS-SETZ].](../figures/condensate/fig_cjt_gap_profiles.pdf)
 
 # 4. Method 2: the Hubbard-Stratonovich auxiliary field
 
@@ -240,7 +240,7 @@ below): at the same couplings the CJT gap appears first [C:CS-CJTCRIT] [C:CS-CON
 **Why the zeugon cannot simply be replaced by a contact interaction.** One might try to treat the zeugon as heavy and
 replace its exchange by a contact interaction of strength $2g_\zeta^2/M_\zeta^2$. But the zeugon gets its mass from the
 condensate itself, $M_\zeta^2=g_\zeta^2F^2$ with $F^2\propto\Delta^2$ (Section 6), so this strength grows without
-bound as $\Delta\to0$. The resulting gap function $K\tilde I$ exceeds $2$ for every $\Delta$ between $10^{-6}$ and $10$
+bound as $\Delta\to0$. The left side $K\tilde I$ of the gap condition then exceeds $2$ for every $\Delta$ between $10^{-6}$ and $10$
 [C:CS-NAIVEHS]: the local gap equation has no root and the "solution" runs away. The momentum dependence of zeugon
 exchange must be kept, which is what the projection above does.
 
@@ -257,7 +257,7 @@ HS entries of the tables, which use $K$ frozen at the solution [C:CS-HSAMP].
 
 ![Critical lines in the plane of the contact coupling $\kappa$ and the zeugon coupling $\lambda$, Feynman gauge. Solid: CJT ladder, $\kappa_c=(1+\sqrt{1-4\lambda})^2/4$, with the numerical points; dashed: constant gap (HS and KS), $\kappa_c=1-2\lambda$. Above a line the corresponding method finds a superfluid. The three benchmark sets A, R and Z are marked [C:CS-CJTCRIT] [C:CS-CONSTCRIT].](../figures/condensate/fig_critical_lines.pdf)
 
-![The gap function of the naive local HS treatment (zeugon replaced by a contact interaction of strength fixed by its self-consistent mass) stays above $2$, so it never reaches the value $1$ that a gap requires [C:CS-NAIVEHS].](../figures/condensate/fig_naive_hs.pdf)
+![The left side $K\tilde I$ of the gap condition in the naive local HS treatment (zeugon replaced by a contact interaction of strength fixed by its self-consistent mass) stays above $2$, so it never reaches the value $1$ that a nonzero pair amplitude requires [C:CS-NAIVEHS].](../figures/condensate/fig_naive_hs.pdf)
 
 # 5. Method 3: Kohn-Sham
 
@@ -382,8 +382,8 @@ zeugon is.
 **Why the scalar pair and not the pseudoscalar.** The channel competition of Section 7 cannot distinguish the
 Lorentz-scalar pair ($J^P=0^+$) from the pseudoscalar pair ($0^-$): the two have the same critical coupling
 [C:CH-G5], and at $m_\mho=0$ they are related by a Peccei-Quinn rotation. The bare mass decides. With a pseudoscalar
-pair the quasi-particle masses would be $|\Delta-m_\mho|$ and $\Delta+m_\mho$ [C:CS-BDGP], and for a mixture
-$\cos\varphi\,S+i\sin\varphi\,P$ of the two they are $\sqrt{\Delta^2+m_\mho^2\mp2\Delta m_\mho\sin\varphi}$
+pair the quasi-particle masses would be $|\Delta-m_\mho|$ and $\Delta+m_\mho$ [C:CS-BDGP], and for a condensate
+proportional to the mixture $\cos\varphi_{\rm mix}\,\Delta_S+i\sin\varphi_{\rm mix}\,\Delta_P$ of the two, with pair amplitude $\Delta$, they are $\sqrt{\Delta^2+m_\mho^2\mp2\Delta m_\mho\sin\varphi_{\rm mix}}$
 [C:CS-BDGMIX]. The zero-point energy of the vacuum is lower for the scalar pair than for the pseudoscalar pair
 [C:CS-SELS]: the $0^+$ condensate is selected, and the axion is its $0^-$ partner.
 
@@ -415,7 +415,7 @@ modulus $v$. They are normalized so that $|\Delta_{LL}|^2+|\Delta_{RR}|^2=|\Delt
 vacuum, where $\rho_0$ is the pair amplitude $\Delta$ of HS and KS. Write $\theta_\pm=\tfrac12(\theta_L\pm\theta_R)$ and
 call $\theta_{\rm ax}=\theta_-$ the axion phase. The Lorentz-scalar and pseudoscalar combinations are then
 $\Delta_S=-2v\,e^{i\theta_+}\cos\theta_{\rm ax}$ and $\Delta_P=2iv\,e^{i\theta_+}\sin\theta_{\rm ax}$, and the
-quasi-particle masses of the mixture of Section 6.2 with $\varphi=\theta_{\rm ax}$ agree with those of the axion
+quasi-particle masses of the mixture of Section 6.2 with $\varphi_{\rm mix}=\theta_{\rm ax}$ agree with those of the axion
 potential below for $\theta=\tfrac\pi2-\theta_{\rm ax}$ [C:CS-ANGLE]. The common phase
 $\theta_+$ is the phase $\phi$ of the charged pair, which the zeugon absorbs; the relative phase $\theta_{\rm ax}$ is
 neutral and is the axion. The kinetic term $Z_\Delta\big(|\partial\Delta_{LL}|^2+|\partial\Delta_{RR}|^2\big)$ equals
@@ -814,7 +814,8 @@ with dark matter or dark energy is also NOT COMPUTED here.
 | $\mathcal K$ | ladder kernel of the gap equation |
 | $S_0$, $S$ | free fermion propagator and propagator with the gap |
 | $\mathrm{Tr}$ | trace over momenta and over all components of the paired fields |
-| $x$ | space-time point (in Section 3 also a positive number in an inequality) |
+| $x$ | space-time point |
+| $y$ | a positive number in an inequality (Section 3) |
 | $G$, $G_c$ | coupling of the Hubbard-Stratonovich identity; critical contact coupling $1/(4\mathcal I(0))$ |
 | $\Phi$, $\mathcal C$ | pair operator and the matrix that makes it a Lorentz scalar |
 | $\mathcal D\Delta\,\mathcal D\Delta^*$, $\mathcal N$ | integration measure of the auxiliary field; a constant factor |
@@ -838,7 +839,7 @@ with dark matter or dark energy is also NOT COMPUTED here.
 | $\theta_{\rm ax}$ | axion phase, $\theta_-$ |
 | $\theta$ | shifted variable $\pi/2-\theta_{\rm ax}$, through which $V_{\rm ax}$ depends on the axion phase |
 | $\theta_L,\theta_R$; $\theta_\pm$ | phases of $\Delta_{LL},\Delta_{RR}$; $\tfrac12(\theta_L\pm\theta_R)$ |
-| $\varphi$ | mixing angle of scalar and pseudoscalar pairing (Section 6.2) |
+| $\varphi_{\rm mix}$ | mixing angle of scalar and pseudoscalar pairing (Section 6.2) |
 | $m_{\rm ax}$, $m_\sigma$ | axion mass, amplitude-mode mass |
 | $J_\Sigma$ | $\int_k\Sigma^2/(k^2+\Sigma^2)^2$ |
 | $O(4)$ | rotation group of Euclidean four-vectors |

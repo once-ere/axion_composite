@@ -429,7 +429,8 @@ fn ks_solve(g: &LogGrid, kappa: f64, lam: f64, _init: f64) -> ConstGap {
     ConstGap { delta: d, m2z, kk, v, f2: f2_const(d * d), msig, outer, converged: rok }
 }
 
-/// Mean-field vacuum energy as a function of the axion angle theta (constant gap Delta, bare mass m):
+/// Mean-field vacuum energy as a function of the shifted variable theta = pi/2 - theta_ax, where theta_ax is the
+/// axion phase (constant pair amplitude Delta, bare mass m):
 /// the two Cooper-pair sectors have masses M_pm^2 = Delta^2 + m^2 -/+ 2 Delta m cos(theta), and
 /// V(theta) = -2 sum_pm Int dmu ln(k^2 + M_pm^2) + const = -(1/2) sum_pm Loop(M_pm^2) + const.
 fn v_theta(d: f64, m: f64, th: f64) -> f64 {

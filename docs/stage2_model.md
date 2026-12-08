@@ -455,7 +455,7 @@ attracts the mixed pair with strength $-q_1q_2=2$ [C:MA-SAMESP], and the condens
 **Darkness.** At one loop the zeugon could mix with the photon through a loop of fermions that carry both charges; the
 mixing is proportional to $\sum_fq_\zeta(f)Q_{\rm em}(f)$, and this sum vanishes because the dark spinors have no
 electric charge and the fermions of the Standard Model have no zeugon charge [C:MA-DARK]. The gauge symmetries would
-also allow a mixing term $-\tfrac{\epsilon_{\rm mix}}2F_{\mu\nu}\mathcal Z^{\mu\nu}$ at tree level, with $F_{\mu\nu}$ the
+also allow a mixing term $-\tfrac{\epsilon_{\rm mix}}2F^{\rm em}_{\mu\nu}\mathcal Z^{\mu\nu}$ at tree level, with $F^{\rm em}_{\mu\nu}$ the
 field strength of the photon; the model assumes $\epsilon_{\rm mix}=0$ [A:AS-NOMIX], so the darkness of the zeugon is an assumption, and
 the one-loop statement only says that the assumption is stable at that order.
 
@@ -577,7 +577,7 @@ The dark-matter and dark-energy interpretation of the axion and of the condensat
 | $\Gamma$, $\Gamma_X$, $c_X$, $c_S$, $c_P$ | any of the sixteen Dirac matrices; Dirac matrix of channel $X$, its Fierz coefficient, scalar and pseudoscalar values |
 | $M_h$ | mass of a heavy zeugon (Section 5) |
 | $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$, $\tilde{\mathcal Z}^{\mu\nu}$, $M_\zeta$ | zeugon field, field strength, dual field strength, mass |
-| $F_{\mu\nu}$, $\epsilon_{\rm mix}$ | photon field strength, kinetic-mixing parameter |
+| $F^{\rm em}_{\mu\nu}$, $\epsilon_{\rm mix}$ | photon field strength, kinetic-mixing parameter (the label mix distinguishes it from the Levi-Civita symbol) |
 | $f$, $q_\zeta(f)$, $Q_{\rm em}(f)$ | a fermion field (of the dark sector or of the Standard Model); its zeugon charge; its electric charge |
 | $g_\zeta$, $\alpha_\zeta$, $\alpha_{\rm eff}$, $\lambda_\zeta$ | zeugon coupling, $g_\zeta^2/4\pi$, $2\alpha_\zeta$, $\alpha_{\rm eff}/\pi$ (also written $\lambda$) |
 | $V_{\rm ds}$, $G_{\rm 4f}$, $\kappa_{\rm 4f}$ | potential of the dark spinor, contact coupling, $G_{\rm 4f}\Lambda_{\rm UV}^2/4\pi^2$ (also written $\kappa$) |

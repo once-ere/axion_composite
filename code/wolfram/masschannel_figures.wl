@@ -1,7 +1,7 @@
 (* masschannel_figures.wl -- PROJECT axion_composite: figures of the mass-channel competition.
 
    INPUTS (written by the Rust program `masschannel`):
-     data/masschannel/paired_stability.csv   largest eigenvalue mu of the linear Dirac-mass operator in each paired vacuum
+     data/masschannel/paired_stability.csv   largest eigenvalue mu (epsilon_m in the documents) of the linear Dirac-mass operator in each paired vacuum
      data/masschannel/viable_window.csv      scan of (kappa, lambda): which points meet every requirement
    OUTPUTS (colour-blind-safe Okabe-Ito palette, distinguished also by marker shape and line style):
      figures/masschannel/fig_mass_channel_stability.pdf
@@ -37,7 +37,7 @@ f2 = Legended[Show[
       Text[Style["Z", 12, Bold], {0.30, 0.0}, {-1.6, -1}], PointSize[0.02], Point[{{0.30, 0.45}, {0.30, 0.0}}],
       Gray, Dashed, Line[{{0.0, 1.0}, {0.32, 1.0}}], Text[Style["\[Kappa] = 1: contact alone condenses", 9], {0.16, 1.0}, {0, -1}]}],
     Evaluate[Sequence @@ style], Axes -> False, ImageSize -> 480, PlotRange -> {{0, 0.32}, {-0.05, 1.1}},
-    FrameLabel -> {"\[Lambda] = \[Alpha]_eff/\[Pi]", "\[Kappa] = G/(4\[Pi]^2)"}],
+    FrameLabel -> {Row[{"\[Lambda] = ", Subscript["\[Alpha]", "eff"], "/\[Pi]"}], Row[{"\[Kappa] = ", Subscript["G", "4f"], Superscript[Subscript["\[CapitalLambda]", "UV"], 2], "/(4\[Pi]^2)"}]}],
    Placed[Column[{PointLegend[{oi[[3]], oi[[2]]}, {"viable: 3 methods x 2 gauges paired, stable to masses", "excluded"},
        LegendMarkers -> {{"\[FilledCircle]", 9}, {"\[EmptySquare]", 11}}],
      LineLegend[{Directive[oi[[1]], Thick], Directive[oi[[2]], Thick, Dashed], Directive[oi[[6]], Thick, DotDashed]},

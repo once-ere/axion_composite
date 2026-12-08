@@ -139,7 +139,7 @@ Every symbol used by the documents, programs and manuscript of the project, with
 
 \subsection{Numbers, indices and operations}
 \begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.307\linewidth}>{\raggedright\arraybackslash}p{0.603\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.144\linewidth}>{\raggedright\arraybackslash}p{0.766\linewidth}}
 \toprule
 \textbf{symbol} & \textbf{meaning} \\
 \midrule
@@ -153,8 +153,8 @@ $\mathrm{sgn}(j,k,l)$ & three-dimensional Levi-Civita symbol \\
 $\delta^\mu_\nu$, $\delta_{ab}$ & Kronecker symbol \\
 $\mathrm{tr}$, $\det$, $X^{\mathsf T}$, $X^*$, $X^\dagger$, $1_n$ & trace, determinant, transpose, complex conjugate, Hermitian conjugate, unit matrix \\
 $\mathsf k$, $\mathsf p$ & momenta (four-vectors); after the rotation to Euclidean momenta, $\mathsf k^2$, $\mathsf p^2\ge0$ \\
-$\mathcal I_1$, $\mathcal I_2$ & the two basic loop integrals of the condensation (defined in the condensation documents) \\
-$d\mu(\mathsf k^2)$ & the integration measure $\mathsf k^2\,d\mathsf k^2/(16\pi^2)$ of a Euclidean loop integral over the angle-averaged momentum \\
+$\int_{\mathsf k}$ & the Euclidean loop integral $\int d^4\mathsf k/(2\pi)^4$; for an integrand that does not depend on the direction of $\mathsf k$ it equals $\int\mathsf k^2\,d\mathsf k^2/(16\pi^2)$ (before revision 3 written $\int d\mu(\mathsf k^2)$, which clashed with the index $\mu$) \\
+$\mathcal I$, $\mathcal I_2$ & the two basic loop integrals of the condensation, $\mathcal I(M^2)=\int_{\mathsf k}(\mathsf k^2+M^2)^{-1}$ and $\mathcal I_2(M^2)=\int_{\mathsf k}(\mathsf k^2+M^2)^{-2}$, with $M^2\ge0$ a squared mass (before revision 3 the first was written $\mathcal I_1$; the programs write \texttt{I1}, the claims ledger I\_1) \\
 \bottomrule
 \end{longtable}
 \end{small}
@@ -212,7 +212,7 @@ $\check\chi^s$ & the two-component spin states of antiparticles (written $\zeta^
 \end{small}
 \subsection{Condensation: the three methods}
 \begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.297\linewidth}>{\raggedright\arraybackslash}p{0.613\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.180\linewidth}>{\raggedright\arraybackslash}p{0.730\linewidth}}
 \toprule
 \textbf{symbol} & \textbf{meaning} \\
 \midrule
@@ -220,8 +220,9 @@ $\check\chi^s$ & the two-component spin states of antiparticles (written $\zeta^
 CJT & the method of Cornwall, Jackiw and Tomboulis (two-particle-irreducible effective action) \\
 HS & the Hubbard-Stratonovich method (an auxiliary pair field) \\
 KS & the Kohn-Sham-type method of the project: the CJT functional restricted to a gap that does not depend on momentum \\
-$\Delta_{\rm gap}(\mathsf p)$, $\Delta_{\rm gap}$ & the pairing gap function (the off-diagonal self-energy in the Nambu space of the pair) and its value when it does not depend on momentum \\
-$\Delta_{\rm HS}(x)$ & the Hubbard-Stratonovich pair field; its vacuum value is $\Delta_{\rm gap}$ \\
+$\Delta_{\rm pair}(\mathsf p)$, $\Delta_{\rm pair}$ & the \textbf{pair amplitude}: the off-diagonal (particle-particle) self-energy in the Nambu space of the pair, and its value when it does not depend on momentum (before revision 3 written $\Delta_{\rm gap}$ and called the gap function) \\
+gap (a word, not a symbol) & the least energy needed to create one fermionic excitation at rest in the paired vacuum; for a constant pair amplitude it is $\sqrt{\Delta_{\rm pair}^2+m_\mho^2}$ \\
+$\Delta_{\rm HS}(x)$ & the Hubbard-Stratonovich pair field; its vacuum value is $\Delta_{\rm pair}$ \\
 $\mathsf{Sing}$ & the pairing matrix $C_{\rm LL}\gamma^{\rm ch}_{\rm LL}$; the scalar pair is $\mho_1^{\mathsf T}\mathsf{Sing}\,\mho_2$ ($J^P=0^+$) \\
 $F_{\rm PS}$ & the decay constant of the composite Goldstone mode, computed with the formula of Pagels and Stokar \\
 $K_\zeta(\mathsf p,\mathsf k)$ & the angle-averaged zeugon kernel of the gap equation \\
@@ -229,11 +230,13 @@ $\mathcal S^{\rm CJT}_{\rm eff}$ & the CJT effective action \\
 $V^{\rm CJT}_{\rm eff}$, $V^{\rm HS}_{\rm eff}$, $V^{\rm KS}_{\rm eff}$ & the effective potentials of the three methods \\
 $\mathcal L^{\rm CJT}$, $\mathcal L^{\rm HS}$, $\mathcal L^{\rm KS}$ & the effective Lagrangians, each written as a kinetic part plus a potential part \\
 $\kappa_{\rm 4f,c}$ & the critical value of $\kappa_{\rm 4f}$ above which a gap forms, at given $\lambda_\zeta$ \\
-$s_{\rm amp}$, $m_{\rm amp}$ & the amplitude (radial) mode of the pair field and its mass \\
+$s_{\rm amp}$, $m_{\rm amp}$ & the amplitude (radial) mode of the pair field and its mass (the documents write the mass $m_\sigma$, Section 5.9) \\
 $\varphi_{\rm mix}$ & the mixing angle between the scalar and the pseudoscalar pair in the Nambu analysis \\
 $\lambda_g$ & the zeugon kernel strength in a given gauge: $\lambda_\zeta$ (Feynman gauge) or $\tfrac34\lambda_\zeta$ (Landau gauge) \\
-$J_\Sigma$ & the integral $\int d\mu\,\Delta_{\rm gap}^2/(\mathsf k^2+\Delta_{\rm gap}^2)^2$ of the CJT axion mass \\
-$\mu_c$, $\mu$ & the leading eigenvalue of a linearized gap operator (of pair channel $c$, or of the Dirac-mass operator); a value above one means instability \\
+$J_\Sigma$ & the integral $\int_{\mathsf k}\Delta_{\rm pair}(\mathsf k)^2/(\mathsf k^2+\Delta_{\rm pair}(\mathsf k)^2)^2$ of the CJT axion mass \\
+$\mathcal A_c$, $\mathcal A^{\rm contact}_c$ & the linearized zeugon operator and the linearized contact operator of the pair channel $c$ \\
+$\varepsilon_c$, $\varepsilon_m$ & the largest eigenvalue of a linearized gap operator: of $\mathcal A_c$ (pair channel $c$), or of the operator of a Dirac-mass channel, for which a value above one means instability (before revision 3 written $\mu_c$ and $\mu$, which clashed with the index $\mu$) \\
+$\lambda_c$, $r_c$ & the critical zeugon coupling $1/\varepsilon_c$ of the pair channel $c$; the factor by which both couplings must be multiplied for the channel $c$ to pair (before revision 3 written $s_c$) \\
 $m_1$, $m_2$ & dynamical Dirac masses of the two species (mass channel) \\
 A, R, Z & the benchmark sets $(\kappa_{\rm 4f},\lambda_\zeta)=(0.9,0.15)$, $(0.45,0.3)$, $(0,0.3)$; only A survives every requirement \\
 \bottomrule
@@ -241,14 +244,14 @@ A, R, Z & the benchmark sets $(\kappa_{\rm 4f},\lambda_\zeta)=(0.9,0.15)$, $(0.4
 \end{small}
 \subsection{The axion}
 \begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.133\linewidth}>{\raggedright\arraybackslash}p{0.777\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.083\linewidth}>{\raggedright\arraybackslash}p{0.827\linewidth}}
 \toprule
 \textbf{symbol} & \textbf{meaning} \\
 \midrule
 \endhead
 $a_{\rm ax}(x)$ & the axion field: the composite pseudoscalar Nambu-Goldstone field of the dark-spinor pair condensate \\
 $f_{\rm ax}$ & the axion decay constant \\
-$\theta_{\rm ax}$ & the axion angle $a_{\rm ax}/f_{\rm ax}$ (the relative phase of the condensate) \\
+$\theta_{\rm ax}$ & the \textbf{axion phase} $a_{\rm ax}/f_{\rm ax}$: half the difference of the phases of the left-handed and the right-handed pair fields (called the axion angle before revision 3) \\
 $m_{\rm ax}$ & the axion mass \\
 $\bar\theta_{\rm QCD}$ & the vacuum angle of quantum chromodynamics (used only when the Standard Model axion is discussed for comparison) \\
 $\Lambda_{\rm QCD}$ & the scale of quantum chromodynamics (comparison only) \\
@@ -328,7 +331,7 @@ $T_{\rm temp}$ & temperature (the bare letter $T$ is reserved for the energy-mom
 The programs are written in ASCII. Their names translate into the document symbols as follows.
 
 \begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.326\linewidth}>{\raggedright\arraybackslash}p{0.584\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.322\linewidth}>{\raggedright\arraybackslash}p{0.588\linewidth}}
 \toprule
 \textbf{name in the programs} & \textbf{document symbol} \\
 \midrule
@@ -336,14 +339,18 @@ The programs are written in ASCII. Their names translate into the document symbo
 \texttt{Y}, \texttt{Y1}, \texttt{Y2} & $\mho$, $\mho_1$, $\mho_2$ \\
 \texttt{kappa} & $\kappa_{\rm 4f}$ \\
 \texttt{lambda} & $\lambda_\zeta$ \\
-\texttt{Sigma(p)}, \texttt{sigma\_\allowbreak{}at} (CJT gap function) & $\Delta_{\rm gap}(\mathsf p)$ \\
-\texttt{Delta}, \texttt{D} (constant gap) & $\Delta_{\rm gap}$ \\
+\texttt{Sigma(p)}, \texttt{sigma\_\allowbreak{}at} (CJT pair amplitude) & $\Delta_{\rm pair}(\mathsf p)$ \\
+\texttt{Delta}, \texttt{D} (constant pair amplitude) & $\Delta_{\rm pair}$ \\
 \texttt{M}, \texttt{M2} & $M_\zeta$, $M_\zeta^2$ \\
 \texttt{F2} & $F_{\rm PS}^2$ \\
-\texttt{I1}, \texttt{I2}, \texttt{itil}, \texttt{i2til} & $\mathcal I_1$, $\mathcal I_2$ and their reduced forms \\
-\texttt{theta} & $\theta_{\rm ax}$ \\
+\texttt{I1}, \texttt{I2}, \texttt{itil}, \texttt{i2til} & $\mathcal I$, $\mathcal I_2$ and their reduced forms $\tilde I=16\pi^2\mathcal I$, $\tilde I_2=16\pi^2\mathcal I_2$ \\
+\texttt{dmu} (in comments) & the radial form $\mathsf k^2\,d\mathsf k^2/(16\pi^2)$ of $\int_{\mathsf k}$ \\
+\texttt{theta}, \texttt{th} (axion potential) & the shifted variable $\theta=\tfrac\pi2-\theta_{\rm ax}$ (Section 5.9) \\
+\texttt{m\_\allowbreak{}a}, \texttt{ma} & $m_{\rm ax}$ \\
+\texttt{mu}, \texttt{mu\_\allowbreak{}max}, \texttt{mu\_\allowbreak{}min} (pair-channel and mass-channel programs) & eigenvalues of the linearized operators: $\varepsilon_c$, $\varepsilon_m$, and the lowest eigenvalue \\
+\texttt{s\_\allowbreak{}c}, \texttt{lambda\_\allowbreak{}c} & $r_c$, $\lambda_c$ \\
 \texttt{m} & $m_\mho$ \\
-\texttt{m\_\allowbreak{}sigma}, \texttt{msig} & $m_{\rm amp}$ \\
+\texttt{m\_\allowbreak{}sigma}, \texttt{msig} & $m_{\rm amp}$ (written $m_\sigma$ in the documents) \\
 \texttt{gch}, \texttt{C}, \texttt{Cm}, \texttt{Sing} & $\gamma^{\rm ch}_{\rm LL}$, $C_{\rm LL}$, $C_{\rm LL}$, $\mathsf{Sing}$ \\
 \texttt{phi} (Nambu analysis) & $\varphi_{\rm mix}$ \\
 \texttt{zeta} (label) & $\zeta$ (label of $\mathrm U(1)_\zeta$ objects) \\
@@ -351,27 +358,55 @@ The programs are written in ASCII. Their names translate into the document symbo
 \end{longtable}
 \end{small}
 \subsection{Short forms used inside single documents, and the resolution of collisions}
-A document may use a shorter symbol for a registry symbol when it defines the short form in its own text. The short forms in use, and the collisions they create, are resolved here once for the whole project.
+A document may use a shorter symbol for a registry symbol, or a symbol that is local to it, when it defines the symbol in its own text. The short forms and local symbols of the three documents of Stages 2 to 4, and the collisions they could create, are resolved here once for the whole project. The documents are named by their subjects: the \emph{model document} (the dark spinor, the group, the potential and the axion), the \emph{condensation document} (the three methods and the effective field equations) and the \emph{dark-matter and dark-energy document}. ``Revision 3'' is the revision of these documents that answered the second independent audit; the renames it made are recorded in the last column.
 
 \begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.064\linewidth}>{\raggedright\arraybackslash}p{0.244\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.410\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.077\linewidth}>{\raggedright\arraybackslash}p{0.187\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.453\linewidth}}
 \toprule
-\textbf{short form} & \textbf{registry symbol} & \textbf{where used} & \textbf{resolution of the collision} \\
+\textbf{short form} & \textbf{registry symbol or meaning} & \textbf{where used} & \textbf{resolution of the collision} \\
 \midrule
 \endhead
-$\kappa$ & $\kappa_{\rm 4f}$ & model and condensation documents & none: $\kappa_{\rm E}$ of gravity keeps its label \\
-$\lambda$ & $\lambda_\zeta$ & model and condensation documents & none in these documents \\
-$\Sigma(p)$ & $\Delta_{\rm gap}(\mathsf p)$ & condensation document (CJT) & $\Sigma^{\mu\nu}$ (spin generators) never appears in that document \\
-$\Delta$ & $\Delta_{\rm gap}$, $\Delta_{\rm HS}$ & condensation document (HS, KS) & the document calls it the pair amplitude; the gap is $\sqrt{\Delta^2+m_\mho^2}$ \\
-$F$ & $F_{\rm PS}$, $f_{\rm ax}$ & condensation document & $f_{\rm ax}=F_{\rm PS}$ is a computed result, so one letter serves both \\
-$\theta$ & $\tfrac\pi2-\theta_{\rm ax}$ & condensation document (axion potential) & the document states the relation $\theta=\tfrac\pi2-\theta_{\rm ax}$ \\
-$\mu$, $\mu_c$ & eigenvalues & condensation document & the measure is always written $d\mu$ and the indices appear only on tensors, so the eigenvalue $\mu$ (no index, or the label $c$) is distinct \\
-$J$ & $O(4)$ spin & condensation document & the integral of the CJT axion mass is written $J_\Sigma$ \\
-$a$ & axion field $a=F\psi$; scale factor of the universe & dark-matter and dark-energy document & the axion field is written $a$ only in its Section 4 (misalignment), the scale factor only in Sections 5 and 6; the symbol table of the document says so \\
-$\psi$ & $\tfrac\pi2-\theta_{\rm ax}$ up to sign: $\psi=\theta-\tfrac\pi2$ & dark-matter and dark-energy document & the document defines $\psi=\theta-\pi/2$, the angle measured from the vacuum; no spinor is written $\psi$ there (the dark spinor is $\mho$) \\
-$\Gamma$ & width of the amplitude mode; Gamma function & dark-matter and dark-energy document & the Gamma function appears only as $\Gamma(5/4)$, with its argument; the width never has one \\
-$M$ & quasi-particle mass & dark-matter and dark-energy document & other masses always carry a label ($M_\zeta$, $M_{\rm Pl}$, $m_{\rm ax}$, $m_\mho$, $m_\sigma$) \\
-$C$, $E$, $R$, $\tau$, $x$, $Y$ & adiabatic constant, axion energy, Born ratio $Mv/M_\zeta$, $m_{\rm ax}t$, $M/T_{\rm d}$, yield & dark-matter and dark-energy document & local to that document and defined at first use; they do not collide with registry symbols used there \\
+$\kappa$ & $\kappa_{\rm 4f}$ & condensation and dark-matter documents; the model document writes $\kappa_{\rm 4f}$ and says that it is also written $\kappa$ & none: $\kappa_{\rm E}$ of gravity keeps its label and does not appear there \\
+$\lambda$ & $\lambda_\zeta$ & as for $\kappa$ & none: the index $\lambda$ of I29 does not appear in these documents \\
+$\kappa_c$ & $\kappa_{\rm 4f,c}$ & condensation document & none \\
+$\lambda_c$, $r_c$, $\varepsilon_c$, $\varepsilon_m$ & Section 5.4 & condensation document & revision 3 renamed $\mu_c$, $\mu$ to $\varepsilon_c$, $\varepsilon_m$ (the index $\mu$) and $s_c$ to $r_c$ (the function $s(k)$); the Levi-Civita symbol $\epsilon^{\mu\nu\rho\sigma}$ is another glyph and always carries four indices \\
+$\Sigma(p)$, $\Sigma(0)$ & $\Delta_{\rm pair}(\mathsf p)$ & all three documents & $\Sigma^{\mu\nu}$ (spin generators) never appears in them; $\Sigma$ always carries its argument, except as the label of $J_\Sigma$ \\
+$\Delta$ & $\Delta_{\rm pair}$, $\Delta_{\rm HS}$ & all three documents & each document calls it the pair amplitude, and the gap is $\sqrt{\Delta^2+m_\mho^2}$; the pair fields $\Delta_{\rm LL}$, $\Delta_{\rm RR}$ (written $\Delta_{LL}$, $\Delta_{RR}$ in the condensation document), $\Delta_S$, $\Delta_P$ and the KS potential $\Delta_s$ carry labels; $\Delta N_{\rm eff}$ (dark-matter document) is a difference and is always written together with $N_{\rm eff}$ \\
+$F$ & $F_{\rm PS}$, $f_{\rm ax}$ & all three documents & $f_{\rm ax}=F_{\rm PS}$ is a computed result, so one letter serves both; the photon field strength is written $F^{\rm em}_{\mu\nu}$ (model document) and always carries two indices \\
+$\theta$ & $\tfrac\pi2-\theta_{\rm ax}$ & all three documents & called the \emph{shifted variable} and defined only by the relation $\theta=\tfrac\pi2-\theta_{\rm ax}$; $\theta_{\rm ax}$ is called the \emph{axion phase} in all three documents (the axion angle before revision 3); the angle of rotation $\theta$ of I29 does not appear in them; $\theta_{\rm L}$, $\theta_{\rm R}$, $\theta_\pm$ carry labels \\
+$\psi$, $\psi_i$ & $\theta-\tfrac\pi2=-\theta_{\rm ax}$ and its initial value & dark-matter document & the angle measured from the vacuum; no spinor is written $\psi$ there (the dark spinor is $\mho$) \\
+$a$ & angle of the Peccei-Quinn rotation $\mho_i\to e^{+ia\gamma^{\rm ch}}\mho_i$ & model and condensation documents & the axion field is always $a_{\rm ax}$ in these documents, and the scale factor does not appear; in the condensation document an auxiliary quantity of the averaged propagator was also written $a$ before revision 3 and is now $\omega_{pk}$ \\
+$a$ & axion field $a=F\psi$; scale factor of the universe & dark-matter document & the axion field is written $a$ only in its Section 4 (misalignment), the scale factor only in Sections 5 and 6; the symbol table of the document says so \\
+$\omega_{pk}$ & $p^2+k^2+M_\zeta^2$ & condensation document & its two labels are momenta; the spin-connection components $\omega_{abc}$ (three frame indices) do not appear in that document \\
+$\int_k$ & $\int_{\mathsf k}$ & condensation document & replaces $\int d\mu$ (revision 3); where the radial form is needed it is written out as $\int_0^{\Lambda_{\rm UV}^2}dk^2\,k^2$ \\
+$p$, $k$, $\ell$ & Euclidean momenta $\mathsf p$, $\mathsf k$ and the transfer $\mathsf p-\mathsf k$ & condensation document & the space index $k$ does not appear in that document (it writes $j$ for a space index) \\
+$\mathcal I$ & $\mathcal I_1$ (the registry symbol before revision 3) & condensation document (the model document uses only $\mathcal I_2$) & none \\
+$\tau_m$, $\delta_m$ & $m_1^2+m_2^2$, $m_1^2-m_2^2$ & condensation document & revision 3 renamed $s$, $d$ (the function $s(k)$); the Kronecker symbol $\delta_{\mu\nu}$ carries two indices; $\tau=m_{\rm ax}t$ belongs to the dark-matter document only \\
+$\mathcal P$, $\mathcal W$, $\Omega_k$ & fermion determinant per momentum, $2\ln\mathcal P$, $k^2+\Delta^2$ & condensation document & revision 3 renamed $P$, $L$, $A$, which clashed with the pseudoscalar label P, the chirality label L, set A and $\mathcal A_c$; $\Omega_k$ is not the curvature density parameter, which the project never uses (its universe is spatially flat) \\
+$E_\pm$ & Nambu quasi-particle masses with two Dirac masses & condensation document & the energy $E_{\vec{\mathsf k}}$ of I29 and the vierbein do not appear there \\
+$m_\sigma$ & $m_{\rm amp}$ & condensation and dark-matter documents & $\sigma$ is here a label, the conventional name of the amplitude (``sigma'') mode; a Pauli matrix carries one index ($\sigma_2$, $\sigma^\mu$), the Dirac commutator $\sigma_{\mu\nu}$ two; no field is called $\sigma$ \\
+$\varphi_{\rm mix}$ & registry symbol & condensation document & written $\varphi$ before revision 3, too close to the phase $\phi$ of $\Delta=\rho e^{i\phi}$ \\
+$V_{\rm CJT}$, $V_{\rm HS}$, $V_{\rm KS}$, $V^X$, $V^X_{\rm ax}$ & $V^{\rm CJT}_{\rm eff}$, $V^{\rm HS}_{\rm eff}$, $V^{\rm KS}_{\rm eff}$; axion potential & condensation document & none \\
+$\mathcal K$, $K$ & ladder kernel of the gap equation; projected total coupling of the constant-gap methods & condensation document & the registry kernel $K_\zeta(\mathsf p,\mathsf k)$ is the zeugon part $\lambda_g\bar D$ of $\mathcal K$; the order-eight kernel $K_8$ appears only in the model document \\
+$J$ & spin of a pair channel (model document); $O(4)$ spin of a pair channel (condensation document) & model and condensation documents & the integral of the CJT axion mass is written $J_\Sigma$; the Bessel function $J_{1/4}$ of the dark-matter document always carries its order \\
+$S$ & spin of a pair (model document); free propagator $S_0$ and propagator $S$ (condensation document) & model and condensation documents & the sans-serif $\mathsf S$ (spinor matrices) and the calligraphic $\mathcal S$ (action) are other glyphs \\
+$\Gamma$ & any of the sixteen Dirac matrices & model and condensation documents & the affine connection $\Gamma^\rho{}_{\mu\nu}$ does not appear in these documents \\
+$\Gamma$ & width of the amplitude mode; Gamma function & dark-matter document & the Gamma function appears only as $\Gamma(5/4)$, with its argument; the width never has one \\
+$c$ & charge of a field under a $\mathrm U(1)$ (model document, Section 4); label of a pair channel (condensation document) & model and condensation documents & the speed of light is set to one and has no symbol in these documents; the charge-conjugation matrix is $C$ \\
+$X$ & label of a pair channel or of a global group (model document); a method, $X\in\{\mathrm{CJT},\mathrm{HS},\mathrm{KS}\}$ (condensation document) & model and condensation documents & a placeholder as in I29 \\
+$x$, $y$ & space-time point; a positive number in an inequality (Section 3) & condensation document & revision 3 renamed the positive number, also $x$ before, to $y$ \\
+$M_h$ & mass of a heavy zeugon & model document, Section 5 & every other mass carries its own label ($M_\zeta$, $m_\mho$, $m_{\rm ax}$, ...); h stands for heavy \\
+$\epsilon_{\rm mix}$ & kinetic-mixing parameter of the photon and the zeugon & model document & carries the label mix and no index; the Levi-Civita symbol always carries four indices \\
+$n$, $n'$ & component indices of the dark spinor, $1,\dots,4$ & model document & the number density $n$ belongs to the dark-matter document only \\
+$u$ & argument of $\mathcal I_2$, a squared mass & model document & the Dirac spinors $u^s(\mathsf k)$ of I29 do not appear in that document \\
+$\xi$ & gauge parameter (condensation document); ratio $T_{\rm d}/T$ of the dark and the Standard-Model temperatures (dark-matter document) & condensation and dark-matter documents & each document uses one meaning only \\
+$M$ & argument of the loop integrals (condensation document); quasi-particle mass (dark-matter document) & condensation and dark-matter documents & other masses always carry a label ($M_\zeta$, $M_{\rm Pl}$, $m_{\rm ax}$, $m_\mho$, $m_\sigma$) \\
+$T$, $T_{\rm d}$, $T_{\rm osc}$ & $T_{\rm temp}$: the Standard-Model temperature; the dark temperature; the temperature at which the axion starts to oscillate & dark-matter document & the energy-momentum tensor does not appear in that document \\
+$H$, $H_0$, $h$ & $H_{\rm Hub}$, $H_{\rm Hub,0}$, and $H_0=100h$ km/s/Mpc & dark-matter document & the Hamiltonian $\hat H$ does not appear there \\
+$\rho_{\rm DE}$, $\Omega_{\rm DE}$, $\Omega_c$, $\Omega_{\rm m}$, $\Omega_{\rm r}$ & $\rho_{\rm de}$, $\Omega_{\rm de}$, $\Omega_{\rm dm}$; the matter and radiation fractions & dark-matter document & the notation of the Planck collaboration, whose numbers the document quotes; the pair modulus $\rho$ does not appear there \\
+$p$, $w_0$, $w_a$ & $p_{\rm f}$; the two parameters of $w(a)=w_0+w_a(1-a)$ & dark-matter document & no momentum $p$ appears in that document \\
+$\langle\sigma v\rangle$, $\sigma_T$, $v$, $R$ & annihilation cross-section times relative velocity; transfer cross-section; relative velocity; Born ratio $Mv/M_\zeta$ & dark-matter document & a cross-section is always written inside $\langle\sigma v\rangle$ or with the label $T$; the pair modulus $v$ of the other documents does not appear there \\
+$C$, $E$, $\tau$, $x$, $Y$, $s$, $n$, $n_B$, $n_F$, $\omega_{\mathbf k}$ & adiabatic constant, axion energy, $m_{\rm ax}t$, $M/T_{\rm d}$, yield, entropy density, number density, numbers of bosonic and fermionic degrees of freedom, mode frequency & dark-matter document & local to that document and defined at first use; they do not collide with registry symbols used there \\
 \bottomrule
 \end{longtable}
 \end{small}
@@ -622,7 +657,7 @@ multiplication.
 Every glyph that has more than one meaning among the inputs and the project, with the project's resolution. The first column is the bare glyph; the last column says what the project writes.
 
 \begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.062\linewidth}>{\raggedright\arraybackslash}p{0.402\linewidth}>{\raggedright\arraybackslash}p{0.421\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.062\linewidth}>{\raggedright\arraybackslash}p{0.308\linewidth}>{\raggedright\arraybackslash}p{0.514\linewidth}}
 \toprule
 \textbf{glyph} & \textbf{meanings in the inputs} & \textbf{in the project} \\
 \midrule
@@ -630,29 +665,29 @@ Every glyph that has more than one meaning among the inputs and the project, wit
 $\kappa$ & index (I29); Einstein coupling (I14) & $\kappa_{\rm 4f}$ four-fermion coupling, $\kappa_{\rm E}=8\pi G_{\rm N}$; bare $\kappa$ only as the short form of Section 5.9 \\
 $\lambda$ & index (I29); quartic coupling (I16, I17, I27) & $\lambda_\zeta$ zeugon coupling; bare $\lambda$ only as the short form of Section 5.9 \\
 $\Lambda$ & Lorentz matrix (I14); cosmological constant (I11 to I13, I22, I31); scales (I18, I26 to I28); cutoff (I34); gauge function $\Lambda_{\rm g}$ (I29) & never bare: $\Lambda_{\rm UV}$, $\Lambda_{\rm cc}$, $\Lambda_{\rm QCD}$; a Lorentz matrix is $\mathsf L$ \\
-$\Sigma$ & spin matrices (I29); generators of another normalization (I5) & $\Sigma^{\mu\nu}$ only as in I29; the gap function is $\Delta_{\rm gap}$; $\Sigma(p)$ only as the short form of Section 5.9, in a document without $\Sigma^{\mu\nu}$ \\
-$\Delta$ & two-point function $\Delta_+$ and change $\Delta_{\rm N}$ (I29); a gap (I34) & $\Delta_{\rm gap}$, $\Delta_{\rm HS}$; bare $\Delta$ only as the short form of Section 5.9 \\
-$\theta$ & angle of rotation (I29); vacuum angle (I16, I17, I26 to I28) & $\theta$ as in I29; $\theta_{\rm ax}$ axion angle; $\bar\theta_{\rm QCD}$ \\
+$\Sigma$ & spin matrices (I29); generators of another normalization (I5) & $\Sigma^{\mu\nu}$ only as in I29; the pair amplitude is $\Delta_{\rm pair}$; $\Sigma(p)$ only as the short form of Section 5.9, in a document without $\Sigma^{\mu\nu}$ \\
+$\Delta$ & two-point function $\Delta_+$ and change $\Delta_{\rm N}$ (I29); a gap (I34) & $\Delta_{\rm pair}$, $\Delta_{\rm HS}$; bare $\Delta$ only as the short form of Section 5.9 \\
+$\theta$ & angle of rotation (I29); vacuum angle (I16, I17, I26 to I28) & $\theta$ as in I29, or the shifted variable $\tfrac\pi2-\theta_{\rm ax}$ of Section 5.9 in a document without the angle of rotation; $\theta_{\rm ax}$ axion phase; $\bar\theta_{\rm QCD}$ \\
 $G$ & Lie group (I29); Newton's constant (I22); metric (I20); coordinate transformation (I14) & $G_{\rm 4f}$, $G_{\rm N}$; coordinate transformation $\mathsf G$; Lie group $G$ as in I29 \\
 $F$ & field strength (I29); decay constant (I26) & $F_{\mu\nu}$ only as a generic vector field strength (I29); $F^{\rm em}_{\mu\nu}$; $F_{\rm PS}$; bare $F$ only as the short form of Section 5.9 \\
 $f$ & test function (I29); coupling (I14); decay constant (I26) & $f_{\rm ax}$; Lord's $f$ is $g_{\rm gr}$ \\
 $g$ & group element (I29); coupling and metric (I14) & $g_{\mu\nu}$ metric; $g_{\rm gr}$, $g_\zeta$ couplings; $\mathbf g$ unit bi-quaternion \\
 $C$ & charge conjugation (I14, I29); connection $C_{ba}{}^e$, Weyl tensor (I14); Clifford algebra $C_n$ (I2, I20) & $C_{\rm LL}$; $C^{\rm Lo}$; $\Xi_{ba}{}^e$; $W_{\mu\nu\rho\sigma}$; $\mathrm{Cl}_n$ \\
-$\Gamma$ & spinor connection and affine connection (I14) & $\Omega^{\rm sp}_a$; $\Gamma^\rho{}_{\mu\nu}$ \\
-$T$ & torsion and energy-momentum tensor (I14); transpose (I29) & $\mathbb T_{\mu\nu}{}^\rho$ torsion; $T^{\mu\nu}$; $X^{\mathsf T}$ \\
+$\Gamma$ & spinor connection and affine connection (I14) & $\Omega^{\rm sp}_a$; $\Gamma^\rho{}_{\mu\nu}$; in a document without these, $\Gamma$ is a Dirac matrix or a width (Section 5.9) \\
+$T$ & torsion and energy-momentum tensor (I14); transpose (I29) & $\mathbb T_{\mu\nu}{}^\rho$ torsion; $T^{\mu\nu}$; $X^{\mathsf T}$; the temperature $T$ only in a document without $T^{\mu\nu}$ (Section 5.9) \\
 $S$ & $\mathrm{SL}(4,\mathbb C)$ and $\mathrm{SL}(2,\mathbb C)$ matrices (I14); exponential (I19); spinor matrix $\mathsf S_{\rm LL}$ and action $\mathcal S$ (I29) & $\mathsf S^{\rm Lo}$, $\mathsf S(x)$, $\mathsf S_{\rm LL}$, $\mathcal S$ \\
 $A$ & vector field (I29); electromagnetic potential and spin-2 tensors (I14) & $A^{\rm em}_\mu$; $A^{\rm BW}$; the zeugon is $\mathcal Z_\mu$ \\
-$a$ & matrix label (I29); Lord's $a_{abc}$ and $a_a{}^\rho$ (I14); axion (I26 to I28) & $a$ as a label; $\omega_{abc}$; $a^{\rm BW}{}_a{}^\rho$; $a_{\rm ax}$; $a_{\rm sf}$ \\
+$a$ & matrix label (I29); Lord's $a_{abc}$ and $a_a{}^\rho$ (I14); axion (I26 to I28) & $a$ as a label; $\omega_{abc}$; $a^{\rm BW}{}_a{}^\rho$; $a_{\rm ax}$; $a_{\rm sf}$; bare $a$ also as the angle of the PQ rotation, and as the axion field or the scale factor, in the documents named in Section 5.9 \\
 $h$ & group element (I29); vierbein and its determinant (I14); index (I19) & $E_a{}^\mu$, $\det E$ \\
-$\epsilon$ & parameter $\epsilon_{\rm N}$ (I29); $2\times2$ matrix and small parameter (I14); bilinear form (I19) & $\epsilon_{\mu\nu\rho\sigma}$ Levi-Civita only; $\mathsf E_{\rm LL}$ \\
+$\epsilon$ & parameter $\epsilon_{\rm N}$ (I29); $2\times2$ matrix and small parameter (I14); bilinear form (I19) & $\epsilon_{\mu\nu\rho\sigma}$ Levi-Civita, always with four indices; $\mathsf E_{\rm LL}$; with a label and no index, $\epsilon_{\rm mix}$ and the eigenvalues $\varepsilon_c$, $\varepsilon_m$ (Sections 5.4 and 5.9) \\
 $\gamma$ & Dirac matrices of several bases and normalizations (I4, I5, I14, I19, I29) & $\gamma^\mu_{\rm LL}$ only; another basis carries a label \\
 $\gamma_0$ & unit matrix (I4, I5, I19); time Dirac matrix (I29) & $1_4$ and $\gamma^0_{\rm LL}$ \\
 $\gamma^5$ & chirality matrix with Lord's sign (I14) and others (I5, I18) & $\gamma^{\rm ch}_{\rm LL}$ \\
-$\sigma$ & Pauli matrices (I29); $8\times8$ matrices (I1, I22); a field (I34) & Pauli only; the amplitude mode is $s_{\rm amp}$ \\
+$\sigma$ & Pauli matrices (I29); $8\times8$ matrices (I1, I22); a field (I34) & Pauli matrices ($\sigma_2$, $\sigma^\mu$) and the Dirac commutator $\sigma_{\mu\nu}$; as a label, $m_\sigma$ (Section 5.9) and the cross-sections $\langle\sigma v\rangle$, $\sigma_T$ of the dark-matter document; the amplitude mode itself is $s_{\rm amp}$ \\
 $\tau$ & isospin Pauli matrices (I29); $16\times16$ Dirac matrices (I1) & $\tau_\iota$ as in I29 \\
 $\eta$ & Minkowski metric (I29); metrics of other signatures (I1, I21, I24, I25); a meson (I26, I27) & $\eta_{\mu\nu}$ only; $\eta_{\rm meson}$ \\
-$\omega$ & phases $\omega_{\rm P}$, $\omega_{\rm T}$, $\omega_{\rm C}$ (I29); parameters (I19); notebook variables (I21, I24, I25) & $\omega_{abc}$ spin-connection components (three Latin indices) \\
-$\Omega$ & (not a symbol of I29) & $\Omega^{\rm sp}_a$; $\Omega_{\rm dm}$, $\Omega_{\rm de}$ \\
+$\omega$ & phases $\omega_{\rm P}$, $\omega_{\rm T}$, $\omega_{\rm C}$ (I29); parameters (I19); notebook variables (I21, I24, I25) & $\omega_{abc}$ spin-connection components (three Latin indices); in documents without them, $\omega_{pk}$ and the mode frequency $\omega_{\mathbf k}$ (Section 5.9) \\
+$\Omega$ & (not a symbol of I29) & $\Omega^{\rm sp}_a$; $\Omega_{\rm dm}$, $\Omega_{\rm de}$ (written $\Omega_c$, $\Omega_{\rm DE}$ in the dark-matter document, with $\Omega_{\rm m}$, $\Omega_{\rm r}$); $\Omega_k=k^2+\Delta^2$ in the condensation document (Section 5.9) \\
 $\Phi$ & state (I29); Peccei-Quinn scalar (I26 to I28); Cayley form (I7, I8); column (I1) & $\Phi$ as in I29; $\Phi_{\rm PQ}$ for other models \\
 $\phi$, $\varphi$ & scalar field and homomorphism (I29); forms (I7, I8) & as in I29; $\varphi_{\rm mix}$ \\
 $\psi$, $\Psi$ & Dirac spinor and isodoublet (I29); forms (I8); spinors of other files & generic Dirac spinor $\psi$ (I29); the dark spinor is $\mho$ \\
@@ -660,8 +695,8 @@ $\chi$ & two-component spinor (I29); operators (I4); a boson (I18) & as in I29; 
 $\zeta$ & antiparticle spin states (I29); label of the dark gauge group (project) & label only; antiparticle spin states $\check\chi^s$ \\
 $\nu$ & index; neutrino (I18, I26, I35); integer (I2); Bessel order (I6) & index only; $\nu_{\rm SM}$, $\nu_{\rm R}$; $n_{\rm sp}$; $\nu_{\rm Bes}$ \\
 $u$ & Dirac spinors $u^s(\mathsf k)$ (I29); variables (I4, I5); unit spinor (I22); octonion (I7) & as in I29; labels for the others \\
-$m$ & mass (I29); generators $m_{ab}$ (I4); light-like vector (I5); weights (I20) & $m_\mho$, $m_{\rm ax}$, $m_{\rm amp}$; $M_\zeta$ \\
-$H$ & Hamiltonian $\hat H$ (I29); expansion rate (I3, I9, I11, I12, I21, I24, I25, I31) & $\hat H$; $H_{\rm Hub}$ \\
+$m$ & mass (I29); generators $m_{ab}$ (I4); light-like vector (I5); weights (I20) & $m_\mho$, $m_{\rm ax}$, $m_{\rm amp}$ (written $m_\sigma$ in the documents); the dynamical masses $m_1$, $m_2$; $M_\zeta$ \\
+$H$ & Hamiltonian $\hat H$ (I29); expansion rate (I3, I9, I11, I12, I21, I24, I25, I31) & $\hat H$; $H_{\rm Hub}$ (written $H$, $H_0$ in the dark-matter document, Section 5.9) \\
 $w$ & Lovelock couplings (I31); mode parameter (I6) & $w$ equation-of-state ratio; $w^{\rm Lov}_n$ \\
 $E$ & energy $E_{\vec{\mathsf k}}$ and matrix $\mathsf E_{\rm LL}$ (I29); frames (I21, I24, I25); vectors (I5) & $E_{\vec{\mathsf k}}$, $\mathsf E_{\rm LL}$; vierbein $E_a{}^\mu$ (two indices, one Greek and one Latin) \\
 $V$ & space of values (I29); vector space (I23) & $V_{\rm ds}$, $V^{\rm CJT}_{\rm eff}$, $V^{\rm HS}_{\rm eff}$, $V^{\rm KS}_{\rm eff}$; $V$ as in I29 \\
@@ -674,7 +709,7 @@ $\mho$ & (in none of the inputs: the survey counts no occurrence in any of the 3
 \section{Promulgation and enforcement}
 \begin{enumerate}
 \item \textbf{Use.} Every document, program comment, figure label and the manuscript of the project use only the symbols of Section 5, with the meanings given there. Each document defines, in its own text, every symbol it uses.
-\item \textbf{Glyph rules.} The bare glyphs $\kappa$, $\lambda$, $\Lambda$ are never written in a document of the project; $\Sigma$ is written only for the spin matrices of I29; $\Delta$ only with a label; $\mho$ only for the dark spinor; the zeugon is always $\mathcal Z$ (calligraphic).
+\item \textbf{Glyph rules.} The bare glyph $\Lambda$ is never written in a document or a figure of the project (the cutoff is always $\Lambda_{\rm UV}$); the bare glyphs $\kappa$ and $\lambda$ are written only as the short forms of Section 5.9; $\Sigma$ is written only for the spin matrices of I29 or as the short form $\Sigma(p)$; $\Delta$ only with a label or as the short form of Section 5.9; $\mho$ only for the dark spinor; the zeugon is always $\mathcal Z$ (calligraphic).
 \item \textbf{Programs.} The programs keep their ASCII names; Section 5.8 translates them, and the header comment of each program repeats the translation of the names it uses.
 \item \textbf{The Lord document} uses the dictionary of Section 5.6 and writes Lord's equation number beside each re-derived equation.
 \item \textbf{Review.} The independent reviewer of each document is given the registry of Section 5 and asked to report any symbol used with a meaning that differs from the registry.
@@ -687,5 +722,6 @@ $\mho$ & (in none of the inputs: the survey counts no occurrence in any of the 3
 \item \textbf{Lord's symbols are translated, not kept.} Lord's paper uses $g$, $C$, $A$, $\Gamma$, $T$ for two or three objects each; a faithful re-derivation needs one symbol per object.
 \item \textbf{Background files are not used.} Twenty-three inputs (I1 to I13, I15, I19 to I25, I30, I31) are papers and notebooks on other subjects (higher-dimensional gravity, octonions, real Dirac algebras, the author's earlier spinor equations); their notation is recorded here so that no collision can enter the project, but no result of theirs is used.
 \item \textbf{Printouts of generated text are not sources.} I16, I17, I26, I27, I28 and the descriptions in I18 are printouts of generated answers; the project takes no result from them; the seven references named in I18 and I35 are compared from the published papers themselves.
+\item \textbf{Revision 3 of the documents of Stages 2 to 4.} The second independent audit found glyphs with two meanings inside one document: $\mu$ (index, eigenvalue and measure), $s$ (a function, a sum of squared masses and a critical factor), $a$ (PQ angle and an auxiliary quantity), and $P$, $L$, $A$ (labels and local quantities). The documents now write $\varepsilon_c$, $\varepsilon_m$, $\int_k$, $r_c$, $\tau_m$, $\delta_m$, $\omega_{pk}$, $\mathcal P$, $\mathcal W$ and $\Omega_k$ (Sections 5.4 and 5.9). The audit also found that the word \emph{gap} and the name \emph{axion angle} meant different things in different documents. The project now calls the off-diagonal self-energy the \emph{pair amplitude} ($\Delta_{\rm pair}$) and keeps \emph{gap} for the least excitation energy. It calls $\theta_{\rm ax}$ the \emph{axion phase} and $\theta=\tfrac\pi2-\theta_{\rm ax}$ the \emph{shifted variable}. Figure labels follow the same rules; in particular the cutoff is written $\Lambda_{\rm UV}$ in every figure.
 \end{itemize}
 \end{document}

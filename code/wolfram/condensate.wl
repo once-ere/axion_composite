@@ -143,11 +143,13 @@ dataDir = FileNameJoin[{root, "data", "condensate"}];
 figDir = FileNameJoin[{root, "figures", "condensate"}];
 rd[f_] := Rest[Import[FileNameJoin[{dataDir, f}], "CSV"]];
 style = {Frame -> True, ImageSize -> 420, BaseStyle -> {FontFamily -> "DejaVu Sans", FontSize -> 11}};
+(* Labels use the symbols of the documents: the cutoff is always Lambda_UV (never a bare Lambda). *)
+lUV = Subscript["\[CapitalLambda]", "UV"];
 
 (* F1: momentum-dependent CJT gap *)
 f1 = ListLogLogPlot[{rd["cjt_sigma_setA.csv"], rd["cjt_sigma_setR.csv"], rd["cjt_sigma_setZ.csv"]},
    Joined -> True, PlotStyle -> {{oi[[1]], Thick}, {oi[[2]], Thick, Dashed}, {oi[[3]], Thick, DotDashed}},
-   FrameLabel -> {"p^2 / \[CapitalLambda]^2", "\[CapitalSigma](p) / \[CapitalLambda]"},
+   FrameLabel -> {Row[{"p^2 / ", Superscript[lUV, 2]}], Row[{"\[CapitalSigma](p) / ", lUV}]},
    PlotLegends -> Placed[{"set A: \[Kappa]=0.9, \[Lambda]=0.15", "set R: \[Kappa]=0.45, \[Lambda]=0.3", "set Z: \[Kappa]=0, \[Lambda]=0.3"}, {Left, Bottom}],
    PlotRange -> {{10^-12, 1}, {10^-5, 1}}, Evaluate[Sequence @@ style]];
 Export[FileNameJoin[{figDir, "fig_cjt_gap_profiles.pdf"}], f1];
@@ -163,7 +165,7 @@ f2 = Legended[Show[
       oi[[5]], PointSize[0.025], Point[{0.30, 0.0}], Text[Style["Z", 11, oi[[5]]], {0.30, 0.0}, {-2, -0.6}],
       Black, Text[Style["\[Lambda] > 1/4: CJT condenses for every \[Kappa]", 9], {0.262, 0.62}, {0, 0}, {0, 1}]}],
     Evaluate[Sequence @@ style], Axes -> False, ImageSize -> 460, PlotRange -> {{0, 0.33}, {-0.05, 1.05}},
-    FrameLabel -> {"\[Lambda] = \[Alpha]_eff/\[Pi]", "\[Kappa] = G/(4\[Pi]^2)"}],
+    FrameLabel -> {Row[{"\[Lambda] = ", Subscript["\[Alpha]", "eff"], "/\[Pi]"}], Row[{"\[Kappa] = ", Subscript["G", "4f"], Superscript[lUV, 2], "/(4\[Pi]^2)"}]}],
    Placed[LineLegend[{Directive[oi[[1]], Thick], Directive[oi[[2]], Thick, Dashed]},
      {"CJT ladder: (1+\[Sqrt](1-4\[Lambda]))^2/4  (dots: numerical)", "constant gap (HS, KS): 1-2\[Lambda]"}], Below]];
 Export[FileNameJoin[{figDir, "fig_critical_lines.pdf"}], f2];
@@ -172,10 +174,10 @@ Export[FileNameJoin[{figDir, "fig_critical_lines.pdf"}], f2];
 pa3 = rd["potentials_setA.csv"]; pr3 = rd["potentials_setR.csv"];
 f3 = GraphicsRow[{
     ListPlot[{pa3[[All, {1, 2}]], pa3[[All, {1, 3}]]}, Joined -> True, PlotStyle -> {{oi[[1]], Thick}, {oi[[2]], Thick, Dashed}},
-     PlotLegends -> Placed[{"V_HS", "V_KS"}, {Left, Top}], FrameLabel -> {"\[CapitalDelta] / \[CapitalLambda]", "V / \[CapitalLambda]^4"},
+     PlotLegends -> Placed[{Subscript["V", "HS"], Subscript["V", "KS"]}, {Left, Top}], FrameLabel -> {Row[{"\[CapitalDelta] / ", lUV}], Row[{"V / ", Superscript[lUV, 4]}]},
      PlotLabel -> "set A", Evaluate[Sequence @@ style]],
     ListPlot[{pr3[[All, {1, 2}]], pr3[[All, {1, 3}]]}, Joined -> True, PlotStyle -> {{oi[[1]], Thick}, {oi[[2]], Thick, Dashed}},
-     PlotLegends -> Placed[{"V_HS", "V_KS"}, {Left, Top}], FrameLabel -> {"\[CapitalDelta] / \[CapitalLambda]", "V / \[CapitalLambda]^4"},
+     PlotLegends -> Placed[{Subscript["V", "HS"], Subscript["V", "KS"]}, {Left, Top}], FrameLabel -> {Row[{"\[CapitalDelta] / ", lUV}], Row[{"V / ", Superscript[lUV, 4]}]},
      PlotLabel -> "set R", Evaluate[Sequence @@ style]]}, ImageSize -> 840];
 Export[FileNameJoin[{figDir, "fig_hs_ks_potentials.pdf"}], f3];
 
@@ -184,22 +186,22 @@ gk = rd["gap_vs_kappa_lambda015.csv"];
 f4 = ListPlot[{gk[[All, {1, 2}]], gk[[All, {1, 3}]], gk[[All, {1, 4}]]}, Joined -> True,
    PlotMarkers -> {{"\[FilledCircle]", 7}, {"\[FilledSquare]", 7}, {"\[FilledDiamond]", 8}},
    PlotStyle -> {oi[[1]], oi[[2]], oi[[3]]}, PlotLegends -> Placed[{"CJT  \[CapitalSigma](0)", "HS  \[CapitalDelta]", "KS  \[CapitalDelta]"}, {Left, Top}],
-   FrameLabel -> {"\[Kappa] (contact coupling, \[Lambda] = 0.15)", "pair amplitude / \[CapitalLambda]"},
+   FrameLabel -> {"\[Kappa] (contact coupling, \[Lambda] = 0.15)", Row[{"pair amplitude / ", lUV}]},
    GridLines -> {{1}, None}, Evaluate[Sequence @@ style]];
 Export[FileNameJoin[{figDir, "fig_gap_vs_kappa.pdf"}], f4];
 
 (* F5: axion potential *)
 ap5 = rd["axion_potential_D0.2_m0.02.csv"];
 f5 = ListPlot[ap5, Joined -> True, PlotStyle -> {oi[[1]], Thick},
-   FrameLabel -> {Row[{"\[Theta] = \[Pi]/2 - ", Subscript["\[Theta]", "ax"], " (shifted variable; ", Subscript["\[Theta]", "ax"], " = axion phase)"}], "V(\[Theta]) - V(\[Pi]/2)  [\[CapitalLambda]^4]"},
+   FrameLabel -> {Row[{"\[Theta] = \[Pi]/2 - ", Subscript["\[Theta]", "ax"], " (shifted variable; ", Subscript["\[Theta]", "ax"], " = axion phase)"}], Row[{"V(\[Theta]) - V(\[Pi]/2)  [", Superscript[lUV, 4], "]"}]},
    FrameTicks -> {{Automatic, None}, {{{0, "0"}, {Pi/2, "\[Pi]/2"}, {Pi, "\[Pi]"}, {3 Pi/2, "3\[Pi]/2"}, {2 Pi, "2\[Pi]"}}, None}},
-   PlotLabel -> "\[CapitalDelta] = 0.2 \[CapitalLambda], m = 0.02 \[CapitalLambda]", Evaluate[Sequence @@ style]];
+   PlotLabel -> Row[{"\[CapitalDelta] = 0.2 ", lUV, ",  ", Subscript["m", "\[Mho]"], " = 0.02 ", lUV}], Evaluate[Sequence @@ style]];
 Export[FileNameJoin[{figDir, "fig_axion_potential.pdf"}], f5];
 
 (* F6: naive local HS gap function *)
 nh = rd["naive_hs_gap_function.csv"];
 f6 = ListLogLogPlot[nh, Joined -> True, PlotStyle -> {oi[[2]], Thick}, GridLines -> {None, {1, 2}},
-   FrameLabel -> {"\[CapitalDelta] / \[CapitalLambda]", "(2/(\[CapitalDelta]^2 \[Integral]I2)) \[Integral]I   (root needs value 1)"},
+   FrameLabel -> {Row[{"\[CapitalDelta] / ", lUV}], Row[{"left side K ", OverTilde["I"], " of the gap condition (a root needs 1)"}]},
    PlotLabel -> "naive local HS: no root", Evaluate[Sequence @@ style]];
 Export[FileNameJoin[{figDir, "fig_naive_hs.pdf"}], f6];
 
@@ -208,7 +210,7 @@ rl = rd["recursion_log.csv"];
 f7 = ListLogPlot[{Select[rl[[All, {1, 3}]], #[[2]] > 0 &], Select[rl[[All, {1, 4}]], #[[2]] > 0 &], Select[rl[[All, {1, 5}]], #[[2]] > 0 &]},
    Joined -> True, PlotMarkers -> {{"\[FilledCircle]", 7}, {"\[FilledSquare]", 7}, {"\[FilledDiamond]", 8}},
    PlotStyle -> {oi[[1]], oi[[2]], oi[[3]]}, PlotLegends -> Placed[{"CJT", "HS", "KS"}, {Left, Top}],
-   GridLines -> {None, {0.01}}, FrameLabel -> {"\[Kappa] (recursion step, \[Lambda] = 0.3)", "pair amplitude / \[CapitalLambda]"},
+   GridLines -> {None, {0.01}}, FrameLabel -> {"\[Kappa] (recursion step, \[Lambda] = 0.3)", Row[{"pair amplitude / ", lUV}]},
    Evaluate[Sequence @@ style]];
 Export[FileNameJoin[{figDir, "fig_recursion.pdf"}], f7];
 AppendTo[out, "# figures written: " <> StringRiffle[FileNames["*.pdf", figDir] /. s_String :> FileNameTake[s], ", "]];
