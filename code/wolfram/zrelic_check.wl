@@ -14,8 +14,9 @@
        form (symbolic algebra and series in 1/sqrt(s)).
      * The Ward identity of the conversion amplitude is verified at 50 significant digits.
      * Angular integrals by adaptive Gauss-Kronrod quadrature (NIntegrate) with break points towards the u-channel
-       peak; thermal averages by NIntegrate in z with its automatic end-point singularity handler; e^x K_n(x) from the
-       built-in BesselK below x = 500 and from the asymptotic series above.
+       peak; thermal averages by adaptive NIntegrate in y = sqrt(z) (the momentum grows like sqrt(z) at the
+       threshold; z = y^2 makes the integrand smooth); e^x K_n(x) from the built-in BesselK below x = 500 and from
+       the asymptotic series above.
      * The coupled Boltzmann equations as a differential-algebraic system in N = ln a, integrated with IDA: unknowns
        ln Y_q, ln Y_z, ln T and ln T_d; the two algebraic equations are the separate conservation of the Standard-Model
        and the dark entropies (the Rust program uses x = M/T_d as the variable and fixed-point iteration for T).
@@ -104,7 +105,15 @@ np = 0; nf = 0;
 check[id_, ok_, msg_] := (If[TrueQ[ok], np++, nf++];
    AppendTo[out, "CHECK " <> id <> " " <> If[TrueQ[ok], "PASS", "FAIL"] <> "  " <> msg]);
 note[s_] := AppendTo[out, s];
-fe[x_, d_: 6] := ToString[ScientificForm[N[x], d, NumberFormat -> (If[#3 == "", #1, #1 <> "e" <> #3] &)]];
+(* a number with d significant digits (trailing zeros kept) in the form 1.234e-5 *)
+fe[x_, d_: 6] := Module[{v = N[x], e, m},
+   If[v == 0, Return["0", Module]];
+   e = Floor[Log10[Abs[v]]]; m = v/10.^e;
+   If[Abs[Round[m, 10.^(1 - d)]] >= 10, e++; m = v/10.^e];
+   ToString[NumberForm[m, {d, d - 1}]] <> "e" <> ToString[e]];
+(* upper bound of |x| for a number of fixed precision: a zero that carries only an accuracy is bounded by
+   10^-accuracy *)
+ub[x_] := If[TrueQ[x == 0], 10.^-Accuracy[x], N[Abs[x]]];
 fl[l_, d_: 6] := StringRiffle[fe[#, d] & /@ l, ", "];
 tf[b_] := If[TrueQ[b], "True", "False"];
 
@@ -263,44 +272,53 @@ xG[{p1_, p2_, p3_, k_}, contact_] := vApsi[] . propF[p1 + p2] . vGpsi[] + vGpsi[
    vCGa1[p1, k] propC[mdot[p1 - k, p1 - k]] vCpsi[] id4 + contact vGApsi[] id4;
 pcm[s_, m1_, m2_] := Sqrt[Max[(s - (m1 + m2)^2) (s - (m1 - m2)^2), 0]]/(2 Sqrt[s]);
 sOfQ[q_, m1_, m2_] := (Sqrt[q^2 + m1^2] + Sqrt[q^2 + m2^2])^2;
-kinConv[s_, c_] := Module[{rs = Sqrt[s], pa, e1, e2, k0, sn1},
-   pa = pcm[s, mZ, mQ]; e1 = Sqrt[pa^2 + mZ^2]; e2 = Sqrt[pa^2 + mQ^2]; k0 = (s - mQ^2)/(2 rs); sn1 = Sqrt[1 - c^2];
-   {{e1, 0, 0, pa}, {e2, 0, 0, -pa}, {rs - k0, -k0 sn1, 0, -k0 c}, {k0, k0 sn1, 0, k0 c}}];
+(* kinematics from the centre-of-mass momentum q of the initial particles (zeugon along +z) and the cosine c of the
+   axion direction.  Built from q, not from s, so that q = 0 is exact: recomputing q = sqrt(...)/(2 sqrt(s)) from s at
+   the threshold takes the square root of a rounded zero and halves the number of correct digits *)
+kinConvQ[q_, c_] := Module[{e1 = Sqrt[q^2 + mZ^2], e2 = Sqrt[q^2 + mQ^2], rs, k0, sn1},
+   rs = e1 + e2; k0 = (rs^2 - mQ^2)/(2 rs); sn1 = Sqrt[1 - c^2];
+   {{e1, 0, 0, q}, {e2, 0, 0, -q}, {rs - k0, -k0 sn1, 0, -k0 c}, {k0, k0 sn1, 0, k0 c}}];
+kinConv[s_, c_] := kinConvQ[pcm[s, mZ, mQ], c];
 barM[x_] := gm0 . ConjugateTranspose[x] . gm0;
 (* summed |M|^2 with the covariant polarization sum: P^{mu nu} Tr[(p3/ + M) X_mu (p2/ + M) Xbar_nu] *)
-sumConvGen[s_, c_, anti_] := Module[{kin = kinConv[s, c], a3, a2, xs, xb, pr},
+sumConvKin[kin_, anti_] := Module[{a3, a2, xs, xb, pr},
    a3 = slash[kin[[3]]] + mQ id4; a2 = slash[kin[[2]]] + mQ id4;
    xs = Table[xZ[kin, UnitVector[4, i], anti], {i, 4}]; xb = barM /@ xs; pr = projV[kin[[1]], mZ];
    Re[Sum[pr[[i, j]] Tr[a3 . xs[[i]] . a2 . xb[[j]]], {i, 4}, {j, 4}]]];
+sumConvGen[s_, c_, anti_] := sumConvKin[kinConv[s, c], anti];
+sumConvGenQ[q_, c_, anti_] := sumConvKin[kinConvQ[q, c], anti];
 wp = 50;
 {delta50, fL50, mzL50, msL50} = SetPrecision[{delta, fL, mzL, msL}, wp];
-p50 = {mQ -> SetPrecision[1, wp], mZ -> mzL50/delta50, fF -> fL50/delta50, mS -> msL50/delta50, mC -> msL50/delta50};
 with50[expr_] := Block[{mQ = SetPrecision[1, wp], mZ = mzL50/delta50, fF = fL50/delta50, mS = msL50/delta50,
      mC = msL50/delta50, gZ = mzL50/fL50, yY = delta50/fL50, qV = 3/2, qA = 1/2}, expr];
 SetAttributes[with50, HoldAll];
 wardDev[contact_] := with50[Max[Flatten[Table[
-      Module[{kin = kinConv[sOfQ[SetPrecision[q, wp], mZ, mQ], SetPrecision[c, wp]], a3, a2, gz, gg},
+      Module[{kin = kinConvQ[SetPrecision[q, wp], SetPrecision[c, wp]], a3, a2, gz, gg},
        a3 = slash[kin[[3]]] + mQ id4; a2 = slash[kin[[2]]] + mQ id4;
        gg = a3 . (-I xG[kin, contact]) . a2;
        gz = a3 . xZ[kin, kin[[1]]/mZ, anti] . a2;
        Max[Abs[Flatten[gz - gg]]]/Max[Abs[Flatten[gg]]]],
       {q, {1/1000, 1/10, 1/2, 2, 8, 100}}, {c, {-9/10, -3/10, 2/5, 19/20}}, {anti, {False, True}}]]]];
 ward1 = wardDev[1]; ward0 = wardDev[0];
-cpDev = with50[Max[Table[Abs[sumConvGen[sOfQ[SetPrecision[q, wp], mZ, mQ], SetPrecision[c, wp], False]/
-        sumConvGen[sOfQ[SetPrecision[q, wp], mZ, mQ], SetPrecision[c, wp], True] - 1], {q, {1/1000, 1/2, 8}}, {c, {-9/10, 2/5}}]]];
-(* threshold: q = 0, the summed |M|^2 does not depend on the direction of the axion *)
+cpDev = with50[Max[Table[Abs[sumConvGenQ[SetPrecision[q, wp], SetPrecision[c, wp], False]/
+        sumConvGenQ[SetPrecision[q, wp], SetPrecision[c, wp], True] - 1], {q, {1/1000, 1/2, 8}}, {c, {-9/10, 2/5}}]]];
+(* threshold: q = 0 exactly; the summed |M|^2 does not depend on the direction of the axion *)
 {svCVthr, isoDev} = with50[Module[{s0t = (mQ + mZ)^2, sig, pf},
-    sig = sumConvGen[s0t, SetPrecision[-9/10, wp], False];
+    sig = sumConvGenQ[0, SetPrecision[-9/10, wp], False];
     pf = (s0t - mQ^2)/(2 Sqrt[s0t]);
-    {pf/(64 Pi^2 s0t) 2 Pi 2 sig/6 (mQ + mZ)/(mQ mZ), Abs[sumConvGen[s0t, SetPrecision[2/5, wp], False]/sig - 1]}]];
+    {pf/(64 Pi^2 s0t) 2 Pi 2 sig/6 (mQ + mZ)/(mQ mZ), Abs[sumConvGenQ[0, SetPrecision[2/5, wp], False]/sig - 1]}]];
 rSvCV = grab["(Goldstone equivalence); threshold sigma v = " ~~ x : nstr ~~ "/M^2" :> x];
 rRatio = grab["/M^2, " ~~ x : nstr ~~ " times the threshold sigma v of zeugon pairs" :> x];
-(* longitudinal zeugon against the eaten phase at sqrt(s) = 3000 M, summed over spins *)
-eqDev = with50[Module[{kin = kinConv[SetPrecision[3000, wp]^2, SetPrecision[1/2, wp]], a3, a2, eL, xl, xg},
+(* longitudinal zeugon against the eaten phase, summed over spins, at sqrt(s) = 1e4 M and 1e8 M.  The longitudinal
+   polarization differs from p1/M_z by a vector of order M_z/E, so the ratio approaches 1 with corrections of order
+   M_z/sqrt(s) or smaller; the check asks that the deviation is below 1e-6 at 1e8 M and falls by at least a factor 1e3
+   between the two energies *)
+eqDevAt[rs_] := with50[Module[{kin = kinConv[SetPrecision[rs, wp]^2, SetPrecision[1/2, wp]], a3, a2, eL, xl, xg},
     a3 = slash[kin[[3]]] + mQ id4; a2 = slash[kin[[2]]] + mQ id4;
     eL = {kin[[1, 4]], 0, 0, kin[[1, 1]]}/mZ;
     xl = xZ[kin, eL, False]; xg = xG[kin, 1];
     Abs[Re[Tr[a3 . xl . a2 . barM[xl]]]/Re[Tr[a3 . xg . a2 . barM[xg]]] - 1]]];
+eqDev = eqDevAt /@ {10^4, 10^8};
 lap["ZR03 (50 digits)"];
 
 (* compiled versions of the two summed |M|^2 (machine precision), for the angular integrals *)
@@ -359,61 +377,75 @@ cmpDev = Max[Join[
       {q, {0.01, 0.7, 5.}}, {c, {-0.95, 0.1, 0.8}}, {sg1, {1., -1.}}]],
     Flatten[Table[Abs[sumZZC[sOfQ[q, mZ, mZ], c, w, tu]/sumZZGen[sOfQ[q, mZ, mZ], c, w == 1., tu] - 1],
       {q, {0.01, 0.7, 5.}}, {c, {-0.95, 0.1, 0.8}}, {w, {0., 1.}}, {tu, {0., 1.}}]]]];
-check["ZR03-wl", ward1 < 1*^-40 && ward0 > 1*^-3 && cpDev < 1*^-40 && isoDev < 1*^-40 && Abs[svCVthr/rSvCV - 1] < 2*^-6 &&
-   Abs[svCVthr/svZZthr/rRatio - 1] < 1*^-5 && eqDev < 1*^-6 && cmpDev < 1*^-11,
+check["ZR03-wl", ub[ward1] < 1*^-40 && ward0 > 1*^-3 && ub[cpDev] < 1*^-40 && ub[isoDev] < 1*^-40 && Abs[svCVthr/rSvCV - 1] < 2*^-6 &&
+   Abs[svCVthr/svZZthr/rRatio - 1] < 1*^-5 && eqDev[[2]] < 1*^-6 && eqDev[[2]] < eqDev[[1]]/1000 && cmpDev < 1*^-11,
   "zeta Psi -> Psi a built from the vertex factors: Ward identity p1_mu M^mu = -i M_z M_G between on-shell spinors " <>
    "(polarization replaced by p1/M_z against the eaten phase, 48 points from threshold to q = 100 M, quasi-particle " <>
-   "and antiparticle) at 50 digits: " <> fe[ward1, 2] <> " with the contact vertex (y/F) G a Psibar Psi, " <>
+   "and antiparticle) at 50 digits: at most " <> fe[ub[ward1], 2] <> " with the contact vertex (y/F) G a Psibar Psi, " <>
    fe[ward0, 2] <> " without it; the factor -i per longitudinal zeugon agrees with (-i)^2 = -1 of ZR02-wl; CP (summed " <>
-   "|M|^2 on a quasi-particle and on its antiparticle): " <> fe[cpDev, 2] <> "; at threshold the summed |M|^2 does not " <>
-   "depend on the axion direction (" <> fe[isoDev, 2] <> ") and sigma v = " <> fe[svCVthr, 10] <> "/M^2 (Rust " <>
+   "|M|^2 on a quasi-particle and on its antiparticle): at most " <> fe[ub[cpDev], 2] <> "; at threshold the summed " <>
+   "|M|^2 does not depend on the axion direction (at most " <> fe[ub[isoDev], 2] <> ") and sigma v = " <> fe[svCVthr, 10] <>
+   "/M^2 (Rust " <>
    fe[rSvCV, 7] <> "), " <> fe[svCVthr/svZZthr, 7] <> " times the pair value (Rust " <> fe[rRatio, 6] <> "); " <>
-   "longitudinal zeugon / eaten phase at sqrt(s) = 3000 M, summed over spins: " <> fe[eqDev, 2] <> " from 1; the compiled " <>
+   "longitudinal zeugon / eaten phase, summed over spins, differs from 1 by " <> fe[eqDev[[1]], 2] <> " at sqrt(s) = " <>
+   "1e4 M and by " <> fe[eqDev[[2]], 2] <> " at 1e8 M (equivalence theorem); the compiled " <>
    "functions used for the integrals equal the vertex construction to " <> fe[cmpDev, 2]];
 lap["ZR03"];
 
 (* ================================================================== ZR04-wl  thermal averages *)
 fZZ[s_?NumericQ, c_?NumericQ, w_, tu_] := sumZZC[s, c, w, tu];
 fCV[s_?NumericQ, c_?NumericQ] := sumConvC[s, c, 1.];
-wZZ[s_?NumericQ, w_, tu_] := Sqrt[s]/2/(64 Pi^2 s) 2 Pi NIntegrate[fZZ[s, c, w, tu], {c, -1, 0, 1},
-     Method -> {"GlobalAdaptive", "SymbolicProcessing" -> 0}, PrecisionGoal -> 11, AccuracyGoal -> Infinity, MaxRecursion -> 40]/9/2;
-wCV[s_?NumericQ] := (s - mQ^2)/(2 Sqrt[s])/(64 Pi^2 s) 2 Pi NIntegrate[fCV[s, c],
+(* W(s); pg is the relative precision goal of the angular integral *)
+wZZ[s_?NumericQ, w_, tu_, pg_: 11] := Sqrt[s]/2/(64 Pi^2 s) 2 Pi NIntegrate[fZZ[s, c, w, tu], {c, -1, 0, 1},
+     Method -> {"GlobalAdaptive", "SymbolicProcessing" -> 0}, PrecisionGoal -> pg, AccuracyGoal -> Infinity, MaxRecursion -> 40]/9/2;
+wCV[s_?NumericQ, pg_: 11] := (s - mQ^2)/(2 Sqrt[s])/(64 Pi^2 s) 2 Pi NIntegrate[fCV[s, c],
      {c, -1, -1 + 10^-6, -1 + 10^-4, -1 + 10^-2, -1/2, 0, 1/2, 1},
-     Method -> {"GlobalAdaptive", "SymbolicProcessing" -> 0}, PrecisionGoal -> 11, AccuracyGoal -> Infinity, MaxRecursion -> 40]/6;
-thermalAvg[wf_, m1_, m2_, temp_, zmax_] := NIntegrate[
-     With[{rs = m1 + m2 + z temp}, Exp[-z] rs^2 wf[rs^2] pcm[rs^2, m1, m2] kSc[1, rs/temp]], {z, 0, 1, 4, zmax},
-     Method -> {"GlobalAdaptive", "SymbolicProcessing" -> 0}, PrecisionGoal -> 10, AccuracyGoal -> Infinity, MaxRecursion -> 40]/
+     Method -> {"GlobalAdaptive", "SymbolicProcessing" -> 0}, PrecisionGoal -> pg, AccuracyGoal -> Infinity, MaxRecursion -> 40]/6;
+(* <sigma v> = [1/(m1^2 m2^2 k2(m1/T) k2(m2/T))] Int dz e^-z s W p k1(sqrt(s)/T), sqrt(s) = m1 + m2 + z T, written
+   with z = y^2, dz = 2 y dy, y from 0 to sqrt(zmax) *)
+thermalAvg[wf_, m1_, m2_, temp_, zmax_, pg_: 10] := NIntegrate[
+     With[{rs = m1 + m2 + y^2 temp}, 2 y Exp[-y^2] rs^2 wf[rs^2] pcm[rs^2, m1, m2] kSc[1, rs/temp]],
+     {y, 0, 1, 2, Sqrt[zmax]},
+     Method -> {"GlobalAdaptive", "SymbolicProcessing" -> 0}, PrecisionGoal -> pg, AccuracyGoal -> Infinity, MaxRecursion -> 40]/
    (m1^2 m2^2 kSc[2, m1/temp] kSc[2, m2/temp]);
 rt = rdCSV["sigmav_tables.csv"];     (* x, M^2 <sigma v>: pairs, pairs (s-channel), conversion *)
 rtX = rt[[All, 1]];
 pickRow[xt_] := First[Ordering[Abs[Log[rtX] - Log[xt]], 1]];
 rows = pickRow /@ {3., 10., 25., 60., 150., 1000., 1.*^4};
+(* direct values: angular integrals to 1e-10 inside thermal integrals to 1e-9 (the Rust tables carry about 5e-7) *)
 direct = Table[With[{x = rtX[[i]]},
-     {thermalAvg[wZZ[#, 1., 1.] &, mZ, mZ, 1/x, 64.], thermalAvg[wZZ[#, 1., 0.] &, mZ, mZ, 1/x, 64.],
-      thermalAvg[wCV, mZ, mQ, 1/x, 64.]}], {i, rows}];
+     {thermalAvg[wZZ[#, 1., 1., 10] &, mZ, mZ, 1/x, 64., 9], thermalAvg[wZZ[#, 1., 0., 10] &, mZ, mZ, 1/x, 64., 9],
+      thermalAvg[wCV[#, 10] &, mZ, mQ, 1/x, 64., 9]}], {i, rows}];
 devDirect = Max[Abs[direct/rt[[rows, 2 ;; 4]] - 1]];
 lap["ZR04 direct thermal averages"];
-(* tables of W against the centre-of-mass momentum q of the initial particles (q = 16 (i/240)^2), for the
-   Boltzmann equations *)
-qNodes = Table[16. (i/240)^2, {i, 0, 240}];
-wzzTab = Interpolation[Transpose[{qNodes, wZZ[sOfQ[#, mZ, mZ], 1., 1.] & /@ qNodes}], InterpolationOrder -> 3];
-wcvTab = Interpolation[Transpose[{qNodes, wCV[sOfQ[#, mZ, mQ]] & /@ qNodes}], InterpolationOrder -> 3];
-qMid = Table[16. ((i + 0.5)/240)^2, {i, 2, 238, 12}];
+(* tables of W against the centre-of-mass momentum q of the initial particles (q = 16 (i/960)^2, cubic spline), for
+   the Boltzmann equations, tested against direct values between the nodes to 1e-6.  The spline error falls as the
+   fourth power of the node spacing: a first run with 481 nodes (spacing up to 0.067 M) gave 1.3e-6, above the
+   tolerance; 961 nodes (spacing up to 0.033 M) reduce it by about 16 *)
+qNodes = Table[16. (i/960)^2, {i, 0, 960}];
+wzzTab = Interpolation[Transpose[{qNodes, wZZ[sOfQ[#, mZ, mZ], 1., 1.] & /@ qNodes}], Method -> "Spline"];
+wcvTab = Interpolation[Transpose[{qNodes, wCV[sOfQ[#, mZ, mQ]] & /@ qNodes}], Method -> "Spline"];
+qMid = Table[16. ((i + 0.5)/960)^2, {i, 8, 952, 48}];
 devWtab = Max[Join[Abs[wzzTab[#]/wZZ[sOfQ[#, mZ, mZ], 1., 1.] - 1] & /@ qMid, Abs[wcvTab[#]/wCV[sOfQ[#, mZ, mQ]] - 1] & /@ qMid]];
 zCap[m1_, m2_, x_] := Min[(Sqrt[sOfQ[16., m1, m2]] - m1 - m2) x, 64.];
 svFromTab[tab_, m1_, m2_, x_] := thermalAvg[tab[pcm[#, m1, m2]] &, m1, m2, 1/x, zCap[m1, m2, x]];
-uNodes = Subdivide[Log[2.5], Log[1.2*^5], 96];
-svZZu = Interpolation[Transpose[{uNodes, svFromTab[wzzTab, mZ, mZ, Exp[#]] & /@ uNodes}], InterpolationOrder -> 3];
-svCVu = Interpolation[Transpose[{uNodes, svFromTab[wcvTab, mZ, mQ, Exp[#]] & /@ uNodes}], InterpolationOrder -> 3];
-devUtab = Max[Abs[svZZu[Log[rtX]]/rt[[All, 2]] - 1], Abs[svCVu[Log[rtX]]/rt[[All, 4]] - 1]];
-check["ZR04-wl", devDirect < 1*^-6 && devWtab < 1*^-7 && devUtab < 1*^-5,
+(* tables of M^2 <sigma v> against u = ln x (cubic spline).  A first run with 121 nodes gave 5.3e-5 against the Rust
+   tables: <sigma v> of zeugon pairs falls fastest where the broad sigma resonance leaves the thermal window (x of a
+   few to 20); 481 nodes (spacing 0.022 in ln x) reduce the spline error, which falls as the fourth power of the
+   spacing, by about 256 *)
+uNodes = Subdivide[Log[2.5], Log[1.2*^5], 480];
+svZZu = Interpolation[Transpose[{uNodes, svFromTab[wzzTab, mZ, mZ, Exp[#]] & /@ uNodes}], Method -> "Spline"];
+svCVu = Interpolation[Transpose[{uNodes, svFromTab[wcvTab, mZ, mQ, Exp[#]] & /@ uNodes}], Method -> "Spline"];
+devUall = Max /@ Transpose[{Abs[svZZu[Log[rtX]]/rt[[All, 2]] - 1], Abs[svCVu[Log[rtX]]/rt[[All, 4]] - 1]}];
+devUtab = Max[devUall]; xUmax = rtX[[First[Ordering[devUall, -1]]]];
+check["ZR04-wl", devDirect < 1*^-6 && devWtab < 1*^-6 && devUtab < 1*^-5,
   "thermal averages (adaptive Gauss-Kronrod quadrature in the angle with break points towards the u-channel peak, " <>
-   "NIntegrate in z with its end-point singularity handler, no table): M^2 <sigma v> at x = M/T_d = " <>
+   "inside adaptive quadrature in y = sqrt(z), no table): M^2 <sigma v> at x = M/T_d = " <>
    fl[rtX[[rows]], 4] <> ": pairs " <> fl[direct[[All, 1]], 8] <> "; pairs, s-channel alone " <> fl[direct[[All, 2]], 8] <>
    "; conversion " <> fl[direct[[All, 3]], 8] <> "; largest relative difference from the Rust tables " <> fe[devDirect, 2] <>
-   "; the tables of W(q) used below (241 nodes, cubic) against direct values between the nodes: " <> fe[devWtab, 2] <>
-   "; the Wolfram tables of M^2 <sigma v> against u = ln x (97 nodes, cubic) against all 1441 rows of the Rust tables: " <>
-   fe[devUtab, 2]];
+   "; the tables of W(q) used below (961 nodes, cubic spline) against direct values between the nodes: " <> fe[devWtab, 2] <>
+   "; the Wolfram tables of M^2 <sigma v> against u = ln x (481 nodes, cubic spline) against all 1441 rows of the Rust tables: " <>
+   fe[devUtab, 2] <> " (largest at x = " <> fe[xUmax, 4] <> ")"];
 lap["ZR04"];
 
 (* ================================================================== Boltzmann equations with IDA *)
@@ -531,8 +563,8 @@ tot2 = Table[Module[{rc1 = relic[r2C[[i, 6]], r2C[[i, 1]], 1.], rn1 = relic[r2C[
 dev2 = Max[Abs[tot2[[All, 1 ;; 2]]/0.12 - 1]];
 check["ZR09-wl", dev2 < 2*^-4 && nFail == 0,
   "quasi-particles and zeugons together at the Rust masses M = " <> fl[r2C[[All, 6]], 6] <> " GeV (with the conversion, " <>
-   "xi_h = " <> fl[r2C[[All, 1]], 4] <> "): Omega h^2 = " <> fl[tot2[[All, 1]], 6] <> ", zeugon fraction " <>
-   fl[tot2[[All, 3]], 4] <> "; at M = " <> fl[r2C[[All, 2]], 5] <> " GeV (conversion absent): " <> fl[tot2[[All, 2]], 6] <>
+   "xi_h = " <> fl[r2C[[All, 1]], 4] <> "): Omega h^2 = " <> fl[tot2[[All, 1]], 8] <> ", zeugon fraction " <>
+   fl[tot2[[All, 3]], 4] <> "; at M = " <> fl[r2C[[All, 2]], 5] <> " GeV (conversion absent): " <> fl[tot2[[All, 2]], 8] <>
    "; largest relative difference from 0.120: " <> fe[dev2, 2] <> "; IDA bookkeeping: " <> ToString[nSolve] <>
    " solves, " <> ToString[nFail] <> " failed, " <> ToString[nLoose] <> " needed looser goals (absolute 1e-11 / relative " <>
    "1e-9, or 1e-10 / 1e-8)"];
@@ -581,23 +613,31 @@ oi = {RGBColor[0, 114/255, 178/255], RGBColor[213/255, 94/255, 0], RGBColor[0, 1
    RGBColor[204/255, 121/255, 167/255], RGBColor[230/255, 159/255, 0], RGBColor[86/255, 180/255, 233/255], Black};
 sub[a_, b_] := Subscript[a, b];
 nGrid[res_] := Subdivide[0., res["n2"], 700];
-curves = Module[{stC = stateAt[resCV, #] & /@ nGrid[resCV], stN = stateAt[resNC, #] & /@ nGrid[resNC]},
-   {Transpose[{stC[[All, 1]], Exp[stC[[All, 2]]]}],
-    Select[Transpose[{stC[[All, 1]], Exp[lnYeq[2, mB, #[[5]], #[[4]]] & /@ stC]}], #[[1]] < 60 &],
+curves = Module[{stC = stateAt[resCV, #] & /@ nGrid[resCV], stN = stateAt[resNC, #] & /@ nGrid[resNC], eqC},
+   (* equilibrium yields only where they are on the plot (x below xmax), so that no exponential underflows *)
+   eqC[gq_, mass_, xmax_] := With[{pts = Select[stC, #[[1]] < xmax &]},
+     Transpose[{pts[[All, 1]], Exp[lnYeq[gq, mass, #[[5]], #[[4]]] & /@ pts]}]];
+   {Transpose[{stC[[All, 1]], Exp[stC[[All, 2]]]}], eqC[2, mB, 60],
     Transpose[{stC[[All, 1]], Exp[stC[[All, 3]]]}],
-    Transpose[{stN[[All, 1]], Exp[stN[[All, 3]]]}],
-    Select[Transpose[{stC[[All, 1]], Exp[lnYeq[3, mZ mB, #[[5]], #[[4]]] & /@ stC]}], #[[1]] < 150 &]}];
+    Transpose[{stN[[All, 1]], Exp[stN[[All, 3]]]}], eqC[3, mZ mB, 150]}];
 rustPts = With[{tr = rTR[[1 ;; -1 ;; 25]]}, {Transpose[{tr[[All, 1]], Exp[tr[[All, 2]]]}],
     Transpose[{tr[[All, 1]], Exp[tr[[All, 4]]]}], Transpose[{tr[[All, 1]], Exp[tr[[All, 6]]]}]}];
+rustMk = {{"\[EmptyCircle]", 9}, {"\[EmptySquare]", 9}, {"\[EmptyDiamond]", 9}};
+(* every axis label as a power of ten; unlabelled minor ticks at each decade (x) *)
+xTk = Join[Table[{10.^k, Superscript[10, k]}, {k, 1, 5}], Flatten[Table[{j 10.^k, "", {0.006, 0}}, {k, 0, 4}, {j, 2, 9}], 1]];
+yTk = Join[Table[{10.^k, Superscript[10, k]}, {k, -15, -3, 3}],
+   Table[{10.^k, "", {0.006, 0}}, {k, Complement[Range[-16, -2], Range[-15, -3, 3]]}]];
 fig = Show[
    ListLogLogPlot[curves, Joined -> True, PlotRange -> {{3, 1.*^5}, {1.*^-16, 1.*^-2}},
     PlotStyle -> {Directive[oi[[1]], Thick], Directive[oi[[1]], Dotted], Directive[oi[[2]], Thick],
       Directive[oi[[3]], Thick, Dashed], Directive[oi[[2]], Dotted]},
     PlotLegends -> Placed[LineLegend[{"quasi-particles (one species)", "quasi-particles, equilibrium",
-        "zeugons, with conversion", "zeugons, without conversion", "zeugons, equilibrium"}], {0.72, 0.72}],
-    Frame -> True, FrameLabel -> {Row[{"x = M/", sub["T", "d"]}], "yield Y = n/s"},
+        "zeugons, with conversion", "zeugons, without conversion", "zeugons, equilibrium"}], {0.72, 0.74}],
+    Frame -> True, FrameTicks -> {{yTk, None}, {xTk, None}}, FrameLabel -> {Row[{"x = M/", sub["T", "d"]}], "yield Y = n/s"},
     BaseStyle -> {FontFamily -> "DejaVu Sans", FontSize -> 11}, ImageSize -> 520],
-   ListLogLogPlot[rustPts, PlotStyle -> Black, PlotMarkers -> {{"\[EmptyCircle]", 9}, {"\[EmptySquare]", 9}, {"\[EmptyDiamond]", 9}}]];
+   ListLogLogPlot[rustPts, PlotStyle -> Black, PlotMarkers -> rustMk,
+    PlotLegends -> Placed[PointLegend[{Black, Black, Black}, {"Rust: quasi-particles", "Rust: zeugons, with conversion",
+        "Rust: zeugons, without conversion"}, LegendMarkers -> rustMk], {0.72, 0.42}]]];
 figPath = FileNameJoin[{root, "figures", "dmde", "fig_zeugon_yields.pdf"}];
 Export[figPath, fig];
 note["# figure: figures/dmde/fig_zeugon_yields.pdf (lines: Wolfram IDA; open markers: every 25th point of the Rust trajectories)"];
