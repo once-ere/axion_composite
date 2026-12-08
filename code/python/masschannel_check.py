@@ -20,6 +20,7 @@ Independent of the Rust program in: grid (20 panels x 6 Gauss-Legendre nodes on 
 CJT solver (Newton with dense Jacobian; Rust Picard), Higgs root (bisection + secant; Rust Illinois), eigenvalue method
 (power iteration with deflation-free shift; Rust Jacobi for the symmetric normal-vacuum operator), and the Nambu check
 (exact Gaussian rationals; Rust floating-point diagonalization).
+Also (MP09) the axion mass of the momentum-dependent CJT gap, m_ax^2 = 16 m^2 J/F^2, by finite differences of V(theta).
 Writes reports/masschannel_python.txt.  Run: python3 code/python/masschannel_check.py   (standard library only)
 """
 import math, os, csv, time
@@ -489,6 +490,38 @@ note(f"MASS PHASE: set A Landau m(0) = {mA_L[0]:.3e}; set A Feynman m(0) = {mA_F
      f"set R Feynman m(0) = {mR_F[0]:.4e}, V = {mR_F[1]:.4e} (paired {res[('R',1.0)][3]:.4e})")
 check("MP08", mA_L[0] == 0.0 and mA_F[1] > res[('A', 1.0)][3] and mR_F[1] < res[('R', 1.0)][3],
       "set A: no mass phase in the Landau gauge, and in the Feynman gauge the mass phase lies far above the paired vacuum; set R: the mho_1 mass phase lies BELOW the paired vacuum")
+
+# ---------------------------------------------------------------- MP09 CJT axion mass from the momentum-dependent gap of set A
+# V(theta) = -2 Int dmu sum_pm ln(1 + M_pm^2/k^2), M_pm^2 = Sigma^2 + m^2 -/+ 2 Sigma m cos(theta) (Sigma(k) frozen, leading
+# order in m); m_ax^2 = V''(pi/2)/F^2, compared with the closed form 16 m^2 J/F^2, J = Int dmu Sigma^2/(k^2+Sigma^2)^2.
+# Uses the Rust production grid (50 panels x 8 nodes on [-40, 0]) and the Rust profile data/condensate/cjt_sigma_setA.csv.
+kg, wg = log_grid(-40.0, 50, 8)
+prof = [tuple(map(float, r)) for r in list(csv.reader(open(os.path.join(ROOT, 'data', 'condensate', 'cjt_sigma_setA.csv'))))[1:]]
+grid_ok = len(prof) == len(kg) and max(abs(a - b[0]) / a for a, b in zip(kg, prof)) < 1e-12
+sigA = [b[1] for b in prof]
+FA = None
+with open(os.path.join(ROOT, 'data', 'condensate', 'summary.csv')) as fh:
+    for r in csv.DictReader(fh):
+        if abs(float(r['kappa']) - 0.9) < 1e-9:
+            FA, ratioA = float(r['CJT_F']), float(r['CJT_ma_over_m'])
+mA = 1e-4
+def vth_rel(th):
+    """V(theta) - V(pi/2), summed mode by mode in the numerically stable form
+    ln(k^2 + M_pm^2(theta)) - ln(k^2 + M_0^2) = log1p((M_pm^2(theta) - M_0^2)/(k^2 + M_0^2)), M_0^2 = Sigma^2 + m^2."""
+    v = 0.0
+    for k, w, sg in zip(kg, wg, sigA):
+        m02 = sg * sg + mA * mA
+        for sgn in (1, -1):
+            v += -2 * w * k / (16 * PI2) * math.log1p(-sgn * 2 * sg * mA * math.cos(th) / (k + m02))
+    return v
+h = 1e-2
+vpp = (vth_rel(math.pi / 2 + h) + vth_rel(math.pi / 2 - h)) / h ** 2
+Jint = sum(w * k / (16 * PI2) * sg * sg / (k + sg * sg) ** 2 for k, w, sg in zip(kg, wg, sigA))
+r_fd = math.sqrt(vpp / FA ** 2) / mA
+r_cf = 4 * math.sqrt(Jint) / FA
+check("MP09", grid_ok and abs(r_fd - r_cf) / r_cf < 1e-4 and abs(r_cf - ratioA) / ratioA < 1e-6,
+      f"set A, momentum-dependent CJT gap: m_ax/m from V''(pi/2)/F^2 by finite differences = {r_fd:.6f}; closed form 4 sqrt(J)/F = {r_cf:.6f}; Rust {ratioA:.6f}")
+
 note(f"# SUMMARY: {npass} PASS, {nfail} FAIL; run time {time.time()-T0:.0f} s")
 with open(os.path.join(ROOT, 'reports', 'masschannel_python.txt'), 'w') as fh:
     fh.write("\n".join(lines) + "\n")

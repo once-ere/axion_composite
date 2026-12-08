@@ -4,4 +4,6 @@ CHECK EF02 PASS Euler-Lagrange equation for Z_nu: d_mu Z^{mu nu} = i g q Zd (Del
 CHECK EF03 PASS unitary gauge: current = -M^2 Z^nu, so d_mu Z^{mu nu} + M^2 Z^nu = 0, with M^2 = 2 g^2 q^2 Zd rho^2 = g^2 q^2 F^2 for Zd = 2 I_2, F^2 = 4 rho^2 I_2
 CHECK EF04 PASS polar form: Zd|dDelta|^2 = Zd(d rho)^2 + Zd rho^2 (d phi)^2; phase term = F^2/2 (d phi)^2 iff Zd = 2 I_2; m_sigma^2 = U''/(2 Zd) = U''/(4 I_2)
 CHECK EF05 PASS axion: F^2 box theta + V'(theta) = 0; about a minimum m_a^2 = V''(theta0)/F^2
-# SUMMARY 5 PASS, 0 FAIL
+CHECK EF06 PASS Zd(|dDelta_LL|^2 + |dDelta_RR|^2) = 2 Zd v^2 ((d theta_+)^2 + (d theta_ax)^2): the axion phase and the eaten phase have equal decay constants
+CHECK EF07 PASS Delta_S = -2 v e^{i theta_+} cos(theta_ax), Delta_P = 2 i v e^{i theta_+} sin(theta_ax); with cos(theta) = sin(theta_ax) the mass formulas agree: theta = pi/2 - theta_ax
+# SUMMARY 7 PASS, 0 FAIL

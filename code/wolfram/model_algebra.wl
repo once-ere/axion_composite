@@ -194,8 +194,9 @@ comb13 = Solve[x Total[pw zw^2] + y Total[aw zw^2] == 0 && x == 3, {x, y}];
 check["MA13c", an13 == {0, 0, 10, 6, 0, 4, 0, 0, 0, 0} && (y /. First[comb13]) == -5,
   "Tr {zeta^3, zeta, PQ zeta^2, A3 zeta^2, D3 zeta^2, PQ, A3, zeta PQ^2, zeta A3^2, zeta PQ A3} = " <> ToString[an13] <> "; zeta^2-anomaly-free axial combination 3 PQ - 5 A3"];
 st13 = {-q1 q1, -q2 q2, -q1 q2};
-check["MA13d", st13[[1]] < 0 && st13[[2]] < 0 && st13[[3]] == 2,
-  "particle-particle zeugon ladder strength -q_a q_b (11, 22, 12) = " <> ToString[st13] <> ": same-species pairs repulsive, mixed pair attractive"];
+pa13 = {q1 q1, q2 q2, q1 q2};
+check["MA13d", st13[[1]] < 0 && st13[[2]] < 0 && st13[[3]] == 2 && pa13 == {4, 1, -2},
+  "particle-particle zeugon ladder strength -q_a q_b (11, 22, 12) = " <> ToString[st13] <> ": same-species pairs repulsive, mixed pair attractive; particle-antiparticle strength +q_a q_b = " <> ToString[pa13]];
 
 Export[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "reports", "model_algebra_wolfram.txt"}],
   StringRiffle[Join[{"model_algebra.wl  (" <> $Version <> ")", DateString[]}, out], "\n"], "Text"];

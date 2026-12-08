@@ -437,7 +437,8 @@ fn main() {
     check("MA11-rs", mix == 0, format!("Sum_f q_zeta(f) Q_em(f) = {mix}"));
 
     // ---------------- MA13: corrected compact group, basis {zeta, D3, PQ, A3} ----------------
-    // charges on the chiral components (Y1L, Y1R, Y2L, Y2R); a field of charge c goes to e^{+i c angle}
+    // charges on the chiral components (Y1L, Y1R, Y2L, Y2R); a field of charge c goes to e^{-i c angle} (the convention of the zeta gauge
+    // transformation); PQ with parameter a is Y -> e^{+i a gch} Y, A3 is Y1 -> e^{+i a gch} Y1, Y2 -> e^{-i a gch} Y2
     let zeta = [2i64, 2, -1, -1];
     let dd = [1i64, 1, 1, 1];
     let d3 = [1i64, 1, -1, -1];
@@ -514,8 +515,9 @@ fn main() {
     // (d) particle-particle ladder strength -q_a q_b
     let qs = [2i64, -1];
     let st = [-qs[0] * qs[0], -qs[1] * qs[1], -qs[0] * qs[1]];
-    check("MA13d-rs", st[0] < 0 && st[1] < 0 && st[2] == 2,
-          format!("particle-particle zeugon ladder strength -q_a q_b for (11, 22, 12) = {:?}: same-species pairs are repulsive, the mixed pair attractive", st));
+    let pa = [qs[0] * qs[0], qs[1] * qs[1], qs[0] * qs[1]];
+    check("MA13d-rs", st[0] < 0 && st[1] < 0 && st[2] == 2 && pa == [4, 1, -2],
+          format!("particle-particle zeugon ladder strength -q_a q_b for (11, 22, 12) = {:?}: same-species pairs are repulsive, the mixed pair attractive; particle-antiparticle strength +q_a q_b = {:?}", st, pa));
 
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../reports/model_algebra_rust.txt");
     std::fs::write(path, format!("model_algebra (Rust)\n{rep}")).expect("cannot write the report");

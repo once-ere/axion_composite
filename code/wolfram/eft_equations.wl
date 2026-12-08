@@ -15,6 +15,8 @@
            U(rho) have m_sigma^2 = U''(rho0)/(2 Zd) = U''(rho0)/(4 I_2).
      EF05  Axion: L_ax = (1/2) F^2 (d theta)^2 - V(theta) gives F^2 box theta + V'(theta) = 0, and about a minimum
            theta0 the mass m_a^2 = V''(theta0)/F^2.
+     EF06  The parity-odd and parity-even phases of (Delta_LL, Delta_RR) have the same kinetic coefficient.
+     EF07  Delta_S, Delta_P in terms of theta_ax, and the map theta = pi/2 - theta_ax between the two axion angles.
 
    INPUTS: none.   OUTPUT: reports/eft_equations_wolfram.txt.
    RUN:    wolframscript -file code/wolfram/eft_equations.wl   (from any folder)
@@ -87,7 +89,26 @@ wa = w2 /. First[Solve[(dispa /. w -> Sqrt[w2]) == 0, w2]];
 emit["EF05", okD && Simplify[wa - Va''[th0]/F^2] === 0,
   "axion: F^2 box theta + V'(theta) = 0; about a minimum m_a^2 = V''(theta0)/F^2"];
 
+(* EF06: two phase modes of Delta_LL = v e^{i thL}, Delta_RR = v e^{i thR} with thL = thp + thax, thR = thp - thax:
+   Zd (|d Delta_LL|^2 + |d Delta_RR|^2) = 2 Zd v^2 ((d thp)^2 + (d thax)^2): the parity-odd phase (axion) and the
+   parity-even phase (eaten by the zeugon) have the same kinetic coefficient, hence the same decay constant. *)
+Clear[thp, thax, vv];
+kin6 = Module[{dLL, dRR}, dLL = D[vv Exp[I (thp[s] + thax[s])], s]; dRR = D[vv Exp[I (thp[s] - thax[s])], s];
+   Simplify[ComplexExpand[Zd (dLL Conjugate[dLL] + dRR Conjugate[dRR])], Element[vv, Reals]]];
+emit["EF06", Simplify[kin6 - 2 Zd vv^2 (thp'[s]^2 + thax'[s]^2)] === 0,
+  "Zd(|dDelta_LL|^2 + |dDelta_RR|^2) = 2 Zd v^2 ((d theta_+)^2 + (d theta_ax)^2): the axion phase and the eaten phase have equal decay constants"];
+
+(* EF07: Delta_S = -(Delta_LL + Delta_RR) = -2 v e^{i thp} cos thax, Delta_P = Delta_LL - Delta_RR = 2 i v e^{i thp} sin thax;
+   the BdG masses of K = cos(phi) Sing + i sin(phi) C are Delta^2 + m^2 -/+ 2 Delta m |sin phi|, those of the
+   condensation document Delta^2 + m^2 -/+ 2 Delta m cos(theta): the two agree for theta = pi/2 - theta_ax. *)
+dS = -(vv Exp[I (thp0 + thax0)] + vv Exp[I (thp0 - thax0)]); dP = vv Exp[I (thp0 + thax0)] - vv Exp[I (thp0 - thax0)];
+ok7 = Simplify[ExpToTrig[dS + 2 vv Exp[I thp0] Cos[thax0]]] === 0 && Simplify[ExpToTrig[dP - 2 I vv Exp[I thp0] Sin[thax0]]] === 0 &&
+   Simplify[Cos[Pi/2 - thax0] - Sin[thax0]] === 0;
+emit["EF07", ok7, "Delta_S = -2 v e^{i theta_+} cos(theta_ax), Delta_P = 2 i v e^{i theta_+} sin(theta_ax); with cos(theta) = sin(theta_ax) the mass formulas agree: theta = pi/2 - theta_ax"];
+
+
 np = Count[out, z_ /; StringContainsQ[z, " PASS "]]; nf = Length[out] - np;
+
 AppendTo[out, "# SUMMARY " <> ToString[np] <> " PASS, " <> ToString[nf] <> " FAIL"];
 Export[FileNameJoin[{root, "reports", "eft_equations_wolfram.txt"}],
   StringRiffle[Join[{"# eft_equations.wl (Wolfram Language " <> $Version <> ") -- Stage 3 effective field equations"}, out], "\n"] <> "\n", "Text"];

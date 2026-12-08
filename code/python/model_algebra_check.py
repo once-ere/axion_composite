@@ -214,7 +214,8 @@ mix = sum(F(qz) * qe for qz, qe in fermions)
 check("MA11-py", mix == 0, f"Sum_f q_zeta Q_em = {mix} over {len(fermions)} fermion fields")
 
 # ---- MA13: the corrected compact group cg = U(1)_zeta x U(1)_D3 x U(1)_PQ x U(1)_A3 (modulo a finite kernel) ----
-# Charges on the chiral components (Y1L, Y1R, Y2L, Y2R); a field with charge c goes to e^{+i c angle} (PQ: Y_L -> e^{+ia}).
+# Charges on the chiral components (Y1L, Y1R, Y2L, Y2R); a field with charge c goes to e^{-i c angle}, the convention of the
+# zeta gauge transformation Y -> e^{-i q alpha} Y; PQ with parameter a is Y -> e^{+i a gch} Y, so Y_L has PQ charge +1.
 ZETA = [2, 2, -1, -1]; DD = [1, 1, 1, 1]; D3 = [1, 1, -1, -1]; PQ = [1, -1, 1, -1]; A3 = [1, -1, -1, 1]
 # (a) the old basis {zeta, D, D3, PQ} is redundant: zeta = D/2 + 3 D3/2 on every field, and D - 2 zeta = -3 D3
 red = all(F(z) == F(d, 2) + F(3 * t, 2) for z, d, t in zip(ZETA, DD, D3)) and all(d - 2 * z == -3 * t for z, d, t in zip(ZETA, DD, D3))
@@ -264,9 +265,11 @@ check("MA13c-py", anoms["zeta^3"] == 0 and anoms["zeta"] == 0 and anoms["PQ zeta
 # (e) same-species and mixed particle-particle channels: ladder attraction is proportional to -q_a q_b; contact only in (1,2)
 qs = {1: 2, 2: -1}
 sgn = {(a, b): -qs[a] * qs[b] for a, b in ((1, 1), (2, 2), (1, 2))}
-check("MA13d-py", sgn[(1, 1)] < 0 and sgn[(2, 2)] < 0 and sgn[(1, 2)] == 2,
+pa = {(a, b): qs[a] * qs[b] for a, b in ((1, 1), (2, 2), (1, 2))}   # particle-antiparticle (mbar_a m_b): +q_a q_b
+check("MA13d-py", sgn[(1, 1)] < 0 and sgn[(2, 2)] < 0 and sgn[(1, 2)] == 2 and pa[(1, 1)] == 4 and pa[(2, 2)] == 1 and pa[(1, 2)] == -2,
       f"particle-particle zeugon ladder strength -q_a q_b: (1,1) {sgn[(1,1)]}, (2,2) {sgn[(2,2)]} (repulsive), (1,2) {sgn[(1,2)]} (attractive); "
-      "the contact term J_1.J_2 couples only (1,2): no same-species pair forms in the ladder, so U(1)_D3 stays unbroken and rho_zeta = 1")
+      "the contact term J_1.J_2 couples only (1,2): no same-species pair forms in the ladder, so U(1)_D3 stays unbroken and rho_zeta = 1; "
+      f"particle-antiparticle strength +q_a q_b: (1,1) {pa[(1,1)]}, (2,2) {pa[(2,2)]} (attractive, twice and half the pair value 2), (1,2) {pa[(1,2)]} (repulsive)")
 
 with open(os.path.join(ROOT, "reports", "model_algebra_python.txt"), "w") as f:
     f.write("model_algebra_check.py (Python, exact Gaussian rationals)\n" + "\n".join(lines) + "\n")
