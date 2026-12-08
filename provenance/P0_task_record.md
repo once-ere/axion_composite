@@ -32,7 +32,7 @@ The author's task message has nine items.
    (or SU(2,2)), an undetermined group named UNK, and a group $\mathrm U(1)_{\rm custodial}$ that protects the
    mass of a new massive spin-1 gauge boson obtained by a Higgs mechanism. This boson, the **zeugon**, must
    mediate the pairing of two dark spinors and their condensation into the axion field (called "the superfluid
-   solution"). Analyze every viable identification of dark matter and dark energy with the new fields; if none
+   solution"). The symmetry breaks once and only once (the author's correction of 2026-12-08, Section 10). Analyze every viable identification of dark matter and dark energy with the new fields; if none
    is viable, change the potential or the group.
 4. **Three methods.** Describe the condensation with the effective action for composite operators of
    Cornwall, Jackiw and Tomboulis (CJT), with the Hubbard-Stratonovich transformation (HS), and with the
@@ -156,12 +156,12 @@ State on 2026-12-08. The commits named here are in the public repository of the 
 | stage | state | what exists |
 |:--|:--|:--|
 | 0 | done | repository layout, exclusions, guide, this record, document builder, claims ledger and build gate |
-| 1 | done; revised for Stage 5 | MASTER provenance of the symbols (registry, collision table, discussion of all 35 inputs) and its provenance; survey programs and their outputs; the dictionary of Lord's paper as computed in Stage 5, and the local symbols of the Stage 5 document |
-| 2 | revision 4 done; audit round 4: accepted with revisions; revision 5 to do | the model document (the dark spinor, the group, the potential, the breaking pattern, the zeugon, the composite axion), its provenance, the exact checks of the model algebra in Wolfram, Rust and Python |
-| 3 | revision 4 done; audit round 4: accepted with minor revisions; revision 5 to do | the condensation document (CJT, HS and KS; the competition of all pair channels; the effective Lagrangians), its provenance, programs in Rust, Python and Wolfram, figures |
-| 4 | revision 4 done; audit round 4: not accepted (the stability and relic density of the zeugon, finding A1); revision 5 to do | the dark-matter and dark-energy document, its provenance, the pure-Rust CVODE and IDA solvers and the Wolfram IDA solutions, figures |
+| 1 | done; revised for Stage 5 | MASTER provenance of the symbols (registry, collision table, discussion of all 36 inputs) and its provenance; survey programs and their outputs; the dictionary of Lord's paper as computed in Stage 5, and the local symbols of the Stage 5 document |
+| 2 | revision 4 done; audit round 4: accepted with revisions; revision 5 (the errors found by the comparison with the seven papers, and the author's correction of Section 10) done; the revisions asked by audit round 4 to do (revision 6) | the model document (the dark spinor, the group, the potential, the breaking pattern, the zeugon, the composite axion), its provenance, the exact checks of the model algebra in Wolfram, Rust and Python |
+| 3 | revision 4 done; audit round 4: accepted with minor revisions; revision 5 (the errors found by the comparison with the seven papers) done; the revisions asked by audit round 4 to do (revision 6) | the condensation document (CJT, HS and KS; the competition of all pair channels; the effective Lagrangians), its provenance, programs in Rust, Python and Wolfram, figures |
+| 4 | revision 4 done; audit round 4: not accepted (the stability and relic density of the zeugon, finding A1); revision 5 (the errors found by the comparison with the seven papers: the zeugon is stable, its relic density NOT COMPUTED) done; the revisions asked by audit round 4, the relic density of the zeugon first, to do (revision 6) | the dark-matter and dark-energy document, its provenance, the pure-Rust CVODE and IDA solvers and the Wolfram IDA solutions, figures |
 | 5 | parts (i) to (iv) of item 7 done, not yet audited; parts (v) and (vi) to do | the document "Lord's gauge theory of gravitation, read and understood" (56 pages) and its provenance; five programs in Rust, Python and Wolfram that check every equation of Lord's Section 4 and the equations of his Sections 1, 2, 3 and 5 that the project uses, and the association of his group with the unit bi-quaternions |
-| 6 | in progress | the seven papers and input I36 read; the checks SP01 to SP05 of the comparison in Python and Wolfram (18 of 18 in each); the comparison document to do |
+| 6 | in progress | the seven papers and input I36 read; every possible error of Stages 2 to 5 listed against them and verified, and the confirmed errors fixed in revision 5 of Stages 2 to 4; the checks SP01 to SP09 of the comparison in Python and Wolfram (30 of 30 in each); the comparison document to do |
 | 7 | not started | |
 
 # 8. Open questions for the author
@@ -300,3 +300,43 @@ equivalence.
 | (5·16) | $A_{\nu\mu\rho}=2a_{\nu\mu\rho}+\partial_\nu C_{\mu\rho}$ | $A^{\rm BW}_{\nu\mu\rho}=-2\omega_{\nu\mu\rho}-\partial_\nu c^{\rm BW}_{\mu\rho}$; for Lord's $a_{abc}$ the first term is $-4a_{\nu\mu\rho}$ | LORD-S5POT |
 | (5·21) | third and fourth terms of the bracket $g_{\nu\sigma}j_{\nu\rho}-g_{\nu\sigma}j_{\nu\rho}$, which cancel | $g_{\mu\rho}j^{\rm BW}_{\nu\sigma}-g_{\nu\rho}j^{\rm BW}_{\mu\sigma}+g_{\nu\sigma}j^{\rm BW}_{\mu\rho}-g_{\mu\sigma}j^{\rm BW}_{\nu\rho}$ | LORD-S5EIN |
 | (5·26) | last term $D_\rho R_{\mu\sigma}$ | $D^\mu R^{\rm Lo}_{\mu\nu\rho\sigma}=D_\sigma R^{\rm Lo}_{\rho\nu}-D_\rho R^{\rm Lo}_{\sigma\nu}$ | LORD-S5EIN |
+
+# 10. Corrections of the task by the author
+
+**The number of breakings (2026-12-08, 07:55 Pacific time).** In a message of the conversation that the task text
+records (inputs I32, I33 and I34), the author had written that the symmetry breaks twice: at the level of the zeugon,
+and again at the level of the effective potential of the superfluid. On 2026-12-08 the author wrote at the top of
+I34, and repeated in the project chat, that this statement was an error in the task: the symmetry breaks once and
+only once. The author asked that the error be corrected wherever it appears, with provenance. This section is that
+provenance.
+
+**What was searched.** Every text file of the repository (the documents and their LaTeX sources, the provenance files,
+the claims ledger, the programs, the reports and the README), the text of every PDF file of the repository (extracted
+with pdftotext), the private handoff file, the private task files I32 to I34 and the private memory of the project
+were searched, in upper and lower case, for "breaks twice", "break twice", "twice" near "break", "two breakings",
+"second breaking", "second Higgs mechanism", "another Higgs mechanism", "Veff level" and "breaks once"; every hit of
+"twice" was read.
+
+**What was found, and what was changed.**
+
+* No document, LaTeX source, PDF, provenance file, ledger entry, program or report of the repository states that the
+  symmetry breaks twice; every other use of the word "twice" there is a factor of two. Revision 4 of the model
+  document (Stage 2) described one condensate and one breaking pattern, but did not say how many breakings there are.
+  Its revision 5 (2026-12-08) states in Sections 1, 6.3 and 9 that the symmetry breaks once and only once (check
+  SP-ONEBREAK, entered in the ledger on 2026-12-08 with the checks of the comparison with the seven papers of item 9),
+  and that a second, zeugon-neutral condensate, a dynamical Dirac mass,
+  would be a second breaking, against which the vacuum of set A is stable within the computations of its
+  Section 6.2 (checks MC-STAB and MC-MASSPH); a phase with both condensates is NOT COMPUTED there.
+* The private handoff file, which is never committed, repeated the withdrawn rule (one line) and an earlier plan with
+  a second Higgs mechanism for further gauge bosons (one line). Both lines now state the correction.
+* The private task files I32, I33 and I34, which are never committed, each contain the withdrawn sentence once and,
+  once, a quoted earlier reply that describes a second Higgs mechanism for further gauge bosons. The author's words
+  are kept; a note in square brackets after each of these six passages states the correction and its date. The
+  three files as they were before the notes are kept unchanged in the private folder of the project.
+* The private memory of the project did not mention the number of breakings; it now records the correction.
+* The model has one gauge boson, the zeugon (check SP04e), and one breaking. A computation of a vacuum with a second,
+  zeugon-neutral condensate, considered earlier as a possible second breaking, is no longer a goal of the project;
+  the requirement of one breaking makes the stability of the paired vacuum against such a condensate a condition on
+  the couplings, which set A meets within the computations named above.
+* This record (Sections 2, 7 and 10), the provenance of the model document and the registry of the inputs (Section
+  6.2 of the MASTER provenance of the symbols) record the correction.

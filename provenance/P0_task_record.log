@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 07:15
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 08:04
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1098,15 +1098,16 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 \tf@toc=\write4
 \openout4 = `P0_task_record.toc'.
 
+ [1
+
+]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 9.85492pt on input line 54.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 6.89844pt on input line 54.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 4.92746pt on input line 54.
- [1
-
-] [2]
+ [2]
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
 (Font)              scaled to size 8.54097pt on input line 66.
  [3]
@@ -1116,25 +1117,24 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 (Font)              scaled to size 8.99994pt on input line 79.
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
 (Font)              scaled to size 7.79999pt on input line 83.
-
-ignored: Infinite glue shrinkage found in box being split [4]
+ [4]
+ignored: Infinite glue shrinkage found in box being split [5]
 Underfull \hbox (badness 1342) in paragraph at lines 143--144
 []\TU/DejaVuSerif.ttf(0)/m/n/10.95 Whether the author’s own published papers ar
 e listed in the bibliography of the
  []
 
-[5]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
 (Font)              scaled to size 9.85492pt on input line 148.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 (Font)              scaled to size 10.79993pt on input line 150.
+[6]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 9.85492pt on input line 154.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 6.89844pt on input line 154.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 4.92746pt on input line 154.
- [6]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 8.99994pt on input line 171.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
@@ -1160,23 +1160,23 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 4.49997pt on input line 171.
 
-ignored: Infinite glue shrinkage found in box being split [7]
-ignored: Infinite glue shrinkage fou
-nd in box being split [8] [9] (./P0_task_record.aux)
+ignored: Infinite glue shrinkage found in box being split [7] [8]
+ignored: Infinite glue shrinkage
+ found in box being split [9] [10] [11] (./P0_task_record.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `P0_task_record.out' has not changed.
-(rerunfilecheck)             Checksum: C330EB0E443A50BDC4FCB406C37CC6DA;2647.
+(rerunfilecheck)             Checksum: 5B380D01EFDEF1FA83F10EC9FE9A2B0F;2895.
  ) 
 Here is how much of TeX's memory you used:
  16695 strings out of 468168
  307160 string characters out of 5432815
- 907379 words of memory out of 5000000
+ 906647 words of memory out of 5000000
  45188 multiletter control sequences out of 15000+600000
  636299 words of font info for 138 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,11n,107p,1391b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on P0_task_record.pdf (9 pages).
+Output written on P0_task_record.pdf (11 pages).

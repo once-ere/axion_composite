@@ -521,7 +521,11 @@ programs, claims and the solvers) and earlier messages of the conversation.
 CJT, HS, KS, $\mathrm{cg}\rtimes\mathrm{ncg}$, XXX, $\mathrm U(1)_{\rm PQ}$, "custodial". One passage of I34 reports an
 error of an earlier project: a potential was said not to act in the pair channel without a computation, and later a
 pair of spin one was found to be more strongly bound than the pair of spin zero. The project takes this as a
-warning: the competition of all pairing channels is computed before any statement about which pair forms.
+warning: the competition of all pairing channels is computed before any statement about which pair forms. One
+message recorded in I32, I33 and I34 says that the symmetry breaks twice, at the level of the zeugon and again at the
+level of the effective potential of the superfluid; on 2026-12-08 the author withdrew this as an error: the symmetry
+breaks once and only once. The three files now carry a note in square brackets after that sentence, and after a
+quoted earlier reply that described a second Higgs mechanism; the author's words are kept.
 
 **Notation.** $\Lambda$ (cutoff and cosmological constant in different passages), $\Delta$ (gap), $\sigma$ (Pauli
 matrices and a field), $\zeta$ (as a label).
