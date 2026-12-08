@@ -1,0 +1,7 @@
+# eft_equations.wl (Wolfram Language 15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026)) -- Stage 3 effective field equations
+CHECK EF01 PASS Euler-Lagrange equation for Delta^*: Zd D_mu D^mu Delta + Delta V'(|Delta|^2) = 0
+CHECK EF02 PASS Euler-Lagrange equation for Z_nu: d_mu Z^{mu nu} = i g q Zd (Delta^* D^nu Delta - Delta (D^nu Delta)^*)
+CHECK EF03 PASS unitary gauge: current = -M^2 Z^nu, so d_mu Z^{mu nu} + M^2 Z^nu = 0, with M^2 = 2 g^2 q^2 Zd rho^2 = g^2 q^2 F^2 for Zd = 2 I_2, F^2 = 4 rho^2 I_2
+CHECK EF04 PASS polar form: Zd|dDelta|^2 = Zd(d rho)^2 + Zd rho^2 (d phi)^2; phase term = F^2/2 (d phi)^2 iff Zd = 2 I_2; m_sigma^2 = U''/(2 Zd) = U''/(4 I_2)
+CHECK EF05 PASS axion: F^2 box theta + V'(theta) = 0; about a minimum m_a^2 = V''(theta0)/F^2
+# SUMMARY 5 PASS, 0 FAIL
