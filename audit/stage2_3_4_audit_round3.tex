@@ -7,6 +7,27 @@
 \setmainfont{DejaVuSerif.ttf}[Scale=0.90,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
 \setmonofont{DejaVuSansMono.ttf}[Scale=0.78,BoldFont=DejaVuSansMono-Bold.ttf]
 \setmathfont{latinmodern-math.otf}
+% Verbatim blocks (reports quoted word for word) may contain characters that the monospaced font
+% DejaVu Sans Mono lacks: the mho sign, the semidirect-product signs and the mathematical
+% alphanumeric letters such as the script Z.  Inside a verbatim block (where md2tex.py sets
+% \XeTeXinterchartokenstate=1) each such character is printed in Latin Modern Math instead of being
+% dropped.  Outside verbatim blocks the mechanism is off.
+\newfontfamily\VerbFallback{latinmodern-math.otf}[Scale=0.80]
+\newXeTeXintercharclass\VerbFallbackClass
+\XeTeXcharclass"2127=\VerbFallbackClass
+\XeTeXcharclass"22C9=\VerbFallbackClass
+\XeTeXcharclass"22CA=\VerbFallbackClass
+\newcount\VerbFallbackCount
+\VerbFallbackCount="1D400
+\loop\XeTeXcharclass\VerbFallbackCount=\VerbFallbackClass
+  \advance\VerbFallbackCount by 1
+  \ifnum\VerbFallbackCount<"1D800 \repeat
+% (A combining mark after such a character stays in the monospaced font, which prints it in the
+% next cell, as that font does for every combining mark it cannot attach.)
+\XeTeXinterchartoks 0 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks 4095 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks \VerbFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \VerbFallbackClass 4095 = {\endgroup}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
@@ -29,7 +50,7 @@ The author's rule E5 requires an independent audit by a reviewer who sees only t
 The report follows in Section 2. Its words are unchanged, with three exceptions: the title line (``Round-3 referee report: Stage 2 (model), Stage 3 (condensation), Stage 4 (dark matter and dark energy) and the claims ledger'') was replaced by the heading of Section 2; the absolute paths of the four files on the author's computer were shortened to paths relative to the repository, and the path of the reviewer's temporary scratch directory was replaced by the words ``[temporary scratch directory]''; and long lines were broken so that they fit the page (a continuation line is indented by four more spaces). Line numbers in the report refer to the audited files. Section 3 records how each finding was resolved.
 
 \section{The reviewer's report, verbatim}
-\begin{small}
+\begin{small}\XeTeXinterchartokenstate=1
 \begin{verbatim}
 ## 1 Scope
 

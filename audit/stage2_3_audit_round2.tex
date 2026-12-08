@@ -7,6 +7,27 @@
 \setmainfont{DejaVuSerif.ttf}[Scale=0.90,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
 \setmonofont{DejaVuSansMono.ttf}[Scale=0.78,BoldFont=DejaVuSansMono-Bold.ttf]
 \setmathfont{latinmodern-math.otf}
+% Verbatim blocks (reports quoted word for word) may contain characters that the monospaced font
+% DejaVu Sans Mono lacks: the mho sign, the semidirect-product signs and the mathematical
+% alphanumeric letters such as the script Z.  Inside a verbatim block (where md2tex.py sets
+% \XeTeXinterchartokenstate=1) each such character is printed in Latin Modern Math instead of being
+% dropped.  Outside verbatim blocks the mechanism is off.
+\newfontfamily\VerbFallback{latinmodern-math.otf}[Scale=0.80]
+\newXeTeXintercharclass\VerbFallbackClass
+\XeTeXcharclass"2127=\VerbFallbackClass
+\XeTeXcharclass"22C9=\VerbFallbackClass
+\XeTeXcharclass"22CA=\VerbFallbackClass
+\newcount\VerbFallbackCount
+\VerbFallbackCount="1D400
+\loop\XeTeXcharclass\VerbFallbackCount=\VerbFallbackClass
+  \advance\VerbFallbackCount by 1
+  \ifnum\VerbFallbackCount<"1D800 \repeat
+% (A combining mark after such a character stays in the monospaced font, which prints it in the
+% next cell, as that font does for every combining mark it cannot attach.)
+\XeTeXinterchartoks 0 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks 4095 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks \VerbFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \VerbFallbackClass 4095 = {\endgroup}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
@@ -27,7 +48,7 @@
 The author's rule E5 requires an independent audit by a reviewer who sees only the text and the claims ledger. Round 2 audited revision 2 of the two documents, as committed in 336f59f. The reviewer was a separate agent with no access to the conversation in which the documents were written. As Section 1 of its report states, it read only \texttt{docs/\allowbreak{}stage2\_\allowbreak{}model.\allowbreak{}md}, \texttt{docs/\allowbreak{}stage3\_\allowbreak{}condensation.\allowbreak{}md} and \texttt{ledger/\allowbreak{}claims.\allowbreak{}csv}, redid every derivation by hand, and opened no program, figure or other report. Its report follows in Section 2. The words are unchanged; only the title line was replaced by the heading of Section 2, and long lines were broken so that they fit the page. Line numbers in the report refer to the audited files. Section 3 records how each finding was resolved.
 
 \section{The reviewer's report, verbatim}
-\begin{small}
+\begin{small}\XeTeXinterchartokenstate=1
 \begin{verbatim}
 ## 1 Scope
 

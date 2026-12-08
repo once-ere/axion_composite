@@ -7,6 +7,27 @@
 \setmainfont{DejaVuSerif.ttf}[Scale=0.90,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
 \setmonofont{DejaVuSansMono.ttf}[Scale=0.78,BoldFont=DejaVuSansMono-Bold.ttf]
 \setmathfont{latinmodern-math.otf}
+% Verbatim blocks (reports quoted word for word) may contain characters that the monospaced font
+% DejaVu Sans Mono lacks: the mho sign, the semidirect-product signs and the mathematical
+% alphanumeric letters such as the script Z.  Inside a verbatim block (where md2tex.py sets
+% \XeTeXinterchartokenstate=1) each such character is printed in Latin Modern Math instead of being
+% dropped.  Outside verbatim blocks the mechanism is off.
+\newfontfamily\VerbFallback{latinmodern-math.otf}[Scale=0.80]
+\newXeTeXintercharclass\VerbFallbackClass
+\XeTeXcharclass"2127=\VerbFallbackClass
+\XeTeXcharclass"22C9=\VerbFallbackClass
+\XeTeXcharclass"22CA=\VerbFallbackClass
+\newcount\VerbFallbackCount
+\VerbFallbackCount="1D400
+\loop\XeTeXcharclass\VerbFallbackCount=\VerbFallbackClass
+  \advance\VerbFallbackCount by 1
+  \ifnum\VerbFallbackCount<"1D800 \repeat
+% (A combining mark after such a character stays in the monospaced font, which prints it in the
+% next cell, as that font does for every combining mark it cannot attach.)
+\XeTeXinterchartoks 0 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks 4095 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks \VerbFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \VerbFallbackClass 4095 = {\endgroup}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
@@ -27,7 +48,7 @@
 The author's rule E5 requires an independent audit by a reviewer who sees only the text and the claims ledger. The reviewer was a separate agent with no access to the conversation in which the documents were written. It was given read access to exactly three files, \texttt{docs/\allowbreak{}stage2\_\allowbreak{}model.\allowbreak{}md}, \texttt{docs/\allowbreak{}stage3\_\allowbreak{}condensation.\allowbreak{}md} and \texttt{ledger/\allowbreak{}claims.\allowbreak{}csv}, and was told not to open programs, reports, figures or any other file, not to run programs and not to use the web. It was asked to re-derive the equations, to test every tag against the ledger, to compare the two documents, to judge self-containment and pedagogy, and to flag overstatements and any link of the dark spinor to Standard Model neutrinos. The documents audited are those of commits b4f633e (Stage 2) and a432ba5 (Stage 3).
 
 \section{The reviewer's report, verbatim}
-\begin{small}
+\begin{small}\XeTeXinterchartokenstate=1
 \begin{verbatim}
 I re-derived the stage 2 and stage 3 equations by hand. Most closed forms, the CJT stationarity,
     the HS gap condition, 2Δ, the Proca mass, the axion-mass formula, the charge sums and the
@@ -317,13 +338,13 @@ A2 missing A3 & A3 added, with charges, anomaly traces (Tr A3 ζ² = 6, MA13c) a
 A3 missed mass channel & new programs (masschannel, Rust; masschannel\_check, Python): normal-vacuum mass channels, stability of every paired vacuum against Dirac masses with coherence factors, energy of the mass phase; set A stable, R and Z unstable (MC-NORMAL, MC-STAB, MC-MASSPH); Stage 3 Section 7.2 \\
 A4 scalar vs pseudoscalar & channel competition now selects the J = 0 doublet; the mass term selects 0+ [CS-SELS] \\
 A5 set R in Landau gauge & computed (MC-SETR-L): HS and KS do not condense, CJT gap about 5e-3; set R excluded; set A computed in Landau gauge (MC-SETA-L) \\
-A6 μ\_c definition & μ\_c defined as eigenvalue of 𝒜\_c, λ\_c = 1/μ\_c \\
+A6 μ\_c definition & μ\_c defined as eigenvalue of $\mathcal{A}_c$, λ\_c = 1/μ\_c \\
 A7 circular custodial & dynamical reason stated (same-species zeugon repulsion, contact couples 1-2 only, MA-SAMESP); ρζ = 1 a consequence \\
 A8 m\_ax → 2m & qualified: constant gap only; CJT 1.959 at leading order (CS-CJTAX, Python finite differences) \\
 A9 HS 2Δ & stated for K frozen at the solution and with AS-DERIV; CS-HSAMP statement says so \\
 A10 Feynman gauge & both gauges computed throughout; a conclusion is drawn only when it holds in both (AS-LADDER) \\
 A11 λ > 1/4 statement & narrowed to the Feynman-gauge ladder, with set Z as the computed instance and the Landau-gauge counterexample \\
-A12 semidirect product & written SL(2,C) ⋉ XXX with XXX normal \\
+A12 semidirect product & written SL(2,C) $\ltimes$ XXX with XXX normal \\
 A13 summary row & renamed ``symmetry group''; only U(1)ζ is gauged \\
 A14 PQ sign & convention ψ → e\textasciicircum{}\{+iaγch\}ψ stated; table charges consistent (MA13) \\
 A15 one species & MA-SINGLE restated: the requirement is attraction by the gauge exchange \\

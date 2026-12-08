@@ -187,8 +187,10 @@ def convert(md: str) -> str:
             while i < len(lines) and not lines[i].strip().startswith("```"):
                 code.append(lines[i])
                 i += 1
-            body.append(r"\begin{small}" + "\n" + r"\begin{verbatim}" + "\n" + "\n".join(code)
-                        + "\n" + r"\end{verbatim}" + "\n" + r"\end{small}")
+            # \XeTeXinterchartokenstate=1 switches on, inside this block only, the fallback font for
+            # the characters that DejaVu Sans Mono lacks (see \VerbFallbackClass in the preamble).
+            body.append(r"\begin{small}\XeTeXinterchartokenstate=1" + "\n" + r"\begin{verbatim}" + "\n"
+                        + "\n".join(code) + "\n" + r"\end{verbatim}" + "\n" + r"\end{small}")
             i += 1
             continue
         if s.startswith("$$"):                                    # display mathematics
@@ -307,6 +309,27 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 \setmainfont{DejaVuSerif.ttf}[Scale=0.90,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
 \setmonofont{DejaVuSansMono.ttf}[Scale=0.78,BoldFont=DejaVuSansMono-Bold.ttf]
 \setmathfont{latinmodern-math.otf}
+% Verbatim blocks (reports quoted word for word) may contain characters that the monospaced font
+% DejaVu Sans Mono lacks: the mho sign, the semidirect-product signs and the mathematical
+% alphanumeric letters such as the script Z.  Inside a verbatim block (where md2tex.py sets
+% \XeTeXinterchartokenstate=1) each such character is printed in Latin Modern Math instead of being
+% dropped.  Outside verbatim blocks the mechanism is off.
+\newfontfamily\VerbFallback{latinmodern-math.otf}[Scale=0.80]
+\newXeTeXintercharclass\VerbFallbackClass
+\XeTeXcharclass"2127=\VerbFallbackClass
+\XeTeXcharclass"22C9=\VerbFallbackClass
+\XeTeXcharclass"22CA=\VerbFallbackClass
+\newcount\VerbFallbackCount
+\VerbFallbackCount="1D400
+\loop\XeTeXcharclass\VerbFallbackCount=\VerbFallbackClass
+  \advance\VerbFallbackCount by 1
+  \ifnum\VerbFallbackCount<"1D800 \repeat
+% (A combining mark after such a character stays in the monospaced font, which prints it in the
+% next cell, as that font does for every combining mark it cannot attach.)
+\XeTeXinterchartoks 0 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks 4095 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks \VerbFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \VerbFallbackClass 4095 = {\endgroup}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}

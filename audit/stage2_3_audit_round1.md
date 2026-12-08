@@ -310,13 +310,13 @@ then by the text. Item numbers refer to Section 3 A, and letters to Sections 3 B
 | A3 missed mass channel | new programs (masschannel, Rust; masschannel_check, Python): normal-vacuum mass channels, stability of every paired vacuum against Dirac masses with coherence factors, energy of the mass phase; set A stable, R and Z unstable (MC-NORMAL, MC-STAB, MC-MASSPH); Stage 3 Section 7.2 |
 | A4 scalar vs pseudoscalar | channel competition now selects the J = 0 doublet; the mass term selects 0+ [CS-SELS] |
 | A5 set R in Landau gauge | computed (MC-SETR-L): HS and KS do not condense, CJT gap about 5e-3; set R excluded; set A computed in Landau gauge (MC-SETA-L) |
-| A6 μ_c definition | μ_c defined as eigenvalue of 𝒜_c, λ_c = 1/μ_c |
+| A6 μ_c definition | μ_c defined as eigenvalue of $\mathcal{A}_c$, λ_c = 1/μ_c |
 | A7 circular custodial | dynamical reason stated (same-species zeugon repulsion, contact couples 1-2 only, MA-SAMESP); ρζ = 1 a consequence |
 | A8 m_ax → 2m | qualified: constant gap only; CJT 1.959 at leading order (CS-CJTAX, Python finite differences) |
 | A9 HS 2Δ | stated for K frozen at the solution and with AS-DERIV; CS-HSAMP statement says so |
 | A10 Feynman gauge | both gauges computed throughout; a conclusion is drawn only when it holds in both (AS-LADDER) |
 | A11 λ > 1/4 statement | narrowed to the Feynman-gauge ladder, with set Z as the computed instance and the Landau-gauge counterexample |
-| A12 semidirect product | written SL(2,C) ⋉ XXX with XXX normal |
+| A12 semidirect product | written SL(2,C) $\ltimes$ XXX with XXX normal |
 | A13 summary row | renamed "symmetry group"; only U(1)ζ is gauged |
 | A14 PQ sign | convention ψ → e^{+iaγch}ψ stated; table charges consistent (MA13) |
 | A15 one species | MA-SINGLE restated: the requirement is attraction by the gauge exchange |
