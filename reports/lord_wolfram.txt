@@ -31,4 +31,6 @@ CHECK LA04-wl PASS Lord's gamma^5 = -gamma^ch_LL with gamma^ch_LL = i gamma^0 ga
 CHECK LA05-wl PASS super-loop spinor charges psi'(b) = E^-1 M_LL(b)^T: psi'(b gbar) = M_LL(g) psi'(b) identically, which by LA02 is (S^dag)^-1 psi'(b), Lord's law for chi
 CHECK LA06-wl PASS Lord's Lambda^a_b = (1/2) eta_bb tr(sigmabar^a L sigma^b L^dag) for L = M_LL(gtilde) equals the project's L_LL(g) = (1/2) Re tr(sigma_mu M_LL(g) sigma_nu M_LL(g)^dag), identically in g
 CHECK LA07-wl PASS generators: for a pure bi-quaternion u, M_LL(utilde) = (1/4) lambda_(mu nu) sigma^(mu nu) with lambda_(rho nu) = eta_(rho rho) dL_LL/dt, identically in u
-# SUMMARY 32 PASS, 0 FAIL; run time 2.1 s
+CHECK LA08-wl PASS Lord's spinor connection is a field of pure bi-quaternions: diag(M_LL(utilde), M_LL(u)) = (1/4) lambda_rn gamma^rn with real lambda; with S = S_LL(g) and S^-1 = diag(M_LL(gbar tilde), M_LL(gbar)) for a unit g, S Omega(u) S^-1 + (dS) S^-1 = Omega(g u gbar + (dg) gbar), and the scalar part of g u gbar + (dg) gbar is N_LL(dg, g) = (1/2) d N_LL(g): identities in symbols
+CHECK LA09-wl PASS the reference vectors identify the tangent space at a point with M31: iota_P(V) = E^a_mu V^mu htilde f_a htilde^dag is a point of M31 and N_LL(iota V, iota W) = |N(htilde)|^2 eta_ab E^a_mu E^b_nu V^mu W^nu; a change of representation by h' turns it by h'tilde; a Lorentz rotation E -> L_LL(g0) E turns it by htilde g0 htilde^-1: identities in E, V, W
+# SUMMARY 34 PASS, 0 FAIL; run time 2.3 s

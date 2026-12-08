@@ -33,6 +33,8 @@ Checks (one line each: CHECK <id>-py PASS|FAIL <text>):
     LD2.22              (2.22), (2.23) for the real tensor A; (2.24), (2.25) and the cyclic form are equivalent
     LD4.01 ... LD4.51   every equation of Section 4 (the same identifiers as the Rust program)
     LA01 ... LA07       the association with the unit bi-quaternions of the project
+    LA08                Lord's spinor connection as a field of pure bi-quaternions, and its gauge law
+    LA09                the identification of each tangent space with M31 by the reference vectors
 
 Run:    python3 code/python/lord_check.py
 Report: reports/lord_python.txt
@@ -1445,6 +1447,120 @@ def main():
     check("LA05", e5 < TOL, "super-loop spinor charges psi'(b gbar) = M_LL(g) psi'(b) = (S^dag)^-1 psi'(b), Lord's chi law: residual %.1e" % e5)
     check("LA06", e6 < TOL, "Lord's Lambda for L = M_LL(gtilde) is the project's L_LL(g): residual %.1e" % e6)
     check("LA07", e7 < TOL, "generators: M_LL(utilde) = (1/4) lambda_(mu nu) sigma^(mu nu), lambda_(rho nu) = eta_rho rho dL_LL/dt: residual %.1e" % e7)
+
+    # ---------------- LA08: Lord's spinor connection is a field of pure bi-quaternions ----------------
+    # For a pure bi-quaternion u (xi_0 = 0) put Omega(u) = diag(M_LL(utilde), M_LL(u)).  (a) Omega(u) lies in the real
+    # span of the generators: Omega(u) = (1/4) theta_bc gamma^bc_LL with REAL theta_bc = -(1/2) tr(gamma_bc Omega(u)).
+    # (b) For a field g(x) of unit bi-quaternions, S_LL(g) = diag(M_LL(gtilde), M_LL(g)) = Omega(g) formally, and the
+    # gauge law (4.31), Omega -> S Omega S^-1 + (d_a S) S^-1, maps Omega(u_a) to Omega(u'_a) with
+    # u'_a = g u_a gbar + (d_a g) gbar, which is again pure.  The field g(x) is built from a random unimodular jet
+    # S(x) = M_LL(gtilde(x)) (so N_LL(g) = 1 holds as jets); the derivations are Lord's d_a = H_a^mu d_mu.
+    def jqmul(p, q):
+        r = [jsub(jsub(jsub(jmul(p[0], q[0]), jmul(p[1], q[1])), jmul(p[2], q[2])), jmul(p[3], q[3])), jz(), jz(), jz()]
+        for i in (1, 2, 3):
+            r[i] = jadd(r[i], jadd(jmul(p[0], q[i]), jmul(p[i], q[0])))
+            for j in (1, 2, 3):
+                for k in (1, 2, 3):
+                    lv = levi(0, i, j, k)
+                    if lv:
+                        r[k] = jadd(r[k], jsc(jmul(p[i], q[j]), lv))
+        return r
+
+    def jM(q):        # M_LL(q) = xi_0 sigma_0 - i xi_j sigma_j for a bi-quaternion field q (four jets)
+        return [[jsub(q[0], jsc(q[3], 1j)), jsub(jsc(q[1], -1j), q[2])],
+                [jadd(jsc(q[1], -1j), q[2]), jadd(q[0], jsc(q[3], 1j))]]
+
+    def jqof(X):      # the bi-quaternion field of a 2 x 2 matrix field: xi_0 = tr X / 2, xi_j = (i/2) tr(sigma_j X)
+        q = [jsc(jadd(X[0][0], X[1][1]), 0.5)]
+        for j in (1, 2, 3):
+            t = jz()
+            for r in range(2):
+                for c in range(2):
+                    if PAULI[j][r][c] != 0:
+                        t = jadd(t, jsc(X[c][r], PAULI[j][r][c]))
+            q.append(jsc(t, 0.5j))
+        return q
+
+    def jqstar(q):    # complex conjugate of the coefficients (x is real)
+        return [jconj(c) for c in q]
+
+    def jqbar(q):     # quaternion conjugate
+        return [q[0], jsc(q[1], -1), jsc(q[2], -1), jsc(q[3], -1)]
+
+    def Om(q):        # diag(M_LL(qtilde), M_LL(q))
+        z = mz(2, 2)
+        return mblk(jM(jqstar(q)), z, z, jM(q))
+
+    gup = [[nsc(nsub(nmul(gL[b], gL[c]), nmul(gL[c], gL[b])), 0.5) for c in R4] for b in R4]   # gamma^bc_LL
+    e8a = e8b = e8c = e8d = e8e = 0.0
+    for _ in range(6):                       # (a), at a point, for random pure bi-quaternions
+        u0 = [0j, rc(), rc(), rc()]
+        Om0 = nblk(M(qstar(u0)), nzero(2, 2), nzero(2, 2), M(u0))
+        th = [[-0.5 * ntr(nmul(nsc(gup[b][c], ETA[b] * ETA[c]), Om0)) for c in R4] for b in R4]
+        rec = nzero(4, 4)
+        for b in R4:
+            for c in R4:
+                rec = nadd(rec, nsc(gup[b][c], 0.25 * th[b][c].real))
+        e8a = max(e8a, nnorm(nsub(Om0, rec)), max(abs(th[b][c].imag) for b in R4 for c in R4))
+    Sg8 = unimod(0.3, 3)                     # S(x) = M_LL(gtilde(x)), unimodular as jets
+    gt8 = jqof(Sg8)
+    g8 = jqstar(gt8)                         # the unit bi-quaternion field g(x)
+    e8b = max(mnorm(msub(jM(gt8), Sg8)),
+              jnorm(jsub(jadd(jadd(jmul(g8[0], g8[0]), jmul(g8[1], g8[1])), jadd(jmul(g8[2], g8[2]), jmul(g8[3], g8[3]))), jc(1.0))))
+    S8 = Om(g8)                              # S_LL(g(x))
+    S8i = minv(S8)
+    for a in R4:
+        ua = [jz(), rpoly(0.5, 3), rpoly(0.5, 3), rpoly(0.5, 3)]
+        lhs = madd(mmul(mmul(S8, Om(ua)), S8i), mmul(dam(h, a, S8), S8i))
+        dga = [da(h, a, c) for c in g8]
+        upa = [jadd(x, y) for x, y in zip(jqmul(jqmul(g8, ua), jqbar(g8)), jqmul(dga, jqbar(g8)))]
+        e8c = max(e8c, mnorm(msub(lhs, Om(upa)), DEG - 1))
+        e8d = max(e8d, jnorm(upa[0], DEG - 1))
+        e8e = max(e8e, mnorm(msub(mmul(S8, S8i), mc(neye(4)))))
+    check("LA08", e8a < TOL and e8b < TOL and e8c < TOL and e8d < TOL and e8e < TOL,
+          "Lord's spinor connection is a field of pure bi-quaternions: Omega(u) = diag(M_LL(utilde), M_LL(u)) = (1/4) theta_bc gamma^bc with real theta (%.1e); for a unit bi-quaternion field g(x) (%.1e) the gauge law (4.31) with S = S_LL(g) maps Omega(u_a) to Omega(g u_a gbar + (d_a g) gbar) (%.1e), whose scalar part is 0 (%.1e)"
+          % (e8a, e8b, e8c, e8d))
+
+    # ---------------- LA09: the identification of a tangent space with M31 by the reference vectors ----------------
+    # At a point P: E^a_mu (Lord's h_mu^a, the inverse of the reference vectors E_a^mu), the frame of M31 that Lord's
+    # matrices represent, f_a(P) = htilde f_a htilde^dag (sigma^a(P) = M_LL(f_a(P)), LA03), and
+    # iota_P(V) = E^a_mu V^mu f_a(P) for a tangent vector V.  Checks: (i) iota_P(V) is a point of M31 (Hermitian);
+    # (ii) N_LL(iota V, iota W) = g_mu nu V^mu W^nu with g_mu nu the inverse of g^mu nu = eta^ab E_a^mu E_b^nu (4.34);
+    # (iii) iota_P(E_b) = f_b(P); (iv) a local change of representation by h' (S -> M_LL(h'tilde) S) turns the
+    # identification by h'tilde: iota' = h'tilde iota h'tilde^dag; (v) a Lorentz rotation of the reference vectors,
+    # E^a_mu -> L^a_b E^b_mu with L = L_LL(g0), turns it by k = htilde g0 htilde^-1: iota' = k iota k^dag.
+    fr9 = [[complex(z) for z in f] for f in ([1, 0, 0, 0], [0, 1j, 0, 0], [0, 0, 1j, 0], [0, 0, 0, 1j])]
+    e9 = 0.0
+    for _ in range(8):
+        Ein = [[complex((1.0 if a == m else 0.0) + 0.3 * ru()) for m in R4] for a in R4]   # E^a_mu, row a
+        Eup = ninv(Ein)                                                                     # Eup[mu][a] = E_a^mu
+        ginv = [[sum(ETA[a] * Eup[m][a] * Eup[n][a] for a in R4) for n in R4] for m in R4]
+        gdn = ninv(ginv)
+        ht = unit()
+        fP = [qmul(qmul(ht, fr9[a]), qbar(qstar(ht))) for a in R4]
+
+        def iota(V, Ea, fr):
+            Va = [sum(Ea[a][m] * V[m] for m in R4) for a in R4]
+            return [sum(Va[a] * fr[a][p] for a in R4) for p in range(4)]
+        V = [complex(ru()) for _ in R4]
+        W = [complex(ru()) for _ in R4]
+        iV, iW = iota(V, Ein, fP), iota(W, Ein, fP)
+        e9 = max(e9, nnorm(nsub(M(iV), ndag(M(iV)))))
+        e9 = max(e9, abs(sum(x * y for x, y in zip(iV, iW)) - sum(gdn[m][n] * V[m] * W[n] for m in R4 for n in R4)))
+        for b in R4:
+            e9 = max(e9, max(abs(x - y) for x, y in zip(iota([Eup[m][b] for m in R4], Ein, fP), fP[b])))
+        hpt = unit()
+        hh = qmul(hpt, ht)
+        fP2 = [qmul(qmul(hh, fr9[a]), qbar(qstar(hh))) for a in R4]
+        e9 = max(e9, max(abs(x - y) for x, y in zip(iota(V, Ein, fP2), qmul(qmul(hpt, iV), qbar(qstar(hpt))))))
+        g0 = unit()
+        Mg0 = M(g0)
+        L0 = [[0.5 * ntr(nmul(nmul(PAULI[m], Mg0), nmul(PAULI[n], ndag(Mg0)))).real for n in R4] for m in R4]
+        Ein2 = [[sum(L0[a][b] * Ein[b][m] for b in R4) for m in R4] for a in R4]
+        kq = qmul(qmul(ht, g0), qbar(ht))
+        e9 = max(e9, max(abs(x - y) for x, y in zip(iota(V, Ein2, fP), qmul(qmul(kq, iV), qbar(qstar(kq))))))
+    check("LA09", e9 < TOL,
+          "the reference vectors identify the tangent space at a point with M31: iota_P(V) = E^a_mu V^mu htilde f_a htilde^dag is a point of M31, N_LL(iota V, iota W) = g_mu nu V^mu W^nu, iota_P(E_b) = f_b(P); a change of representation by h' turns it by h'tilde, a Lorentz rotation L_LL(g0) of the reference vectors by htilde g0 htilde^-1: residual %.1e" % e9)
 
     REPORT.append("# SUMMARY %d PASS, %d FAIL; run time %.1f s" % (NPASS[0], NPASS[1], time.time() - t0))
     print(REPORT[-1])

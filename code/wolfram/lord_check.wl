@@ -12,7 +12,8 @@
    frame connection C, the affine connection, the spinor connection in coordinates) are assembled from those of their
    factors by the product rule.  A corrected relation PASSES only if its residual is exactly 0; a printed form is shown
    to fail by an exactly non-zero residual, whose size is printed.  The algebraic statements LD1.08, LD4.05b, LD4.15 and
-   LA01-LA07 are proved as identities in symbols (Expand, ComplexExpand), not only at a point.
+   LA01-LA08 are proved as identities in symbols (Expand, ComplexExpand), not only at a point; LA09 is an identity
+   in the symbols of the reference vectors and of two tangent vectors, at random exact bi-quaternions.
 
    LORD'S CONVENTIONS USED HERE: eta = diag(1,-1,-1,-1); sigma^mu = (1, sigma_1, sigma_2, sigma_3); eps = i sigma_2;
    sigmabar = -eps sigma^T eps; gamma^a = [[0, sigma^a], [sigmabar^a, 0]]; gamma^5 = -i gamma^0 gamma^1 gamma^2 gamma^3;
@@ -26,7 +27,7 @@
 
    CHECKS (each line "CHECK <id>-wl PASS|FAIL <text>"; the identifiers are those of the Rust and Python programs):
      LD1.07 LD1.08 LD1.13 | LD4.05b LD4.08 LD4.09 LD4.12b LD4.14 LD4.15 LD4.16 LD4.19 LD4.20 LD4.23 LD4.24 LD4.31
-     LD4.32 LD4.37 LD4.39 LD4.41 LD4.42 LD4.43 LD4.48 LD4.51a LD4.51b | LA01 ... LA07
+     LD4.32 LD4.37 LD4.39 LD4.41 LD4.42 LD4.43 LD4.48 LD4.51a LD4.51b | LA01 ... LA09
 
    HOW TO RUN:  wolframscript -file code/wolfram/lord_check.wl        (writes reports/lord_wolfram.txt)
 *)
@@ -401,6 +402,44 @@ dl7 = Table[ComplexExpand[Re[Tr[pauli[[m]] . mU7 . pauli[[n]] + pauli[[m]] . pau
 gen7 = Sum[et[[r]] dl7[[r, n]] smn[[r, n]]/4, {r, 4}, {n, 4}];
 check["LA07", zs[mq[qstar[uq]] - gen7],
   "generators: for a pure bi-quaternion u, M_LL(utilde) = (1/4) lambda_(mu nu) sigma^(mu nu) with lambda_(rho nu) = eta_(rho rho) dL_LL/dt, identically in u"];
+
+(* LA08: Lord's spinor connection as a field of pure bi-quaternions, and its gauge law, as identities in symbols.
+   omq[q] = diag(M_LL(qtilde), M_LL(q)); for a pure u, omq[u] = (1/4) lambda_rn gamma^rn with the real lambda of LA07;
+   S_LL(g) = omq[g]; omq[gbar] omq[g] = diag(N(g)^* 1, N(g) 1), so for a unit g omq[gbar] = S_LL(g)^-1; with dg an
+   independent symbol (the derivative of g along any derivation), S omq[u] S^-1 + (dS) S^-1 = omq[g u gbar + dg gbar]
+   identically, and the scalar part of g u gbar + dg gbar is N(dg, g) = (1/2) d N(g), which is 0 for a unit g. *)
+omq[q_] := blk[mq[qstar[q]], mq[q]];
+gup = Table[(gL[[b]] . gL[[c]] - gL[[c]] . gL[[b]])/2, {b, 4}, {c, 4}];
+okA8 = zs[omq[uq] - Sum[et[[r]] dl7[[r, n]] gup[[r, n]]/4, {r, 4}, {n, 4}]];
+dgq = symq[qd];
+sg8 = omq[gq]; sgb8 = omq[qbar[gq]]; nrm8 = gq . gq;
+okB8 = zs[sgb8 . sg8 - blk[ComplexExpand[Conjugate[nrm8]] id2, nrm8 id2]];
+upq8 = qmul[qmul[gq, uq], qbar[gq]] + qmul[dgq, qbar[gq]];
+okC8 = zs[sg8 . omq[uq] . sgb8 + omq[dgq] . sgb8 - omq[upq8]];
+okD8 = zs[upq8[[1]] - dgq . gq];
+check["LA08", okA8 && okB8 && okC8 && okD8,
+  "Lord's spinor connection is a field of pure bi-quaternions: diag(M_LL(utilde), M_LL(u)) = (1/4) lambda_rn gamma^rn with real lambda; with S = S_LL(g) and S^-1 = diag(M_LL(gbar tilde), M_LL(gbar)) for a unit g, S Omega(u) S^-1 + (dS) S^-1 = Omega(g u gbar + (dg) gbar), and the scalar part of g u gbar + (dg) gbar is N_LL(dg, g) = (1/2) d N_LL(g): identities in symbols"];
+
+(* LA09: the identification of the tangent space at a point P with M31 by the reference vectors:
+   iota_P(V) = E^a_mu V^mu f_a(P), f_a(P) = htilde f_a htilde^dag.  Identities in the 16 symbols E^a_mu and the 8 symbols
+   V^mu, W^mu, for random exact Gaussian-rational bi-quaternions htilde, h'tilde, g0 (the factors |N(htilde)|^2 below
+   equal 1 for unit bi-quaternions). *)
+rbq[] := Table[rq[] + I rq[], {4}];
+einS = Table[ee[a, m], {a, 4}, {m, 4}]; vS = Table[vv[m], {m, 4}]; wS = Table[ww[m], {m, 4}];
+ht9 = rbq[]; hp9 = rbq[]; g09 = rbq[];
+frP[t_] := Table[qmul[qmul[t, fq[[a]]], qbar[qstar[t]]], {a, 4}];
+iota9[v_, ein_, fr_] := Sum[(ein . v)[[a]] fr[[a]], {a, 4}];
+fP9 = frP[ht9];
+iv9 = iota9[vS, einS, fP9]; iw9 = iota9[wS, einS, fP9];
+nh9 = ComplexExpand[(ht9 . ht9) Conjugate[ht9 . ht9]];
+ok9a = zs[qbar[qstar[iv9]] - iv9];
+ok9b = zs[iv9 . iw9 - nh9 (einS . vS) . DiagonalMatrix[et] . (einS . wS)];
+ok9c = zs[iota9[vS, einS, frP[qmul[hp9, ht9]]] - qmul[qmul[hp9, iv9], qbar[qstar[hp9]]]];
+l09 = lLL[mq[g09]];
+k9 = qmul[qmul[ht9, g09], qbar[ht9]];
+ok9d = zs[nh9 iota9[vS, l09 . einS, fP9] - qmul[qmul[k9, iv9], qbar[qstar[k9]]]];
+check["LA09", ok9a && ok9b && ok9c && ok9d,
+  "the reference vectors identify the tangent space at a point with M31: iota_P(V) = E^a_mu V^mu htilde f_a htilde^dag is a point of M31 and N_LL(iota V, iota W) = |N(htilde)|^2 eta_ab E^a_mu E^b_nu V^mu W^nu; a change of representation by h' turns it by h'tilde; a Lorentz rotation E -> L_LL(g0) E turns it by htilde g0 htilde^-1: identities in E, V, W"];
 
 AppendTo[out, "# SUMMARY " <> ToString[npass] <> " PASS, " <> ToString[nfail] <> " FAIL; run time " <> ToString[Round[AbsoluteTime[] - t0, 0.1]] <> " s"];
 Print[Last[out]];

@@ -67,4 +67,6 @@ CHECK LA04-py PASS gamma^5 = -gamma^ch_LL; C = i gamma^2 gamma^0 = C_LL: residua
 CHECK LA05-py PASS super-loop spinor charges psi'(b gbar) = M_LL(g) psi'(b) = (S^dag)^-1 psi'(b), Lord's chi law: residual 1.6e-15
 CHECK LA06-py PASS Lord's Lambda for L = M_LL(gtilde) is the project's L_LL(g): residual 0.0e+00
 CHECK LA07-py PASS generators: M_LL(utilde) = (1/4) lambda_(mu nu) sigma^(mu nu), lambda_(rho nu) = eta_rho rho dL_LL/dt: residual 2.2e-16
-# SUMMARY 67 PASS, 0 FAIL; run time 1.3 s
+CHECK LA08-py PASS Lord's spinor connection is a field of pure bi-quaternions: Omega(u) = diag(M_LL(utilde), M_LL(u)) = (1/4) theta_bc gamma^bc with real theta (2.2e-16); for a unit bi-quaternion field g(x) (2.2e-16) the gauge law (4.31) with S = S_LL(g) maps Omega(u_a) to Omega(g u_a gbar + (d_a g) gbar) (3.4e-16), whose scalar part is 0 (3.6e-17)
+CHECK LA09-py PASS the reference vectors identify the tangent space at a point with M31: iota_P(V) = E^a_mu V^mu htilde f_a htilde^dag is a point of M31, N_LL(iota V, iota W) = g_mu nu V^mu W^nu, iota_P(E_b) = f_b(P); a change of representation by h' turns it by h'tilde, a Lorentz rotation L_LL(g0) of the reference vectors by htilde g0 htilde^-1: residual 6.8e-15
+# SUMMARY 69 PASS, 0 FAIL; run time 1.3 s
