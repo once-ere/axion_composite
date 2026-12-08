@@ -1,0 +1,9 @@
+[package]
+name = "dmde"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Stage 4 of PROJECT axion_composite: dark matter and dark energy from the superfluid of dark spinors (CVODE BDF only)"
+
+[dependencies]
+odes = { path = "../odes" }
