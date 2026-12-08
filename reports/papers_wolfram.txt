@@ -1,0 +1,26 @@
+# papers_check (Wolfram Language): Stage 6 checks
+CHECK SW01a PASS SolveAlways over all of SL(2,C): dimensions for LL, RR, LR, L^dag L, R^dag L, L^dag R, R^dag R = {1, 1, 0, 0, 1, 1, 0} (expected {1, 1, 0, 0, 1, 1, 0})
+CHECK SW01b PASS PQ charge +-2 for all ten scalar bilinears: True; zeta-charged: {"LL11", "LL12", "LL22", "RR11", "RR12", "RR22", "D1R2L", "D2R1L"}; zeta-charged with PQ 0: {}; zeta-charged PQ-neutral two-bilinear products exist, e.g. (2,0,0,0): True
+CHECK SW01c PASS rank of the (zeta, PQ) charges of each zeta-charged bilinear and its parity image: {2, 2, 2, 2, 2, 2, 2, 2}; the zeta-neutral Y1bar Y1 condensate has one phase (its parity image is its conjugate): True
+CHECK SW01d PASS unbroken generators of the pair condensate: {{0, 0, 0, 1}, {0, 1, 0, 0}} (span of D3 and A3: True); with <Y1bar Y1> added: {{0, 1, 0, 0}} (only D3: True)
+CHECK SW02a PASS symbolic: Exp[-I Pi] Delta_LL,RR(theta_+, theta_ax) == Delta_LL,RR(theta_+, theta_ax + Pi): theta_ax ~ theta_ax + Pi
+CHECK SW02b PASS Solve over the integers: lowest mass terms {{-1, -1, -1, 1}, {1, 1, 1, -1}} (order 2), none linear in the masses; theta_ax enters as Exp[+-2 I theta_ax]
+CHECK SW02c PASS critical points of 1 - Cos[2 t] on [0, Pi): {0, Pi/2}; minima: {0}: N_DW = 1
+CHECK SW03a PASS NIntegrate: v = 2.195957e-3 Lambda^3; Lambda = 1.8576e14 GeV
+CHECK SW03b PASS v = 1.4075e40 GeV^3; |c| must be below 2.985e-47
+CHECK SW03c PASS log10 of the largest harmless |c| for (Delta_LL Delta_RR^dag)^j: j=1 (dim 6): -46.53, j=2 (dim 12): -17.10, j=3 (dim 18): 12.56, j=4 (dim 24): 42.34; first j with |c| = 1 allowed: 3
+CHECK SW04a PASS Coefficient of the expanded Fermi limit (units g^2/M^2): J1 J2 2, J1^2 -2, J2^2 -1/2
+CHECK SW04b PASS Dirac basis: Clifford True, gamma5 True; gamma_mu gamma_mu = 4, gamma_mu g5 gamma_mu g5 = -4: True
+  pair Y1 Y2  -2  True  21.900  1
+  pair Y1 Y1  4  False  43.801  2
+  pair Y2 Y2  1  False  10.950  1/2
+  Dirac Y1bar Y1  -4  True  43.801  2
+  Dirac Y2bar Y2  -1  True  10.950  1/2
+  Dirac Y1bar Y2  2  False  21.900  1
+CHECK SW04c PASS spin-zero channels at set A {name, attractive, contact strength (kappa units), ladder coupling/lambda}: pair Y1 Y2 attractive 21.90 1; pair Y1 Y1 repulsive 43.80 2; pair Y2 Y2 repulsive 10.95 1/2; Dirac Y1bar Y1 attractive 43.80 2; Dirac Y2bar Y2 attractive 10.95 1/2; Dirac Y1bar Y2 repulsive 21.90 1
+CHECK SW04d PASS zeugon share of the HS projected pair coupling of set A: 0.2167
+CHECK SW04e PASS the one gauged generator diag(2, -1) commutes with itself: the gauged algebra is u(1), no W+- analog
+CHECK SW05a PASS Dirac-basis traces: zeta^3 = 0, zeta-gravity-gravity = 0: the gauged U(1)_zeta is anomaly free
+CHECK SW05b PASS QCD anomaly coefficients of zeta, D3, PQ, A3 for colour-singlet dark spinors: {0, 0, 0, 0} (Dynkin index of the singlet 0, of the triplet 1/2; triplets would give 2 for PQ): no axion-gluon coupling
+CHECK SW05c PASS anomaly coefficients with two zeugons (zeta, D3, PQ, A3): {0, 0, 10, 6}; with two gravitons: {0, 0, 4, 0}
+# SUMMARY: 18 PASS, 0 FAIL

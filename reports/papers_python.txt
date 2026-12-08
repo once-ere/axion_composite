@@ -1,0 +1,28 @@
+# papers_check (Python 3, standard library): Stage 6 checks
+CHECK SP01a-py PASS  exact, three SL(2,C) matrices: dimension of the invariant matrices X for LL, RR, LR, L^dag L, R^dag L, L^dag R, R^dag R = [1, 1, 0, 0, 1, 1, 0] (expected [1, 1, 0, 0, 1, 1, 0]); X = E for the LL and RR pairs and X = 1 for R^dag L: True
+# charges (zeta, D3, PQ, A3) of the ten Lorentz-scalar bilinears: LL11 (4, 2, 2, 2); LL12 (1, 0, 2, 0); LL22 (-2, -2, 2, -2); RR11 (4, 2, -2, -2); RR12 (1, 0, -2, 0); RR22 (-2, -2, -2, 2); D1R1L (0, 0, 2, 2); D2R2L (0, 0, 2, -2); D1R2L (-3, -2, 2, 0); D2R1L (3, 2, 2, 0)
+CHECK SP01b-py PASS  every Lorentz-scalar bilinear has PQ charge +-2: True; zeta-charged: ['D1R2L', 'D2R1L', 'LL11', 'LL12', 'LL22', 'RR11', 'RR12', 'RR22']; zeta-charged with PQ 0: none; 88 zeta-charged PQ-neutral products of two bilinears, among them Delta_LL Delta_RR with charges (2, 0, 0, 0): True
+CHECK SP01c-py PASS  parity image of each zeta-charged bilinear: same zeta charge, opposite PQ charge, so the (zeta, PQ) charge matrix of a parity-invariant condensate has rank 2 (one eaten phase, one physical Goldstone of PQ): D1R2L->D1L2R rank 2; D2R1L->D2L1R rank 2; LL11->RR11 rank 2; LL12->RR12 rank 2; LL22->RR22 rank 2; RR11->LL11 rank 2; RR12->LL12 rank 2; RR22->LL22 rank 2; the zeta-neutral condensate mho_1bar mho_1 is its own parity partner up to conjugation (one phase): True
+CHECK SP01d-py PASS  pair condensate (Delta_LL, Delta_RR): 2 unbroken generators (D3 and A3: True); adding the zeta-neutral <mho_1bar mho_1> with charges (0, 0, 2, 2): 1 unbroken generator, A3 broken (True), D3 kept (True)
+CHECK SP02a-py PASS  (theta_+, theta_ax + pi) equals the zeugon rotation by alpha = pi of (theta_+, theta_ax) on 50 points (max deviation 3.3e-15): the physical range of theta_ax is [0, pi)
+CHECK SP02b-py PASS  lowest invariant terms in the masses (order 2): [(-1, -1, -1, 1), (1, 1, 1, -1)]; terms linear in the masses: none; theta_ax enters as exp(+-[2] i theta_ax): period pi
+CHECK SP02c-py PASS  V(theta_ax) = 1 - cos 2 theta_ax on [0, pi) (200000 points, periodic): minima at theta = [0.0]: N_DW = 1
+CHECK SP03a-py PASS  set A: v = |<Delta_LL>| = Delta I~(Delta^2)/(8 pi^2) = 2.195957e-03 Lambda^3 (midpoint quadrature 2.195957e-03); benchmark cutoff Lambda = F/F_PS = 1.8576e+14 GeV
+CHECK SP03b-py PASS  v = 1.4075e+40 GeV^3; c Delta_LL Delta_RR^dag / M_Pl^2 + h.c. adds 8|c| v^2/(M_Pl^2 F^2) to m_ax^2; it stays below m_ax^2 = (1e-5 eV)^2 only if |c| < 2.985e-47
+CHECK SP03c-py PASS  powers (Delta_LL Delta_RR^dag)^j, dimension 6j, coefficient c/M_Pl^(6j-4): log10 of the largest harmless |c| = j=1 (dim 6): -46.53, j=2 (dim 12): -17.10, j=3 (dim 18): 12.56, j=4 (dim 24): 42.34; first j with |c| = 1 allowed: 3
+CHECK SP04a-py PASS  Fermi limit of one-zeugon exchange, in units of g^2/M^2: J1.J2 2, J1.J1 -2, J2.J2 -1/2 (the J1.J2 term has the sign of the contact term +G_4f J1.J2 of V_ds)
+CHECK SP04b-py PASS  exact Euclidean gamma algebra: Clifford relation True, gamma5 anticommutes True; gamma_mu 1 gamma_mu = 4 (vector coupling): True; gamma_mu gamma5 1 gamma_mu gamma5 = -4 (axial-vector coupling): True
+# zeugon force by channel (set A): name, charge product, sign, contact strength in kappa units (critical 1), ladder coupling in units of lambda
+#   pair mho1 mho2         -2  attractive    21.900  1.00
+#   pair mho1 mho1         +4  repulsive     43.801  2.00
+#   pair mho2 mho2         +1  repulsive     10.950  0.50
+#   Dirac mho1bar mho1     -4  attractive    43.801  2.00
+#   Dirac mho2bar mho2     -1  attractive    10.950  0.50
+#   Dirac mho1bar mho2     +2  repulsive     21.900  1.00
+CHECK SP04c-py PASS  zeugon force in the spin-zero channels: attractive in the pair mho1 mho2 and in the Dirac channels mho1bar mho1, mho2bar mho2; repulsive in the other three; contact strengths (kappa units, critical 1) 21.9, 43.8, 11.0; ladder couplings lambda, 2 lambda, lambda/2; the strongest attractive channel is the Dirac channel of mho_1
+CHECK SP04d-py PASS  set A, HS projected pair coupling K = 1.149 = kappa 0.9 + zeugon 0.249: zeugon share 21.7 per cent (the contact limit would give 96.1 per cent, but it holds only for momenta below M_zeta = 0.08276 Lambda, while the gap equation integrates up to Lambda)
+CHECK SP04e-py PASS  the gauged algebra is u(1), spanned by the zeta charge diag(2, -1): [T, T] = 0, so the only gauge boson is the zeugon and no W+- analog (which needs [T3, T+-] = +-T+- != 0) exists
+CHECK SP05a-py PASS  the gauged U(1)_zeta is free of anomalies: zeta^3 0, zeta-gravity-gravity 0, zeta with SU(3)_c, SU(2)_L, U(1)_Y: 0, 0, 0 (the zeta charges are vector-like)
+CHECK SP05b-py PASS  anomaly coefficients of zeta, D3, PQ, A3 with two gluons ['0', '0', '0', '0'], two SU(2)_L bosons ['0', '0', '0', '0'], two hypercharge bosons ['0', '0', '0', '0']: every dark spinor is a Standard Model singlet (Dynkin index 0); the method gives T = 1/2 for a triplet, and colour-triplet dark spinors would give a QCD coefficient 2 for PQ; so the axion has no coupling to gluons and does not relax theta_QCD
+CHECK SP05c-py PASS  anomaly coefficients with two zeugons (zeta, D3, PQ, A3): ['0', '0', '10', '6']; with two gravitons: ['0', '0', '4', '0']: the PQ rotation multiplies Z Ztilde and R Rtilde, the A3 rotation multiplies Z Ztilde only, D3 neither
+# SUMMARY: 18 PASS, 0 FAIL; run time 0.1 s
