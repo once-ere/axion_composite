@@ -92,14 +92,18 @@
 //!         quasi-particle-only cutoff of the benchmark must equal, digit for digit, the values printed by the
 //!         dark-energy program of Stage 4); the largest xi_h allowed by the ACT DR6 values of N_eff (same rule as
 //!         xi_max) and the two-component and quasi-particle-only masses there; at the benchmark xi_h = 0.5 the zeugon
-//!         mass, the decay constant and the unitarity bound on the self-interaction at 1000 km/s; the zero-velocity
-//!         Sommerfeld factors of ZR11 applied to both rates (an estimate of their effect on the mass).
+//!         mass, the decay constant, the unitarity bound on the self-interaction at 1000 km/s and the Born transfer
+//!         cross-section of zeugon exchange (whose value at the quasi-particle-only benchmark must equal, digit for
+//!         digit, the one printed by the dark-energy program); the zero-velocity Sommerfeld factors of ZR11 applied to
+//!         both rates (an estimate of their effect on the mass).
 //!
 //! CITED INPUTS: reduced Planck mass 2.435e18 GeV; rho_crit/h^2 = 1.05375e-5 GeV cm^-3; s0 = 2891.2 cm^-3;
 //!   T0 = 2.7255 K (Review of Particle Physics, PDG 2024, Astrophysical constants); Omega_c h^2 = 0.120, h = 0.674,
 //!   Omega_m = 0.315 (Planck 2018 VI, A&A 641 A6); k_B = 8.617333262e-5 eV/K (exact in the SI); Standard Model
 //!   N_eff = 3.044 (Bennett et al., JCAP 04 (2021) 073); N_eff = 2.86 +- 0.13, and 2.89 +- 0.11 with BBN data
-//!   (Calabrese et al., ACT DR6 extended models, arXiv:2503.14454); plateau
+//!   (Calabrese et al., ACT DR6 extended models, arXiv:2503.14454); Born transfer cross-section of a Yukawa
+//!   potential (Feng, Kaplinghat & Yu, PRL 104 151301, 2010) and the bound sigma/M < 1 cm^2/g (Markevitch et al., ApJ
+//!   606 819, 2004); plateau
 //!   values of the effective numbers of relativistic degrees of freedom of the Standard Model (Kolb & Turner, The
 //!   Early Universe, 1990); thermal average of sigma v (Gondolo & Gelmini, Nucl. Phys. B 360 (1991) 145; Edsjo &
 //!   Gondolo, Phys. Rev. D 56 (1997) 1879); Sommerfeld factor as the squared wave function at the origin of the
@@ -1587,6 +1591,17 @@ fn main() {
     let v12 = 1000.0 / C_KM_S;
     let kb2 = 0.5 * mb2 * v12;
     let sig_b2 = 4.0 * PI / (kb2 * kb2) * HBARC * HBARC / (mb2 * GEV_IN_G);
+    //     The Born transfer cross-section of zeugon exchange between two quasi-particles (Feng, Kaplinghat & Yu, PRL 104
+    //     151301, 2010), sigma_T = (8 pi alpha_eff^2/(M^2 v^4)) [ln(1 + R^2) - R^2/(1 + R^2)], R = M v/M_zeta, per unit
+    //     mass in cm^2/g; R does not depend on M, so sigma_T/M falls as 1/M^3.  At the quasi-particle-only benchmark
+    //     M_DMDE[3] it must equal, digit for digit, the value printed by the dark-energy program (check DM06).
+    let born = |m: f64| -> f64 {
+        let r2 = (v12 / pr.mz).powi(2);
+        8.0 * PI * ALPHA_EFF * ALPHA_EFF / (m * m * v12.powi(4)) * (r2.ln_1p() - r2 / (1.0 + r2)) / m * HBARC * HBARC / GEV_IN_G
+    };
+    let born_printed = dmde.split("Born sigma_T/M at 1000 km/s = ").nth(1).and_then(|t| t.split(' ').next()).unwrap_or("").to_string();
+    let born_str = format!("{:.3e}", born(M_DMDE[3]));
+    let born_b2 = born(mb2);
     let rows12: Vec<Vec<f64>> = (0..5)
         .map(|i| vec![(i + 1) as f64, 1.0, xis[i], 1.0, 1.0, m_c[i], om2[2 * i + 1].0, om2[2 * i + 1].1, lam_c[i], ov_c[i]])
         .chain(k12.iter().map(|&k| {
@@ -1597,11 +1612,12 @@ fn main() {
     csv(&format!("{}/data/zrelic/two_component_extra.csv", r), "case,both,xi_h,f_conv,f_pair,M_GeV,Omega_qp,Omega_z,LambdaUV_GeV,overshoot", &rows12);
     // masses grow as xi_h falls: M(0.7) < M(xi_ACT,BBN-free) < M(xi_ACT with BBN) < M(0.5)
     let order_ok = m_c[2] < m12[0] && m12[0] < m12[1] && m12[1] < m_c[3] && mq[2] < m12[2] && m12[2] < m12[3] && m12[3] < mq[3];
-    rep.check("ZR12", fin12 && err12 < 1e-6 && order_ok && rho_str == rho_printed && ov_str == ov_printed && c_vac < 0.0,
-        format!("two-component dark matter with the conversion: Lambda_UV = M/Delta = {} GeV at xi_h = 1, {:.7}, 0.7, 0.5, 0.3; the vacuum energy {:.4e} Lambda_UV^4 of the dark sector is negative and exceeds rho_DE = {} eV^4 in size by {} (rho_DE and the overshoot {} at the quasi-particle-only cutoff {:.4e} GeV of the benchmark equal the values printed by the dark-energy program: {}, {}); ACT DR6: xi_h <= {:.4} (N_eff = 2.86 +- 0.13) and {:.4} (2.89 +- 0.11 with BBN data), where quasi-particles and zeugons together give 0.120 (to {:.1e}) at M = {:.5e} and {:.5e} GeV (zeugon fraction {:.4}, {:.4}; Lambda_UV = {:.4e}, {:.4e} GeV; overshoot {:.3e}, {:.3e}) and the quasi-particles alone at M = {:.5e} and {:.5e} GeV; benchmark xi_h = 0.5: M = {:.5e} GeV, M_zeta = {:.4e} GeV, F = {:.4e} GeV, one partial wave at 1000 km/s (k = {:.4} GeV) allows sigma/M <= {:.4e} cm^2/g; with the zero-velocity Sommerfeld factors on both rates (S = {:.5} on the conversion, {:.5} on the pairs) the benchmark mass is {:.5e} GeV ({:.4} of the tree-level value, zeugon fraction {:.4})",
+    rep.check("ZR12", fin12 && err12 < 1e-6 && order_ok && rho_str == rho_printed && ov_str == ov_printed && born_str == born_printed && born_b2 < 1.0 && c_vac < 0.0,
+        format!("two-component dark matter with the conversion: Lambda_UV = M/Delta = {} GeV at xi_h = 1, {:.7}, 0.7, 0.5, 0.3; the vacuum energy {:.4e} Lambda_UV^4 of the dark sector is negative and exceeds rho_DE = {} eV^4 in size by {} (rho_DE and the overshoot {} at the quasi-particle-only cutoff {:.4e} GeV of the benchmark equal the values printed by the dark-energy program: {}, {}); ACT DR6: xi_h <= {:.4} (N_eff = 2.86 +- 0.13) and {:.4} (2.89 +- 0.11 with BBN data), where quasi-particles and zeugons together give 0.120 (to {:.1e}) at M = {:.5e} and {:.5e} GeV (zeugon fraction {:.4}, {:.4}; Lambda_UV = {:.4e}, {:.4e} GeV; overshoot {:.3e}, {:.3e}) and the quasi-particles alone at M = {:.5e} and {:.5e} GeV; benchmark xi_h = 0.5: M = {:.5e} GeV, M_zeta = {:.4e} GeV, F = {:.4e} GeV, one partial wave at 1000 km/s (k = {:.4} GeV) allows sigma/M <= {:.4e} cm^2/g, the Born transfer cross-section of zeugon exchange is sigma_T/M = {:.4e} cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = {:.4}; at M = {:.5e} GeV {} cm^2/g, as printed by the dark-energy program: {}); with the zero-velocity Sommerfeld factors on both rates (S = {:.5} on the conversion, {:.5} on the pairs) the benchmark mass is {:.5e} GeV ({:.4} of the tree-level value, zeugon fraction {:.4})",
             fmt_list(&lam_c, 5, true), xis[1], c_vac, rho_str, fmt_list(&ov_c, 3, true), ov_str, lam_qb, rho_printed, ov_printed,
             xi_act[0], xi_act[1], err12, m12[0], m12[1], fz12[0], fz12[1], m12[0] / delta, m12[1] / delta, over(m12[0] / delta), over(m12[1] / delta),
-            m12[2], m12[3], mb2, pr.mz * mb2, pr.f * mb2, kb2, sig_b2, s_zp, s_zz, m12[4], m12[4] / mb2, fz12[4]));
+            m12[2], m12[3], mb2, pr.mz * mb2, pr.f * mb2, kb2, sig_b2, born_b2, ALPHA_EFF / pr.mz, M_DMDE[3], born_str, born_printed,
+            s_zp, s_zz, m12[4], m12[4] / mb2, fz12[4]));
     lap("ZR12");
 
     rep.note(format!("# freeze-out integrations: {} in all, {} needed a relative tolerance looser than 1e-10", N_SOLVE.load(std::sync::atomic::Ordering::Relaxed), N_LOOSE.load(std::sync::atomic::Ordering::Relaxed)));
