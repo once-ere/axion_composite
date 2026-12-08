@@ -40,8 +40,8 @@
    a3[[a, b, c]] = a_abc of (4.15); a2[[a, mu]] = a_a^mu of (5.3).
 
    CHECKS (each line "CHECK <id>-wl PASS|FAIL <text>"; the identifiers are those of the Python program):
-     LD2.26 LD2.30 LD2.36 LD2.37 | LD3.13 LD3.22 LD3.15 | LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.26
-     LD5.27 LD5.28 LD5.29 LD5.SG
+     LD2.26 LD2.30 LD2.36 LD2.37 | LD3.13 LD3.22 LD3.15 | LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.21
+     LD5.26 LD5.27 LD5.28 LD5.29 LD5.SG
    HOW TO RUN:  wolframscript -file code/wolfram/lord_s5_check.wl        (writes reports/lord_s5_wolfram.txt)
 *)
 
@@ -296,6 +296,19 @@ r524 = Table[tr[ricE[[m, n]] - gdn2[[m, n]] rsE/2 + gL^2 (jR[[m, n]] - gdn2[[m, 
 r521 = Table[tr[2 rlE[[m, n, r, s]]/gL - (aW[[m, n, r, s]] + gL (gdn2[[m, r]] jR[[n, s]] - gdn2[[n, r]] jR[[m, s]] + gdn2[[n, s]] jR[[m, r]] - gdn2[[m, s]] jR[[n, r]])), 2], {m, 4}, {n, 4}, {r, 4}, {s, 4}];
 check["LD5.24", zp[r522] && zp[r523] && zp[r524] && zp[r521] && ! zp[ricE],
   "(5.21) with a traceless A gives (5.22), g^(rho sigma) B_(rho mu nu sigma) = -g(2 j_(mu nu) + g_(mu nu) j), exactly; for the random metric (Ricci tensor with coefficients up to " <> fmt[sz[ricE, xs]] <> ") the tensor j_(mu nu) = -(R_(mu nu) - g_(mu nu) R/6)/g^2 satisfies (5.23) and (5.24), R_(mu nu) - (1/2) g_(mu nu) R = -g^2(j_(mu nu) - g_(mu nu) j), and (2/g) R_(mu nu rho sigma) splits exactly as (5.21) with A = (2/g) times the bracket of (5.28) (Taylor coefficients of degree <= 2)"];
+
+(* (5.21) as printed: its third and fourth terms, g_(nu sigma) j_(nu rho) - g_(nu sigma) j_(nu rho), cancel and leave
+   g(g_(mu rho) j_(nu sigma) - g_(nu rho) j_(mu sigma)); the corrected bracket is the curved form of (3.10).  The corrected
+   bracket has exactly the symmetries of the Riemann tensor and the trace (5.22); the printed one is not skew in (rho sigma)
+   and its trace is not (5.22) (A is traceless, so the trace of B is that of the bracket). *)
+brF = Table[tr[gL (gdn2[[m, r]] jE[[n, s]] - gdn2[[n, r]] jE[[m, s]] + gdn2[[n, s]] jE[[m, r]] - gdn2[[m, s]] jE[[n, r]]), 2], {m, 4}, {n, 4}, {r, 4}, {s, 4}];
+brP = Table[tr[gL (gdn2[[m, r]] jE[[n, s]] - gdn2[[n, r]] jE[[m, s]] + gdn2[[n, s]] jE[[n, r]] - gdn2[[n, s]] jE[[n, r]]), 2], {m, 4}, {n, 4}, {r, 4}, {s, 4}];
+symQ[q_] := Table[{q[[m, n, r, s]] + q[[n, m, r, s]], q[[m, n, r, s]] + q[[m, n, s, r]], q[[m, n, r, s]] - q[[r, s, m, n]],
+     q[[m, n, r, s]] + q[[n, r, m, s]] + q[[r, m, n, s]]}, {m, 4}, {n, 4}, {r, 4}, {s, 4}];
+skQ[q_] := Table[q[[m, n, r, s]] + q[[m, n, s, r]], {m, 4}, {n, 4}, {r, 4}, {s, 4}];
+trQ[q_] := Table[tr[Sum[gup2[[r, s]] q[[r, m, n, s]], {r, 4}, {s, 4}] + gL (2 jE[[m, n]] + gdn2[[m, n]] jEt), 2], {m, 4}, {n, 4}];
+check["LD5.21", zp[symQ[brF]] && zp[trQ[brF]] && ! zp[skQ[brP]] && ! zp[trQ[brP]],
+  "(5.21): its printed third and fourth terms, g_(nu sigma) j_(nu rho) - g_(nu sigma) j_(nu rho), cancel, leaving g(g_(mu rho) j_(nu sigma) - g_(nu rho) j_(mu sigma)), which for the random metric and a random symmetric j_(mu nu) is not skew in (rho sigma) (coefficients up to " <> fmt[sz[skQ[brP], xs]] <> ") and whose trace misses (5.22) (coefficients up to " <> fmt[sz[trQ[brP], xs]] <> "); the bracket g(g_(mu rho) j_(nu sigma) - g_(nu rho) j_(mu sigma) + g_(nu sigma) j_(mu rho) - g_(mu sigma) j_(nu rho)), the curved form of (3.10), has exactly the symmetries of the Riemann tensor and gives (5.22) exactly"];
 
 wtr1 = Table[tr[Sum[gup2[[m, s]] weylE[[m, n, r, s]], {m, 4}, {s, 4}], 2], {n, 4}, {r, 4}];
 wtr2 = Table[tr[Sum[gup2[[m, r]] weylE[[m, n, r, s]], {m, 4}, {r, 4}], 2], {n, 4}, {s, 4}];

@@ -40,7 +40,7 @@ R_(mn r)^s; Rl[(m,n,r,s)] = R_(mnrs); C[b][a][e] = C_ba^e of (4.17); a3[a][b][c]
 CHECKS (one line each: CHECK <id>-py PASS|FAIL <text>):
   LD2.26 LD2.30 LD2.36 LD2.37            Section 2: potentials of the linear spin-2 field
   LD3.13 LD3.22 LD3.15                   Section 3: the trace of (3.10), its inversion (3.22), the cyclic identity (3.15)
-  LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.26 LD5.27 LD5.28 LD5.29 LD5.SG
+  LD5.02 LD5.04 LD5.07 LD5.12 LD5.14 LD5.14L LD5.16 LD5.24 LD5.21 LD5.26 LD5.27 LD5.28 LD5.29 LD5.SG
 Run:    python3 code/python/lord_s5_check.py
 Report: reports/lord_s5_python.txt
 """
@@ -934,6 +934,60 @@ check("LD5.24", r522 < TOL and r523 < TOL and r524 < TOL and r521 < TOL and size
       f"g_(mu nu) R/6)/g^2 satisfies (5.23) ({e(r523)}) and (5.24), R_(mu nu) - (1/2) g_(mu nu) R = -g^2(j_(mu nu) "
       f"- g_(mu nu) j) ({e(r524)}), and (2/g) R_(mu nu rho sigma) splits as (5.21) with A = (2/g) times the bracket "
       f"of (5.28) ({e(r521)})")
+# (5.21) as printed: its third and fourth terms, g_(nu sigma) j_(nu rho) - g_(nu sigma) j_(nu rho), cancel and leave
+# g(g_(mu rho) j_(nu sigma) - g_(nu rho) j_(mu sigma)).  The corrected bracket is the curved form of (3.10),
+# g(g_(mu rho) j_(nu sigma) - g_(nu rho) j_(mu sigma) + g_(nu sigma) j_(mu rho) - g_(mu sigma) j_(nu rho)).
+# The check: the corrected bracket has the symmetries of the Riemann tensor and its trace is (5.22); the printed one
+# is not skew in (rho sigma) and its trace is not (5.22) (the field A is traceless, so the trace of B is that of
+# the bracket).
+def br521(m, n, r, s, full):
+    v = jz()
+    jmacc(v, gdnE[m][r], jE[n][s], gL)
+    jmacc(v, gdnE[n][r], jE[m][s], -gL)
+    if full:
+        jmacc(v, gdnE[n][s], jE[m][r], gL)
+        jmacc(v, gdnE[m][s], jE[n][r], -gL)
+    else:                                       # the printed third and fourth terms, taken literally
+        jmacc(v, gdnE[n][s], jE[n][r], gL)
+        jmacc(v, gdnE[n][s], jE[n][r], -gL)
+    return v
+
+
+QF = {k: br521(*k, True) for k in P4}
+QP = {k: br521(*k, False) for k in P4}
+
+
+def sym_res(Q):
+    """Largest residual of the skew symmetries, the pair symmetry and the cyclic symmetry of Q_(mu nu rho sigma)."""
+    return max(max(jnorm(jadd(Q[(m, n, r, s)], Q[(n, m, r, s)]), 2),
+                   jnorm(jadd(Q[(m, n, r, s)], Q[(m, n, s, r)]), 2),
+                   jnorm(jsub(Q[(m, n, r, s)], Q[(r, s, m, n)]), 2),
+                   jnorm(jsum([Q[(m, n, r, s)], Q[(n, r, m, s)], Q[(r, m, n, s)]]), 2)) for m, n, r, s in P4)
+
+
+def skew_rs(Q):
+    """Largest residual of the skew symmetry in the last pair."""
+    return max(jnorm(jadd(Q[(m, n, r, s)], Q[(m, n, s, r)]), 2) for m, n, r, s in P4)
+
+
+def tr_522(Q):
+    """Largest residual of (5.22) for the bracket Q: g^(rho sigma) Q_(rho mu nu sigma) + g(2 j_(mu nu) + g_(mu nu) j)."""
+    out = 0.0
+    for m, n in itertools.product(R4, R4):
+        t = jsum(jmul(gupE[r][s], Q[(r, m, n, s)]) for r in R4 for s in R4)
+        rhs = jsc(jadd(jsc(jE[m][n], 2.0), jmul(gdnE[m][n], jEt)), -gL)
+        out = max(out, jnorm(jsub(t, rhs), 2))
+    return out
+
+
+rq_sym, rq_tr, rp_skew, rp_tr = sym_res(QF), tr_522(QF), skew_rs(QP), tr_522(QP)
+check("LD5.21", rq_sym < TOL and rq_tr < TOL and rp_skew > BIG and rp_tr > BIG,
+      f"(5.21): its printed third and fourth terms, g_(nu sigma) j_(nu rho) - g_(nu sigma) j_(nu rho), cancel, "
+      f"leaving g(g_(mu rho) j_(nu sigma) - g_(nu rho) j_(mu sigma)), which for the random metric and a random "
+      f"symmetric j_(mu nu) is not skew in (rho sigma) ({f3(rp_skew)}) and whose trace misses (5.22) ({f3(rp_tr)}); "
+      f"the bracket g(g_(mu rho) j_(nu sigma) - g_(nu rho) j_(mu sigma) + g_(nu sigma) j_(mu rho) - g_(mu sigma) "
+      f"j_(nu rho)), the curved form of (3.10), has the symmetries of the Riemann tensor ({e(rq_sym)}) and gives "
+      f"(5.22) ({e(rq_tr)})")
 w_tr1 = max(jnorm(jsum(jmul(gupE[m][s], CwE[(m, n, r, s)]) for m in R4 for s in R4), 2) for n in R4 for r in R4)
 w_tr2 = max(jnorm(jsum(jmul(gupE[m][r], CwE[(m, n, r, s)]) for m in R4 for r in R4), 2) for n in R4 for s in R4)
 w_sym = max(max(jnorm(jadd(CwE[(m, n, r, s)], CwE[(n, m, r, s)]), 2),
