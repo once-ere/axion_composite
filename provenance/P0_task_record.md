@@ -58,10 +58,18 @@ The author's task message has nine items.
    Ph.D., in REVTeX 4.2, with a table of contents, the appendices "Definitions" and "Symbols", worked examples
    of every technical object, generous supplementary documents, figures, a Data Availability statement, a cover
    letter and a file of submission information. Never log in to the APS server and never submit anything.
-9. **Comparison** with seven published constructions of composite axions from neutrino or sterile-neutrino
-   condensates and from confining gauge theories (Xue 2022; Barenboim and Quigg 2003; Antusch, Kersten, Lindner
-   and Ratz 2003; Chakraborty, Jung and Okui 2022; Cox, Gherghetta and Nguyen 2022; Cox, Gherghetta and Paul
-   2023; Kim 1985).
+9. **Comparison** with seven published papers that the author's list (inputs I18 and I35) describes as
+   constructions of the axion as a composite state from neutrino condensation, sterile-neutrino chiral dynamics
+   and confining gauge theories (Xue 2022; Barenboim and Quigg 2003; Antusch, Kersten, Lindner and Ratz 2003;
+   Chakraborty, Jung and Okui 2022; Cox, Gherghetta and Nguyen 2022; Cox, Gherghetta and Paul 2023; Kim 1985).
+   The papers themselves are read in Stage 6, which states what each one contains. Entry 2 does not match its
+   reference: Phys. Rev. D 67, 073024 (2003) is G. Barenboim and C. Quigg, "Neutrino observatories can
+   characterize cosmic sources and neutrino properties" (arXiv:hep-ph/0301220), a study of the flavour ratios of
+   ultrahigh-energy cosmic neutrinos, with no condensate and no axion [R:LIT-BQ2003]. For entry 7, whose full
+   text is not freely available, the author placed in the folder the paper of K. S. Babu, K. Choi, J. C. Pati
+   and X. Zhang, "An automatic invisible axion in the SUSY preon model", Phys. Lett. B 333 (1994) 364
+   (arXiv:hep-ph/9405372, input I36), which discusses Kim's composite axion, to be read in its place
+   [R:LIT-BCPZ1994].
 
 # 3. The rules of the work (summary)
 
@@ -136,7 +144,7 @@ repository.
 | 3 | condensation by CJT, HS and KS; ground state, first excited state, gap; effective Lagrangians | 4, 5 |
 | 4 | dark matter and dark energy | 3, 6 |
 | 5 | Lord's theory; the gravitational coupling; FLRW and a static example | 7 |
-| 6 | comparison with the seven published constructions | 9 |
+| 6 | comparison with the seven papers of item 9 | 9 |
 | 7 | the manuscript, appendices, cover letter, submission information | 8 |
 
 The claims ledger, the build gate, the checks in two languages and the independent audit run in every stage.
@@ -153,7 +161,7 @@ State on 2026-12-08. The commits named here are in the public repository of the 
 | 3 | revision 4 done; audit round 4: accepted with minor revisions; revision 5 to do | the condensation document (CJT, HS and KS; the competition of all pair channels; the effective Lagrangians), its provenance, programs in Rust, Python and Wolfram, figures |
 | 4 | revision 4 done; audit round 4: not accepted (the stability and relic density of the zeugon, finding A1); revision 5 to do | the dark-matter and dark-energy document, its provenance, the pure-Rust CVODE and IDA solvers and the Wolfram IDA solutions, figures |
 | 5 | parts (i) to (iv) of item 7 done, not yet audited; parts (v) and (vi) to do | the document "Lord's gauge theory of gravitation, read and understood" (56 pages) and its provenance; five programs in Rust, Python and Wolfram that check every equation of Lord's Section 4 and the equations of his Sections 1, 2, 3 and 5 that the project uses, and the association of his group with the unit bi-quaternions |
-| 6 | not started | |
+| 6 | in progress | the seven papers and input I36 read; the checks SP01 to SP05 of the comparison in Python and Wolfram (18 of 18 in each); the comparison document to do |
 | 7 | not started | |
 
 # 8. Open questions for the author
@@ -161,6 +169,14 @@ State on 2026-12-08. The commits named here are in the public repository of the 
 * Whether the author's own published papers are listed in the bibliography of the manuscript for credit (the
   manuscript derives every result in full in either case). This question is asked once, when the bibliography
   is written.
+* The reference of entry 2 of the list of item 9 (answered). Asked on 2026-12-08 whether the author has the right
+  citation; the author's answer repeats the entry as given (title "Observational implications of neutrino
+  condensation", Phys. Rev. D 67, 073024). An exact-title search of the INSPIRE database finds no paper with that
+  title. Stage 6 keeps the entry as the author gives it, records the mismatch, and reads the paper that the
+  reference identifies [R:LIT-BQ2003].
+* The full text of entry 7, J. E. Kim, Phys. Rev. D 31, 1733 (1985) (answered). Asked on 2026-12-08 whether it may
+  be downloaded; the author placed instead the paper of Babu, Choi, Pati and Zhang in the folder (input I36) with
+  the instruction to read it in place of Kim's paper [R:LIT-BCPZ1994].
 
 # 9. Lord's 1971 paper: the conventions, the dictionary and the corrected equations
 

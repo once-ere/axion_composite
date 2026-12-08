@@ -7,7 +7,7 @@ gate: process
 
 # 1. Purpose of this document, and how to use it
 
-The project folder holds thirty-five input files: published papers, scanned papers, Wolfram notebooks, printouts of
+The project folder holds thirty-six input files: published papers, scanned papers, Wolfram notebooks, printouts of
 e-mails and of web pages, a long document of conventions, and the text of the task. These files were written at
 different times, by different authors, for different purposes, and they often use **the same glyph for different
 objects**. For example, the Greek letter $\kappa$ is a space-time index in one file and the coupling of Einstein's
@@ -71,7 +71,7 @@ copyrighted and is never committed.
 
 # 3. The inputs
 
-The thirty-five input files, with their kind, size, number of pages (PDF) and the first sixteen hexadecimal digits
+The thirty-six input files, with their kind, size, number of pages (PDF) and the first sixteen hexadecimal digits
 of their SHA-256 fingerprint (the complete fingerprints are in `data/survey/inputs.csv`). None of these files is
 committed to the repository.
 
@@ -110,10 +110,14 @@ committed to the repository.
 | I31 | `field_equations.nb` | notebook | 2032842 | — | 3bd90c1b93aa29c5 |
 | I32 | `prompt_axion-00.txt` | text | 117869 | — | cb91672d569076e2 |
 | I33 | `prompt_axion-01.txt` | text | 114540 | — | 773d88e941fa6058 |
-| I34 | `prompt_axion.txt` | text | 111445 | — | c3eaaa90e693c868 |
+| I34 | `prompt_axion.txt` | text | 114528 | — | 45a4b33a4a154fa5 |
 | I35 | `ref.txt` | text | 3866 | — | 4d6e4ad7273cba59 |
+| I36 | `An Automatic Invisible Axion In The SUSY Preon Model.pdf` | pdf | 516450 | 16 | 6609c4b23c96a9cb |
 
-The labels I1 to I35 are used in the rest of this document.
+The labels I1 to I36 are used in the rest of this document. The author placed I36 in the folder on 2026-12-08,
+after the first survey, in place of entry 7 of the list of task item 9 (Section 6.21). The survey was run again on
+that day; the size and fingerprint of I34, the task text, which the author extends as the work proceeds, are
+those of that run.
 
 # 4. The conventions of the project
 
@@ -528,16 +532,23 @@ matrices and a field), $\zeta$ (as a label).
 
 ## 6.3 I35: ref.txt, and I18: Gmail - axion from neutrino.pdf
 
-**What they are.** A list of seven published papers on composite axions and condensates (I35), and an e-mail printout
-of the same list with short descriptions (I18). The printout carries an e-mail address, which is not copied.
+**What they are.** A list of seven papers that the author's message describes as constructions of the axion as a
+composite state from neutrino condensates and confining gauge theories (I35), and an e-mail printout of the same
+list with short descriptions (I18). The printout carries an e-mail address, which is not copied.
 
 **Relevance.** They name the seven papers that task item [9] asks the project to compare with: S.-S. Xue, Nucl.
 Phys. B 980 (2022) 115817; G. Barenboim and C. Quigg, Phys. Rev. D 67 (2003) 073024; S. Antusch, J. Kersten,
 M. Lindner and M. Ratz, Nucl. Phys. B 658 (2003) 203; S. Chakraborty, T. H. Jung and T. Okui, Phys. Rev. D 105 (2022)
 015024; P. Cox, T. Gherghetta and M. D. Nguyen, Phys. Rev. D 105 (2022) 055011; P. Cox, T. Gherghetta and A. Paul,
 JHEP 12 (2023) 180; J. E. Kim, Phys. Rev. D 31 (1985) 1733. The descriptions in the printout connect most of them
-with neutrino condensates or composite neutrinos; the comparison of the project checks these descriptions against
-the papers themselves. The task forbids any connection between the dark spinor and a neutrino; the comparison
+with neutrino condensates or composite neutrinos; the comparison of the project (Stage 6) checks these descriptions
+against the papers themselves. Entry 2 is mis-cited: Phys. Rev. D 67 (2003) 073024 is G. Barenboim and C. Quigg,
+"Neutrino observatories can characterize cosmic sources and neutrino properties" (arXiv:hep-ph/0301220), a study of
+the flavour ratios of ultrahigh-energy cosmic neutrinos, with no condensate and no composite axion, and an
+exact-title search of the INSPIRE database finds no paper with the title "Observational implications of neutrino
+condensation" that I18 and I35 give [R:LIT-BQ2003]. Asked about it, the author repeated the entry as given; Stage 6
+compares with the paper that the reference identifies. For entry 7 the author placed I36 in the folder (Section
+6.21). The task forbids any connection between the dark spinor and a neutrino; the comparison
 therefore treats these papers as other models, and the dark spinor is never identified with, mixed with, or derived
 from a neutrino.
 
@@ -895,6 +906,36 @@ Levi-Civita arrays `ϵ3`, `ϵ4`, a matrix `σ8 = γ64`.
 
 **Remedy.** Not used; if mentioned, its objects carry the label DNI.
 
+## 6.21 I36: An Automatic Invisible Axion In The SUSY Preon Model.pdf (Babu, Choi, Pati and Zhang, 1994)
+
+**What it is.** The preprint arXiv:hep-ph/9405372 of K. S. Babu, K. Choi, J. C. Pati and X. Zhang, published as
+Phys. Lett. B 333 (1994) 364, 16 pages. Its text layer uses a font whose letters are permuted; the text was read
+after undoing the permutation letter by letter, and its numbers were taken from the page images and the journal
+record, because the digits of the text layer are permuted as well. The author placed it in the folder on
+2026-12-08 with the instruction to read it in place of J. E. Kim, Phys. Rev. D 31 (1985) 1733, whose full text is not
+freely available.
+
+**Relevance.** Task item 9 (comparison). The paper obtains an invisible axion as a Goldstone boson of condensates of
+a confining supersymmetric "metacolor" force in a preon model, and describes Kim's composite axion as a construction
+with new fermions and a new "axicolor" force [R:LIT-BCPZ1994]. Stage 6 compares the project with it; no result of
+it is used in the model.
+
+**Notation.** $\Lambda_M$ (the scale of the metacolor force), $M_{Pl}$ (Planck mass), $Q_V$, $Q_\pm$, $Q'_V$, $Q_H$
+(charges of global $\mathrm U(1)$ symmetries), $a_+$, $a_-$, $a_V$ (the axion, "chion" and "vion" Goldstone bosons),
+$\phi$, $\psi$ (scalar and fermion components of the preon superfields), $\lambda$ (the metagaugino), $\alpha_M$,
+$\alpha_2$, $\alpha_3$ (gauge couplings), $G$, $\tilde G$ and $W$, $\tilde W$ (gluon and $W$-boson field strengths and
+their duals), $N$ (the number of metacolors), $\sigma$ (a metacolor index), $\chi$ (fermions of composite matter
+superfields).
+
+**Collisions.** $\Lambda_M$ with the cutoff $\Lambda_{\rm UV}$ and the other scales of Section 7; $\lambda$ (a
+gaugino) with the zeugon coupling $\lambda_\zeta$ of the project; $a_+$ with the axion field $a_{\rm ax}$ and the scale
+factor $a$; $\phi$, $\psi$ with the phases and fields of the project; $\sigma$ with the Pauli matrices; $\chi$ with
+the two-component spinor of I29; $W$ (a field strength) with the $W$ bosons of the Standard Model; $N$ with the
+number of components.
+
+**Remedy.** Any symbol of I36 that a document of the project needs carries the label BCPZ ($\Lambda_{M,\rm BCPZ}$,
+$a_{+,\rm BCPZ}$); the project symbols keep their meanings.
+
 # 7. The collision table
 
 Every glyph that has more than one meaning among the inputs and the project, with the project's resolution. The
@@ -964,7 +1005,7 @@ first column is the bare glyph; the last column says what the project writes.
 # 9. Decisions and their reasons
 
 * **The dark spinor is written $\mho$.** The task asks for a unique symbol. The survey counts no occurrence of $\mho$
-  in any of the thirty-five inputs (Section 7), and the glyph is not the name of any particle or field of the
+  in any of the thirty-six inputs (Section 7), and the glyph is not the name of any particle or field of the
   Standard Model. The Greek capital $\Upsilon$ was rejected because it names a family of mesons of the Standard Model.
 * **Decorated names instead of new alphabets.** A label such as 4f, UV or cc keeps the familiar letter (so that a
   student recognizes a coupling, a cutoff or a cosmological constant) and makes the name unique.
@@ -978,7 +1019,9 @@ first column is the bare glyph; the last column says what the project writes.
   theirs is used.
 * **Printouts of generated text are not sources.** I16, I17, I26, I27, I28 and the descriptions in I18 are printouts
   of generated answers; the project takes no result from them; the seven references named in I18 and I35 are
-  compared from the published papers themselves.
+  compared from the published papers themselves (entry 2 from the paper that its journal reference identifies,
+  entry 7 from its published abstract, from I36 and from a published review, because its full text is not freely
+  available).
 * **Revision 3 of the documents of Stages 2 to 4.** The second independent audit found glyphs with two meanings
   inside one document: $\mu$ (index, eigenvalue and measure), $s$ (a function, a sum of squared masses and a
   critical factor), $a$ (PQ angle and an auxiliary quantity), and $P$, $L$, $A$ (labels and local quantities). The

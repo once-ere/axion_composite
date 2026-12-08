@@ -8,7 +8,7 @@ gate: process
 # 1. What this provenance covers
 
 This file records how the document *MASTER provenance of the symbols of PROJECT axion_composite* (files
-`provenance/MASTER_symbols.md`, `.tex`, `.pdf`) was produced. That document identifies the thirty-five input files of
+`provenance/MASTER_symbols.md`, `.tex`, `.pdf`) was produced. That document identifies the thirty-six input files of
 the project, records the notation of each, lists every symbol that has more than one meaning among them, and fixes
 the one meaning that each symbol has in the project. It states no physical result, so it carries no claim of the
 claims ledger; the build gate checks it as a process record.
@@ -23,12 +23,14 @@ Lord's 1971 paper and the project be recorded.
 
 # 3. Inputs
 
-The thirty-five files in the top level of the project folder, identified by name, size and SHA-256 fingerprint
+The thirty-six files in the top level of the project folder, identified by name, size and SHA-256 fingerprint
 in the table of Section 3 of the MASTER document and, completely, in `data/survey/inputs.csv`. They are: seven
 published papers read as scans or with symbol fonts (Lord 1968 and 1971, Dirac 1963, three papers of the author from
 1984, 1985 and 1990), three mathematical papers (Bryant 1982, Harvey and Lawson 1982, Brown and Gray 1967), one
 further paper of the author (2010), fourteen Wolfram notebooks, six printouts of e-mails or web pages, the conventions
-document, three versions of the task text and a list of references. No input is committed to the repository.
+document, three versions of the task text, a list of references, and (since 2026-12-08, input I36) the paper of
+Babu, Choi, Pati and Zhang that the author placed in the folder in place of entry 7 of the list of task item 9. No
+input is committed to the repository.
 
 The SHA-256 fingerprint that the task gives for Lord's 1971 paper begins `c928b11e` and ends `2275`; the survey
 program computes the fingerprint `c928b11e5721bb37093f9b19b19e8e9d4a743fcd3f8f4779e804845fcaff2275` for the file
@@ -218,3 +220,16 @@ the documents of Stages 2 to 4 uses with another meaning was given a row with it
 
 **Build.** `bash code/scripts/build_docs.sh provenance/MASTER_symbols.md provenance/MASTER_symbols_provenance.md`; the
 result is recorded in the commit that contains this section.
+
+# 13. Revision for the comparison with the seven papers (Stage 6)
+
+On 2026-12-08 the author placed a thirty-sixth file in the folder, the paper of K. S. Babu, K. Choi, J. C. Pati and
+X. Zhang, Phys. Lett. B 333 (1994) 364 (arXiv:hep-ph/9405372), to be read in place of J. E. Kim, Phys. Rev. D 31
+(1985) 1733. The survey program was run again (`python3 code/scripts/survey_inputs.py`); its outputs
+`data/survey/inputs.csv` and `data/survey/glyph_counts.csv` changed in two rows only: the new file I36, and I34, the
+task text, which the author extends as the work proceeds (new size and fingerprint). The text layer of I36 uses a font
+whose letters are permuted; it was read after undoing the permutation with a letter table, outside the repository
+(the text of the paper is copyrighted and is not committed), and its numbers were taken from the page images and the
+journal record. The MASTER document changed in Section 1 (the count of inputs), Section 3 (the rows of I34 and I36),
+Section 6.3 (the description of the list of papers and the mis-cited entry 2, after the paper at its journal
+reference was read in full), the new Section 6.21 (I36: notation, collisions, remedy) and two decisions of Section 9.

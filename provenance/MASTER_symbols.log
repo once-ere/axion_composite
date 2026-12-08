@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 04:37
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 07:15
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1301,83 +1301,90 @@ Overfull \hbox (0.65038pt too wide) in paragraph at lines 124--125
 []|\TU/DejaVuSerif.ttf(0)/m/n/10 4d6e4ad7273cba59|  
  []
 
-[3]
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 9.85492pt on input line 133.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 6.89844pt on input line 133.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 4.92746pt on input line 133.
- [4]
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 10.79993pt on input line 161.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 168.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 6.29996pt on input line 168.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 4.49997pt on input line 168.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 168.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 168.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 168.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 168.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 168.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 168.
 
-ignored: Infinite glue shrinkage found in box being split [5]
-Overfull \hbox (0.58014pt too wide) in paragraph at lines 186--186
+Overfull \hbox (2.72655pt too wide) in paragraph at lines 125--125
+[]|\TU/DejaVuSerif.ttf(0)/m/n/10 I36|  
+ []
+
+[3] [4]
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
+(Font)              scaled to size 9.85492pt on input line 134.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
+(Font)              scaled to size 6.89844pt on input line 134.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
+(Font)              scaled to size 4.92746pt on input line 134.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
+(Font)              scaled to size 10.79993pt on input line 162.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
+(Font)              scaled to size 8.99994pt on input line 169.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
+(Font)              scaled to size 6.29996pt on input line 169.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
+(Font)              scaled to size 4.49997pt on input line 169.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 10.00107pt on input line 169.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 7.00075pt on input line 169.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
+(Font)              scaled to size 5.00053pt on input line 169.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 9.99893pt on input line 169.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 6.99925pt on input line 169.
+LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
+(Font)              scaled to size 4.99947pt on input line 169.
+ [5]
+Overfull \hbox (0.58014pt too wide) in paragraph at lines 187--187
 []|\TU/DejaVuSerif.ttf(0)/b/n/10 symbol|  
  []
 
 
-Overfull \hbox (1.085pt too wide) in paragraph at lines 190--190
+Overfull \hbox (1.085pt too wide) in paragraph at lines 191--191
 []|$[][][][] [][]$|  
  []
 
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 191.
+(Font)              scaled to size 8.99994pt on input line 192.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 6.29996pt on input line 191.
+(Font)              scaled to size 6.29996pt on input line 192.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 4.49997pt on input line 191.
-[6]
-ignored: Infinite glue shrinkage found in box being split [7]
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 9.85492pt on input line 285.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 6.89844pt on input line 285.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 4.92746pt on input line 285.
+(Font)              scaled to size 4.49997pt on input line 192.
 
-ignored: Infinite glue shrinkage found in box being split [8] [9]
+ignored: Infinite glue shrinkage found in box being split [6]
+ignored: Infinite glue shrinkage fou
+nd in box being split [7]
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
+(Font)              scaled to size 9.85492pt on input line 286.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
+(Font)              scaled to size 6.89844pt on input line 286.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
+(Font)              scaled to size 4.92746pt on input line 286.
+
+ignored: Infinite glue shrinkage found in box being split [8]
+ignored: Infinite glue shrinkage fou
+nd in box being split [9] [10]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
-(Font)              scaled to size 8.99994pt on input line 400.
+(Font)              scaled to size 8.99994pt on input line 401.
 
-Overfull \hbox (2.67642pt too wide) in paragraph at lines 446--446
+Overfull \hbox (2.67642pt too wide) in paragraph at lines 447--447
 []|$[][][][][][]$\TU/DejaVuSerif.ttf(0)/m/n/10 , 
  []
 
-[10]
+
 ignored: Infinite glue shrinkage found in box being split [11]
-ignored: Infinite glue shrinkag
-e found in box being split [12]
-ignored: Infinite glue shrinkage found in box being split
- [13]
+ignored: Infinite glue shrinkage fo
+und in box being split [12]
+ignored: Infinite glue shrinkage found in box being split [13
+]
 ignored: Infinite glue shrinkage found in box being split [14]
-ignored: Infinite glue shrinka
-ge found in box being split [15]
-ignored: Infinite glue shrinkage found in box being spli
-t [16]
+ignored: Infinite glue shrinkage f
+ound in box being split [15]
+ignored: Infinite glue shrinkage found in box being split [1
+6]
 ignored: Infinite glue shrinkage found in box being split [17]
-ignored: Infinite glue shrink
-age found in box being split [18] [19] [20] [21] [22] [23] [24]
-Underfull \hbox (badness 10000) in paragraph at lines 699--700
+ignored: Infinite glue shrinkage 
+found in box being split [18] [19] [20] [21] [22] [23] [24]
+Underfull \hbox (badness 10000) in paragraph at lines 700--701
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Lovelock-4+4-Nash.nb\TU/DejaVuSerif.ttf(0)/m/
 n/10.95 ), I12 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Einstein-Lovelock-7+1-Nash.nb
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 ), I13 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Eins
@@ -1385,45 +1392,45 @@ tein-Lovelock-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 699--700
+Underfull \hbox (badness 10000) in paragraph at lines 700--701
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Eternal.nb\TU/DejaVuSerif.ttf(0)/m/n/10.95 ),
  I15 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Generalized _Kronecker_Delta_4+4.nb\TU/
 DejaVuSerif.ttf(0)/m/n/10.95 ), I30 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 det-g.nb
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 ) and I31
  []
 
-
-Underfull \hbox (badness 1152) in paragraph at lines 710--711
+[25]
+Underfull \hbox (badness 1152) in paragraph at lines 711--712
 \TU/DejaVuSerif.ttf(0)/b/n/10.95 What they are. \TU/DejaVuSerif.ttf(0)/m/n/10.9
 5 I21 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Pair_Creation_of_Universes_WaveFunctio
 nOfUniverse-4+4-Einstein-
  []
 
 
-Underfull \hbox (badness 7030) in paragraph at lines 710--711
+Underfull \hbox (badness 7030) in paragraph at lines 711--712
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Lovelock-Nash.nb\TU/DejaVuSerif.ttf(0)/m/n/10
 .95 ), I24 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 WaveFunctionUniverse-4+4-Einstein
 -Lovelock-Nash.nb\TU/DejaVuSerif.ttf(0)/m/n/10.95 ) and I25
  []
 
-[25] [26]
-ignored: Infinite glue shrinkage found in box being split [27]
+[26] [27]
+ignored: Infinite glue shrinkage found in box being split [28]
 ignored: Infinite glue shr
-inkage found in box being split [28] [29] [30] (./MASTER_symbols.aux)
+inkage found in box being split [29] [30] [31] (./MASTER_symbols.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `MASTER_symbols.out' has not changed.
-(rerunfilecheck)             Checksum: 146BE2E2B456C20381401FB9A1FEBC42;11161.
+(rerunfilecheck)             Checksum: 936038717FEB97B8740A9D9742EE4A46;11751.
  ) 
 Here is how much of TeX's memory you used:
  16711 strings out of 468168
  307489 string characters out of 5432815
- 1002575 words of memory out of 5000000
+ 992176 words of memory out of 5000000
  45203 multiletter control sequences out of 15000+600000
  636307 words of font info for 139 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,11n,107p,1389b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,11n,107p,1649b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on MASTER_symbols.pdf (30 pages).
+Output written on MASTER_symbols.pdf (31 pages).
