@@ -99,12 +99,16 @@ The claims ledger, the build gate, the checks in two languages and the independe
 
 \section{State of the stages}
 \begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.082\linewidth}>{\raggedright\arraybackslash}p{0.210\linewidth}>{\raggedright\arraybackslash}p{0.594\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.062\linewidth}>{\raggedright\arraybackslash}p{0.117\linewidth}>{\raggedright\arraybackslash}p{0.705\linewidth}}
 \toprule
-\textbf{stage} & \textbf{state} & \textbf{last commit} \\
+\textbf{stage} & \textbf{state} & \textbf{what exists} \\
 \midrule
 \endhead
-0 & in progress & (first commit of the project) \\
+0 & done & repository layout, exclusions, guide, this record, document builder, claims ledger and build gate \\
+1 & done & MASTER provenance of the symbols (registry, collision table, discussion of all 35 inputs) and its provenance; survey programs and their outputs \\
+2 & programs done; document to write & exact checks of the model algebra in Wolfram, Rust and Python \\
+3 & programs done; document to write & CJT, HS and KS condensation in Rust, Python and Wolfram, seven figures; the competition of all pairing channels (spin zero against spin one) is still to be computed \\
+4 to 7 & not started & the pure-Rust CVODE and IDA solvers are wired in and validated for stage 4 \\
 \bottomrule
 \end{longtable}
 \end{small}
@@ -112,4 +116,54 @@ The claims ledger, the build gate, the checks in two languages and the independe
 \begin{itemize}
 \item Whether the author's own published papers are listed in the bibliography of the manuscript for credit (the manuscript derives every result in full in either case). This question is asked once, when the bibliography is written.
 \end{itemize}
+\section{Dictionary between the symbols of Lord's 1971 paper and the project}
+Task item 7 (part iii) asks that this dictionary be recorded here. The paper is E. A. Lord, \emph{General relativity from gauge invariance}, Proc. Camb. Phil. Soc. 69 (1971) 423. The first column is the symbol of the project, the second Lord's symbol (with his equation number where it is defined), the third the meaning. Labels in upright type (Lo, BW, em, gr, sp) are part of the project's names.
+
+\begin{small}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.336\linewidth}>{\raggedright\arraybackslash}p{0.222\linewidth}>{\raggedright\arraybackslash}p{0.327\linewidth}}
+\toprule
+\textbf{project symbol} & \textbf{Lord (1971)} & \textbf{meaning} \\
+\midrule
+\endhead
+$x^\mu$ & $x^\mu$ & coordinates \\
+$\eta_{\mu\nu}$ & $\eta_{\mu\nu}$ & Minkowski metric, signature $(+,-,-,-)$ in both \\
+$\sigma^\mu$, $\bar\sigma^\mu$ & $\sigma^\mu$, $\bar\sigma^\mu$ & Pauli matrices and partners (the same matrices) \\
+$\mathsf E_{\rm LL}$ & $\epsilon$ ($2\times2$) & $i\sigma_2$ \\
+$\mathsf L$ & $\Lambda_\mu{}^\nu$ & a Lorentz matrix \\
+$\mathbf g\in\mathrm{SL}(2,\mathbb C)$ & $L$ & a spin transformation \\
+$\gamma^\mu_{\rm LL}$ & $\gamma^\mu$ (Weyl representation) & Dirac matrices; the same block form \\
+$-\gamma^{\rm ch}_{\rm LL}$ & $\gamma^5$ & chirality matrix (Lord's sign convention is the opposite one; to be verified by a program in the Lord document) \\
+$C^{\rm Lo}$ & $C=\mathrm{diag}(\epsilon,-\epsilon)$ & Lord's charge-conjugation matrix (its relation to $C_{\rm LL}$ is computed in the Lord document) \\
+$\gamma^{\mu\nu}$ & $\gamma^{\mu\nu}$ & $\tfrac12[\gamma^\mu,\gamma^\nu]$ \\
+$\mathsf S(x)$ & $S(x)$ & a space-time dependent element of $\mathrm{SL}(2,\mathbb C)$ in its $4\times4$ form (Lord's 4.1) \\
+$\sigma^a(x)$ & $\sigma^a(x)$ & space-time dependent Hermitian $2\times2$ matrices (Lord's 4.2) \\
+$\gamma^a(x)$ & $\gamma^a(x)$ & the corresponding Dirac matrices (Lord's 4.5) \\
+$d_a$ & $d_a$ & Lord's derivations (4.6) \\
+$\Upsilon_{ab}{}^c$ & $X_{ab}{}^c$ & the commutator coefficients, $[d_a,d_b]=\Upsilon_{ab}{}^c d_c$ (4.7) \\
+$\tilde\Upsilon_{\mu\nu}{}^\rho$ & $Y_{\mu\nu}{}^\rho$ & the coefficients of $[d_\mu,d_\nu]$ (4.39) \\
+$\Omega^{\rm sp}_a$ & $\Gamma_a$ & the spinor connection (Lord's auxiliary fields, 4.13) \\
+$g_{\rm gr}$ & $g$ (and $f$ of Section 3) & Lord's universal coupling of the auxiliary fields \\
+$\omega_{abc}$ & $a_{abc}$ & the components of the spinor connection, $\Omega^{\rm sp}_a=\tfrac14g_{\rm gr}\,\omega_{abc}\gamma^{bc}$ (4.15) \\
+$\Xi_{ba}{}^e$ & $C_{ba}{}^e$ & the connection acting on frame vectors (4.17 to 4.20) \\
+$E_a{}^\mu$, $E^a{}_\mu$ & $h_a^\mu$ & vierbein (tetrad) and its inverse (4.33) \\
+$\det E$ & $h$ & determinant of the vierbein \\
+$g_{\mu\nu}$, $g^{\mu\nu}$ & $g_{\mu\nu}$, $g^{\mu\nu}$ & metric of curved space-time (4.34) \\
+$\Gamma^\rho{}_{\mu\nu}$ & $\Gamma_{\mu\nu}{}^\rho$ & affine connection (4.37) \\
+$\{{}^{\,\rho}_{\mu\nu}\}$ & $\{{}^{\,\rho}_{\mu\nu}\}$ & Christoffel symbol \\
+$\mathbb T_{\mu\nu}{}^\rho$ & $T_{\mu\nu}{}^\rho$ & torsion (4.44) \\
+$R_{\mu\nu\rho}{}^\sigma$, $R_{\mu\nu}$, $R$ & the same & Riemann tensor, Ricci tensor, scalar curvature (4.45 to 4.48) \\
+$W_{\mu\nu\rho\sigma}$ & $C_{\mu\nu\rho\sigma}$ & Weyl tensor (5.29) \\
+$\mathsf G^\mu{}_\nu$ & $G^\mu_\nu$ & a general coordinate (linear) transformation (4.40) \\
+$\kappa_{\rm E}$ & $\kappa$ & the coupling of Einstein's equations, $\kappa_{\rm E}=8\pi G_{\rm N}$ \\
+$G_{\rm N}$ & — & Newton's constant \\
+$T^{\mu\nu}$ & $T_{\mu\nu}$ & energy-momentum tensor (the same object) \\
+$\psi^{\rm BW}_{A_1\dots A_{2s}}$ & $\psi_{A_1\dots A_{2s}}$ & a Bargmann-Wigner spinor of rank $2s$ \\
+$A^{\rm BW}_{\mu\nu\rho\sigma}$, $B^{\rm BW}_{\mu\nu\rho\sigma}$, $A^{\rm BW}_{\mu\nu}$, $B^{\rm BW}_{\mu\nu\rho}$ & $A_{\mu\nu\rho\sigma}$, $B_{\mu\nu\rho\sigma}$, $A_{\mu\nu}$, $B_{\mu\nu\rho}$ & Lord's spin-2 field tensors and potentials (Sections 2, 3, 5) \\
+$a^{\rm BW}{}_a{}^\rho$ & $a_a{}^\rho$ & Lord's change of the reference vectors (5.3) \\
+$j^{\rm BW}_{\nu\rho\sigma}$, $j^{\rm BW}_{\mu\nu}$ & $j_{\nu\rho\sigma}$, $j_{\mu\nu}$ & Lord's spin-2 currents (Section 3) \\
+$e_{\rm em}$, $A^{\rm em}_\mu$, $f^{\rm em}_{\mu\nu}$ & $e$, $A_\mu$, $f_{\mu\nu}$ & Lord's electromagnetic charge, potential, field strength (Sections 1, 2) \\
+$\mathsf S^{\rm Lo}$ & $S$ in (1.21) & a constant element of $\mathrm{SL}(4,\mathbb C)$ (a change of representation of the Dirac matrices) \\
+\bottomrule
+\end{longtable}
+\end{small}
 \end{document}

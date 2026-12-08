@@ -1,0 +1,844 @@
+---
+title: "MASTER provenance of the symbols of PROJECT axion_composite"
+subtitle: "Every input file, the symbols it uses, every collision between them, and the one meaning that each symbol has in this project"
+date: "2026-12-07"
+gate: process
+---
+
+# 1. Purpose of this document, and how to use it
+
+The project folder holds thirty-five input files: published papers, scanned papers, Wolfram notebooks, printouts of
+e-mails and of web pages, a long document of conventions, and the text of the task. These files were written at
+different times, by different authors, for different purposes, and they often use **the same glyph for different
+objects**. For example, the Greek letter $\kappa$ is a space-time index in one file and the coupling of Einstein's
+equations in another, and the project needs a letter for the coupling of a four-fermion interaction; the letter
+$\Lambda$ is a Lorentz matrix, a cosmological constant, a momentum cutoff and the scale of quantum chromodynamics,
+depending on the file.
+
+This document removes that ambiguity completely. It does four things.
+
+1. It identifies every input file (Section 3) and discusses each one (Section 6): what it is, whether and how it
+   is relevant to the project, the notation it uses, which of its symbols collide with symbols of other files or of
+   the project, and the remedy adopted.
+2. It states the conventions of the project in full (Section 4).
+3. It gives the **registry** of the project (Section 5): every symbol that the documents, programs and manuscript of
+   the project use, each with exactly one meaning.
+4. It lists every collision glyph by glyph, with its resolution (Section 7), and states how the unique symbols are
+   promulgated and enforced (Section 8).
+
+Everything that a reader needs is in this document; it does not send the reader to any other file. Where an input
+file is named, it is named because it is the subject being discussed, not as a source of definitions: every
+definition used by the project is written out here.
+
+This is a record of the process. It states no physical result. The physical results of the project are stated in
+the documents where they are derived, each with the identifier of the program check that tests it.
+
+# 2. How the survey was made
+
+**The program.** The program `code/scripts/survey_inputs.py` (Python 3, standard library and the `pdftotext` and
+`pdfinfo` utilities) reads every input file in the project folder and writes two tables:
+
+* `data/survey/inputs.csv`: for each file its kind (PDF, notebook, text), its size in bytes, its number of pages (PDF),
+  its SHA-256 fingerprint and the number of characters of text that could be extracted;
+* `data/survey/glyph_counts.csv`: for each file, the number of occurrences of each of 64 candidate glyphs (the 24
+  Greek capitals, the 24 Greek small letters, the variant forms such as $\varkappa$, $\vartheta$, $\varphi$, and the
+  Hebrew-like letters and $\mho$). Three spellings are counted: the Unicode character itself, the Wolfram named
+  character (for example `\[Kappa]` inside a notebook), and the LaTeX macro (for example `\kappa`, counted only when
+  the next character is not a letter, so that `\eta` is not counted inside `\zeta` or `\beta`).
+
+The program writes **only counts and fingerprints**; it writes no text of any input, because the inputs are
+copyrighted or private.
+
+**Run.** `python3 code/scripts/survey_inputs.py` (a few seconds). The outputs are committed with the program.
+
+**Reading what the program cannot read.** Several PDF files are scanned images, or set their mathematics in
+symbol fonts that `pdftotext` cannot decode; in them the program finds no glyph at all, although the papers are
+full of mathematics. Their notation was read from the page images: the 1968 and 1971 papers of E. A. Lord (the 1971 paper
+was read in full, all twenty pages), the 1963 paper of P. A. M. Dirac, the 1984, 1985 and 1990 papers of the author,
+and the mathematical papers of R. L. Bryant, of R. Harvey and H. B. Lawson, and of R. B. Brown and A. Gray.
+
+**Reading the notebooks.** The Wolfram notebooks were opened with the Wolfram Engine, and the definitions
+(assignments `name := ...` and `name = ...`) of every input cell were listed; the symbols below were read from those
+lists. The lists themselves stay outside the repository.
+
+**Privacy.** Several printouts (of e-mails and of web pages) and the cover sheet of one scanned paper carry an e-mail
+address or a postal address. Such details are never copied into any file of the project, into a commit, or into a
+message; this document mentions only that they exist.
+
+**Fingerprint of the 1971 paper of Lord.** The task gives the SHA-256 fingerprint of the file *General relativity from
+gauge invariance.pdf*; the fingerprint computed by the survey program agrees with it (Section 3). The file is
+copyrighted and is never committed.
+
+# 3. The inputs
+
+The thirty-five input files, with their kind, size, number of pages (PDF) and the first sixteen hexadecimal digits
+of their SHA-256 fingerprint (the complete fingerprints are in `data/survey/inputs.csv`). None of these files is
+committed to the repository.
+
+| no. | file | kind | bytes | pages | SHA-256 (first 16) |
+|:--|:--|:--|--:|--:|:--|
+| I1 | `4+4.nb` | notebook | 9348656 | — | 740023233eaa0cd2 |
+| I2 | `6dim dirac.pdf` | pdf | 3242945 | 14 | 8d2a2c77c7d0fa0a |
+| I3 | `7+1.nb` | notebook | 2127641 | — | 41d252f9852f210c |
+| I4 | `A Remarkable Representation.pdf` | pdf | 1033419 | 10 | 56e95fadec54e9b7 |
+| I5 | `A new spin-half.pdf` | pdf | 369795 | 5 | 8eddd3a6a63d3853 |
+| I6 | `Bessel product.nb` | notebook | 475405 | — | 5e3d97c18050178f |
+| I7 | `Bryant-octon-17-2-185-txt.pdf` | pdf | 2325213 | 48 | 85a8fe5049e60b5b |
+| I8 | `Calibrated geometries.pdf` | pdf | 4922289 | 111 | af0befdd8949c78c |
+| I9 | `Dirac_Einstein-Lovelock_4+4_Nash.nb` | notebook | 1753600 | — | cdbb6a2c0b31ffd6 |
+| I10 | `Dirac_Nash_Identity.nb` | notebook | 5011298 | — | 66267b2bf43dc711 |
+| I11 | `Einstein-Lovelock-4+4-Nash.nb` | notebook | 1706520 | — | e749997952af0ba6 |
+| I12 | `Einstein-Lovelock-7+1-Nash.nb` | notebook | 1835306 | — | af47a11d9a5d9f56 |
+| I13 | `Einstein-Lovelock-Eternal.nb` | notebook | 1675561 | — | a0e01b0101bcad8e |
+| I14 | `General relativity from gauge invariance.pdf` | pdf | 1092133 | 20 | c928b11e5721bb37 |
+| I15 | `Generalized _Kronecker_Delta_4+4.nb` | notebook | 1915427 | — | 23bb4e0c70943e76 |
+| I16 | `Gmail - Chiral Anomaly.pdf` | pdf | 572123 | 24 | 603a147948cc606b |
+| I17 | `Gmail - Re_ Chiral Anomaly.pdf` | pdf | 1853141 | 36 | 587947c98f019c99 |
+| I18 | `Gmail - axion from neutrino.pdf` | pdf | 2291863 | 16 | e6039eee4a59c9a9 |
+| I19 | `Identities satisfied.pdf` | pdf | 446962 | 6 | 197d18bfe1891737 |
+| I20 | `On the structure of the split octonion algebra.pdf` | pdf | 533895 | 11 | 27fbbfb90522fecb |
+| I21 | `Pair_Creation_of_Universes_WaveFunctionOfUniverse-4+4-Einstein-Lovelock-Nash.nb` | notebook | 24489589 | — | 5ee5cb2a95146136 |
+| I22 | `Second gravity.pdf` | pdf | 346339 | 27 | 7be828aad7e05b17 |
+| I23 | `Vector cross products.pdf` | pdf | 645901 | 15 | a436b29fd6b0e0d8 |
+| I24 | `WaveFunctionUniverse-4+4-Einstein-Lovelock-Nash.nb` | notebook | 6065840 | — | d06875b70d0926bd |
+| I25 | `WaveFunctionUniverse-4+4-Einstein-Lovelock.nb` | notebook | 6663858 | — | 3e0ef380cc36198c |
+| I26 | `axion as composite.pdf` | pdf | 123099263 | 145 | faa67d2c35a9044d |
+| I27 | `axion quantum numbers and the labels for its quantum states , in elementary particle physics.pdf` | pdf | 1460746 | 34 | 5f1523fe9b289c57 |
+| I28 | `chiral anomaly.pdf` | pdf | 355475 | 19 | b7ab17812730d7fc |
+| I29 | `context_M31.md` | text | 171749 | — | 4126ae868a40d438 |
+| I30 | `det-g.nb` | notebook | 138767 | — | afca8dcfd94394eb |
+| I31 | `field_equations.nb` | notebook | 2032842 | — | 3bd90c1b93aa29c5 |
+| I32 | `prompt_axion-00.txt` | text | 117869 | — | cb91672d569076e2 |
+| I33 | `prompt_axion-01.txt` | text | 114540 | — | 773d88e941fa6058 |
+| I34 | `prompt_axion.txt` | text | 111445 | — | c3eaaa90e693c868 |
+| I35 | `ref.txt` | text | 3866 | — | 4d6e4ad7273cba59 |
+
+The labels I1 to I35 are used in the rest of this document.
+
+# 4. The conventions of the project
+
+The project adopts the conventions of the conventions document I29 wherever they exist, and adds what the
+project needs. They are stated here in full.
+
+**Units.** $c=\hbar=1$. In the condensation programs the momentum cutoff is also the unit of mass:
+$\Lambda_{\rm UV}=1$.
+
+**Numbers.** $\mathbb R$, $\mathbb C$, $\mathbb Q$, $\mathbb Z$ are the real, complex and rational numbers and the
+integers; $i^2=-1$; $z^*$ is the complex conjugate of $z$.
+
+**Indices.** Greek indices $\mu,\nu,\rho,\sigma$ run over $0,1,2,3$ (coordinates of space-time) and are summed when
+they stand twice in one term, once up and once down. Latin indices $a,b,c,d,e$ that stand on a vierbein or on a
+quantity referred to a vierbein (Section 5.6) also run over $0,1,2,3$ and are raised and lowered with $\eta$; the
+same letters used for the rows and columns of a matrix (as in $[X]_{ab}$) are labels and are not moved by $\eta$.
+Latin $j,k,l$ run over $1,2,3$ (directions of space). The letters $\kappa$ and $\lambda$ are **never** used as indices
+in the project (they are indices in I29; see Section 7).
+
+**Metric.** $\eta_{\mu\nu}=\mathrm{diag}(1,-1,-1,-1)$; $v\cdot w=\eta_{\mu\nu}v^\mu w^\nu$.
+
+**Pauli matrices.** $\sigma_0=1_2$, $\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}$,
+$\sigma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$, $\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$; the index of
+$\sigma_\mu$ is a label, $\sigma^\mu=\sigma_\mu$, and $\bar\sigma^\mu=(\sigma_0,-\sigma_1,-\sigma_2,-\sigma_3)$.
+$\mathsf E_{\rm LL}=i\sigma_2$.
+
+**Dirac matrices (chiral basis).** [Def] In block form,
+
+$$\begin{gathered}\gamma^\mu_{\rm LL}=\begin{pmatrix}0&\sigma^\mu\\ \bar\sigma^\mu&0\end{pmatrix},\qquad
+\gamma^{\rm ch}_{\rm LL}=i\gamma^0_{\rm LL}\gamma^1_{\rm LL}\gamma^2_{\rm LL}\gamma^3_{\rm LL}=\mathrm{diag}(-1,-1,1,1),\\
+C_{\rm LL}=i\gamma^2_{\rm LL}\gamma^0_{\rm LL},\qquad \mathsf{Sing}=C_{\rm LL}\gamma^{\rm ch}_{\rm LL}.\end{gathered}$$
+
+[Def] These matrices obey $\{\gamma^\mu_{\rm LL},\gamma^\nu_{\rm LL}\}=2\eta^{\mu\nu}1_4$. The suffix LL marks the
+matrices of this fixed basis; in the documents of the project the suffix may be dropped **only** for $\gamma^\mu$,
+$\gamma^{\rm ch}$ and $C$, and only after the document has said so. The spin matrices are
+$\Sigma^{\mu\nu}=\tfrac i4[\gamma^\mu_{\rm LL},\gamma^\nu_{\rm LL}]$ (I29) and the generators used with gravity are
+$\gamma^{\mu\nu}=\tfrac12(\gamma^\mu_{\rm LL}\gamma^\nu_{\rm LL}-\gamma^\nu_{\rm LL}\gamma^\mu_{\rm LL})$, so that
+$\Sigma^{\mu\nu}=\tfrac i2\gamma^{\mu\nu}$.
+
+**Levi-Civita symbol in four dimensions.** $\epsilon_{\mu\nu\rho\sigma}$ is totally antisymmetric with
+$\epsilon_{0123}=+1$ (hence $\epsilon^{0123}=-1$). In three dimensions the symbol is written
+$\mathrm{sgn}(j,k,l)$ (I29).
+
+**Fonts.** Bold lowercase letters are elements of the algebras of quaternions and octonions and points of
+space-time; sans-serif letters are matrices of fixed meaning ($\mathsf L$, $\mathsf S$, $\mathsf{Sing}$) and momenta
+($\mathsf k$, $\mathsf p$); a hat marks an operator on a Hilbert space; a symbol without a hat is a number, a matrix or
+a classical field. **A label written as a subscript or superscript in upright type (such as LL, UV, cc, ax, 4f, Lo)
+is part of the name of the symbol**: $\kappa_{\rm 4f}$ and $\kappa_{\rm E}$ are two different symbols, and neither is
+the bare letter $\kappa$.
+
+**Commutator and anticommutator.** $[X,Y]=XY-YX$, $\{X,Y\}=XY+YX$.
+
+# 5. The registry of the project
+
+Every symbol used by the documents, programs and manuscript of the project, with its single meaning. A document
+of the project repeats, in its own text, the definition of every symbol it uses (the author's rule that every file
+be self-contained); the definition it repeats is the one given here.
+
+## 5.1 Numbers, indices and operations
+
+| symbol | meaning |
+|:--|:--|
+| $\mu,\nu,\rho,\sigma$ | space-time indices, values 0 to 3 |
+| $a,b,c,d,e$ | vierbein (frame) indices, values 0 to 3; also row and column labels of a matrix (stated each time) |
+| $j,k,l$ | space indices, values 1 to 3 |
+| $\eta_{\mu\nu}$, $\eta_{ab}$ | Minkowski metric $\mathrm{diag}(1,-1,-1,-1)$ |
+| $\epsilon_{\mu\nu\rho\sigma}$ | four-dimensional Levi-Civita symbol, $\epsilon_{0123}=+1$ |
+| $\mathrm{sgn}(j,k,l)$ | three-dimensional Levi-Civita symbol |
+| $\delta^\mu_\nu$, $\delta_{ab}$ | Kronecker symbol |
+| $\mathrm{tr}$, $\det$, $X^{\mathsf T}$, $X^*$, $X^\dagger$, $1_n$ | trace, determinant, transpose, complex conjugate, Hermitian conjugate, unit matrix |
+| $\mathsf k$, $\mathsf p$ | momenta (four-vectors); after the rotation to Euclidean momenta, $\mathsf k^2$, $\mathsf p^2\ge0$ |
+| $\mathcal I_1$, $\mathcal I_2$ | the two basic loop integrals of the condensation (defined in the condensation documents) |
+| $d\mu(\mathsf k^2)$ | the integration measure $\mathsf k^2\,d\mathsf k^2/(16\pi^2)$ of a Euclidean loop integral over the angle-averaged momentum |
+
+## 5.2 Groups and charges
+
+| symbol | meaning |
+|:--|:--|
+| M31 | flat space-time with one time and three space dimensions |
+| $\mathrm{SL}(2,\mathbb C)$ | the group of complex $2\times2$ matrices of determinant 1 (the spin group of M31) |
+| $\mathsf S_{\rm LL}(\mathbf g)$ | the $4\times4$ spinor matrix of the element $\mathbf g$ of $\mathrm{SL}(2,\mathbb C)$ |
+| $\mathsf L$ | an element of the Lorentz group $\mathrm O(3,1)$ (a $4\times4$ real matrix) |
+| $\mathrm{cg}$ | the compact factor of the gauge group of the task, $\mathrm{cg}\rtimes\mathrm{ncg}$ |
+| $\mathrm{ncg}$ | the non-compact factor; it contains the Poincare group |
+| $\mathrm{XXX}$ | the group with $\mathrm{cg}\rtimes\mathrm{ncg}=\mathrm{SL}(2,\mathbb C)\rtimes\mathrm{XXX}$ (the name used by the task) |
+| $\mathrm U(1)_\zeta$ | the gauged dark abelian group; its gauge boson is the zeugon |
+| $q_\zeta$, $q_1$, $q_2$ | the charge of $\mathrm U(1)_\zeta$; its values on the two dark-spinor species, $q_1=+2$, $q_2=-1$ |
+| $g_\zeta$, $\alpha_\zeta$ | the gauge coupling of $\mathrm U(1)_\zeta$ and $\alpha_\zeta=g_\zeta^2/(4\pi)$ |
+| $\mathrm U(1)_{\rm D}$ | dark-spinor number (both species rotate by the same phase) |
+| $\mathrm U(1)_{\rm D3}$ | relative dark-spinor number (the species rotate by opposite phases); it is the **custodial** group, also written $\mathrm U(1)_{\rm cust}$ |
+| $\mathrm U(1)_{\rm PQ}$ | the global Peccei-Quinn group of the dark spinors (opposite phases on the two chiralities) |
+| $\rho_\zeta$ | the ratio of zeugon masses that the custodial group protects (defined in the model document) |
+| $\mathrm U(1)_{\rm em}$, $Q_{\rm em}$ | electromagnetism of the Standard Model and the electric charge (never carried by a dark spinor) |
+
+## 5.3 Fields and particles
+
+| symbol | meaning |
+|:--|:--|
+| $\mho$ (read "mho") | **the dark spinor**: a four-component quantized fermion field whose components are complex anticommuting (Grassmann) operators; the glyph $\mho$ is used for nothing else |
+| $\mho_1$, $\mho_2$ | the two species of the dark spinor ($\mathrm U(1)_\zeta$ charges $+2$ and $-1$) |
+| $\bar\mho_i$ | the Dirac adjoint $\mho_i^\dagger\gamma^0_{\rm LL}$ |
+| $\mho_{i,\rm L}$, $\mho_{i,\rm R}$ | the chiral parts ($\gamma^{\rm ch}_{\rm LL}=-1$ and $+1$) |
+| $m_\mho$ | the mass parameter of the dark spinor in the Lagrangian (may be zero) |
+| $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$ | the zeugon field (the gauge field of $\mathrm U(1)_\zeta$) and its field strength |
+| $M_\zeta$ | the zeugon mass |
+| $V_{\rm ds}$ | the self-interaction potential of the dark spinor (quadratic plus quartic in the bilinears) |
+| $G_{\rm 4f}$, $\kappa_{\rm 4f}$ | the dimensionful four-fermion (contact) coupling and its dimensionless form $\kappa_{\rm 4f}=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$ |
+| $\lambda_\zeta$ | the dimensionless zeugon coupling of the ladder kernel, $\lambda_\zeta=2\alpha_\zeta/\pi$ |
+| $\Lambda_{\rm UV}$ | the momentum cutoff of the dark sector |
+| $\mathcal L$, $\mathcal S$, $\mathcal H$ | Lagrangian density, action, Hamiltonian density |
+| $T^{\mu\nu}$ | energy-momentum tensor |
+| $\check\chi^s$ | the two-component spin states of antiparticles (written $\zeta^s$ in I29; renamed, Section 7) |
+
+## 5.4 Condensation: the three methods
+
+| symbol | meaning |
+|:--|:--|
+| CJT | the method of Cornwall, Jackiw and Tomboulis (two-particle-irreducible effective action) |
+| HS | the Hubbard-Stratonovich method (an auxiliary pair field) |
+| KS | the Kohn-Sham-type method of the project: the CJT functional restricted to a gap that does not depend on momentum |
+| $\Delta_{\rm gap}(\mathsf p)$, $\Delta_{\rm gap}$ | the pairing gap function (the off-diagonal self-energy in the Nambu space of the pair) and its value when it does not depend on momentum |
+| $\Delta_{\rm HS}(x)$ | the Hubbard-Stratonovich pair field; its vacuum value is $\Delta_{\rm gap}$ |
+| $\mathsf{Sing}$ | the pairing matrix $C_{\rm LL}\gamma^{\rm ch}_{\rm LL}$; the scalar pair is $\mho_1^{\mathsf T}\mathsf{Sing}\,\mho_2$ ($J^P=0^+$) |
+| $F_{\rm PS}$ | the decay constant of the composite Goldstone mode, computed with the formula of Pagels and Stokar |
+| $K_\zeta(\mathsf p,\mathsf k)$ | the angle-averaged zeugon kernel of the gap equation |
+| $\mathcal S^{\rm CJT}_{\rm eff}$ | the CJT effective action |
+| $V^{\rm CJT}_{\rm eff}$, $V^{\rm HS}_{\rm eff}$, $V^{\rm KS}_{\rm eff}$ | the effective potentials of the three methods |
+| $\mathcal L^{\rm CJT}$, $\mathcal L^{\rm HS}$, $\mathcal L^{\rm KS}$ | the effective Lagrangians, each written as a kinetic part plus a potential part |
+| $\kappa_{\rm 4f,c}$ | the critical value of $\kappa_{\rm 4f}$ above which a gap forms, at given $\lambda_\zeta$ |
+| $s_{\rm amp}$, $m_{\rm amp}$ | the amplitude (radial) mode of the pair field and its mass |
+| $\varphi_{\rm mix}$ | the mixing angle between the scalar and the pseudoscalar pair in the Nambu analysis |
+
+## 5.5 The axion
+
+| symbol | meaning |
+|:--|:--|
+| $a_{\rm ax}(x)$ | the axion field: the composite pseudoscalar Nambu-Goldstone field of the dark-spinor pair condensate |
+| $f_{\rm ax}$ | the axion decay constant |
+| $\theta_{\rm ax}$ | the axion angle $a_{\rm ax}/f_{\rm ax}$ (the relative phase of the condensate) |
+| $m_{\rm ax}$ | the axion mass |
+| $\bar\theta_{\rm QCD}$ | the vacuum angle of quantum chromodynamics (used only when the Standard Model axion is discussed for comparison) |
+| $\Lambda_{\rm QCD}$ | the scale of quantum chromodynamics (comparison only) |
+
+## 5.6 Gravity, and the dictionary of the 1971 paper of Lord
+
+The project writes gravity in the following symbols. The second column gives the symbol used by E. A. Lord in
+*General relativity from gauge invariance* (input I14); the label Lo or BW is added in the project wherever the
+letter would otherwise collide. The document on Lord's paper re-derives each of his equations in the project
+symbols, with his equation number beside it.
+
+| project symbol | Lord (I14) | meaning |
+|:--|:--|:--|
+| $x^\mu$ | $x^\mu$ | coordinates |
+| $\eta_{\mu\nu}$ | $\eta_{\mu\nu}$ | Minkowski metric, signature $(+,-,-,-)$ in both |
+| $\sigma^\mu$, $\bar\sigma^\mu$ | $\sigma^\mu$, $\bar\sigma^\mu$ | Pauli matrices and partners (the same matrices) |
+| $\mathsf E_{\rm LL}$ | $\epsilon$ ($2\times2$) | $i\sigma_2$ |
+| $\mathsf L$ | $\Lambda_\mu{}^\nu$ | a Lorentz matrix |
+| $\mathbf g\in\mathrm{SL}(2,\mathbb C)$ | $L$ | a spin transformation |
+| $\gamma^\mu_{\rm LL}$ | $\gamma^\mu$ (Weyl representation) | Dirac matrices; the same block form |
+| $-\gamma^{\rm ch}_{\rm LL}$ | $\gamma^5$ | chirality matrix (Lord's sign convention is the opposite one; to be verified by a program in the Lord document) |
+| $C^{\rm Lo}$ | $C=\mathrm{diag}(\epsilon,-\epsilon)$ | Lord's charge-conjugation matrix (its relation to $C_{\rm LL}$ is computed in the Lord document) |
+| $\gamma^{\mu\nu}$ | $\gamma^{\mu\nu}$ | $\tfrac12[\gamma^\mu,\gamma^\nu]$ |
+| $\mathsf S(x)$ | $S(x)$ | a space-time dependent element of $\mathrm{SL}(2,\mathbb C)$ in its $4\times4$ form (Lord's 4.1) |
+| $\sigma^a(x)$ | $\sigma^a(x)$ | space-time dependent Hermitian $2\times2$ matrices (Lord's 4.2) |
+| $\gamma^a(x)$ | $\gamma^a(x)$ | the corresponding Dirac matrices (Lord's 4.5) |
+| $d_a$ | $d_a$ | Lord's derivations (4.6) |
+| $\Upsilon_{ab}{}^c$ | $X_{ab}{}^c$ | the commutator coefficients, $[d_a,d_b]=\Upsilon_{ab}{}^c d_c$ (4.7) |
+| $\tilde\Upsilon_{\mu\nu}{}^\rho$ | $Y_{\mu\nu}{}^\rho$ | the coefficients of $[d_\mu,d_\nu]$ (4.39) |
+| $\Omega^{\rm sp}_a$ | $\Gamma_a$ | the spinor connection (Lord's auxiliary fields, 4.13) |
+| $g_{\rm gr}$ | $g$ (and $f$ of Section 3) | Lord's universal coupling of the auxiliary fields |
+| $\omega_{abc}$ | $a_{abc}$ | the components of the spinor connection, $\Omega^{\rm sp}_a=\tfrac14g_{\rm gr}\,\omega_{abc}\gamma^{bc}$ (4.15) |
+| $\Xi_{ba}{}^e$ | $C_{ba}{}^e$ | the connection acting on frame vectors (4.17 to 4.20) |
+| $E_a{}^\mu$, $E^a{}_\mu$ | $h_a^\mu$ | vierbein (tetrad) and its inverse (4.33) |
+| $\det E$ | $h$ | determinant of the vierbein |
+| $g_{\mu\nu}$, $g^{\mu\nu}$ | $g_{\mu\nu}$, $g^{\mu\nu}$ | metric of curved space-time (4.34) |
+| $\Gamma^\rho{}_{\mu\nu}$ | $\Gamma_{\mu\nu}{}^\rho$ | affine connection (4.37) |
+| $\{{}^{\,\rho}_{\mu\nu}\}$ | $\{{}^{\,\rho}_{\mu\nu}\}$ | Christoffel symbol |
+| $\mathbb T_{\mu\nu}{}^\rho$ | $T_{\mu\nu}{}^\rho$ | torsion (4.44) |
+| $R_{\mu\nu\rho}{}^\sigma$, $R_{\mu\nu}$, $R$ | the same | Riemann tensor, Ricci tensor, scalar curvature (4.45 to 4.48) |
+| $W_{\mu\nu\rho\sigma}$ | $C_{\mu\nu\rho\sigma}$ | Weyl tensor (5.29) |
+| $\mathsf G^\mu{}_\nu$ | $G^\mu_\nu$ | a general coordinate (linear) transformation (4.40) |
+| $\kappa_{\rm E}$ | $\kappa$ | the coupling of Einstein's equations, $\kappa_{\rm E}=8\pi G_{\rm N}$ |
+| $G_{\rm N}$ | — | Newton's constant |
+| $T^{\mu\nu}$ | $T_{\mu\nu}$ | energy-momentum tensor (the same object) |
+| $\psi^{\rm BW}_{A_1\dots A_{2s}}$ | $\psi_{A_1\dots A_{2s}}$ | a Bargmann-Wigner spinor of rank $2s$ |
+| $A^{\rm BW}_{\mu\nu\rho\sigma}$, $B^{\rm BW}_{\mu\nu\rho\sigma}$, $A^{\rm BW}_{\mu\nu}$, $B^{\rm BW}_{\mu\nu\rho}$ | $A_{\mu\nu\rho\sigma}$, $B_{\mu\nu\rho\sigma}$, $A_{\mu\nu}$, $B_{\mu\nu\rho}$ | Lord's spin-2 field tensors and potentials (Sections 2, 3, 5) |
+| $a^{\rm BW}{}_a{}^\rho$ | $a_a{}^\rho$ | Lord's change of the reference vectors (5.3) |
+| $j^{\rm BW}_{\nu\rho\sigma}$, $j^{\rm BW}_{\mu\nu}$ | $j_{\nu\rho\sigma}$, $j_{\mu\nu}$ | Lord's spin-2 currents (Section 3) |
+| $e_{\rm em}$, $A^{\rm em}_\mu$, $f^{\rm em}_{\mu\nu}$ | $e$, $A_\mu$, $f_{\mu\nu}$ | Lord's electromagnetic charge, potential, field strength (Sections 1, 2) |
+| $\mathsf S^{\rm Lo}$ | $S$ in (1.21) | a constant element of $\mathrm{SL}(4,\mathbb C)$ (a change of representation of the Dirac matrices) |
+
+## 5.7 Cosmology: dark matter and dark energy
+
+| symbol | meaning |
+|:--|:--|
+| $a_{\rm sf}(t)$ | the scale factor of a spatially flat expanding universe |
+| $H_{\rm Hub}$ | the Hubble rate $\dot a_{\rm sf}/a_{\rm sf}$; $H_{\rm Hub,0}$ today |
+| $\Lambda_{\rm cc}$ | the cosmological constant |
+| $\rho_{\rm dm}$, $\rho_{\rm de}$, $\rho_{\rm crit}$, $\rho_{\rm vac}$ | energy densities of dark matter, dark energy, the critical density and the vacuum |
+| $p_{\rm f}$ | the pressure of a fluid |
+| $w$ | the equation-of-state ratio $p_{\rm f}/\rho$ |
+| $\Omega_{\rm dm}$, $\Omega_{\rm de}$ | density parameters $\rho/\rho_{\rm crit}$ |
+| $M_{\rm Pl}$ | the reduced Planck mass $(8\pi G_{\rm N})^{-1/2}$ |
+| $T_{\rm temp}$ | temperature (the bare letter $T$ is reserved for the energy-momentum tensor) |
+
+## 5.8 Names used in the programs
+
+The programs are written in ASCII. Their names translate into the document symbols as follows.
+
+| name in the programs | document symbol |
+|:--|:--|
+| `Y`, `Y1`, `Y2` | $\mho$, $\mho_1$, $\mho_2$ |
+| `kappa` | $\kappa_{\rm 4f}$ |
+| `lambda` | $\lambda_\zeta$ |
+| `Sigma(p)`, `sigma_at` (CJT gap function) | $\Delta_{\rm gap}(\mathsf p)$ |
+| `Delta`, `D` (constant gap) | $\Delta_{\rm gap}$ |
+| `M`, `M2` | $M_\zeta$, $M_\zeta^2$ |
+| `F2` | $F_{\rm PS}^2$ |
+| `I1`, `I2`, `itil`, `i2til` | $\mathcal I_1$, $\mathcal I_2$ and their reduced forms |
+| `theta` | $\theta_{\rm ax}$ |
+| `m` | $m_\mho$ |
+| `m_sigma`, `msig` | $m_{\rm amp}$ |
+| `gch`, `C`, `Cm`, `Sing` | $\gamma^{\rm ch}_{\rm LL}$, $C_{\rm LL}$, $C_{\rm LL}$, $\mathsf{Sing}$ |
+| `phi` (Nambu analysis) | $\varphi_{\rm mix}$ |
+| `zeta` (label) | $\zeta$ (label of $\mathrm U(1)_\zeta$ objects) |
+
+# 6. The inputs, one by one
+
+For each file: **what it is**; **relevance** to the project; **notation**; **collisions**; **remedy**. The words
+"collides with" always refer to the registry of Section 5 or to another input file.
+
+## 6.1 I29: context_M31.md (the conventions document)
+
+**What it is.** A long document of conventions and definitions: quaternions and bi-quaternions, octonions,
+bi-octonions and split octonions, loops and Moufang loops, the author's Lorentz super-loop, the space-time M31,
+two-component and Dirac spinors, classical fields, the quantum framework, quantized Dirac, scalar and vector fields,
+and a table of symbols.
+
+**Relevance.** Central. The task says that the dark spinor lives "on M31"; the project adopts the conventions of this
+document (metric, Pauli and Dirac matrices of the chiral basis, $\mathsf{Sing}$, the use of a hat for operators).
+
+**Notation.** Indices $\mu,\nu,\rho,\kappa,\lambda$ (space-time), $j,k,l$, $p$ (octonion units), $\iota$ (isospin),
+$a,b$ (matrix rows and columns), $s,r$ (spin states); $\theta$ an angle of rotation, $\vartheta$ a rapidity; $G$, $g$,
+$h$ a Lie group and its elements; $\Sigma^{\mu\nu}$ spin matrices; $\Delta_+(x-y)$ a two-point function and
+$\Delta_{\rm N}$ the change of a field under a symmetry; $\Lambda_{\rm g}$ the function of a gauge transformation;
+$\Phi$ a state vector; $\phi$ a scalar field; $A_\mu$, $F_{\mu\nu}$ a vector field and its field strength; $\zeta^s$
+the spin states of antiparticles; $\Theta_{\rm LL}$ a twist charge; $\varrho$ a representation; $\chi$ a two-component
+spinor; $\epsilon_{\rm N}$ the parameter of a symmetry; $\varepsilon^\mu$ polarization vectors.
+
+**Collisions.** $\kappa$, $\lambda$ (indices here) with the couplings of the condensation; $\Sigma$ (spin matrices)
+with the name of a self-energy; $G$ (a Lie group) with a four-fermion coupling and with Newton's constant; $F$ (field
+strength) with a decay constant; $\theta$ (angle of rotation) with the axion angle; $\Delta$ (two meanings here) with
+the gap; $\Lambda_{\rm g}$ with a cutoff and a cosmological constant; $\zeta^s$ with the label of $\mathrm U(1)_\zeta$;
+$\Phi$ (a state) with the pair fields of other inputs.
+
+**Remedy.** The project keeps every symbol of this document with its meaning, and gives its own objects decorated
+names: $\kappa_{\rm 4f}$, $\lambda_\zeta$, $\Delta_{\rm gap}$, $G_{\rm 4f}$, $G_{\rm N}$, $F_{\rm PS}$, $\theta_{\rm ax}$,
+$\Lambda_{\rm UV}$, $\Lambda_{\rm cc}$. The project does not use $\kappa$ and $\lambda$ as indices. The antiparticle
+spin states are written $\check\chi^s$ in the project, so that $\zeta$ appears only as a label.
+
+## 6.2 I32, I33, I34: prompt_axion-00.txt, prompt_axion-01.txt, prompt_axion.txt (the task)
+
+**What they are.** Three versions of the text of the task, with the author's rules (on documents, provenance,
+programs, claims and the solvers) and earlier messages of the conversation.
+
+**Relevance.** They define the work. Their vocabulary is adopted: "dark spinor", "zeugon", $V_{\rm ds}$ (written Vds),
+CJT, HS, KS, $\mathrm{cg}\rtimes\mathrm{ncg}$, XXX, $\mathrm U(1)_{\rm PQ}$, "custodial". One passage of I34 reports an
+error of an earlier project: a potential was said not to act in the pair channel without a computation, and later a
+pair of spin one was found to be more strongly bound than the pair of spin zero. The project takes this as a
+warning: the competition of all pairing channels is computed before any statement about which pair forms.
+
+**Notation.** $\Lambda$ (cutoff and cosmological constant in different passages), $\Delta$ (gap), $\sigma$ (Pauli
+matrices and a field), $\zeta$ (as a label).
+
+**Collisions.** $\Lambda$ with itself (two meanings); $\Delta$ with I29.
+
+**Remedy.** $\Lambda_{\rm UV}$ and $\Lambda_{\rm cc}$; $\Delta_{\rm gap}$.
+
+## 6.3 I35: ref.txt, and I18: Gmail - axion from neutrino.pdf
+
+**What they are.** A list of seven published papers on composite axions and condensates (I35), and an e-mail printout
+of the same list with short descriptions (I18). The printout carries an e-mail address, which is not copied.
+
+**Relevance.** They name the seven papers that task item [9] asks the project to compare with: S.-S. Xue, Nucl.
+Phys. B 980 (2022) 115817; G. Barenboim and C. Quigg, Phys. Rev. D 67 (2003) 073024; S. Antusch, J. Kersten,
+M. Lindner and M. Ratz, Nucl. Phys. B 658 (2003) 203; S. Chakraborty, T. H. Jung and T. Okui, Phys. Rev. D 105 (2022)
+015024; P. Cox, T. Gherghetta and M. D. Nguyen, Phys. Rev. D 105 (2022) 055011; P. Cox, T. Gherghetta and A. Paul,
+JHEP 12 (2023) 180; J. E. Kim, Phys. Rev. D 31 (1985) 1733. The descriptions in the printout connect most of them
+with neutrino condensates or composite neutrinos; the comparison of the project checks these descriptions against
+the papers themselves. The task forbids any connection between the dark spinor and a neutrino; the comparison
+therefore treats these papers as other models, and the dark spinor is never identified with, mixed with, or derived
+from a neutrino.
+
+**Notation.** $\nu$, $\nu_R$ (neutrinos), $\chi$ (a boson of Xue's paper), $\Lambda$ (a scale), $\bar\psi\gamma_5\psi$
+(a pseudoscalar bilinear), $\mathrm U(1)_{\rm PQ}$.
+
+**Collisions.** $\nu$ (a neutrino) with the index $\nu$; $\chi$ (a boson) with the two-component spinor of I29;
+$\gamma_5$ with $\gamma^{\rm ch}_{\rm LL}$; $\Lambda$ as above.
+
+**Remedy.** In the comparison, a neutrino is always written $\nu_{\rm SM}$ or $\nu_{\rm R}$ (with an upright label);
+Xue's boson is written $\chi_{\rm Xue}$; the chirality matrix of another paper is converted to
+$\gamma^{\rm ch}_{\rm LL}$ with its sign stated; scales carry labels.
+
+## 6.4 I26: axion as composite.pdf
+
+**What it is.** A printout (145 pages) of a web page that shows a long series of questions and generated answers
+about broken-symmetry phases, Goldstone bosons, decay channels and composite axions, with tables.
+
+**Relevance.** Background only. It defines nothing that the project uses; no statement of it is used as a source
+of a result.
+
+**Notation.** Standard: $\langle\phi\rangle$ (Higgs vacuum value), $\langle\bar qq\rangle$ (quark condensate),
+$\theta$ (vacuum angle), $f$ and $f_a$ (decay constants), $\Phi$ (a Peccei-Quinn scalar), $\Lambda$ (scales),
+$\nu$ (neutrinos), $N$ (numbers of flavours or of domain walls), $\eta$ (a meson).
+
+**Collisions.** $\theta$, $\Phi$, $\Lambda$, $\nu$, $\eta$ with the registry and with I29.
+
+**Remedy.** If any of these objects is mentioned in a document of the project, it carries a label:
+$\bar\theta_{\rm QCD}$, $\Phi_{\rm PQ}$ (an elementary Peccei-Quinn scalar of other models, never a field of this
+project), $\Lambda_{\rm QCD}$, $\nu_{\rm SM}$, $\eta_{\rm meson}$, $f_{\rm ax}$.
+
+## 6.5 I27, I28, I16, I17: the printouts on axion quantum numbers and on the chiral anomaly
+
+**What they are.** I27 (*axion quantum numbers and the labels for its quantum states, in elementary particle
+physics.pdf*), I28 (*chiral anomaly.pdf*), I16 (*Gmail - Chiral Anomaly.pdf*) and I17 (*Gmail - Re_ Chiral
+Anomaly.pdf*) are printouts of web pages and e-mails with generated explanations of the quantum numbers of the
+axion (I27) and of the chiral anomaly (I28, I16, I17). The e-mail printouts carry an e-mail address, which is not
+copied.
+
+**Relevance.** Background for students. The project computes its own anomalies (the anomaly sums of the dark
+charges) with programs; it takes no result from these files.
+
+**Notation.** $N_{\rm L}$, $N_{\rm R}$ (numbers of left- and right-handed particles), $\theta$ (vacuum angle),
+$\bar\theta$, $F\tilde F$ (the product of a field strength and its dual), $\Phi$, $\lambda$ (a quartic coupling),
+$\pi^0$, $\eta$, $\Lambda$, $J^{PC}$.
+
+**Collisions.** $\theta$, $\lambda$, $\Phi$, $\Lambda$ as above; $F$ (photon field strength) with the decay
+constant.
+
+**Remedy.** As in 6.4; the electromagnetic field strength is $F^{\rm em}_{\mu\nu}$, its dual
+$\tilde F^{\rm em}_{\mu\nu}=\tfrac12\epsilon_{\mu\nu\rho\sigma}F^{{\rm em}\,\rho\sigma}$; the zeugon field strength is
+$\mathcal Z_{\mu\nu}$.
+
+## 6.6 I14: General relativity from gauge invariance.pdf (E. A. Lord, 1971)
+
+**What it is.** E. A. Lord, Proc. Camb. Phil. Soc. 69 (1971) 423 (twenty pages, scanned). Section 1 reviews the
+Bargmann-Wigner (BW) equations for free fields of spin $s$ in two-component and four-component notation and the
+groups of invariance $\mathrm{SL}(2,\mathbb C)$ and $\mathrm{SL}(4,\mathbb C)$ (changes of representation of the Dirac
+matrices). Section 2 treats the massless BW equations for spin 1 and spin 2 and introduces potentials. Section 3
+introduces a current for the spin-2 field. Section 4 makes the change of representation a local (gauge) group: the
+Dirac matrices and Pauli matrices depend on the point, a derivative with auxiliary fields is introduced, and the
+auxiliary fields become an affine connection, the vierbein and the metric of a curved space-time. Section 5 shows
+how the nonlinear spin-2 theory gives Einstein's equations.
+
+**Relevance.** Central: task item [7] asks for a complete re-derivation in project symbols, a program check of every
+equation of Section 4, the proof that Lord's localized group of changes of representation agrees with
+$\mathrm{SL}(2,\mathbb C)$, and the curved-space equations of the dark spinor.
+
+**Notation.** Listed in the dictionary of Section 5.6: $\sigma^\mu$, $\bar\sigma^\mu$, $\epsilon$, $\eta_{\mu\nu}$,
+$\Lambda_\mu{}^\nu$, $L$, $\phi$, $\chi$, $\psi_A$, $\gamma^\mu$, $\gamma^5$, $C$, $\gamma^{\mu\nu}$, $S$, $D_\mu$,
+$e$, $A_\mu$, $f_{\mu\nu}$; the spin-2 tensors $A$, $B$, $j$ with various numbers of indices; $f$ (a coupling); the
+local objects $S(x)$, $\sigma^a(x)$, $\gamma^a(x)$, $d_a$, $X_{ab}{}^c$, $\Gamma_a$, $g$, $a_{abc}$, $C_{ba}{}^e$,
+$e_{abcd}$, $h_a^\mu$, $g^{\mu\nu}$, $\Gamma_{\mu\nu}{}^\rho$, $Y_{\mu\nu}{}^\rho$, $G^\mu_\nu$, $T_{\mu\nu}{}^\rho$,
+$R_{\mu\nu\rho}{}^\sigma$; in Section 5, $a_a{}^\rho$, $A_{\mu\nu}$, $C_{\mu\nu\rho\sigma}$ (Weyl tensor), $h$, $\kappa$,
+$T_{\mu\nu}$.
+
+**Collisions.** Many, within the paper and with the project:
+
+* $g$ is a coupling constant, while $g_{\mu\nu}$ is the metric;
+* $C$ is the charge-conjugation matrix, $C_{ba}{}^e$ is a connection and $C_{\mu\nu\rho\sigma}$ is the Weyl tensor;
+* $A$ is the electromagnetic potential and also several spin-2 tensors;
+* $S$ is an element of $\mathrm{SL}(4,\mathbb C)$ or of $\mathrm{SL}(2,\mathbb C)$, while $\mathcal S$ is an action in
+  the project;
+* $\Gamma_a$ (spinor connection) and $\Gamma_{\mu\nu}{}^\rho$ (affine connection);
+* $T_{\mu\nu}{}^\rho$ (torsion) and $T_{\mu\nu}$ (energy-momentum tensor);
+* $\kappa$ (Einstein coupling) and $\kappa_{\rm 4f}$ of the project;
+* $\Lambda$ (a Lorentz matrix) and $\Lambda_{\rm UV}$, $\Lambda_{\rm cc}$;
+* $h$ (determinant of the vierbein) and $h$ (an element of a Lie group in I29);
+* $e$ (electric charge) and $e_{abcd}$ (Levi-Civita symbol);
+* $\epsilon$ ($2\times2$ matrix), $\epsilon_{\mu\nu\rho\sigma}$ (Levi-Civita symbol), $\epsilon$ (a small parameter
+  in Section 2);
+* $\gamma^5$ with $\gamma^{\rm ch}_{\rm LL}$ (opposite sign convention);
+* the indices change from Greek to Latin at Lord's equation (4.2), as Lord says himself.
+
+**Remedy.** The dictionary of Section 5.6 assigns one project symbol to each object. The document on Lord's paper
+uses only project symbols and writes Lord's equation number beside each equation, so that the reader can compare.
+The equations of Section 4 are checked by programs in that document; any misprint is reported there, with the
+program that finds it, and is never asserted without the program.
+
+## 6.7 I2: 6dim dirac.pdf (E. A. Lord, 1968)
+
+**What it is.** E. A. Lord, "The Dirac spinor in six dimensions", Proc. Camb. Phil. Soc. 64 (1968) 765 (scanned).
+It obtains four-component spinors of the rotations of a six-dimensional space with metric $(+,+,+,+,+,-)$ from the
+Clifford algebra and relates them to Dirac spinors in four dimensions. The scan begins with the last page of the
+preceding article of the journal issue.
+
+**Relevance.** Background for the spinor algebra; the project uses none of its results directly.
+
+**Notation.** $C_n$ (the Clifford algebra with $n$ generators), $e_\mu$ (its generators, $\mu=1,\dots,n$),
+$\delta_{\mu\nu}$, $\nu$ (an integer: $2^\nu$-component spinors).
+
+**Collisions.** $C_n$ with the charge-conjugation matrix; $e_\mu$ with the octonion units $\mathbf e_p$ of I29 (bold
+there) and with the electric charge; $\nu$ as an integer with the index $\nu$; the Greek index running from 1 to $n$
+with the space-time index running from 0 to 3.
+
+**Remedy.** When this paper is mentioned, the Clifford algebra is written $\mathrm{Cl}_n$, its generators
+$\mathsf e^{\rm Cl}_\mu$, and the integer $n_{\rm sp}$.
+
+## 6.8 I4: A Remarkable Representation.pdf (P. A. M. Dirac, 1963)
+
+**What it is.** P. A. M. Dirac, "A remarkable representation of the 3 + 2 de Sitter group", J. Math. Phys. 4 (1963)
+901 (scanned), preceded by a library delivery cover sheet that carries a postal address, which is not copied.
+Dirac uses four real variables $u_1,\dots,u_4$ and sixteen real $4\times4$ matrices, $\gamma_0$ (the unit matrix) and
+$\gamma_{AB}=-\gamma_{BA}$ ($A,B=1,\dots,6$), to build a unitary representation of the conformal group, which
+contains the 3 + 2 de Sitter group.
+
+**Relevance.** Background: it is the origin of the real Dirac space of I5 and I19; the project uses none of its
+results.
+
+**Notation.** $x_1,\dots,x_5$; $m_{ab}$ (infinitesimal operators, $a,b=1,\dots,5$); $\gamma_0$ (the unit matrix);
+$\gamma_{AB}$; $u$, $u^\dagger$ (a column and a row of variables); $\partial_n$; $\chi_{AB}$ (differential operators);
+$\langle\alpha\rangle$ (the trace of a matrix $\alpha$).
+
+**Collisions.** $\gamma_0$ (unit matrix) with $\gamma^0_{\rm LL}$; $\chi$ with the two-component spinor; $u$ with the
+Dirac spinors $u^s(\mathsf k)$ of I29; $\langle\ \rangle$ (trace) with a vacuum expectation value; $m_{ab}$ with a mass.
+
+**Remedy.** When this paper is mentioned: the unit matrix is $1_4$; the operators are $\chi^{\rm D}_{AB}$; the
+variables are $u^{\rm D}_n$; the trace is $\mathrm{tr}$; $\langle\ \rangle$ is reserved for expectation values.
+
+## 6.9 I5: A new spin-half.pdf (the author, 1985)
+
+**What it is.** P. L. Nash, "A new spin-1/2 wave equation", J. Math. Phys. 26 (1985) 1363 (scanned, five pages). A
+spin Casimir operator of $\mathfrak{su}(2)\subset\mathfrak{so}(3,1)\subset\mathfrak{so}(3,3)$ is rewritten as a Casimir
+operator of $\mathfrak{sl}(2,\mathbb R)$ and factored into a first-order wave equation on $M_4\times D_4$.
+
+**Relevance.** Background on internal real Dirac spaces. By the author's rule, the manuscript does not cite the
+author's earlier work except to credit others; the project uses none of its results.
+
+**Notation.** $u\in D_4$ (a real four-dimensional Dirac space); $\xi=-i\,\partial/\partial u$; $\Sigma^{\alpha\beta}$
+(generators); $S^{\alpha\beta}=-\tfrac14[\gamma^\alpha,\gamma^\beta]$; $\gamma^\alpha$ real $4\times4$ Dirac matrices
+with $\gamma^\alpha\gamma^\beta+\gamma^\beta\gamma^\alpha=2\gamma_0 g^{\alpha\beta}$, $\gamma_0$ the unit matrix;
+$g_{\alpha\beta}=\mathrm{diag}(1,1,1,-1)$ (time is the fourth coordinate, and the signature is opposite to that of
+the project); $\gamma^5=-\gamma^1\gamma^2\gamma^3\gamma^4$; $j_0$, $c$ (labels of representations); $\epsilon_{ab}$ (a
+symplectic form); $n^\alpha$, $m^\alpha$ (light-like vectors); $E^\alpha_{(4)}$, $E^\alpha_{(1)}$.
+
+**Collisions.** $\Sigma^{\alpha\beta}$ with the spin matrices of I29 (different normalization); $\gamma_0$ (unit
+matrix) with $\gamma^0_{\rm LL}$; the metric signature and the numbering of time; $c$ with the speed of light; $m$
+with a mass; $\epsilon$ as above.
+
+**Remedy.** Not used in the project's derivations. If mentioned, its objects carry the label N85 (for example
+$\Sigma^{\alpha\beta}_{\rm N85}$, $g^{\rm N85}_{\alpha\beta}$), and the difference of signature is stated.
+
+## 6.10 I19: Identities satisfied.pdf (the author, 1984)
+
+**What it is.** P. L. Nash, "Identities satisfied by the generators of the Dirac algebra", J. Math. Phys. 25 (1984)
+204 (scanned, six pages). It studies fifteen real $4\times4$ matrices $\gamma^{AB}=-\gamma^{BA}$ ($A,B=1,\dots,6$),
+which with the unit matrix give a real irreducible representation of the Lie algebra $\mathfrak{so}(3,3)$, and
+generalizes two identities of Dirac.
+
+**Relevance.** Background on the real Dirac algebra; not used in the derivations.
+
+**Notation.** $\gamma^{AB}$; $g_{AB}=\mathrm{diag}(1,1,1,-1,-1,-1)$; $\gamma_0$ (identity); $\epsilon^{ABCDEF}$;
+$D_4$ (real Dirac space) and its dual; $s^h$, $t^h$ ($h=1,2,3$) self-dual and anti-self-dual generators of
+$\mathfrak{so}(4)$; $\gamma^{h'k}$; $\epsilon$ (a bilinear form on $D_4$); $\omega_{AB}$ (parameters);
+$S=\exp(-\tfrac12\omega_{AB}\gamma^{AB})$; $g_{\alpha\beta}=\mathrm{diag}(1,1,1,-1)$.
+
+**Collisions.** $\gamma_0$ again; $\omega_{AB}$ with the spin-connection components $\omega_{abc}$ of the project;
+$S$ with the spinor matrix; $\epsilon$ with the Levi-Civita symbol; $h$ as an index with $h$ elsewhere.
+
+**Remedy.** Not used in the derivations; if mentioned, its objects carry the label N84.
+
+## 6.11 I20: On the structure of the split octonion algebra.pdf (the author, 1990)
+
+**What it is.** P. L. Nash, "On the structure of the split octonion algebra", Nuovo Cimento B 105 (1990) 31. It
+relates special spinors of $\mathrm{SO}(4,4)$ and vector-scalar sets in the split octonions, and writes the
+multiplication constants of the split octonions as products of Clifford generators and a normalized spinor.
+
+**Relevance.** Background on split octonions (which I29 also treats); not used in the derivations.
+
+**Notation.** $t_i$ ($i=1,\dots,2n$) generators of the Clifford algebra $C_{2n}$; $\mathrm O(2n,\mathbb C)$;
+$\mathrm{SO}(4,4)$, $\mathrm{SO}(3,4)$; coordinates $x^{A'}$, $A',B'=1,\dots,8$; a metric $G$ built from
+$g_{3,1}=\mathrm{diag}(1,1,1,-1)$; weights $m_\pm$.
+
+**Collisions.** $C_{2n}$ with the charge-conjugation matrix; $G$ with a Lie group, with Newton's constant and with the
+four-fermion coupling; $t_i$ with time; $m$ with a mass.
+
+**Remedy.** Not used; if mentioned, the Clifford algebra is $\mathrm{Cl}_{2n}$ and the metric $G^{\rm N90}$.
+
+## 6.12 I22: Second gravity.pdf (the author, 2010)
+
+**What it is.** P. L. Nash, "Second gravity", J. Math. Phys. 51 (2010) 042501. A Lagrangian formulation of Maxwell's
+theory on the eight-dimensional pseudo-Euclidean space of the split octonions, with an eight-component bosonic
+"unit" spinor field proposed as the carrier of a new gravitational interaction, and a phenomenological cosmology.
+The printout carries an e-mail address, which is not copied.
+
+**Relevance.** It is one of the author's earlier proposals concerning dark energy and dark matter. By the author's
+rule it is not cited in the manuscript except to credit others, and the project derives nothing from it.
+
+**Notation.** $\mathbb R^{4,4}\cong M^*_{3,1}\oplus M_{3,1}$; $u^a$ ($a=1,\dots,8$) the unit spinor; $\tilde u\sigma u$
+its norm, with an $8\times8$ matrix $\sigma$; $\psi_1$, $\psi_2$ (four-spinors); $G$ (Newton's constant); $\Box$;
+$\Lambda$ (cosmological constant); a fluid density and pressure.
+
+**Collisions.** $u$ with the Dirac spinors $u^s(\mathsf k)$; $\sigma$ with the Pauli matrices; $\psi_1$, $\psi_2$ with
+the names one might give the dark-spinor species (which the project writes $\mho_1$, $\mho_2$, so the collision is
+avoided by construction); $G$ and $\Lambda$ as above.
+
+**Remedy.** Not used; if mentioned, its objects carry the label N10; Newton's constant is $G_{\rm N}$ and the
+cosmological constant $\Lambda_{\rm cc}$.
+
+## 6.13 I7: Bryant-octon-17-2-185-txt.pdf (R. L. Bryant, 1982)
+
+**What it is.** R. L. Bryant, "Submanifolds and special structures on the octonians", J. Differential Geom. 17 (1982)
+185. Geometry of $\mathrm G_2\subset\mathrm{SO}(7)$ and $\mathrm{Spin}(7)\subset\mathrm{SO}(8)$ defined by octonion
+multiplication.
+
+**Relevance.** Background on octonions and $\mathrm G_2$ (I29 defines $\mathrm G_2$ as the automorphism group of the
+octonions); not used in the derivations.
+
+**Notation.** $\mathbb O$ (octonions), $\mathrm{Im}\,\mathbb O$, $S^6$; $R_u$ (right multiplication by a unit
+imaginary octonion $u$); $\phi$ (the associative three-form), $\Phi$ (the Cayley four-form); $\mathrm G_2$,
+$\mathrm{Spin}(7)$.
+
+**Collisions.** $\phi$ with a scalar field; $\Phi$ with a state (I29) and with a Peccei-Quinn scalar (I26); $u$ as
+above.
+
+**Remedy.** Not used; if mentioned, the forms are $\phi_{\rm ass}$ and $\Phi_{\rm Cay}$.
+
+## 6.14 I8: Calibrated geometries.pdf (R. Harvey and H. B. Lawson, 1982)
+
+**What it is.** R. Harvey and H. B. Lawson, Jr., "Calibrated geometries", Acta Math. 148 (1982) 47 (111 pages):
+calibrations, special Lagrangian, associative, coassociative and Cayley geometries.
+
+**Relevance.** Background on octonionic geometry; not used.
+
+**Notation.** $\varphi$ (a calibration), $G(p,\mathbb R^n)$ (Grassmannians), $\xi$ (oriented planes), $M$ (a
+submanifold, and a mass of currents), the associative three-form $\phi$, the coassociative four-form $\psi$, the
+Cayley form $\Phi$.
+
+**Collisions.** $\varphi$ with the homomorphism $\varphi$ of I29; $\psi$ (a form) with spinors; $\Phi$ as above; $M$
+with masses.
+
+**Remedy.** Not used; if mentioned, the label HL is attached ($\varphi_{\rm HL}$, $\psi_{\rm HL}$, $\Phi_{\rm HL}$).
+
+## 6.15 I23: Vector cross products.pdf (R. B. Brown and A. Gray, 1967)
+
+**What it is.** R. B. Brown and A. Gray, "Vector cross products", Comment. Math. Helv. 42 (1967) 222: the
+classification of multilinear vector cross products over fields of characteristic different from two.
+
+**Relevance.** Background (cross products in dimensions 3 and 7 come from the quaternions and octonions); not
+used.
+
+**Notation.** $V$ (a vector space of dimension $n$), $(\ ,\ )$ (a nondegenerate symmetric bilinear form),
+$X(a_1,\dots,a_r)$ (an $r$-fold cross product).
+
+**Collisions.** $V$ with the potential $V_{\rm ds}$ and with the space of values of I29; $X$ with the placeholder
+matrices of I29; $r$ with the spin label of I29.
+
+**Remedy.** Not used; if mentioned, the cross product is $X_{\rm BG}$ and the space $V_{\rm BG}$.
+
+## 6.16 I1: 4+4.nb
+
+**What it is.** A Wolfram notebook on the real $16\times16$ Dirac matrices of $\mathrm O(4,4)$ and the split
+octonions: Pauli-type matrices, metrics of signature $(4,4)$ and $(2,2)$, a sixteen-component spinor, spinor bases,
+real projections.
+
+**Relevance.** Background on the eight-dimensional spinor algebra; not used.
+
+**Notation.** `τ[i]` (sixteen-by-sixteen Dirac matrices $\tau_i$, $i=0,\dots,7$); `η4488` ($\eta$ of signature
+$(4,4)$); `η2244` ($\mathrm{diag}(-1,1,-1,1)$); `σ22` (Pauli-type matrices with a factor $i$ on $\sigma_2$); `σ` (an
+$8\times8$ matrix); `Ψ16`, `Φ16` (sixteen-component columns); `unit`; `g` with indices $AB$.
+
+**Collisions.** $\tau$ with the isospin Pauli matrices $\tau_\iota$ of I29; $\eta$ with the Minkowski metric;
+$\sigma$ with the Pauli matrices; $\Psi$ with the isodoublet $\hat\Psi$ of I29; $\Phi$ with a state.
+
+**Remedy.** Not used; if mentioned, these objects carry the label 44 ($\tau^{44}_i$, $\eta^{44}$, $\Psi^{44}$).
+
+## 6.17 I3, I9, I11, I12, I13, I15, I30, I31: the notebooks on eight-dimensional Einstein-Lovelock gravity
+
+**What they are.** I3 (*7+1.nb*), I9 (*Dirac_Einstein-Lovelock_4+4_Nash.nb*), I11 (*Einstein-Lovelock-4+4-Nash.nb*),
+I12 (*Einstein-Lovelock-7+1-Nash.nb*), I13 (*Einstein-Lovelock-Eternal.nb*), I15 (*Generalized _Kronecker_Delta_4+4.nb*),
+I30 (*det-g.nb*) and I31 (*field_equations.nb*) are Wolfram notebooks (some using the tensor package xAct) on
+eight-dimensional gravity of Einstein-Lovelock type, with metrics of signature $(4,4)$ or $(7,1)$: the Lovelock
+tensors of first, second and third order built with the generalized Kronecker delta, Einstein and Ricci tensors,
+vacuum field equations with a cosmological term, octonions and a Clifford algebra in $7+1$ dimensions (I3), and the
+determinant of trial metrics (I30, I15).
+
+**Relevance.** Background on the author's eight-dimensional gravity; the project works in four dimensions with
+Einstein's equations, as task item [7] asks, and uses none of these results.
+
+**Notation.** `g44`, `g71`, `gg44` (metrics); `CD` (covariant derivative); `Lovelock1`, `Lovelock2`, `Lovelock3`;
+`kδ` (generalized Kronecker delta); `Λ` (cosmological constant); `w1`, `w2` (Lovelock couplings); `H` (an expansion
+rate); `β1`, `β2`, `β3` (metric parameters); `x0`, ..., `x7` (coordinates); `la` (a function); `epsilong` (the
+Levi-Civita tensor of the metric).
+
+**Collisions.** $\Lambda$ with the cutoff; $H$ with the Hamiltonian $\hat H$ of I29; $w$ with the equation-of-state
+ratio; $\delta$ with the Kronecker symbol (the generalized delta has several index pairs).
+
+**Remedy.** Not used; the project writes the cosmological constant $\Lambda_{\rm cc}$ and the Hubble rate
+$H_{\rm Hub}$; if a Lovelock coupling is mentioned it is $w^{\rm Lov}_n$.
+
+## 6.18 I21, I24, I25: the notebooks on the wave function of the universe
+
+**What they are.** I21 (*Pair_Creation_of_Universes_WaveFunctionOfUniverse-4+4-Einstein-Lovelock-Nash.nb*), I24
+(*WaveFunctionUniverse-4+4-Einstein-Lovelock-Nash.nb*) and I25 (*WaveFunctionUniverse-4+4-Einstein-Lovelock.nb*) are
+large Wolfram notebooks on a wave function of the universe for eight-dimensional Einstein-Lovelock gravity with a
+Dirac field: a sixteen-component spinor depending on two coordinates, a metric `g4488`, a nine-dimensional metric
+`η99`, frames $E_\alpha{}^A$, constraints on the variables, substitutions.
+
+**Relevance.** Background (quantum cosmology in eight dimensions); not used.
+
+**Notation.** `Ψ16` (a spinor of sixteen functions of `x0` and `x4`); `η99` ($\mathrm{diag}(1,1,1,1,-1,-1,-1,-1,1)$);
+`Z`, `nZ`; `H`, `Q`, `a4`, `A4` (functions and constants of the metric ansatz); frames $E_\alpha{}^A$; heavy use of
+$\omega$, $\mu$, $\alpha$, $\sigma$, $\tau$, $\Gamma$ in the cells.
+
+**Collisions.** $\omega$ with the spin-connection components; $\mu$ (as a name) with the index; $\Gamma$ with the
+connections; $E$ with the vierbein $E_a{}^\mu$ of the project (different dimension); $Z$ with the zeugon (the project
+writes the zeugon $\mathcal Z_\mu$, calligraphic, never $Z$); $H$ as above.
+
+**Remedy.** Not used; if mentioned, its objects carry the label 4488.
+
+## 6.19 I6: Bessel product.nb
+
+**What it is.** A Wolfram notebook on products of Bessel functions and continued-fraction approximations for a
+mode equation with an order $\nu=6i\sqrt{m_8(1+m_8)}$.
+
+**Relevance.** Background; not used.
+
+**Notation.** `ν` (order of a Bessel function), `m8` (a mass parameter), `h[t, m8]` (a mode function), `k`, `w`.
+
+**Collisions.** $\nu$ with the index; $m$ with masses; $k$ with the space index; $w$ with the equation-of-state ratio.
+
+**Remedy.** Not used; if mentioned, the order is $\nu_{\rm Bes}$.
+
+## 6.20 I10: Dirac_Nash_Identity.nb
+
+**What it is.** A Wolfram notebook that checks identities of the real Dirac algebra in six dimensions (the
+$\gamma_{AB}$ of I4 and I19): four-component functions of six variables, complex spinors `psi1`, `psi2`,
+Levi-Civita arrays `ϵ3`, `ϵ4`, a matrix `σ8 = γ64`.
+
+**Relevance.** Background; not used.
+
+**Notation.** `Ψ4`, `psi1`, `psi2`, `ϵ3`, `ϵ4`, `σ22`, `η2244`, `γ45`, `γ56`, `γ64`, `ξ`, `m`, `η44`.
+
+**Collisions.** $\psi$, $\epsilon$, $\sigma$, $\eta$, $\gamma$, $\xi$ with the registry.
+
+**Remedy.** Not used; if mentioned, its objects carry the label DNI.
+
+# 7. The collision table
+
+Every glyph that has more than one meaning among the inputs and the project, with the project's resolution. The
+first column is the bare glyph; the last column says what the project writes.
+
+| glyph | meanings in the inputs | in the project |
+|:--|:--|:--|
+| $\kappa$ | index (I29); Einstein coupling (I14) | never bare: $\kappa_{\rm 4f}$ four-fermion coupling, $\kappa_{\rm E}=8\pi G_{\rm N}$ |
+| $\lambda$ | index (I29); quartic coupling (I16, I17, I27) | never bare: $\lambda_\zeta$ zeugon coupling |
+| $\Lambda$ | Lorentz matrix (I14); cosmological constant (I11 to I13, I22, I31); scales (I18, I26 to I28); cutoff (I34); gauge function $\Lambda_{\rm g}$ (I29) | never bare: $\Lambda_{\rm UV}$, $\Lambda_{\rm cc}$, $\Lambda_{\rm QCD}$; a Lorentz matrix is $\mathsf L$ |
+| $\Sigma$ | spin matrices (I29); generators of another normalization (I5) | $\Sigma^{\mu\nu}$ only as in I29; a self-energy is never called $\Sigma$ (the gap function is $\Delta_{\rm gap}$) |
+| $\Delta$ | two-point function $\Delta_+$ and change $\Delta_{\rm N}$ (I29); a gap (I34) | $\Delta_{\rm gap}$, $\Delta_{\rm HS}$ |
+| $\theta$ | angle of rotation (I29); vacuum angle (I16, I17, I26 to I28) | $\theta$ as in I29; $\theta_{\rm ax}$ axion angle; $\bar\theta_{\rm QCD}$ |
+| $G$ | Lie group (I29); Newton's constant (I22); metric (I20); coordinate transformation (I14) | $G_{\rm 4f}$, $G_{\rm N}$; coordinate transformation $\mathsf G$; Lie group $G$ as in I29 |
+| $F$ | field strength (I29); decay constant (I26) | $F_{\mu\nu}$ only as a generic vector field strength (I29); $F^{\rm em}_{\mu\nu}$; $F_{\rm PS}$ |
+| $f$ | test function (I29); coupling (I14); decay constant (I26) | $f_{\rm ax}$; Lord's $f$ is $g_{\rm gr}$ |
+| $g$ | group element (I29); coupling and metric (I14) | $g_{\mu\nu}$ metric; $g_{\rm gr}$, $g_\zeta$ couplings; $\mathbf g$ unit bi-quaternion |
+| $C$ | charge conjugation (I14, I29); connection $C_{ba}{}^e$, Weyl tensor (I14); Clifford algebra $C_n$ (I2, I20) | $C_{\rm LL}$; $C^{\rm Lo}$; $\Xi_{ba}{}^e$; $W_{\mu\nu\rho\sigma}$; $\mathrm{Cl}_n$ |
+| $\Gamma$ | spinor connection and affine connection (I14) | $\Omega^{\rm sp}_a$; $\Gamma^\rho{}_{\mu\nu}$ |
+| $T$ | torsion and energy-momentum tensor (I14); transpose (I29) | $\mathbb T_{\mu\nu}{}^\rho$ torsion; $T^{\mu\nu}$; $X^{\mathsf T}$ |
+| $S$ | $\mathrm{SL}(4,\mathbb C)$ and $\mathrm{SL}(2,\mathbb C)$ matrices (I14); exponential (I19); spinor matrix $\mathsf S_{\rm LL}$ and action $\mathcal S$ (I29) | $\mathsf S^{\rm Lo}$, $\mathsf S(x)$, $\mathsf S_{\rm LL}$, $\mathcal S$ |
+| $A$ | vector field (I29); electromagnetic potential and spin-2 tensors (I14) | $A^{\rm em}_\mu$; $A^{\rm BW}$; the zeugon is $\mathcal Z_\mu$ |
+| $a$ | matrix label (I29); Lord's $a_{abc}$ and $a_a{}^\rho$ (I14); axion (I26 to I28) | $a$ as a label; $\omega_{abc}$; $a^{\rm BW}{}_a{}^\rho$; $a_{\rm ax}$; $a_{\rm sf}$ |
+| $h$ | group element (I29); vierbein and its determinant (I14); index (I19) | $E_a{}^\mu$, $\det E$ |
+| $\epsilon$ | parameter $\epsilon_{\rm N}$ (I29); $2\times2$ matrix and small parameter (I14); bilinear form (I19) | $\epsilon_{\mu\nu\rho\sigma}$ Levi-Civita only; $\mathsf E_{\rm LL}$ |
+| $\gamma$ | Dirac matrices of several bases and normalizations (I4, I5, I14, I19, I29) | $\gamma^\mu_{\rm LL}$ only; another basis carries a label |
+| $\gamma_0$ | unit matrix (I4, I5, I19); time Dirac matrix (I29) | $1_4$ and $\gamma^0_{\rm LL}$ |
+| $\gamma^5$ | chirality matrix with Lord's sign (I14) and others (I5, I18) | $\gamma^{\rm ch}_{\rm LL}$ |
+| $\sigma$ | Pauli matrices (I29); $8\times8$ matrices (I1, I22); a field (I34) | Pauli only; the amplitude mode is $s_{\rm amp}$ |
+| $\tau$ | isospin Pauli matrices (I29); $16\times16$ Dirac matrices (I1) | $\tau_\iota$ as in I29 |
+| $\eta$ | Minkowski metric (I29); metrics of other signatures (I1, I21, I24, I25); a meson (I26, I27) | $\eta_{\mu\nu}$ only; $\eta_{\rm meson}$ |
+| $\omega$ | phases $\omega_{\rm P}$, $\omega_{\rm T}$, $\omega_{\rm C}$ (I29); parameters (I19); notebook variables (I21, I24, I25) | $\omega_{abc}$ spin-connection components (three Latin indices) |
+| $\Omega$ | (not a symbol of I29) | $\Omega^{\rm sp}_a$; $\Omega_{\rm dm}$, $\Omega_{\rm de}$ |
+| $\Phi$ | state (I29); Peccei-Quinn scalar (I26 to I28); Cayley form (I7, I8); column (I1) | $\Phi$ as in I29; $\Phi_{\rm PQ}$ for other models |
+| $\phi$, $\varphi$ | scalar field and homomorphism (I29); forms (I7, I8) | as in I29; $\varphi_{\rm mix}$ |
+| $\psi$, $\Psi$ | Dirac spinor and isodoublet (I29); forms (I8); spinors of other files | generic Dirac spinor $\psi$ (I29); the dark spinor is $\mho$ |
+| $\chi$ | two-component spinor (I29); operators (I4); a boson (I18) | as in I29; $\chi_{\rm Xue}$ |
+| $\zeta$ | antiparticle spin states (I29); label of the dark gauge group (project) | label only; antiparticle spin states $\check\chi^s$ |
+| $\nu$ | index; neutrino (I18, I26, I35); integer (I2); Bessel order (I6) | index only; $\nu_{\rm SM}$, $\nu_{\rm R}$; $n_{\rm sp}$; $\nu_{\rm Bes}$ |
+| $u$ | Dirac spinors $u^s(\mathsf k)$ (I29); variables (I4, I5); unit spinor (I22); octonion (I7) | as in I29; labels for the others |
+| $m$ | mass (I29); generators $m_{ab}$ (I4); light-like vector (I5); weights (I20) | $m_\mho$, $m_{\rm ax}$, $m_{\rm amp}$; $M_\zeta$ |
+| $H$ | Hamiltonian $\hat H$ (I29); expansion rate (I3, I9, I11, I12, I21, I24, I25, I31) | $\hat H$; $H_{\rm Hub}$ |
+| $w$ | Lovelock couplings (I31); mode parameter (I6) | $w$ equation-of-state ratio; $w^{\rm Lov}_n$ |
+| $E$ | energy $E_{\vec{\mathsf k}}$ and matrix $\mathsf E_{\rm LL}$ (I29); frames (I21, I24, I25); vectors (I5) | $E_{\vec{\mathsf k}}$, $\mathsf E_{\rm LL}$; vierbein $E_a{}^\mu$ (two indices, one Greek and one Latin) |
+| $V$ | space of values (I29); vector space (I23) | $V_{\rm ds}$, $V^{\rm CJT}_{\rm eff}$, $V^{\rm HS}_{\rm eff}$, $V^{\rm KS}_{\rm eff}$; $V$ as in I29 |
+| $X$, $Y$ | placeholders (I29); commutator coefficients (I14); cross product (I23) | placeholders as in I29; $\Upsilon_{ab}{}^c$, $\tilde\Upsilon_{\mu\nu}{}^\rho$; $X_{\rm BG}$ |
+| $Z$ | placeholder (I29); notebook variables (I21, I24, I25); the Standard Model $Z$ boson | the zeugon is $\mathcal Z_\mu$; the Standard Model boson is $Z^0_{\rm SM}$ |
+| $\mho$ | (in none of the inputs: the survey counts no occurrence in any of the 35 files) | the dark spinor only |
+
+# 8. Promulgation and enforcement
+
+1. **Use.** Every document, program comment, figure label and the manuscript of the project use only the symbols of
+   Section 5, with the meanings given there. Each document defines, in its own text, every symbol it uses.
+2. **Glyph rules.** The bare glyphs $\kappa$, $\lambda$, $\Lambda$ are never written in a document of the project;
+   $\Sigma$ is written only for the spin matrices of I29; $\Delta$ only with a label; $\mho$ only for the dark
+   spinor; the zeugon is always $\mathcal Z$ (calligraphic).
+3. **Programs.** The programs keep their ASCII names; Section 5.8 translates them, and the header comment of each
+   program repeats the translation of the names it uses.
+4. **The Lord document** uses the dictionary of Section 5.6 and writes Lord's equation number beside each re-derived
+   equation.
+5. **Review.** The independent reviewer of each document is given the registry of Section 5 and asked to report any
+   symbol used with a meaning that differs from the registry.
+
+# 9. Decisions and their reasons
+
+* **The dark spinor is written $\mho$.** The task asks for a unique symbol. The survey counts no occurrence of $\mho$
+  in any of the thirty-five inputs (Section 7), and the glyph is not the name of any particle or field of the
+  Standard Model. The Greek capital $\Upsilon$ was rejected because it names a family of mesons of the Standard Model.
+* **Decorated names instead of new alphabets.** A label such as 4f, UV or cc keeps the familiar letter (so that a
+  student recognizes a coupling, a cutoff or a cosmological constant) and makes the name unique.
+* **The project keeps the conventions of I29.** I29 already fixes M31, the chiral Dirac basis and the pairing matrix
+  $\mathsf{Sing}$; changing them would create new collisions.
+* **Lord's symbols are translated, not kept.** Lord's paper uses $g$, $C$, $A$, $\Gamma$, $T$ for two or three objects
+  each; a faithful re-derivation needs one symbol per object.
+* **Background files are not used.** Twenty-three inputs (I1 to I13, I15, I19 to I25, I30, I31) are papers and
+  notebooks on other subjects (higher-dimensional gravity, octonions, real Dirac algebras, the author's earlier
+  spinor equations); their notation is recorded here so that no collision can enter the project, but no result of
+  theirs is used.
+* **Printouts of generated text are not sources.** I16, I17, I26, I27, I28 and the descriptions in I18 are printouts
+  of generated answers; the project takes no result from them; the seven references named in I18 and I35 are
+  compared from the published papers themselves.
