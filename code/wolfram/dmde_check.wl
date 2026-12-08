@@ -13,9 +13,22 @@
            |rho| = rho_DE agree with Rust; the sum is negative.
      WD05  axion quintessence at F = 2 M_Pl, m_a = 2 H0: shooting on psi_i for Omega_DE today, w0 and wa of the CPL fit
            agree with Rust (2e-3 absolute).
-     WD06  Boltzmann freeze-out: calibration (100 GeV Majorana, sigma v = 2.2e-26 cm^3/s) and the quasi-particle relic
-           at xi = 0.5, M = 1.3794e4 GeV, agree with Rust (Omega h^2 within 1 per cent of the Rust value / of 0.120).
-     WD07  dark radiation: Delta N_eff(xi) coefficient and xi_max agree with Rust.
+     (revision 4)
+     WD06  Boltzmann freeze-out written as a differential-algebraic system in N = ln a and integrated with IDA: the
+           unknowns are ln Y, ln T and ln T_d, and the two algebraic equations are the separate conservation of the
+           Standard-Model and dark entropies.  Calibration (100 GeV Majorana fermion, sigma v = 2.2e-26 cm^3/s) agrees
+           with Rust within 2e-3; the benchmark xi_h = 0.5 with the Rust mass gives Omega h^2 = 0.120 within 1e-3; the
+           total-yield form (g = 8, <sigma v>/4) gives the same relic within 1e-3.
+     WD07  dark radiation: Delta N_eff = (4/7)(9 x 10.75/106.75)^(4/3) xi_h^4, the bound on xi_h and T_d at last
+           scattering agree with Rust.
+     WD08  heavy quasi-particles in the axion scenario (M = Sigma(0) Lambda_UV from the Rust report, CJT ratios,
+           xi_h = 1): Omega h^2 from x0 = 3 agrees with Rust within 2e-3; from x0 = x0_min it is 0.120 within 2e-3.
+     WD09  CJT ratios at xi_h = 0.5: the Rust mass gives Omega h^2 = 0.120 within 1e-3.
+     WD10  HS ratios at xi_h = 1 and 0.3: the Rust masses give Omega h^2 = 0.120 within 1e-3.
+     WD11  thermodynamics of the condensed dark sector from the Bessel series: massless limits 1 and 7/8; g_ds and
+           g_drho at x = 3, 10, 30 agree with the Rust quadrature to 1e-8 and d g_ds/d ln T_d to 1e-6; the spline
+           used in WD06-WD10 reproduces the series to 1e-7.
+     WD12  every IDA solve of WD06-WD10 reaches x = 1e5; the number that needed looser error goals is reported.
    INPUTS: data/condensate/summary.csv (Stage 3, set A), reports/dmde_rust.txt (Rust values to compare with).
    RUN:  wolframscript -file code/wolfram/dmde_check.wl  (from the top folder)                                   *)
 
@@ -105,28 +118,164 @@ check["WD05", Abs[w0q - rustQ[[1]]] < 2*^-3 && Abs[waq - rustQ[[2]]] < 2*^-3,
   "quintessence F = 2 M_Pl, m_a = 2 H0: psi_i = " <> fe[psiQ] <> ", w0 = " <> fe[w0q] <> ", wa = " <> fe[waq] <> " (Rust " <>
    fe[rustQ[[1]]] <> ", " <> fe[rustQ[[2]]] <> ")"];
 
-(* ---- WD06: freeze-out, W = ln Y, x = M/T_dark ---- *)
-foOmega[m_, sv_, xi_, gq_, nspec_] := Module[{lam, weq, w, x, sol, x0 = 3.},
-   lam[xx_?NumericQ] := Module[{td = m/xx, t, g, gs, s, h}, t = td/xi; {g, gs} = gstar[t]; s = 2 Pi^2/45 gs t^3;
-     h = Sqrt[Pi^2 g/90] t^2/MPl; s sv/(xx h)];
-   weq[xx_?NumericQ] := Module[{td = m/xx, t, gs}, t = td/xi; gs = gstar[t][[2]]; Log[gq] + 3/2 Log[m td/(2 Pi)] - xx - Log[2 Pi^2/45 gs t^3]];
-   sol = NDSolve[{w'[x] == -lam[x] (Exp[w[x]] - Exp[2 weq[x] - w[x]]), w[x0] == weq[x0]}, w, {x, x0, 1000},
-     Method -> {"IDA"}, AccuracyGoal -> 12, PrecisionGoal -> 10, MaxSteps -> 10^7][[1]];
-   nspec m Exp[w[1000] /. sol] s0/rhocPerH2];
-svCal = 2.2*^-26/(hbarc^2 2.99792458*^10);
-omCal = foOmega[100., svCal, 1., 2., 1];
-aeff = 0.15 Pi;
-omQP = foOmega[1.3794*^4, Pi aeff^2/(1.3794*^4)^2, 0.5, 2., 4];
-rustCal = num[grab["gives Omega h^2 = " ~~ x : nstr ~~ " (expected" :> x]];
-check["WD06", Abs[omCal/rustCal - 1] < 1*^-2 && Abs[omQP/0.120 - 1] < 1*^-2,
-  "IDA Boltzmann: calibration Omega h^2 = " <> fe[omCal] <> " (Rust " <> fe[rustCal] <> "); quasi-particles at xi = 0.5, M = 1.3794e4 GeV: Omega h^2 = " <> fe[omQP]];
+(* ---- WD06 - WD11 (revision 4): freeze-out of the quasi-particles as a differential-algebraic system ----
+   Independent variable N = ln a.  Unknowns: w = ln Y (Y = n/s per species, s the Standard-Model entropy density),
+   lt = ln T, ltd = ln T_d.  Differential equation:  dw/dN = -(s <sigma v>/H) (e^w - e^(2 w_eq - w)).  Algebraic
+   equations:  g_s(T) T^3 = C1 e^(-3N)  and  g_ds(M/T_d) T_d^3 = C2 e^(-3N)  (the Standard-Model and the dark entropies
+   are conserved separately).  The Rust program instead uses x = M/T_d as the independent variable and solves the
+   entropy relation by fixed-point iteration.  The Standard-Model g and g_s are the cited plateaus joined by tanh steps
+   (the model of gstar above), written as functions of ln T so that IDA receives exact derivatives. *)
+stT = {3.0*^-4, 0.12, 0.2, 0.6, 1.5, 20., 45.}; stG = {10.75, 17.25, 61.75, 75.75, 86.25, 96.25, 106.75};
+th[l_, i_] := 0.5 (1 + Tanh[(l - Log[stT[[i]]])/0.25]);
+gL[l_] := 3.36 + (10.75 - 3.36) th[l, 1] + Sum[(stG[[i]] - stG[[i - 1]]) th[l, i], {i, 2, 7}];
+gsL[l_] := 3.91 + (10.75 - 3.91) th[l, 1] + Sum[(stG[[i]] - stG[[i - 1]]) th[l, i], {i, 2, 7}];
 
-(* ---- WD07: Delta N_eff ---- *)
-gdHigh = 7/8 16 + 3 + 1; gsHi = gstar[1.*^4][[2]];
-coef = 4/7 (11/4)^(4/3) ((gdHigh)^(1/3) (3.91/gsHi)^(1/3))^4;
+(* Free-gas thermodynamics per degree of freedom from the Bessel series (r = m/T; sgn = +1 bosons, -1 fermions):
+     rho/T^4 = (1/2 pi^2) Sum_k sgn^(k+1) [3 r^2 K_2(k r)/k^2 + r^3 K_1(k r)/k],
+     p/T^4   = (1/2 pi^2) Sum_k sgn^(k+1) r^2 K_2(k r)/k^2,
+   from 1/(e^y -+ 1) = Sum_k (+-1)^(k+1) e^(-k y); g_rho = rho/(pi^2 T^4/30), g_s = (rho + p)/(2 pi^2 T^4/45).
+   Terms with k r > 600 are smaller than 1e-260 and are dropped (this also avoids machine underflow). *)
+bessDof[r_, sgn_] := Module[{rho = 0. r, p = 0. r, kr, mask, k1, k2},
+   Do[kr = k r; mask = UnitStep[600. - kr]; kr = Clip[kr, {1.*^-6, 600.}]; k2 = BesselK[2, kr]; k1 = BesselK[1, kr];
+    rho += mask sgn^(k + 1) (3 r^2 k2/k^2 + r^3 k1/k)/(2 Pi^2); p += mask sgn^(k + 1) r^2 k2/k^2/(2 Pi^2), {k, 80}];
+   {30/Pi^2 rho, 45/(2 Pi^2) (rho + p)}];
+(* the condensed dark sector at x = M/T_d: 8 fermionic degrees of freedom of mass M, the zeugon (3, mass mu_z M), one
+   amplitude mode (mass mu_s M) and the massless axion (1); returns {g_ds, g_drho} *)
+darkDof[x_, {muz_, mus_}] := Module[{q = bessDof[x, -1], z = bessDof[muz x, 1], a = bessDof[mus x, 1]},
+   {8 q[[2]] + 3 z[[2]] + a[[2]] + 1, 8 q[[1]] + 3 z[[1]] + a[[1]] + 1}];
+(* splines in u = ln x on 2 <= x <= 2e5, used inside the differential-algebraic system *)
+uGrid = Subdivide[Log[2.], Log[2.*^5], 6000];
+darkInterp[mu_] := Module[{tab = darkDof[Exp[uGrid], mu]},
+   {Interpolation[Transpose[{uGrid, tab[[1]]}], Method -> "Spline"], Interpolation[Transpose[{uGrid, tab[[2]]}], Method -> "Spline"]}];
+muHS = {col["HS_Mzeta"]/col["HS_Delta"], col["HS_msigma"]/col["HS_Delta"]};
+muCJT = {col["CJT_Mzeta"]/col["CJT_Sigma0"], 2.};
+specHS = darkInterp[muHS]; specCJT = darkInterp[muCJT];
+
+(* NDSolve with IDA.  If the error test cannot be met (this happens at the start of the second segment of the
+   calibration with goals 12/10), the same problem is solved again with looser goals: absolute 1e-11 and relative
+   1e-9, then 1e-10 and 1e-8.  The solves and the loosened solves are counted and reported in WD12. *)
+nSolve = 0; nLoose = 0; nFail = 0;
+idaSolve[eqs_, vars_, {nv_, a_, b_}] := Module[{sol = $Failed, k = 0, goals = {{12, 10}, {11, 9}, {10, 8}}},
+   nSolve++;
+   While[sol === $Failed && k < Length[goals], k++;
+    sol = Quiet[NDSolve[eqs, vars, {nv, a, b}, Method -> {"IDA"}, AccuracyGoal -> goals[[k, 1]],
+        PrecisionGoal -> goals[[k, 2]], MaxSteps -> 10^7], {NDSolve::nderr, NDSolve::mxst}];
+    If[Head[sol] =!= List || (First[vars] /. sol[[1]])["Domain"][[1, 2]] < b - 1*^-9 (Abs[b] + 1), sol = $Failed]];
+   If[k > 1, nLoose++]; If[sol === $Failed, nFail++];
+   If[sol === $Failed, $Failed, sol[[1]]]];
+
+(* Y at x = 1e5 for a particle of mass m (GeV), cross-section sv (GeV^-2), internal states gq, starting in equilibrium
+   at x0.  spec = None: the particle is in the Standard-Model bath (T_d = T, the calibration); otherwise spec holds the
+   dark-sector splines and xi is T_d/T at the hot epoch, where the entropy ratio is s_d/s_SM = 9 xi^3/106.75.
+   Segment 1 runs to x = 200 with the equilibrium term; segment 2 runs to x = 1e5 without it (there (Y_eq/Y)^2 is
+   below e^-300, and dropping it avoids machine underflow). *)
+foDAE[m_?NumericQ, sv_?NumericQ, xi_?NumericQ, gq_?NumericQ, spec_, x0_?NumericQ] := Module[
+   {lnM = Log[m], mode, gdsI, gdrI, w, lt, ltd, n, tdE, sE, hE, weqE, cons, vars, lt0, ltd0, lnC1, lnC2 = 0., w0,
+    nOf, n1, n2, sol1, sol2, st1, l},
+   mode = If[spec === None, 0, 1];
+   If[mode == 1, {gdsI, gdrI} = spec];
+   ltd0 = Log[m/x0];
+   lt0 = If[mode == 0, ltd0,
+     l /. FindRoot[Log[gsL[l]] + 3 l == Log[gdsI[Log[x0]]] + 3 ltd0 - Log[9 xi^3/106.75], {l, ltd0 - Log[xi]},
+       AccuracyGoal -> 15, PrecisionGoal -> 15]];
+   lnC1 = Log[gsL[lt0]] + 3 lt0;
+   If[mode == 1, lnC2 = Log[gdsI[Log[x0]]] + 3 ltd0];
+   tdE = If[mode == 0, lt[n], ltd[n]];
+   sE = 2 Pi^2/45 gsL[lt[n]] Exp[3 lt[n]];
+   hE = Sqrt[Pi^2/90 (gL[lt[n]] Exp[4 lt[n]] + If[mode == 0, 0, gdrI[lnM - ltd[n]] Exp[4 ltd[n]]])]/MPl;
+   (* n_eq = gq/(2 pi^2) m^2 T_d K_2(m/T_d) (Maxwell-Boltzmann statistics) *)
+   weqE = Log[gq/(2 Pi^2)] + 2 lnM + tdE + Log[BesselK[2, m Exp[-tdE]]] - Log[sE];
+   cons = If[mode == 0, {Log[gsL[lt[n]]] + 3 lt[n] == lnC1 - 3 n},
+     {Log[gsL[lt[n]]] + 3 lt[n] == lnC1 - 3 n, Log[gdsI[lnM - ltd[n]]] + 3 ltd[n] == lnC2 - 3 n}];
+   vars = If[mode == 0, {w, lt}, {w, lt, ltd}];
+   (* the N at which x = m/T_d takes the value xx, from the entropy equation of the bath that sets T_d *)
+   nOf[xx_] := If[mode == 0, (lnC1 - Log[gsL[lnM - Log[xx]]] - 3 (lnM - Log[xx]))/3,
+     (lnC2 - Log[gdsI[Log[xx]]] - 3 (lnM - Log[xx]))/3];
+   n1 = nOf[200.]; n2 = nOf[1.*^5];
+   w0 = weqE /. {lt[n] -> lt0, ltd[n] -> ltd0};
+   sol1 = idaSolve[Join[{w'[n] == -sE sv/hE (Exp[w[n]] - Exp[2 weqE - w[n]])}, cons,
+       {w[0] == w0, lt[0] == lt0}, If[mode == 0, {}, {ltd[0] == ltd0}]], vars, {n, 0, n1}];
+   If[sol1 === $Failed, Return[$Failed, Module]];
+   st1 = Through[(vars /. sol1)[n1]];
+   (* the interpolated temperatures at n1 satisfy the entropy equations only to about 1e-11, which IDA rejects as an
+      inconsistent start; solve the algebraic equations at n1 again *)
+   st1[[2]] = l /. FindRoot[Log[gsL[l]] + 3 l == lnC1 - 3 n1, {l, st1[[2]]}, AccuracyGoal -> 15, PrecisionGoal -> 15];
+   If[mode == 1, st1[[3]] = l /. FindRoot[Log[gdsI[lnM - l]] + 3 l == lnC2 - 3 n1, {l, st1[[3]]}, AccuracyGoal -> 15,
+       PrecisionGoal -> 15]];
+   sol2 = idaSolve[Join[{w'[n] == -sE sv/hE Exp[w[n]]}, cons, Thread[Through[vars[n1]] == st1]], vars, {n, n1, n2}];
+   If[sol2 === $Failed, Return[$Failed, Module]];
+   Exp[w[n2] /. sol2]];
+
+s0O = s0/rhocPerH2;  (* Omega h^2 = (mass in GeV) x (yield) x s0O *)
+svCal = 2.2*^-26/(hbarc^2 2.99792458*^10);
+aeff = 0.15 Pi; svQP[m_] := Pi aeff^2/m^2;
+
+(* WD06: calibration and benchmark *)
+omCal = 100. foDAE[100., svCal, 1., 2., None, 3.] s0O;
+rustCal = num[grab["gives Omega h^2 = " ~~ x : nstr ~~ "; the fit of Steigman" :> x]];
+mB = num[grab["xi_h = 0.5 (benchmark): M = " ~~ x : nstr ~~ " GeV" :> x]];
+omB = 4 mB foDAE[mB, svQP[mB], 0.5, 2., specHS, 3.] s0O;
+omBtot = mB foDAE[mB, svQP[mB]/4, 0.5, 8., specHS, 3.] s0O;
+check["WD06", Abs[omCal/rustCal - 1] < 2*^-3 && Abs[omB/0.120 - 1] < 1*^-3 && Abs[omBtot/omB - 1] < 1*^-3,
+  "IDA differential-algebraic freeze-out in N = ln a: calibration Omega h^2 = " <> fe[omCal] <> " (Rust " <> fe[rustCal] <>
+   "); benchmark xi_h = 0.5, M = " <> fe[mB] <> " GeV (Rust): four species with g = 2 give " <> fe[omB] <>
+   ", the total yield with g = 8 and <sigma v>/4 gives " <> fe[omBtot]];
+
+(* WD07: dark radiation *)
+coef = 4/7 (9 10.75/106.75)^(4/3);
 dmax = NeffObs + 2 NeffErr - NeffSM; ximax = (dmax/coef)^(1/4);
-check["WD07", Abs[coef - 1.263] < 2*^-3 && Abs[ximax - 0.690] < 2*^-3,
-  "Delta N_eff = " <> fe[coef] <> " xi^4; two-sigma bound " <> fe[dmax] <> " gives xi <= " <> fe[ximax]];
+tdRec = (9 10.75/106.75)^(1/3) (4/11)^(1/3) T0 (1 + 1089.9) 1*^9;  (* eV per unit xi_h *)
+rCoef = num[grab["(4/7) (9 x 10.75/106.75)^(4/3) xi_h^4 = " ~~ x : nstr ~~ " xi_h^4" :> x]];
+rXi = num[grab["so xi_h <= " ~~ x : nstr ~~ ";" :> x]];
+rTd = num[grab["at last scattering (z = 1089.9) is " ~~ x : nstr ~~ " xi_h eV" :> x]];
+check["WD07", Abs[coef - rCoef] < 1*^-4 && Abs[ximax - rXi] < 1*^-4 && Abs[tdRec/rTd - 1] < 1*^-4 && coef > dmax,
+  "Delta N_eff = " <> fe[coef] <> " xi_h^4 (Rust " <> fe[rCoef] <> "); bound " <> fe[dmax] <> " gives xi_h <= " <> fe[ximax] <>
+   " (Rust " <> fe[rXi] <> "); T_d at z = 1089.9 is " <> fe[tdRec] <> " xi_h eV (Rust " <> fe[rTd] <> ")"];
+
+(* WD08: heavy quasi-particles in the axion scenario *)
+mH = num[grab["M = Sigma(0) Lambda_UV = " ~~ x : nstr ~~ " GeV" :> x]];
+x0m = num[grab["only for x0 >= " ~~ x : nstr ~~ " (xi_h = 1)" :> x]];
+rH3 = num[grab["would leave Omega h^2 = " ~~ x : nstr ~~ " (xi_h = 1)" :> x]];
+omH3 = 4 mH foDAE[mH, svQP[mH], 1., 2., specCJT, 3.] s0O;
+omHm = 4 mH foDAE[mH, svQP[mH], 1., 2., specCJT, x0m] s0O;
+check["WD08", Abs[omH3/rH3 - 1] < 2*^-3 && Abs[omHm/0.120 - 1] < 2*^-3,
+  "M = " <> fe[mH] <> " GeV, CJT ratios, xi_h = 1: from x0 = 3 Omega h^2 = " <> fe[omH3] <> " (Rust " <> fe[rH3] <>
+   "); from x0 = " <> fe[x0m] <> " Omega h^2 = " <> fe[omHm]];
+
+(* WD09: CJT ratios at the benchmark *)
+mC = num[grab["Omega h^2 = 0.12000 needs M = " ~~ x : nstr ~~ " GeV" :> x]];
+omC = 4 mC foDAE[mC, svQP[mC], 0.5, 2., specCJT, 3.] s0O;
+check["WD09", Abs[omC/0.120 - 1] < 1*^-3, "CJT ratios, xi_h = 0.5, M = " <> fe[mC] <> " GeV (Rust): Omega h^2 = " <> fe[omC]];
+
+(* WD10: HS ratios at xi_h = 1 and 0.3 *)
+mList = First[StringCases[repText, "Omega h^2 = 0.120 for M = " ~~ a : nstr ~~ ", " ~~ b : nstr ~~ ", " ~~ c : nstr ~~ ", " ~~
+     d : nstr ~~ ", " ~~ e : nstr ~~ " GeV at xi_h" :> num /@ {a, b, c, d, e}]];
+om1 = 4 mList[[1]] foDAE[mList[[1]], svQP[mList[[1]]], 1., 2., specHS, 3.] s0O;
+om03 = 4 mList[[5]] foDAE[mList[[5]], svQP[mList[[5]]], 0.3, 2., specHS, 3.] s0O;
+check["WD10", Abs[om1/0.120 - 1] < 1*^-3 && Abs[om03/0.120 - 1] < 1*^-3,
+  "HS ratios: xi_h = 1, M = " <> fe[mList[[1]]] <> " GeV gives " <> fe[om1] <> "; xi_h = 0.3, M = " <> fe[mList[[5]]] <>
+   " GeV gives " <> fe[om03]];
+
+(* WD11: the Bessel-series thermodynamics against the Rust quadrature *)
+lim = {bessDof[1.*^-6, 1], bessDof[1.*^-6, -1]};
+rDM2 = Table[First[StringCases[repText, "x = " <> ToString[xx] <> ": g_ds = " ~~ a : nstr ~~ ", g_drho = " ~~ b : nstr ~~
+       ", dg_ds/dlnT_d = " ~~ c : nstr ~~ "," :> num /@ {a, b, c}]], {xx, {3, 10, 30}}];
+wDM2 = Table[Module[{v = darkDof[xx, muHS], ep = 1.*^-4},
+    {v[[1]], v[[2]], (darkDof[xx Exp[-ep], muHS][[1]] - darkDof[xx Exp[ep], muHS][[1]])/(2 ep),
+     specHS[[1]][Log[xx]]/v[[1]] - 1}], {xx, {3., 10., 30.}}];
+devT = Max[Abs[wDM2[[All, 1]]/rDM2[[All, 1]] - 1], Abs[wDM2[[All, 2]]/rDM2[[All, 2]] - 1]];
+devD = Max[Abs[wDM2[[All, 3]]/rDM2[[All, 3]] - 1]];
+devS = Max[Abs[wDM2[[All, 4]]]];
+devL = Max[Abs[lim[[1]] - 1], Abs[lim[[2]] - 7/8]];
+check["WD11", devL < 1*^-5 && devT < 1*^-8 && devD < 1*^-6 && devS < 1*^-7,
+  "Bessel series: massless boson (g_rho, g_s) = (" <> fe[lim[[1, 1]]] <> ", " <> fe[lim[[1, 2]]] <> "), fermion (" <>
+   fe[lim[[2, 1]]] <> ", " <> fe[lim[[2, 2]]] <> "); HS dark sector at x = 3, 10, 30: g_ds = " <>
+   StringRiffle[fe /@ wDM2[[All, 1]], ", "] <> "; largest relative difference from the Rust quadrature " <> fe[devT] <>
+   " (g_ds, g_drho) and " <> fe[devD] <> " (d g_ds/d ln T_d, central difference); spline error " <> fe[devS]];
+
+check["WD12", nFail == 0,
+  "IDA bookkeeping for WD06-WD10: " <> ToString[nSolve] <> " solves, " <> ToString[nFail] <> " failed, " <> ToString[nLoose] <>
+   " needed looser goals (absolute 1e-11 / relative 1e-9, or 1e-10 / 1e-8)"];
 
 note["# SUMMARY " <> ToString[np] <> " PASS, " <> ToString[nf] <> " FAIL"];
 Export[FileNameJoin[{root, "reports", "dmde_wolfram.txt"}], StringRiffle[Prepend[out, "# dmde_check.wl (Wolfram Language, NDSolve IDA) -- Stage 4 cross-check"], "\n"], "Text"];

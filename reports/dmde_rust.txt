@@ -6,6 +6,8 @@ DE1 zero-point coefficient (n_B - n_F)/(16 pi^2) = (2 - 8)/(16 pi^2) = -3.799544
 CHECK DE02 PASS  sign: the condensation energy (CJT, HS, KS) and the dark-sector zero-point energy are both negative; total rho_vac = -3.8054e-2 Lambda^4 < 0 (anti-de Sitter), the opposite sign of the observed rho_DE > 0
 CHECK DE03 PASS  size: |rho_cond| = rho_DE for Lambda = 25.6358 meV; |zero-point + condensation| = rho_DE for Lambda = 5.0724 meV
 DE1 with the Standard Model counted massless (n_B = 28, n_F = 90): coefficient -3.926196e-1; total -4.306734e-1; |rho| = rho_DE at Lambda = 2.7655 meV; a cutoff at the reduced Planck mass overshoots by a factor 6.010e119
+CHECK DE07 PASS  zero-point energy of one massless bosonic degree of freedom with a three-momentum cutoff: Int_|k|<1 d^3k/(2 pi)^3 |k|/2 = 6.332573977646e-3 = (1/(16 pi^2)) x 1.000000000000
+CHECK DE08 PASS  with the Standard Model counted massless (28 bosonic, 90 fermionic degrees of freedom) the coefficient is -4.306734e-1 Lambda^4 < 0; |rho| = rho_DE at Lambda = 2.7655 meV; a cutoff at the reduced Planck mass overshoots rho_DE by 6.010e119
 AX m/Delta = 1e-3: max |V_exact - (m_a^2 F^2/4)(1 - cos 2 psi)| / (m_a^2 F^2/2) = 1.446e-7
 AX m/Delta = 1e-2: max |V_exact - (m_a^2 F^2/4)(1 - cos 2 psi)| / (m_a^2 F^2/2) = 1.445e-5
 AX m/Delta = 1e-1: max |V_exact - (m_a^2 F^2/4)(1 - cos 2 psi)| / (m_a^2 F^2/2) = 1.434e-3
@@ -18,7 +20,10 @@ DM1 psi_i = 1.30: C = 1.375141e0, anharmonic factor C/C_harmonic = 2.20015
 DM1 psi_i = 1.50: C = 3.455884e0, anharmonic factor C/C_harmonic = 4.15307
 DM1 post-inflation average over psi_i: <C> = 7.835932e-1 (harmonic value with <psi_i^2> = pi^2/12: 3.041766e-1)
 CHECK DM02 PASS  the anharmonic factor grows with psi_i: 1.0303 at 0.3, 1.4729 at 1.0, 4.1531 at 1.5
-CHECK DM03 PASS  misalignment, psi_i = 1: Omega h^2 = 0.120 needs F = 2.9575e16 GeV at the Lyman-alpha bound m_a = 2e-20 eV (1.174e16 GeV for psi_i = 1.5), 8.9327e12 GeV at m_a = 1e-5 eV (T_osc = 8.437e1 GeV) and 5.0236e11 GeV at m_a = 1 eV; F < M_Pl on the whole allowed range m_a >= 2e-20 eV
+CHECK DM03 PASS  misalignment, psi_i = 1: Omega h^2 = 0.120 needs F = 2.9575e16 GeV at the Lyman-alpha bound m_a = 2e-20 eV (1.174e16 GeV for psi_i = 1.5), 8.9327e12 GeV at m_a = 1e-5 eV (T_osc = 8.437e1 GeV) and 5.0236e11 GeV at m_a = 1 eV; F < M_Pl at the bound and at all 101 scanned masses between 2e-20 eV and 100 eV
+CHECK DM09 PASS  at the Lyman-alpha bound m_a = 2e-20 eV, F = 3.5893e16 GeV / psi_i for small initial angles (harmonic limit), so F < M_Pl needs psi_i > 1.4740e-2; the anharmonic factor there is 1.000077 (CVODE)
+CHECK DM10 PASS  axion dark matter, psi_i = 1, Lambda_UV = F/F_CJT: Lambda_UV = 6.1494e17 GeV at 2e-20 eV, 1.8573e14 GeV at 1e-5 eV, 1.0445e13 GeV at 1 eV, 3.3031e12 GeV at 100 eV; m_mho/Lambda_UV = 1.660e-47 (2e-20 eV), 2.749e-29 (1e-5 eV), 4.888e-23 (1 eV), 1.546e-20 (100 eV), i.e. 46.8, 28.6, 22.3 and 19.8 orders of magnitude
+CHECK DM12 PASS  at T_osc = 84.37 GeV (m_a = 1e-5 eV) the step model gives g = 106.682, g_s = 106.682; free particles with the masses of t, W, Z, H give g = 102.450, g_s = 101.674; the required F changes by -0.882 per cent
 CHECK DM04 PASS  on the whole scan (1e-24 eV <= m_a <= 1e2 eV, psi_i = 1, set A ratios) m_a < 2 M_zeta: the axion cannot decay into two zeugons
 DM1 at m_a = 1e-5 eV, psi_i = 1: Lambda_UV = F/F_CJT = 1.8573e14 GeV, m_mho = m_a/1.9587 = 5.1054e-6 eV, M_zeta = 1.5371e13 GeV
 DE2 f = F/M_Pl = 0.5, m_a/H0 = 1: no solution (H^2(today) - 1 = -6.432e-1 at the top of the potential)
@@ -72,13 +77,26 @@ DE2 f = 5, m_a/H0 = 4: psi_i = 0.288906, Omega_DE(today) = 0.68491, w(today) = 0
 DE2 f = 5, m_a/H0 = 5: psi_i = 0.307521, Omega_DE(today) = 0.68491, w(today) = 0.9928, CPL fit w0 = 0.7923, wa = -2.6854, chi2 (diagonal, DESI DR2+CMB+DESY5) = 817.35
 CHECK DE04 PASS  axion quintessence: 34 of 49 scanned (f, m_a/H0) admit Omega_DE today; a solution needs (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = 2.0272; best diagonal chi2 against DESI: 4.04 (all), 4.95 (F <= M_Pl)
 CHECK DE05 PASS  with F = F_CJT Lambda_UV (set A, F_CJT = 4.8094e-2), F >= M_Pl means Lambda_UV >= 20.79 M_Pl, and the smallest scanned F that admits dark energy, 0.5 M_Pl, means Lambda_UV >= 10.40 M_Pl: the cutoff of the dark sector would lie above the Planck mass
-DM2 set A couplings: alpha_eff = 0.471239, alpha_zeta = 0.235619; sigma v = pi alpha_eff^2 / M^2 (assumed s-wave form)
-DM2 xi = T_dark/T = 1: Omega h^2 = 0.120 for quasi-particle mass M = 9.4047e3 GeV
-DM2 xi = T_dark/T = 0.7: Omega h^2 = 0.120 for quasi-particle mass M = 1.1457e4 GeV
-DM2 xi = T_dark/T = 0.5: Omega h^2 = 0.120 for quasi-particle mass M = 1.3794e4 GeV
-DM2 xi = T_dark/T = 0.3: Omega h^2 = 0.120 for quasi-particle mass M = 1.8283e4 GeV
-CHECK DM05 PASS  Boltzmann solver calibration: a Majorana fermion of 100 GeV with sigma v = 2.2e-26 cm^3/s gives Omega h^2 = 0.1138 (expected about 0.12)
-CHECK DM07 PASS  dark radiation: a light axion that inherits the dark entropy gives Delta N_eff = 1.263 xi^4; Planck (N_eff = 2.99 +- 0.17, two sigma) allows Delta N_eff <= 0.286, so xi <= 0.690: a dark sector as hot as the Standard Model (xi = 1) is excluded unless the axion is heavier than about 1 eV
-CHECK DM06 PASS  xi = 0.5 (largest scanned value allowed by N_eff, DM07): M = 1.3794e4 GeV, Lambda_UV = M/Delta_HS = 6.9232e4 GeV, M_zeta = 5.7335e3 GeV; Born sigma_T/M at 1000 km/s = 7.780e-15 cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = 1.134); far above the Pauli bound 0.13 keV
+DM2 set A couplings: alpha_eff = 0.471239, alpha_zeta = 0.235619; <sigma v> = pi alpha_eff^2 / M^2 (assumed s-wave form) for a quasi-particle and its own antiparticle
+DM2 mass ratios: HS M_zeta/M = 0.41565, m_sigma/M = 2.00000; CJT M_zeta/Sigma(0) = 0.35544 (amplitude mode taken at 2 Sigma(0))
+CHECK DM08 PASS  free-gas functions: massless boson (g_rho, g_s) = (1.000000000000, 1.000000000000), massless fermion (0.875000000000, 0.875000000000); condensed dark sector g_ds = 12.000000 with every particle relativistic (7 + 3 + 1 + 1 = 12) and 1.000000 when only the axion is light
+DM2 dark-sector thermodynamics (HS ratios, one amplitude mode): x = 1: g_ds = 1.0820702598e1, g_drho = 1.1055712652e1, dg_ds/dlnT_d = 1.9762864462e0, fermion g_s(r=x) = 7.8675143435e-1; x = 3: g_ds = 6.4932405369e0, g_drho = 6.9332506013e0, dg_ds/dlnT_d = 5.6566782324e0, fermion g_s(r=x) = 3.7719125460e-1; x = 10: g_ds = 1.6318376291e0, g_drho = 1.7246474573e0, dg_ds/dlnT_d = 1.7012180869e0, fermion g_s(r=x) = 3.1474357622e-3; x = 30: g_ds = 1.0012824199e0, g_drho = 1.0015967188e0, dg_ds/dlnT_d = 1.3198193213e-2, fermion g_s(r=x) = 7.7063321567e-11;
+DM2 e^x K_2(x): x = 3: 1.235470584796e0; x = 20: 3.070874263513e-1; x = 100: 1.276916206687e-1
+CHECK DM07 PASS  dark radiation: with xi_h = T_d/T fixed when the dark sector is uncondensed (g_d = 9) and the Standard Model has g_s = 106.75, all dark entropy ends in the light axion: Delta N_eff = (4/7) (9 x 10.75/106.75)^(4/3) xi_h^4 = 0.5012 xi_h^4 (the entropy relation at T = 10 MeV gives 0.5012); for comparison g_d = 12 gives 0.7355 and g_d = 18 gives 1.2629; the upper two-standard-deviation limit N_eff <= 2.99 + 0.34 = 3.33 exceeds the Standard Model value 3.044 by 0.286, so xi_h <= 0.8691; xi_h = 1 gives 0.501 and is excluded; the dark temperature at last scattering (z = 1089.9) is 1.7698e-1 xi_h eV
+DM2 xi_h = 1.0000: Omega h^2 = 0.12000 for M = 6.14223e3 GeV; freeze-out (Y = 2 Y_eq) at x_f = 30.717, where T_d/T = 2.0792; <sigma v> = 2.1586e-25 cm^3/s
+DM2 xi_h = 0.8691: Omega h^2 = 0.12000 for M = 6.74252e3 GeV; freeze-out (Y = 2 Y_eq) at x_f = 30.407, where T_d/T = 1.8072; <sigma v> = 1.7914e-25 cm^3/s
+DM2 xi_h = 0.7000: Omega h^2 = 0.12000 for M = 7.69444e3 GeV; freeze-out (Y = 2 Y_eq) at x_f = 29.864, where T_d/T = 1.4554; <sigma v> = 1.3755e-25 cm^3/s
+DM2 xi_h = 0.5000: Omega h^2 = 0.12000 for M = 9.32244e3 GeV; freeze-out (Y = 2 Y_eq) at x_f = 29.040, where T_d/T = 1.0394; <sigma v> = 9.3706e-26 cm^3/s
+DM2 xi_h = 0.3000: Omega h^2 = 0.12000 for M = 1.23643e4 GeV; freeze-out (Y = 2 Y_eq) at x_f = 27.764, where T_d/T = 0.6234; <sigma v> = 5.3271e-26 cm^3/s
+CHECK DM13 PASS  quasi-particle dark matter (HS ratios): Omega h^2 = 0.120 for M = 6.1422e3, 6.7425e3, 7.6944e3, 9.3224e3, 1.2364e4 GeV at xi_h = 1, 0.8691, 0.7, 0.5, 0.3; at freeze-out the dark sector is hotter than at the hot epoch relative to the Standard Model: T_d/T = 2.079, 1.807, 1.455, 1.039, 0.623 (x_f = 30.72, 30.41, 29.86, 29.04, 27.76)
+CHECK DM14 PASS  multiplicity at xi_h = 0.5, M = 9.32244e3 GeV: four two-state species with g = 2 and <sigma v> = 9.3706e-26 cm^3/s give Omega h^2 = 0.120000; the total yield with g = 8 and <sigma v>/4 gives 0.120000; <sigma v> is 4.259 times the calibration value 2.2e-26 cm^3/s of one self-conjugate species
+DM2 xi_h = 0.5: with no amplitude mode M = 9.322443e3 GeV, with two 9.322443e3 GeV (one: 9.322443e3); relative change 1.37e-9
+CHECK DM05 PASS  Boltzmann solver calibration: a Majorana fermion of 100 GeV with sigma v = 2.2e-26 cm^3/s gives Omega h^2 = 0.1092; the fit of Steigman, Dasgupta and Beacom, 1e27 <sigma v> Omega h^2 = 2.0 + 0.3 log10(1e27 <sigma v>), gives 0.1092 (deviation -0.04 per cent); x_f = 23.233
+CHECK DM06 PASS  xi_h = 0.5 (benchmark): M = 9.3224e3 GeV, Lambda_UV = M/Delta_HS = 4.6789e4 GeV, M_zeta = 3.8749e3 GeV, F = 2.2503e3 GeV; Born sigma_T/M at 1000 km/s = 2.520e-14 cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = 1.134); far above the Pauli bound 0.13 keV
+CHECK DM15 PASS  convention spread at xi_h = 0.5: with the CJT ratios (M = Sigma(0) as an estimate, M_zeta/M = 0.3554) Omega h^2 = 0.12000 needs M = 9.3325e3 GeV, so Lambda_UV = M/Sigma(0) = 4.0084e4 GeV and M_zeta = 3.3172e3 GeV, against 4.6789e4 GeV and 3.8749e3 GeV with the HS ratios; (Lambda_CJT/Lambda_HS)^4 = 0.539
+CHECK DM11 PASS  axion scenario at m_a = 1e-5 eV: quasi-particles of mass M = Sigma(0) Lambda_UV = 4.3244e13 GeV (estimate), in equilibrium in the dark sector at T_d = M/3, would leave Omega h^2 = 1.082e18 (xi_h = 1) and 2.896e16 (xi_h = 0.1); a dark sector that starts in equilibrium at T_d = M/x0 leaves Omega h^2 <= 0.120 only for x0 >= 56.711 (xi_h = 1), i.e. T_d <= 7.6252e11 GeV
+CHECK DM16 PASS  freeze-out integrations: 711 in all, 4 needed a relative tolerance looser than 1e-10 (1e-9 or 1e-8), 0 failed at every tolerance
+CHECK DE06 PASS  |rho_vac|/rho_DE = 3.8054e-2 Lambda_UV^4/rho_DE at the cutoffs of the dark-matter scenarios: axion (psi_i = 1) 2.160e116 at 2e-20 eV (Lambda_UV = 6.1494e17 GeV), 1.798e102 at 1e-5 eV, 1.798e97 at 1 eV, 1.798e95 at 100 eV; quasi-particles (HS) 1.981e63 at xi_h = 0.8691 (Lambda_UV = 3.3841e4 GeV), 7.240e63 at xi_h = 0.5, 2.240e64 at xi_h = 0.3 (Lambda_UV = 6.2056e4 GeV); range 1.98e63 to 2.16e116
+CHECK DE09 PASS  for a constant pair amplitude Delta (in units of Lambda_UV) F/Lambda_UV = Delta sqrt(I2til(Delta^2))/(2 pi) is largest, 0.07401, at Delta = 0.6800; with Lambda_UV <= M_Pl the dark-energy condition (m_a/H0)(F/M_Pl) >= 2.0272 needs m_a >= 27.39 H0 (42.15 H0 with the set A value F = 0.04809 Lambda_UV)
 CHECK AMP1 PASS  amplitude mode (HS, set A): m_sigma = 0.3985, F = 0.0481, Gamma(sigma -> a a) = m_sigma^3/(32 pi F^2) = 0.2717, Gamma/m_sigma = 0.682: a broad resonance that decays at once, not a dark-matter particle
-# SUMMARY 15 PASS, 0 FAIL
+# SUMMARY 28 PASS, 0 FAIL

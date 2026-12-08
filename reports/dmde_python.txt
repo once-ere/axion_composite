@@ -4,9 +4,17 @@ CHECK DP02 PASS  zero-point -3.799544e-02 + condensation -5.832612e-05 = -3.8053
 CHECK DP03 PASS  Int_|k|<1 d^3k/(2 pi)^3 |k|/2 = 6.332573977646e-03 = 1/(16 pi^2) x 1.000000000000
 CHECK DP04 PASS  m/Delta = 0.01: max |V - (m_a^2 F^2/4)(1 - cos 2 psi)|/(m_a^2 F^2/2) = 1.445e-05
 CHECK DP05 PASS  top of the potential (m_a^2 F^2/2 = rho_DE = 3 Omega_DE H0^2 M_Pl^2): (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = 2.0272; F = F_CJT Lambda_UV >= M_Pl needs Lambda_UV >= 20.79 M_Pl (F_CJT = 4.80938e-02)
-CHECK DP06 PASS  M = 1.3794e+04 GeV, Lambda_UV = 6.9232e+04 GeV, M_zeta = 5.7335e+03 GeV, sigma_T/M = 7.7797e-15 cm^2/g (Rust 7.7800e-15) < 1 cm^2/g
-CHECK DP07 PASS  g_dark = 18.0 (16 fermionic and 4 bosonic degrees of freedom), Delta N_eff = 1.2633 xi^4; bound 0.286; xi <= 0.6898
+CHECK DP06 PASS  M = 9.3224e+03 GeV, Lambda_UV = 4.6789e+04 GeV, M_zeta = 3.8749e+03 GeV, sigma_T/M = 2.5203e-14 cm^2/g (Rust 2.5200e-14) < 1 cm^2/g
+CHECK DP07 PASS  g_d = 9 at the hot epoch: Delta N_eff = 0.50119 xi_h^4 (Rust 0.5012); bound 0.286; xi_h <= 0.86914 (Rust 0.8691); xi_h = 1 excluded; T_d at last scattering = 1.76979e-01 xi_h eV (Rust 1.76980e-01)
 CHECK DP08 PASS  m_sigma = 0.3985, F = 0.0481: Gamma = 0.2717, Gamma/m_sigma = 0.6819
 CHECK DP09 PASS  with the Standard Model (28 bosonic, 90 fermionic degrees of freedom): coefficient -4.306734e-01 Lambda^4 < 0; |rho| = rho_DE at Lambda = 2.7655 meV; a cutoff at M_Pl overshoots rho_DE by 6.010e+119 (Rust 2.7655, 6.010e+119)
-CHECK DP10 PASS  |rho_dark| / rho_DE = 1.798e+102 for Lambda_UV = 1.8573e+14 GeV (axion dark matter, m_a = 1e-5 eV) and 3.470e+64 for Lambda_UV = 6.9232e+04 GeV (quasi-particle dark matter, xi = 0.5); the sign is negative in both
-# SUMMARY 10 PASS, 0 FAIL
+CHECK DP10 PASS  |rho_dark| / rho_DE = 1.798e+102 for Lambda_UV = 1.8573e+14 GeV (axion dark matter, m_a = 1e-5 eV) and 7.240e+63 for Lambda_UV = 4.6789e+04 GeV (quasi-particle dark matter, xi_h = 0.5); the sign is negative in both
+CHECK DP11 PASS  axion scan 1e-24 eV ... 100 eV (psi_i = 1, M_zeta = 0.08276 Lambda_UV, Lambda_UV = F/F_CJT): the largest m_a/(2 M_zeta) is 1.829e-19, so the axion cannot decay into two zeugons
+CHECK DP12 PASS  axion (psi_i = 1): Lambda_UV = 6.1494e+17, 1.8573e+14, 1.0445e+13, 3.3031e+12 GeV at 2e-20, 1e-5, 1, 100 eV; m_mho/Lambda_UV = 1.660e-47, 2.749e-29, 4.888e-23, 1.546e-20; |rho_vac|/rho_DE = 2.160e+116, 1.798e+102, 1.798e+97, 1.798e+95; quasi-particles (HS, xi_h = 0.8691, 0.5, 0.3): Lambda_UV = 3.3840e+04, 4.6789e+04, 6.2055e+04 GeV, overshoot 1.981e+63, 7.240e+63, 2.240e+64; range 1.98e+63 to 2.16e+116 (Rust 1.98e+63 to 2.16e+116)
+CHECK DP13 PASS  harmonic C = psi_i^2 Gamma(5/4)^2 sqrt(2)/pi: at 2e-20 eV F = 3.5893e+16 GeV/psi_i, so F < M_Pl needs psi_i > 1.47404e-02 (Rust 0.01474)
+CHECK DP14 PASS  Simpson quadrature and a numerical derivative against the Gauss-Legendre values and analytic derivative of Rust: x = 1: g_ds = 1.08207026e+01, g_drho = 1.10557127e+01, dg/dlnT_d = 1.976286e+00; x = 3: g_ds = 6.49324054e+00, g_drho = 6.93325060e+00, dg/dlnT_d = 5.656678e+00; x = 10: g_ds = 1.63183763e+00, g_drho = 1.72464746e+00, dg/dlnT_d = 1.701218e+00; x = 30: g_ds = 1.00128242e+00, g_drho = 1.00159672e+00, dg/dlnT_d = 1.319820e-02; e^x K_2(x) = 1.2354705848e+00, 3.0708742635e-01, 1.2769162067e-01 at x = 3, 20, 100 (asymptotic series at 20: 3.070869e-01); largest relative difference 1.63e-07
+CHECK DP15 PASS  <sigma v> = pi alpha_eff^2/M^2 = 9.3707e-26 cm^3/s at M = 9.32240e+03 GeV (Rust 9.3706e-26), 4.259 times 2.2e-26; four two-state species each need about the cross-section of one self-conjugate species for a quarter of the density; the fit gives Omega h^2 = 0.1092 for 2.2e-26 cm^3/s, Rust's calibration 0.1092
+CHECK DP16 PASS  T_osc = 84.375 GeV: step model g = 106.682; free particles g = 102.450, g_s = 101.674; F changes by -0.882 per cent (Rust -0.882)
+CHECK DP17 PASS  F/Lambda_UV = Delta sqrt(I2til(Delta^2))/(2 pi) is largest, 0.074006, at Delta = 0.68001; dark energy with Lambda_UV <= M_Pl needs m_a >= 27.392 H0 (set A: 42.150 H0); Rust 0.07401, 27.39
+CHECK DP18 PASS  M = 4.3244e+13 GeV, start at x0 = 56.711 (T_d = 7.6253e+11 GeV, T = 3.6659e+11 GeV, g_ds = 1.0000): without annihilation 4 M Y_eq s0/rho_crit = 0.1200, against 0.120 from the CVODE solution
+# SUMMARY 18 PASS, 0 FAIL
