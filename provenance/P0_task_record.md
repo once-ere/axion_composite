@@ -132,8 +132,9 @@ Decisions forced by the environment:
 
 The author's input files in the working folder are never committed: every PDF at the top of the folder
 (published papers, among them Lord's paper, and printouts of e-mails), every Wolfram notebook at the top of the
-folder, the author's prompt files, the reference notes, and the context file of the author. The file
-`.gitignore` lists them. The handoff folder `.git-transfer/` is never committed either. The file
+folder, the author's prompt files, the reference notes, and the context file of the author. The exclusion file
+`.gitignore`, kept in the working folder only, lists them; at the author's request it is not part of the repository
+(Section 10). The handoff folder `.git-transfer/` is never committed either. The file
 "NEW HARD RULES" (`.md`, `.tex`, `.pdf`) is committed because the author asked for it to be pushed to the
 repository.
 
@@ -350,3 +351,12 @@ were searched, in upper and lower case, for "breaks twice", "break twice", "twic
   the couplings, which set A meets within the computations named above.
 * This record (Sections 2, 7 and 10), the provenance of the model document and the registry of the inputs (Section
   6.2 of the MASTER provenance of the symbols) record the correction.
+
+**The exclusion file (2026-12-08, 13:49 Pacific time).** The author wrote in the project chat that the file
+`.gitignore` should not be pushed, and asked for a fix. The file had been committed with the first commit of the
+repository (Stage 0) and changed once since; the author's own version of it in the working folder, which differs from
+the committed one, was never committed. The commit that adds this paragraph removes the file from the repository with
+`git rm --cached .gitignore`, which leaves the author's file in the working folder unchanged, and the local file
+`.git/info/exclude` of the working copy, which is never committed, now names it, so that it cannot be staged again by
+accident. The earlier commits of the public repository still contain the old version: removing it from them would
+rewrite the history of the repository, which the rules of the task allow only on the author's explicit request.

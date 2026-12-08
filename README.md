@@ -38,7 +38,8 @@ ledger lists every such statement (Section 4).
 | `paper/` | the manuscript for Physical Review D, the cover letter and the submission information |
 
 The input files of the author (papers, notebooks, private notes) stay in the working folder and are never
-committed; the file `.gitignore` lists them.
+committed. The list of these files is kept in the working folder only: at the author's request, the exclusion file
+`.gitignore` is not part of the repository.
 
 # 3. Words used in this guide
 
