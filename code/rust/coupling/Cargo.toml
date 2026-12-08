@@ -1,0 +1,9 @@
+[package]
+name = "coupling"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Stage 5B of PROJECT axion_composite: the dark spinor coupled to gravity in the flat FLRW universe and in a static star (CVODE BDF and IDA only)"
+
+[dependencies]
+odes = { path = "../odes" }
