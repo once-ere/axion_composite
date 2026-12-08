@@ -6,6 +6,7 @@ Wolfram Language program (code/wolfram/model_algebra.wl).
 
 Checks (one line each: CHECK <id> PASS|FAIL <text>):
     MA03-py   parity of the scalar pair (Sing) and of the pseudoscalar pair (C)
+    MA12-py   explicit forms C = diag(E, -E), Sing = diag(-E, -E), E = i sigma_2
     MA05-py   Fierz coefficients of the particle-particle channels, exactly: c_S = c_P = 1, no S-P cross term
     MA05c-py  every particle-particle coefficient: S, P = 1, vector/axial = -(1/2) eta, tensor = 0, off-diagonal 0
     MA05b-py  Fierz coefficients of the particle-antiparticle channels, exactly: k_SS = -1, k(gch,gch) = +1
@@ -81,6 +82,14 @@ def check(cid, ok, text):
     lines.append(f"CHECK {cid} {'PASS' if ok else 'FAIL'} {text}")
     print(lines[-1])
 
+
+# MA12: explicit block forms used by the documents: C = diag(E, -E), Sing = diag(-E, -E), E = i sigma_2 = [[0,1],[-1,0]]
+E2 = [[Z, O], [-O, Z]]
+def blk2(a, d):
+    return [[a[0][0], a[0][1], Z, Z], [a[1][0], a[1][1], Z, Z], [Z, Z, d[0][0], d[0][1]], [Z, Z, d[1][0], d[1][1]]]
+negE2 = [[-x for x in r] for r in E2]
+check("MA12-py", eq(Cm, blk2(E2, negE2)) and eq(Sing, blk2(negE2, negE2)),
+      "explicit forms (exact): C = diag(E, -E) and Sing = C gch = diag(-E, -E) with E = i sigma_2 = [[0,1],[-1,0]]")
 
 check("MA03-py", eq(mm(mm(tp(g[0]), Sing), g[0]), Sing) and eq(mm(mm(tp(g[0]), Cm), g[0]), sc(Cm, -O)),
       "g0^T Sing g0 = +Sing, g0^T C g0 = -C (exact)")

@@ -1,0 +1,107 @@
+---
+title: "Provenance of the Stage 2 document (the model)"
+subtitle: "How the document on the dark spinor, its symmetry group, its potential and the zeugon was made"
+date: "2026-12-08"
+gate: process
+---
+
+# 1. What this provenance covers
+
+This file records how the document *The dark spinor, its symmetry group, its potential and the zeugon* (files
+`docs/stage2_model.md`, `.tex`, `.pdf`) was produced: the request it answers, the programs whose checks it cites, the
+commands, the decisions and the limits. Every physics statement of that document carries a tag. Every computed tag
+names a claim of the claims ledger `ledger/claims.csv`, and every check named by such a claim is marked PASS in a
+report in `reports/`. The build gate `code/scripts/claims_gate.py` enforces this before the build.
+
+# 2. The request
+
+Task items 1, 2 and 3 of the author:
+
+* define the dark spinor on M31 (a massive or massless, self-interacting, four-component quantized fermion field with
+  complex Grassmann components, unrelated to any neutrino of the Standard Model, coupled to gravity, carrying only the
+  charges of new gauge interactions);
+* construct the axion as a composite pseudoscalar Nambu-Goldstone boson of a bilinear condensate of dark spinors, and
+  show how four-fermion interactions trigger the spontaneous breaking of the Peccei-Quinn group;
+* give a group of the form cg semidirect ncg;
+* give a potential (quadratic plus quartic) with spontaneous breaking to SL(2,C) times UNK times a custodial U(1);
+* give a spin-one zeugon whose mass comes from a Higgs mechanism and which mediates the pairing into the spin-zero
+  singlet.
+
+# 3. Programs, commands and reports
+
+All commands are run from the top folder of the project.
+
+* `code/rust/model_algebra/src/main.rs` (Rust).
+  Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p model_algebra`.
+  Output: `reports/model_algebra_rust.txt`.
+* `code/python/model_algebra_check.py` (Python (exact rationals)).
+  Command: `python3 code/python/model_algebra_check.py`.
+  Output: `reports/model_algebra_python.txt`.
+* `code/wolfram/model_algebra.wl` (Wolfram Language (exact)).
+  Command: `wolframscript -file code/wolfram/model_algebra.wl`.
+  Output: `reports/model_algebra_wolfram.txt`.
+* `code/rust/condensate/src/main.rs` (Rust).
+  Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p condensate`.
+  Output: `reports/condensate_rust.txt`.
+* `code/python/condensate_check.py` (Python).
+  Command: `python3 code/python/condensate_check.py`.
+  Output: `reports/condensate_python.txt`.
+* `code/wolfram/condensate.wl` (Wolfram Language).
+  Command: `wolframscript -file code/wolfram/condensate.wl`.
+  Output: `reports/condensate_wolfram.txt`.
+* `code/rust/condensate/src/bin/channels.rs` (Rust).
+  Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p condensate --bin channels`.
+  Output: `reports/channels_rust.txt`.
+* `code/python/channels_check.py` (Python).
+  Command: `python3 code/python/channels_check.py`.
+  Output: `reports/channels_python.txt`.
+* `code/wolfram/channels.wl` (Wolfram Language).
+  Command: `wolframscript -file code/wolfram/channels.wl`.
+  Output: `reports/channels_wolfram.txt`.
+* `code/scripts/build_docs.sh` (Bash, Python, XeLaTeX).
+  Command: `bash code/scripts/build_docs.sh docs/stage2_model.md`.
+  Output: the `.tex` and `.pdf` files.
+
+Versions: Python 3.15.2; rustc 1.100.1; WolframScript 1.14.0 with Wolfram Language 15.0.1 (Mac OS X, ARM, 64 bit);
+XeTeX of TeX Live 2026. The Python channel check takes about two and a half minutes; every other program takes less
+than one minute. No stage came near the limit of 360 seconds.
+
+# 4. Order of the work
+
+The programs were written and run first, and the document was then written from their reports (program, then output,
+then sentence). Two checks were added while the document was being written, because the document needed them:
+
+* **MA05c** (Rust and Python): the complete list of particle-particle Fierz coefficients of the current-current
+  operator. The earlier check MA05 tested only the scalar and pseudoscalar coefficients. The complete list shows that
+  the quartic potential also attracts in the vector and axial-vector pair channels, with coefficient
+  $-\tfrac12\eta_{\mu\mu}$ against $+1$ for the scalar. This made it necessary to include the contact operator in the
+  competition of pairing channels (program `channels`, check CH08). That was done before the sentence of the document
+  stating the outcome was written.
+* **MA12** (Python): the explicit block forms of $C$ and $\mathsf{Sing}$ used in worked example 1.
+
+The document builder `code/scripts/md2tex.py` was changed so that a heading containing mathematics is written with
+`\texorpdfstring`, because the PDF bookmarks cannot hold mathematics (the symbol of the semidirect product in a
+section title stopped the build).
+
+# 5. Decisions
+
+* **cg and ncg.** The compact factor is the product of the four abelian groups that act on the two species (zeugon
+  charge, dark-spinor number, relative number, Peccei-Quinn); only the zeugon group is gauged. The non-compact factor
+  is the Poincare group. Internal symmetries commute with the Poincare group, so the semidirect product is the trivial
+  one; the document says so.
+* **The quartic potential is the current-current operator** (the local form of zeugon exchange), with the sign that
+  attracts in the scalar pair channel. This sign is an assumption (ledger entry AS-ATTR). The potential is invariant
+  under the Peccei-Quinn group; the mass term is the only explicit breaking of that group.
+* **UNK.** The task names an unbroken factor UNK without defining it. The computation of the unbroken generators
+  (check MA08) identifies it as the global combination D minus twice the zeugon charge.
+* **No reference to other documents.** The author's rules forbid sending the reader to another document, so the
+  document states, with their tags, the results of the condensation and of the channel competition that it needs.
+
+# 6. Limits
+
+* The gravitational coupling of the dark spinor, the consequences of the Peccei-Quinn anomalies, and the dark-matter
+  and dark-energy interpretation are marked NOT COMPUTED in the document.
+* Pairing channels of total angular momentum three or more are NOT COMPUTED (ledger entry AS-JMAX).
+* The check MA09 (parity of the two Goldstone directions) runs in one language only (Wolfram); the claim MA-AXPAR is
+  a positive statement, so the rule that negative claims need two languages does not apply to it.
+* The independent audit of the document by a separate reviewer has not yet been done; it is recorded when done.

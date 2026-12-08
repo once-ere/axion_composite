@@ -27,6 +27,6 @@ CHECK CHW4 PASS the largest mu_max (smallest critical coupling) belongs to J0-ev
   set A J2s-even: mu_max Wolfram = 0.0442664540290, Rust = 0.0442664540290
   set A J2s-odd-g5: mu_max Wolfram = 0.0309837266546, Rust = 0.0309837266546
   set A J2s-odd: mu_max Wolfram = 0.0309837266546, Rust = 0.0309837266546
-CHECK CHW5 PASS set A (kappa 0.9, lambda 0.15, contact + zeugon, Feynman, M2 = 0.0064): Wolfram eigenvalues equal Rust (worst relative difference 1.10e-13); the leading channel is J0-even with mu_max = 1.196760 > 1 (unstable: it pairs)
+CHECK CHW5 PASS set A (kappa 0.9, lambda 0.15, contact + zeugon, Feynman, M2 = 0.0064): Wolfram eigenvalues equal Rust (worst relative difference 1.10e-13); the leading channel is J0-even with mu_max = 1.196760 > 1 (unstable: it pairs); every other channel has mu_max < 1 (largest 0.326660)
 # figure written: figures/channels/fig_channel_ranking.pdf (channels with mu_max <= 0.01 do not bind and are not drawn; dashed line: lambda = 0.15 of benchmark set A)
 # SUMMARY 5 PASS, 0 FAIL

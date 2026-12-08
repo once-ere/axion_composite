@@ -215,7 +215,15 @@ def convert(md: str) -> str:
             flush_para(); close_lists()
             lev = len(m.group(1))
             title = re.sub(r"^[A-Z]?\d+(\.\d+)*\.?\s+", "", m.group(2))
-            body.append("\\%s{%s}" % (HEAD[lev], inline(title)))
+            tex_title = inline(title)
+            # mathematics in a heading goes also into the PDF bookmarks, which accept plain text only:
+            # wrap each $...$ in \texorpdfstring{$...$}{text}, the text being the formula without backslash commands
+            def _pdf_safe(mm):
+                plain = re.sub(r"\\[A-Za-z]+", " ", mm.group(1))
+                plain = re.sub(r"\s+", " ", re.sub(r"[{}^_$\\]", "", plain)).strip() or "formula"
+                return "\\texorpdfstring{$" + mm.group(1) + "$}{" + plain + "}"
+            tex_title = re.sub(r"\$([^$]+)\$", _pdf_safe, tex_title)
+            body.append("\\%s{%s}" % (HEAD[lev], tex_title))
             i += 1
             continue
         if re.match(r"^(-{3,}|\*{3,})$", s):                      # horizontal rule

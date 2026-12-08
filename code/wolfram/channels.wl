@@ -24,7 +24,7 @@
      CHW4  the Lorentz-scalar gap channel J0-even has the smallest lambda_c among the exported operators
      CHW5  benchmark set A (contact coupling kappa = 0.9 AND zeugon lambda = 0.15): the eigenvalues of the 12 exported
            combined operators kappa A_contact + lambda A_zeugon equal Rust, and the scalar gap channel leads with
-           mu_max > 1 (the contact operator is the current-current operator, the zeugon kernel with D_{mu nu} = delta)
+           mu_max > 1 while every other channel has mu_max < 1 (the contact operator is the current-current operator, the zeugon kernel with D_{mu nu} = delta)
    FIGURE (colour-blind-safe Okabe-Ito palette): figures/channels/fig_channel_ranking.pdf, the critical coupling of every
      channel for both gauges and M2 = 0, 0.0064, 0.04, read from data/channels/critical_couplings.csv.
 
@@ -98,9 +98,10 @@ resA = Table[Module[{ch, ev, mu, rr},
 Do[AppendTo[out, "  set A " <> r[[1]] <> ": mu_max Wolfram = " <> sci[r[[2]], 13] <> ", Rust = " <> sci[r[[3]], 13]]; Print[Last[out]], {r, resA}];
 devA = Max[Abs[#[[2]] - #[[3]]]/Abs[#[[3]]] & /@ Select[resA, #[[3]] > 10^-2 &]];
 leadA = First[SortBy[resA, -#[[2]] &]];
-check["CHW5", Length[filesA] == 12 && devA < 10^-9 && StringStartsQ[leadA[[1]], "J0-even"] && leadA[[2]] > 1,
+othersA = Select[resA, ! StringStartsQ[#[[1]], "J0-even"] &];
+check["CHW5", Length[filesA] == 12 && devA < 10^-9 && StringStartsQ[leadA[[1]], "J0-even"] && leadA[[2]] > 1 && Max[othersA[[All, 2]]] < 1,
   "set A (kappa 0.9, lambda 0.15, contact + zeugon, Feynman, M2 = 0.0064): Wolfram eigenvalues equal Rust (worst relative difference " <> sci[devA, 2] <>
-   "); the leading channel is " <> leadA[[1]] <> " with mu_max = " <> sci[leadA[[2]], 6] <> " > 1 (unstable: it pairs)"];
+   "); the leading channel is " <> leadA[[1]] <> " with mu_max = " <> sci[leadA[[2]], 6] <> " > 1 (unstable: it pairs); every other channel has mu_max < 1 (largest " <> sci[Max[othersA[[All, 2]]], 6] <> ")"];
 
 (* FIGURE: ranking of the channels *)
 oi = {RGBColor[0, 114/255, 178/255], RGBColor[213/255, 94/255, 0], RGBColor[0, 158/255, 115/255],
