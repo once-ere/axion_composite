@@ -1,0 +1,16 @@
+# condensate.wl (Wolfram Language) -- Stage 3 symbolic checks and figures
+CHECK CW01 PASS closed forms of I, I_2 and the HS loop (exact integration)
+CHECK CW02 PASS dLoop/dM^2 = 4 I(M); G_c = 1/(4 I(0)) = 4 Pi^2
+CHECK CW03 PASS HS: V''(Delta) at the gap = 16 Delta^2 I_2, m_sigma^2 = 4 Delta^2
+CHECK CW04 PASS ladder threshold: Sigma = x^(-a_-) solves the linearized CJT equation iff kappa = (1+Sqrt[1-4 lambda])^2/4 (numerical residual at three (lambda, x) points below 10^-20: True)
+CHECK CW05 PASS Int_0^1 Int_0^1 dx dy/max(x,y) = 2, hence kappa_c = 1 - 2 lambda for constant gaps
+CHECK CW06 PASS naive HS gap function at large Delta: (-2*(-9 - 6*u^2 + u^4))/9 with u = 1/Delta
+CHECK CW06b PASS naive HS gap function -> Infinity as Delta -> 0 and its minimum on [1e-6, 10] is 2.0133112 > 2: no root
+CHECK CW07 PASS BdG: Nambu matrix Hermitian; (H^2 - p^2 - M_-^2)(H^2 - p^2 - M_+^2) = 0, M_pm^2 = Delta^2 + m^2 pm 2 Delta m sin(phi); S channel (phi = 0): one mass sqrt(Delta^2+m^2)
+CHECK CW07b PASS gamma^ch = i g0 g1 g2 g3 = diag(-1,-1,1,1)
+CHECK CW08 PASS V''(pi/2) = Delta^2 m^2 I2til(Delta^2+m^2)/pi^2; with F^2 = Delta^2 I2til(Delta^2)/(4 pi^2): m_a^2/m^2 = 4 I_2(Delta^2+m^2)/I_2(Delta^2) -> 4
+CHECK CW09 PASS Pagels-Stokar F^2 at constant gap = 4 Delta^2 I_2
+CHECK CW10 PASS dV_CJT/dSigma_i = 8 w_i (k_i^2 - Sigma_i^2)/(k_i^2+Sigma_i^2)^2 (Sigma_i - Sum_j K_ij w_j s_j): stationary exactly on the gap equation
+CHECK CW11 PASS V_KS = V_HS when K Itil(Delta^2) = 1 (constant coupling)
+# figures written: fig_axion_potential.pdf, fig_cjt_gap_profiles.pdf, fig_critical_lines.pdf, fig_gap_vs_kappa.pdf, fig_hs_ks_potentials.pdf, fig_naive_hs.pdf, fig_recursion.pdf
+# SUMMARY 13 PASS, 0 FAIL
