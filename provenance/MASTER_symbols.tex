@@ -354,7 +354,7 @@ The programs are written in ASCII. Their names translate into the document symbo
 A document may use a shorter symbol for a registry symbol when it defines the short form in its own text. The short forms in use, and the collisions they create, are resolved here once for the whole project.
 
 \begin{small}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.062\linewidth}>{\raggedright\arraybackslash}p{0.132\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.523\linewidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.064\linewidth}>{\raggedright\arraybackslash}p{0.244\linewidth}>{\raggedright\arraybackslash}p{0.143\linewidth}>{\raggedright\arraybackslash}p{0.410\linewidth}}
 \toprule
 \textbf{short form} & \textbf{registry symbol} & \textbf{where used} & \textbf{resolution of the collision} \\
 \midrule
@@ -367,6 +367,11 @@ $F$ & $F_{\rm PS}$, $f_{\rm ax}$ & condensation document & $f_{\rm ax}=F_{\rm PS
 $\theta$ & $\tfrac\pi2-\theta_{\rm ax}$ & condensation document (axion potential) & the document states the relation $\theta=\tfrac\pi2-\theta_{\rm ax}$ \\
 $\mu$, $\mu_c$ & eigenvalues & condensation document & the measure is always written $d\mu$ and the indices appear only on tensors, so the eigenvalue $\mu$ (no index, or the label $c$) is distinct \\
 $J$ & $O(4)$ spin & condensation document & the integral of the CJT axion mass is written $J_\Sigma$ \\
+$a$ & axion field $a=F\psi$; scale factor of the universe & dark-matter and dark-energy document & the axion field is written $a$ only in its Section 4 (misalignment), the scale factor only in Sections 5 and 6; the symbol table of the document says so \\
+$\psi$ & $\tfrac\pi2-\theta_{\rm ax}$ up to sign: $\psi=\theta-\tfrac\pi2$ & dark-matter and dark-energy document & the document defines $\psi=\theta-\pi/2$, the angle measured from the vacuum; no spinor is written $\psi$ there (the dark spinor is $\mho$) \\
+$\Gamma$ & width of the amplitude mode; Gamma function & dark-matter and dark-energy document & the Gamma function appears only as $\Gamma(5/4)$, with its argument; the width never has one \\
+$M$ & quasi-particle mass & dark-matter and dark-energy document & other masses always carry a label ($M_\zeta$, $M_{\rm Pl}$, $m_{\rm ax}$, $m_\mho$, $m_\sigma$) \\
+$C$, $E$, $R$, $\tau$, $x$, $Y$ & adiabatic constant, axion energy, Born ratio $Mv/M_\zeta$, $m_{\rm ax}t$, $M/T_{\rm d}$, yield & dark-matter and dark-energy document & local to that document and defined at first use; they do not collide with registry symbols used there \\
 \bottomrule
 \end{longtable}
 \end{small}
