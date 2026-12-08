@@ -484,8 +484,8 @@ fn main() {
         format!("axion quintessence: {} of {} scanned (f, m_a/H0) admit Omega_DE today; a solution needs (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = {:.4}; best diagonal chi2 against DESI: {:.2} (all), {:.2} (F <= M_Pl)",
             nsol, fvals.len() * muvals.len(), fmin_top, best_pull, best_sub_planck_pull));
     let lam_needed = 1.0 / c.cjt_f; // F = M_Pl -> Lambda_UV / M_Pl
-    rep.check("DE05", lam_needed > 1.0,
-        format!("with F = F_CJT Lambda_UV (set A, F_CJT = {:.4e}), F >= M_Pl means Lambda_UV >= {:.2} M_Pl: the cutoff of the dark sector would lie above the Planck mass", c.cjt_f, lam_needed));
+    rep.check("DE05", lam_needed > 1.0 && min_f_solution * lam_needed > 1.0,
+        format!("with F = F_CJT Lambda_UV (set A, F_CJT = {:.4e}), F >= M_Pl means Lambda_UV >= {:.2} M_Pl, and the smallest scanned F that admits dark energy, {} M_Pl, means Lambda_UV >= {:.2} M_Pl: the cutoff of the dark sector would lie above the Planck mass", c.cjt_f, lam_needed, min_f_solution, min_f_solution * lam_needed));
 
     // ============================================================ DM2: freeze-out
     let alpha_eff = 2.0 * 0.15 * PI / 2.0; // lambda = alpha_eff/pi with lambda = 0.15 (set A)

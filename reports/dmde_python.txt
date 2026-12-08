@@ -1,0 +1,12 @@
+# dmde_check.py (Python, standard library) -- Stage 4 cross-check
+CHECK DP01 PASS  rho_crit = 3.67804e-47 GeV^4, 3 H0^2 M_Pl^2 = 3.67707e-47 GeV^4; Omega_DE = 0.68491; rho_DE = 2.5191e-11 eV^4 = (2.2403 meV)^4
+CHECK DP02 PASS  zero-point -3.799544e-02 + condensation -5.832612e-05 = -3.805377e-02 Lambda^4 < 0; |rho| = rho_DE at Lambda = 25.6358 meV (condensation alone) and 5.0724 meV (total); Rust 25.6358, 5.0724
+CHECK DP03 PASS  Int_|k|<1 d^3k/(2 pi)^3 |k|/2 = 6.332573977646e-03 = 1/(16 pi^2) x 1.000000000000
+CHECK DP04 PASS  m/Delta = 0.01: max |V - (m_a^2 F^2/4)(1 - cos 2 psi)|/(m_a^2 F^2/2) = 1.445e-05
+CHECK DP05 PASS  top of the potential (m_a^2 F^2/2 = rho_DE = 3 Omega_DE H0^2 M_Pl^2): (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = 2.0272; F = F_CJT Lambda_UV >= M_Pl needs Lambda_UV >= 20.79 M_Pl (F_CJT = 4.80938e-02)
+CHECK DP06 PASS  M = 1.3794e+04 GeV, Lambda_UV = 6.9232e+04 GeV, M_zeta = 5.7335e+03 GeV, sigma_T/M = 7.7797e-15 cm^2/g (Rust 7.7800e-15) < 1 cm^2/g
+CHECK DP07 PASS  g_dark = 18.0 (16 fermionic and 4 bosonic degrees of freedom), Delta N_eff = 1.2633 xi^4; bound 0.286; xi <= 0.6898
+CHECK DP08 PASS  m_sigma = 0.3985, F = 0.0481: Gamma = 0.2717, Gamma/m_sigma = 0.6819
+CHECK DP09 PASS  with the Standard Model (28 bosonic, 90 fermionic degrees of freedom): coefficient -4.306734e-01 Lambda^4 < 0; |rho| = rho_DE at Lambda = 2.7655 meV; a cutoff at M_Pl overshoots rho_DE by 6.010e+119 (Rust 2.7655, 6.010e+119)
+CHECK DP10 PASS  |rho_dark| / rho_DE = 1.798e+102 for Lambda_UV = 1.8573e+14 GeV (axion dark matter, m_a = 1e-5 eV) and 3.470e+64 for Lambda_UV = 6.9232e+04 GeV (quasi-particle dark matter, xi = 0.5); the sign is negative in both
+# SUMMARY 10 PASS, 0 FAIL

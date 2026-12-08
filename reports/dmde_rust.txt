@@ -71,7 +71,7 @@ DE2 f = 5, m_a/H0 = 3: psi_i = 0.275090, Omega_DE(today) = 0.68491, w(today) = 0
 DE2 f = 5, m_a/H0 = 4: psi_i = 0.288906, Omega_DE(today) = 0.68491, w(today) = 0.6847, CPL fit w0 = 0.4347, wa = -2.1612, chi2 (diagonal, DESI DR2+CMB+DESY5) = 475.74
 DE2 f = 5, m_a/H0 = 5: psi_i = 0.307521, Omega_DE(today) = 0.68491, w(today) = 0.9928, CPL fit w0 = 0.7923, wa = -2.6854, chi2 (diagonal, DESI DR2+CMB+DESY5) = 817.35
 CHECK DE04 PASS  axion quintessence: 34 of 49 scanned (f, m_a/H0) admit Omega_DE today; a solution needs (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = 2.0272; best diagonal chi2 against DESI: 4.04 (all), 4.95 (F <= M_Pl)
-CHECK DE05 PASS  with F = F_CJT Lambda_UV (set A, F_CJT = 4.8094e-2), F >= M_Pl means Lambda_UV >= 20.79 M_Pl: the cutoff of the dark sector would lie above the Planck mass
+CHECK DE05 PASS  with F = F_CJT Lambda_UV (set A, F_CJT = 4.8094e-2), F >= M_Pl means Lambda_UV >= 20.79 M_Pl, and the smallest scanned F that admits dark energy, 0.5 M_Pl, means Lambda_UV >= 10.40 M_Pl: the cutoff of the dark sector would lie above the Planck mass
 DM2 set A couplings: alpha_eff = 0.471239, alpha_zeta = 0.235619; sigma v = pi alpha_eff^2 / M^2 (assumed s-wave form)
 DM2 xi = T_dark/T = 1: Omega h^2 = 0.120 for quasi-particle mass M = 9.4047e3 GeV
 DM2 xi = T_dark/T = 0.7: Omega h^2 = 0.120 for quasi-particle mass M = 1.1457e4 GeV
