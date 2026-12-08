@@ -1,0 +1,609 @@
+(* zrelic_check.wl -- PROJECT axion_composite, revision 6 of Stage 4 (dark matter): Wolfram Language check of the
+   relic density of the stable zeugon in the quasi-particle scenario.  It is the third language, after the Rust program
+   zrelic and the Python check zrelic_check.py, and the second one (after Rust) that integrates the Boltzmann
+   equations.  Every differential equation is integrated with NDSolve, Method -> {"IDA"} (the SUNDIALS IDA integrator
+   inside the Wolfram Language); the Runge-Kutta method of order 4 is never used.
+
+   WHAT THIS PROGRAM DOES DIFFERENTLY FROM THE OTHER TWO
+     * The effective Lagrangian of the condensed phase is DERIVED here by symbolic algebra from the two pair fields and
+       the mass term of the quasi-particle; the other two programs start from it.
+     * The amplitudes are BUILT from vertex factors read off that Lagrangian (i times the coupling; a derivative gives
+       -i p for an incoming and +i k for an outgoing momentum) and from the propagators i/(q^2 - m^2) and
+       i (q/ + M)/(q^2 - M^2), instead of being typed in as finished formulas.
+     * Threshold cross-sections, widths and the high-energy limits of the equivalence theorem are obtained in closed
+       form (symbolic algebra and series in 1/sqrt(s)).
+     * The Ward identity of the conversion amplitude is verified at 50 significant digits.
+     * Angular integrals by adaptive Gauss-Kronrod quadrature (NIntegrate) with break points towards the u-channel
+       peak; thermal averages by NIntegrate in z with its automatic end-point singularity handler; e^x K_n(x) from the
+       built-in BesselK below x = 500 and from the asymptotic series above.
+     * The coupled Boltzmann equations as a differential-algebraic system in N = ln a, integrated with IDA: unknowns
+       ln Y_q, ln Y_z, ln T and ln T_d; the two algebraic equations are the separate conservation of the Standard-Model
+       and the dark entropies (the Rust program uses x = M/T_d as the variable and fixed-point iteration for T).
+     * The Sommerfeld factors from the zero-energy radial equation integrated with IDA.
+
+   THE MODEL (every mass in units of the quasi-particle mass M = Delta of the HS vacuum of set A; metric (+,-,-,-)).
+     Two pair fields of zeugon charge 1, Phi_L = ((v + h_L)/sqrt2) exp[i (G + a)/F] and
+     Phi_R = ((v + h_R)/sqrt2) exp[i (G - a)/F], covariant derivative D = d - i g Z, kinetic terms |D Phi_L|^2 +
+     |D Phi_R|^2, F = sqrt2 v, M_z = g F; sigma = (h_L + h_R)/sqrt2 and chi = (h_L - h_R)/sqrt2 are the amplitude
+     modes (masses m_s = m_c), a the axion, G the phase eaten by the zeugon Z.  The quasi-particle
+     Psi = (mho1_L, conjugate of mho2_L) carries the zeugon charges diag(2, 2, 1, 1) = QV - QA gamma5 (chiral
+     representation, gamma5 = diag(-1, -1, 1, 1)), with the coupling g Psibar gamma^mu (QV - QA gamma5) Psi Z_mu and the
+     mass term -M Psibar exp[i (G + a) gamma5/F] Psi (1 + h_L/v), M = y F.
+     Expanded (checked in ZR01-wl): in unitary gauge (G = 0)
+         (1/F) sigma (da)^2 + (M_z^2/F) sigma Z.Z - (2 M_z/F) chi Z.da,
+     without the gauge field (Z = 0)
+         (1/F) sigma (dG)^2 + (1/F) sigma (da)^2 + (2/F) chi dG.da,
+     and for the quasi-particle  -i y (G + a) Psibar gamma5 Psi - y (sigma + chi) Psibar Psi + (y/F) G a Psibar Psi
+     + ..., the last term being the contact vertex of the second order of the exponential.
+   THE PROCESSES.  zeta zeta -> a a (sigma in the s-channel, chi in the t- and u-channels) and the conversion
+     zeta Psi -> Psi a on the relic quasi-particles (Psi in the s- and u-channels, chi in the t-channel).  The
+     propagator of sigma carries its one-loop width, Im Pi(s) = (s^2/(32 pi F^2)) [1 + sqrt(1 - 4r)(1 - 4r + 12 r^2)
+     theta(1 - 4r)], r = M_z^2/s, because the pole of sigma lies inside the physical region of zeta zeta -> a a.
+     W(s) = sigma(s) p(s):  zeta zeta: W = (p_f/(64 pi^2 s)) 2 pi Int dcos (Sum|M|^2/9)(1/2), p_f = sqrt(s)/2;
+                            zeta Psi:  W = (p_f/(64 pi^2 s)) 2 pi Int dcos (Sum|M|^2/6),   p_f = (s - M^2)/(2 sqrt(s)).
+     Polarization sums -g^{mu nu} + p^mu p^nu/M_z^2 (covariant); spin sums by traces Tr[(p3/ + M) X (p2/ + M) Xbar].
+     Thermal average (Maxwell-Boltzmann statistics, Moller velocity), sqrt(s) = m1 + m2 + z T, k_n(x) = e^x K_n(x):
+         <sigma v> = [1/(m1^2 m2^2 k2(m1/T) k2(m2/T))] Int_0^oo dz e^-z s W(s) p(s) k1(sqrt(s)/T).
+   THE BOLTZMANN SYSTEM in N = ln a, with Y = n/s (s the Standard-Model entropy density), x = M/T_d:
+         d ln Y_q/dN = -(s <sigma v>_q/H) (Y_q - Y_q,eq^2/Y_q),
+         d ln Y_z/dN = -(s <sigma v>_zz/H) (Y_z - Y_z,eq^2/Y_z) - (s <sigma v>_c/H) 4 Y_q (1 - Y_z,eq/Y_z),
+         ln[g_s(T) T^3] = C1 - 3N,   ln[g_ds(x) T_d^3] = C2 - 3N,
+     Y_q the yield of ONE of the four two-state quasi-particle species (each annihilates only with its own
+     antiparticle, <sigma v>_q = pi alpha_eff^2/M^2, alpha_eff = 0.15 pi), Y_z the yield of the zeugon (3 states, its
+     own antiparticle); Y_eq = g/(2 pi^2) m^2 T_d K2(m/T_d)/s; H^2 = (pi^2/90)(g T^4 + g_drho T_d^4)/M_Pl^2; the dark
+     sector is an ideal gas of 8 fermionic states of mass M, the zeugon, two amplitude modes and the axion; the ratio
+     of the dark to the Standard-Model entropy is 9 xi_h^3/106.75 (xi_h = T_d/T at the hot epoch).  Start at x = 3 in
+     equilibrium; segment 1 to x = 200 with the equilibrium terms, segment 2 to x = 1e5 without them (there
+     Y_eq/Y < 1e-20 and the terms would underflow).  Omega_q h^2 = 4 M Y_q s0/rho_c, Omega_z h^2 = M_z Y_z s0/rho_c.
+
+   CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/zrelic_wolfram.txt)
+     ZR01-wl  derivation of the effective Lagrangian (quadratic and cubic parts, unitary gauge, theory without the gauge
+              field), the charges QV = 3/2 and QA = 1/2, gauge invariance of the mass term exactly when G -> G + F alpha
+              (2 QA = 1), the contact vertex (y/F) G a Psibar Psi and the Yukawa coupling y (sigma + chi); Clifford
+              algebra; e^x K_n(x) against 40-digit values.
+     ZR02-wl  zeta zeta -> a a from the vertex factors: angle-independent polarization sum at threshold equal to
+              16 M_z^4/F^4 (3A^2 + 2AB + B^2) exactly; threshold sigma v = M_z^2 (3A^2 + 2AB + B^2)/(36 pi F^4) and
+              s-channel alone M_z^6/(3 pi F^4 (m_s^2 - 4 M_z^2)^2) exactly, numerically against Rust; limits at
+              sqrt(s) -> oo by series: M_LL -> (m_s^2 + 2 m_c^2)/F^2, the Goldstone amplitude on light-like momenta
+              -> -(m_s^2 + 2 m_c^2)/F^2, and M_LL + M_GG -> 4 M_z^2/F^2 on the massive momenta.
+     ZR03-wl  zeta Psi -> Psi a from the vertex factors: Ward identity p1_mu M^mu = -i M_z M_G between on-shell spinors
+              at 50 digits, for the quasi-particle and its antiparticle, with the contact vertex (and its failure
+              without it); CP (equal summed |M|^2); isotropy and value of the threshold sigma v against Rust; the
+              compiled fast functions used below equal the vertex construction.
+     ZR04-wl  thermal averages: direct (angular and thermal integrals nested, no table) at seven temperatures for the
+              three Rust tables (pairs, pairs with the s-channel alone, conversion); the tables of W(q) used for the
+              Boltzmann equations against direct values between their nodes; the Wolfram tables of M^2 <sigma v>(x)
+              against all 1441 rows of the Rust tables.
+     ZR05-wl  quasi-particle relic Omega_q h^2 = 0.120 at the benchmark mass (IDA, both scenarios of ZR06/ZR07).
+     ZR06-wl  zeugon relic WITHOUT the conversion at the benchmark xi_h = 0.5, M = 9.32244e3 GeV, against Rust.
+     ZR07-wl  zeugon relic WITH the conversion at the benchmark, against Rust; the trajectories ln Y_q(x), ln Y_z(x)
+              against the Rust trajectories.
+     ZR08-wl  the conversion factors at which the zeugons make 100, 10 and 1 per cent of the observed density (Rust)
+              give these fractions here.
+     ZR09-wl  two-component dark matter: at the five Rust masses (with and without the conversion) quasi-particles and
+              zeugons together give Omega h^2 = 0.120; IDA bookkeeping.
+     ZR10-wl  widths of the amplitude mode from covariant polarization sums in closed form; numbers in units of the
+              cutoff against Rust.
+     ZR11-wl  Sommerfeld factors at zero velocity from the zero-energy radial equation (IDA) against Rust; the
+              weak-coupling coefficient 1 + 2 ln 2.
+   CITED INPUTS: the asymptotic series of K_n (Abramowitz & Stegun, Handbook of Mathematical Functions, 1964, 9.7.2);
+     Dirac matrices in the chiral representation (Peskin & Schroeder, An Introduction to Quantum Field Theory, 1995,
+     Section 3.2); thermal average (Gondolo & Gelmini, Nucl. Phys. B 360 (1991) 145); reduced Planck mass
+     2.435e18 GeV, s0 = 2891.2 cm^-3, rho_c/h^2 = 1.05375e-5 GeV cm^-3, hbar c = 1.97326980e-14 GeV cm; the
+     Standard-Model g and g_s as cited plateaus joined by tanh steps (the model of the Stage 4 freeze-out).
+   INPUTS FROM THE PROJECT: data/condensate/summary.csv (HS vacuum of set A); reports/zrelic_rust.txt and the tables
+     data/zrelic/*.csv of the Rust program (compared here).
+   OUTPUT: reports/zrelic_wolfram.txt; figures/dmde/fig_zeugon_yields.pdf.
+   RUN:  wolframscript -file code/wolfram/zrelic_check.wl   (from any folder)                                       *)
+
+root = DirectoryName[$InputFileName, 3];
+tStart = AbsoluteTime[];
+lap[what_] := Print["[time] " <> what <> " done at " <> ToString[Round[AbsoluteTime[] - tStart, 0.1]] <> " s"];
+out = {"# zrelic_check.wl (Wolfram Language, NDSolve IDA) -- revision 6 of Stage 4: relic density of the stable zeugon"};
+np = 0; nf = 0;
+check[id_, ok_, msg_] := (If[TrueQ[ok], np++, nf++];
+   AppendTo[out, "CHECK " <> id <> " " <> If[TrueQ[ok], "PASS", "FAIL"] <> "  " <> msg]);
+note[s_] := AppendTo[out, s];
+fe[x_, d_: 6] := ToString[ScientificForm[N[x], d, NumberFormat -> (If[#3 == "", #1, #1 <> "e" <> #3] &)]];
+fl[l_, d_: 6] := StringRiffle[fe[#, d] & /@ l, ", "];
+tf[b_] := If[TrueQ[b], "True", "False"];
+
+(* ---------------------------------------------------------------------------------------------- inputs *)
+toNum[x_String] := ToExpression[StringReplace[x, {"e" -> "*^", "E" -> "*^"}]];
+toNum[x_] := x;
+sum = Import[FileNameJoin[{root, "data", "condensate", "summary.csv"}], "CSV"];
+hdr = sum[[1]]; rowA = toNum /@ sum[[2]]; col[nm_] := rowA[[Position[hdr, nm][[1, 1]]]];
+{delta, fL, mzL, msL} = col /@ {"HS_Delta", "HS_F", "HS_Mzeta", "HS_msigma"};
+repText = Import[FileNameJoin[{root, "reports", "zrelic_rust.txt"}], "Text"];
+nstr = (DigitCharacter | "." | "-" | "e" | "+") ..;
+grab[pat_] := toNum[First[StringCases[repText, pat]]];
+rdCSV[f_] := Map[toNum, Rest[Import[FileNameJoin[{root, "data", "zrelic", f}], "CSV"]], {2}];
+
+(* parameters in units of M (machine precision) *)
+mQ = 1.; mZ = mzL/delta; fF = fL/delta; mS = msL/delta; mC = mS; gZ = mZ/fF; yY = mQ/fF; qV = 3/2; qA = 1/2;
+note["# HS vacuum of set A in units of M = Delta: M_z = " <> fe[mZ] <> ", F = " <> fe[fF] <> ", m_sigma = m_chi = " <>
+   fe[mS, 9] <> ", g = M_z/F = " <> fe[gZ] <> ", y = M/F = " <> fe[yY]];
+
+(* ---------------------------------------------------------------------------------------------- Dirac algebra *)
+id4 = IdentityMatrix[4]; z2 = ConstantArray[0, {2, 2}];
+gm0 = ArrayFlatten[{{z2, IdentityMatrix[2]}, {IdentityMatrix[2], z2}}];
+gmi[k_] := ArrayFlatten[{{z2, PauliMatrix[k]}, {-PauliMatrix[k], z2}}];
+gms = {gm0, gmi[1], gmi[2], gmi[3]};
+gm5 = I gm0 . gmi[1] . gmi[2] . gmi[3];
+eta = DiagonalMatrix[{1, -1, -1, -1}];
+mdot[a_, b_] := a . eta . b;
+slash[p_] := p[[1]] gm0 - p[[2]] gmi[1] - p[[3]] gmi[2] - p[[4]] gmi[3];
+projV[p_, mz_] := -eta + Outer[Times, p, p]/mz^2;     (* Sum over polarizations of e^mu e^nu*, upper indices *)
+cliffOK = (And @@ Flatten[Table[gms[[i]] . gms[[j]] + gms[[j]] . gms[[i]] == 2 eta[[i, j]] id4, {i, 4}, {j, 4}]]) &&
+   (And @@ Table[gm5 . gms[[i]] + gms[[i]] . gm5 == 0 id4, {i, 4}]) && gm5 . gm5 == id4 &&
+   gm5 == DiagonalMatrix[{-1, -1, 1, 1}];
+
+(* scaled Bessel functions k_n(x) = e^x K_n(x) *)
+kAsym[nn_, x_] := Sqrt[Pi/(2 x)] Sum[Product[4 nn^2 - (2 j - 1)^2, {j, 1, kk}]/(kk! (8 x)^kk), {kk, 0, 16}];
+kSc[nn_, x_?NumericQ] := If[x < 500, Exp[x] BesselK[nn, x], kAsym[nn, x]];
+kDev = Max[Table[Abs[kSc[nn, x]/N[Exp[SetPrecision[x, 40]] BesselK[nn, SetPrecision[x, 40]], 20] - 1],
+    {nn, 1, 2}, {x, {0.3, 1., 3., 10., 100., 499., 501., 1000., 1.*^4, 1.*^5}}]];
+
+(* ================================================================== ZR01-wl  the effective Lagrangian *)
+cvec[nm_] := Table[Symbol[nm <> ToString[i]], {i, 0, 3}];
+{dsg, dch, dax, dgo, zv} = cvec /@ {"dsg", "dch", "dax", "dgo", "zv"};
+hL = (sg + ch)/Sqrt[2]; hR = (sg - ch)/Sqrt[2]; dhL = (dsg + dch)/Sqrt[2]; dhR = (dsg - dch)/Sqrt[2];
+(* D Phi times the inverse of its phase factor (the factor drops out of |D Phi|^2) *)
+dPhiL = dhL/Sqrt[2] + I (vv + hL)/Sqrt[2] ((dgo + dax)/ff - gg zv);
+dPhiR = dhR/Sqrt[2] + I (vv + hR)/Sqrt[2] ((dgo - dax)/ff - gg zv);
+lagB = Expand[ComplexExpand[Conjugate[dPhiL] . eta . dPhiL + Conjugate[dPhiR] . eta . dPhiR] /. {vv -> ff/Sqrt[2], gg -> mz/ff}];
+scl = Join[{sg -> ep sg, ch -> ep ch}, Thread[dsg -> ep dsg], Thread[dch -> ep dch], Thread[dax -> ep dax],
+   Thread[dgo -> ep dgo], Thread[zv -> ep zv]];
+lagE = Expand[lagB /. scl];
+bv = dgo - mz zv;    (* F B with B = dG/F - g Z *)
+tg2 = (mdot[dsg, dsg] + mdot[dch, dch] + mdot[dax, dax] + mdot[bv, bv])/2;
+tg3 = sg (mdot[bv, bv] + mdot[dax, dax])/ff + 2 ch mdot[bv, dax]/ff;
+okL = Expand[Coefficient[lagE, ep, 0]] === 0 && Expand[Coefficient[lagE, ep, 1]] === 0 &&
+   Expand[Coefficient[lagE, ep, 2] - tg2] === 0 && Expand[Coefficient[lagE, ep, 3] - tg3] === 0;
+okUni = Expand[(tg3 /. Thread[dgo -> 0]) - (sg mdot[dax, dax]/ff + mz^2 sg mdot[zv, zv]/ff - 2 mz ch mdot[zv, dax]/ff)] === 0 &&
+   Expand[(tg2 /. Thread[dgo -> 0]) - (mdot[dsg, dsg] + mdot[dch, dch] + mdot[dax, dax] + mz^2 mdot[zv, zv])/2] === 0;
+okGol = Expand[(tg3 /. Thread[zv -> 0]) - (sg mdot[dgo, dgo]/ff + sg mdot[dax, dax]/ff + 2 ch mdot[dgo, dax]/ff)] === 0;
+(* the quasi-particle *)
+qsol = Solve[Thread[Flatten[DiagonalMatrix[{2, 2, 1, 1}] - (qvs id4 - qas gm5)] == 0], {qvs, qas}];
+okQ = qsol === {{qvs -> 3/2, qas -> 1/2}};
+qmS = DiagonalMatrix[{2, 2, 1, 1}];
+gaugeT[cc_] := Simplify[gm0 . MatrixExp[-I al qmS] . gm0 . MatrixExp[I (th + cc al) gm5] . MatrixExp[I al qmS] -
+     MatrixExp[I th gm5]];
+zero44 = ConstantArray[0, {4, 4}];
+okGauge = gaugeT[1] === zero44 && gaugeT[0] =!= zero44 && gaugeT[2] =!= zero44;
+okSer = Simplify[Normal[Series[MatrixExp[I th gm5], {th, 0, 2}]] - (id4 + I th gm5 - th^2/2 id4)] === zero44;
+massPart[k_] := Expand[-(yy ff) th^k/k! /. th -> (gfd + afd)/ff];   (* order k of -M exp(i theta gamma5), with I^k gamma5^k *)
+okContact = Coefficient[massPart[2] (I)^2, gfd afd] === yy/ff;       (* (y/F) G a Psibar Psi *)
+okPseudo = Coefficient[massPart[1] I, afd] === -I yy;               (* -i y a Psibar gamma5 Psi *)
+okYuk = Coefficient[Expand[-(yy ff) (1 + hL/vv) /. vv -> ff/Sqrt[2]], sg] === -yy;   (* -y (sigma + chi) Psibar Psi *)
+check["ZR01-wl", cliffOK && kDev < 1*^-13 && okL && okUni && okGol && okQ && okGauge && okSer && okContact && okPseudo && okYuk,
+  "effective Lagrangian derived symbolically from |D Phi_L|^2 + |D Phi_R|^2 (F = sqrt2 v, M_z = g F): no constant or " <>
+   "linear term, quadratic part (1/2)[(dsigma)^2 + (dchi)^2 + (da)^2 + (dG - M_z Z)^2], cubic part (1/F) sigma [(dG - " <>
+   "M_z Z)^2 + (da)^2] + (2/F) chi (dG - M_z Z).da: " <> tf[okL] <> "; unitary gauge (1/F) sigma (da)^2 + (M_z^2/F) " <>
+   "sigma Z.Z - (2 M_z/F) chi Z.da with the zeugon mass term (1/2) M_z^2 Z.Z: " <> tf[okUni] <> "; without the gauge " <>
+   "field (1/F) sigma (dG)^2 + (1/F) sigma (da)^2 + (2/F) chi dG.da: " <> tf[okGol] <> "; zeugon charges diag(2,2,1,1) = " <>
+   "QV - QA gamma5 gives QV = 3/2, QA = 1/2: " <> tf[okQ] <> "; the mass term -M Psibar exp[i (G + a) gamma5/F] Psi is " <>
+   "invariant under Psi -> exp(i alpha Q) Psi exactly when G -> G + F alpha (shift coefficient 2 QA = 1; 0 and 2 fail): " <>
+   tf[okGauge] <> "; its first and second orders give -i y a Psibar gamma5 Psi and the contact vertex (y/F) G a Psibar Psi, " <>
+   "and M (1 + h_L/v) gives -y (sigma + chi) Psibar Psi: " <> tf[okSer && okContact && okPseudo && okYuk] <>
+   "; Clifford algebra and gamma5 = diag(-1,-1,1,1): " <> tf[cliffOK] <> "; e^x K_n(x) (built-in below 500, asymptotic " <>
+   "series above) against 40-digit values for n = 1, 2 and x = 0.3 to 1e5: " <> fe[kDev, 2]];
+lap["ZR01"];
+
+(* ================================================================== vertex factors and amplitudes *)
+(* zeta zeta -> a a.  Vertex factors from the unitary-gauge Lagrangian (i x coupling; d a -> +i k for an outgoing
+   axion): sigma Z Z: 2 i (M_z^2/F) eta_{mu nu} (two ways to attach the zeugons); sigma a a: 2 i (1/F)(i k1).(i k2);
+   chi Z a: i (-2 M_z/F)(i k)_mu.  The matrix iT_{mu nu} gives iM = e1^mu iT_{mu nu} e2^nu. *)
+iTensZZ[{p1_, p2_, k1_, k2_}, {mz_, ms_, mc_, f_}, propSig_, tu_] := Module[{s, t, u, vSZZ, vSaa, vCZa},
+   s = mdot[p1 + p2, p1 + p2]; t = mdot[p1 - k1, p1 - k1]; u = mdot[p1 - k2, p1 - k2];
+   vSZZ = 2 I mz^2/f eta; vSaa = 2 I (1/f) mdot[I k1, I k2]; vCZa[k_] := I (-2 mz/f) (eta . (I k));
+   vSZZ propSig[s] vSaa + tu (Outer[Times, vCZa[k1], vCZa[k2]] I/(t - mc^2) + Outer[Times, vCZa[k2], vCZa[k1]] I/(u - mc^2))];
+(* G G -> a a in the theory without the gauge field: sigma G G: 2 i (1/F)(-i p1).(-i p2); chi G a: i (2/F)(-i p).(i k) *)
+ampGG[{p1_, p2_, k1_, k2_}, {mz_, ms_, mc_, f_}] := Module[{s, t, u, vSGG, vSaa, vCGa},
+   s = mdot[p1 + p2, p1 + p2]; t = mdot[p1 - k1, p1 - k1]; u = mdot[p1 - k2, p1 - k2];
+   vSGG = 2 I (1/f) mdot[-I p1, -I p2]; vSaa = 2 I (1/f) mdot[I k1, I k2]; vCGa[p_, k_] := I (2/f) mdot[-I p, I k];
+   -I (vSGG I/(s - ms^2) vSaa + vCGa[p1, k1] I/(t - mc^2) vCGa[p2, k2] + vCGa[p1, k2] I/(u - mc^2) vCGa[p2, k1])];
+
+(* ================================================================== ZR02-wl  zeta zeta -> a a *)
+symP = {mzs, mss, mcs, fs};
+treeS[ms_] := (I/(# - ms^2) &);
+(* threshold: p1 = p2 = (M_z, 0), axions back to back with energy M_z at polar angle theta *)
+kinThr = {{mzs, 0, 0, 0}, {mzs, 0, 0, 0}, {mzs, mzs sn, 0, mzs cs}, {mzs, -mzs sn, 0, -mzs cs}};
+sumThr[tu_] := Module[{tt = -I iTensZZ[kinThr, symP, treeS[mss], tu]},
+   Simplify[Tr[tt . projV[kinThr[[2]], mzs] . Transpose[tt] . projV[kinThr[[1]], mzs]] /. sn -> Sqrt[1 - cs^2]]];
+aA = 2 mzs^2/(mss^2 - 4 mzs^2); bB = 2 mzs^2/(mzs^2 + mcs^2);
+sThr = sumThr[1]; sThrS = sumThr[0];
+okThr = Simplify[sThr - 16 mzs^4/fs^4 (3 aA^2 + 2 aA bB + bB^2)] === 0 && FreeQ[sThr, cs];
+(* W at threshold and sigma v = W (m1 + m2)/(m1 m2) = 2 W/M_z *)
+svOf[sig_] := 2/mzs (mzs/(64 Pi^2 4 mzs^2)) 2 Pi Integrate[sig/9/2, {cs, -1, 1}];
+svSym = Simplify[svOf[sThr]]; svSymS = Simplify[svOf[sThrS]];
+okSvSym = Simplify[svSym - mzs^2 (3 aA^2 + 2 aA bB + bB^2)/(36 Pi fs^4)] === 0 &&
+   Simplify[svSymS - mzs^6/(3 Pi fs^4 (mss^2 - 4 mzs^2)^2)] === 0;
+numP = {mzs -> mZ, mss -> mS, mcs -> mC, fs -> fF};
+svZZthr = svSym /. numP; svZZthrS = svSymS /. numP;
+rSvZZ = grab["threshold sigma v = " ~~ x : nstr ~~ "/M^2 (closed form" :> x];
+rSvZZs = grab["s-channel alone " ~~ x : nstr ~~ " (M_z^6" :> x];
+devSv = Max[Abs[svZZthr/rSvZZ - 1], Abs[svZZthrS/rSvZZs - 1]];
+(* high energy: E = sqrt(s)/2 = 1/dl, series in dl *)
+pzE = Sqrt[1 - mzs^2 dl^2]/dl; enE = 1/dl;
+kinHE = {{enE, 0, 0, pzE}, {enE, 0, 0, -pzE}, {enE, enE sn, 0, enE cs}, {enE, -enE sn, 0, -enE cs}};
+kinLight = {{enE, 0, 0, enE}, {enE, 0, 0, -enE}, kinHE[[3]], kinHE[[4]]};
+eL1 = {pzE, 0, 0, enE}/mzs; eL2 = {pzE, 0, 0, -enE}/mzs;    (* longitudinal polarizations *)
+mLL = eL1 . (-I iTensZZ[kinHE, symP, treeS[mss], 1]) . eL2;
+serLim[ex_] := Simplify[Normal[Series[ex /. sn -> Sqrt[1 - cs^2], {dl, 0, 0}]], Assumptions -> {-1 < cs < 1, mzs > 0, fs > 0}];
+limLL = serLim[mLL]; limGGl = serLim[ampGG[kinLight, symP]]; limSum = serLim[mLL + ampGG[kinHE, symP]];
+okHE = Simplify[limLL - (mss^2 + 2 mcs^2)/fs^2] === 0 && Simplify[limGGl + (mss^2 + 2 mcs^2)/fs^2] === 0 &&
+   Simplify[limSum - 4 mzs^2/fs^2] === 0;
+check["ZR02-wl", okThr && okSvSym && devSv < 2*^-8 && okHE,
+  "zeta zeta -> a a built from the vertex factors: at threshold the polarization sum is independent of the angle and " <>
+   "equals 16 M_z^4/F^4 (3A^2 + 2AB + B^2), A = 2M_z^2/(m_s^2 - 4M_z^2), B = 2M_z^2/(M_z^2 + m_c^2): " <> tf[okThr] <>
+   "; threshold sigma v = M_z^2 (3A^2 + 2AB + B^2)/(36 pi F^4) and, s-channel alone, M_z^6/(3 pi F^4 (m_s^2 - 4M_z^2)^2) " <>
+   "exactly: " <> tf[okSvSym] <> "; numerically " <> fe[svZZthr, 9] <> "/M^2 and " <> fe[svZZthrS, 9] <> "/M^2 (Rust " <>
+   fe[rSvZZ, 9] <> ", " <> fe[rSvZZs, 9] <> "; largest relative difference " <> fe[devSv, 2] <> "); series at sqrt(s) -> " <>
+   "oo: longitudinal amplitude -> (m_s^2 + 2 m_c^2)/F^2, Goldstone amplitude on light-like momenta -> -(m_s^2 + 2 m_c^2)/F^2 " <>
+   "(factor (-i)^2 = -1 for two longitudinal zeugons), and on the massive momenta M_LL + M_GG -> 4 M_z^2/F^2: " <> tf[okHE]];
+lap["ZR02"];
+
+(* ================================================================== ZR03-wl  zeta Psi -> Psi a *)
+(* vertex factors read off the Lagrangian; the global parameters are read at call time (Block below sets 50 digits) *)
+qmat[anti_] := If[anti, -qV, qV] id4 - qA gm5;
+propF[pp_] := I (slash[pp] + mQ id4)/(mdot[pp, pp] - mQ^2);
+propC[q2_] := I/(q2 - mC^2);
+vZpsi[e_, anti_] := I gZ slash[e] . qmat[anti];       (* g Psibar gamma^mu (QV - QA gamma5) Psi Z_mu *)
+vApsi[] := yY gm5;                                     (* -i y a Psibar gamma5 Psi *)
+vGpsi[] := yY gm5;                                     (* -i y G Psibar gamma5 Psi *)
+vCpsi[] := -I yY;                                      (* -y chi Psibar Psi *)
+vCZa1[e_, k_] := I (-2 mZ/fF) mdot[e, I k];            (* -(2 M_z/F) chi Z.da, outgoing axion *)
+vCGa1[p_, k_] := I (2/fF) mdot[-I p, I k];             (* (2/F) chi dG.da, incoming G, outgoing axion *)
+vGApsi[] := I yY/fF;                                   (* (y/F) G a Psibar Psi *)
+(* iM = ubar(p3) X u(p2): s-channel (absorb the zeugon, then emit the axion), u-channel, chi in the t-channel *)
+xZ[{p1_, p2_, p3_, k_}, e_, anti_] := vApsi[] . propF[p1 + p2] . vZpsi[e, anti] + vZpsi[e, anti] . propF[p2 - k] . vApsi[] +
+   vCZa1[e, k] propC[mdot[p1 - k, p1 - k]] vCpsi[] id4;
+xG[{p1_, p2_, p3_, k_}, contact_] := vApsi[] . propF[p1 + p2] . vGpsi[] + vGpsi[] . propF[p2 - k] . vApsi[] +
+   vCGa1[p1, k] propC[mdot[p1 - k, p1 - k]] vCpsi[] id4 + contact vGApsi[] id4;
+pcm[s_, m1_, m2_] := Sqrt[Max[(s - (m1 + m2)^2) (s - (m1 - m2)^2), 0]]/(2 Sqrt[s]);
+sOfQ[q_, m1_, m2_] := (Sqrt[q^2 + m1^2] + Sqrt[q^2 + m2^2])^2;
+kinConv[s_, c_] := Module[{rs = Sqrt[s], pa, e1, e2, k0, sn1},
+   pa = pcm[s, mZ, mQ]; e1 = Sqrt[pa^2 + mZ^2]; e2 = Sqrt[pa^2 + mQ^2]; k0 = (s - mQ^2)/(2 rs); sn1 = Sqrt[1 - c^2];
+   {{e1, 0, 0, pa}, {e2, 0, 0, -pa}, {rs - k0, -k0 sn1, 0, -k0 c}, {k0, k0 sn1, 0, k0 c}}];
+barM[x_] := gm0 . ConjugateTranspose[x] . gm0;
+(* summed |M|^2 with the covariant polarization sum: P^{mu nu} Tr[(p3/ + M) X_mu (p2/ + M) Xbar_nu] *)
+sumConvGen[s_, c_, anti_] := Module[{kin = kinConv[s, c], a3, a2, xs, xb, pr},
+   a3 = slash[kin[[3]]] + mQ id4; a2 = slash[kin[[2]]] + mQ id4;
+   xs = Table[xZ[kin, UnitVector[4, i], anti], {i, 4}]; xb = barM /@ xs; pr = projV[kin[[1]], mZ];
+   Re[Sum[pr[[i, j]] Tr[a3 . xs[[i]] . a2 . xb[[j]]], {i, 4}, {j, 4}]]];
+wp = 50;
+{delta50, fL50, mzL50, msL50} = SetPrecision[{delta, fL, mzL, msL}, wp];
+p50 = {mQ -> SetPrecision[1, wp], mZ -> mzL50/delta50, fF -> fL50/delta50, mS -> msL50/delta50, mC -> msL50/delta50};
+with50[expr_] := Block[{mQ = SetPrecision[1, wp], mZ = mzL50/delta50, fF = fL50/delta50, mS = msL50/delta50,
+     mC = msL50/delta50, gZ = mzL50/fL50, yY = delta50/fL50, qV = 3/2, qA = 1/2}, expr];
+SetAttributes[with50, HoldAll];
+wardDev[contact_] := with50[Max[Flatten[Table[
+      Module[{kin = kinConv[sOfQ[SetPrecision[q, wp], mZ, mQ], SetPrecision[c, wp]], a3, a2, gz, gg},
+       a3 = slash[kin[[3]]] + mQ id4; a2 = slash[kin[[2]]] + mQ id4;
+       gg = a3 . (-I xG[kin, contact]) . a2;
+       gz = a3 . xZ[kin, kin[[1]]/mZ, anti] . a2;
+       Max[Abs[Flatten[gz - gg]]]/Max[Abs[Flatten[gg]]]],
+      {q, {1/1000, 1/10, 1/2, 2, 8, 100}}, {c, {-9/10, -3/10, 2/5, 19/20}}, {anti, {False, True}}]]]];
+ward1 = wardDev[1]; ward0 = wardDev[0];
+cpDev = with50[Max[Table[Abs[sumConvGen[sOfQ[SetPrecision[q, wp], mZ, mQ], SetPrecision[c, wp], False]/
+        sumConvGen[sOfQ[SetPrecision[q, wp], mZ, mQ], SetPrecision[c, wp], True] - 1], {q, {1/1000, 1/2, 8}}, {c, {-9/10, 2/5}}]]];
+(* threshold: q = 0, the summed |M|^2 does not depend on the direction of the axion *)
+{svCVthr, isoDev} = with50[Module[{s0t = (mQ + mZ)^2, sig, pf},
+    sig = sumConvGen[s0t, SetPrecision[-9/10, wp], False];
+    pf = (s0t - mQ^2)/(2 Sqrt[s0t]);
+    {pf/(64 Pi^2 s0t) 2 Pi 2 sig/6 (mQ + mZ)/(mQ mZ), Abs[sumConvGen[s0t, SetPrecision[2/5, wp], False]/sig - 1]}]];
+rSvCV = grab["(Goldstone equivalence); threshold sigma v = " ~~ x : nstr ~~ "/M^2" :> x];
+rRatio = grab["/M^2, " ~~ x : nstr ~~ " times the threshold sigma v of zeugon pairs" :> x];
+(* longitudinal zeugon against the eaten phase at sqrt(s) = 3000 M, summed over spins *)
+eqDev = with50[Module[{kin = kinConv[SetPrecision[3000, wp]^2, SetPrecision[1/2, wp]], a3, a2, eL, xl, xg},
+    a3 = slash[kin[[3]]] + mQ id4; a2 = slash[kin[[2]]] + mQ id4;
+    eL = {kin[[1, 4]], 0, 0, kin[[1, 1]]}/mZ;
+    xl = xZ[kin, eL, False]; xg = xG[kin, 1];
+    Abs[Re[Tr[a3 . xl . a2 . barM[xl]]]/Re[Tr[a3 . xg . a2 . barM[xg]]] - 1]]];
+lap["ZR03 (50 digits)"];
+
+(* compiled versions of the two summed |M|^2 (machine precision), for the angular integrals *)
+gmsC = N[gms] + 0. I; gm5C = N[gm5] + 0. I; idC = N[id4] + 0. I;
+sumConvC = With[{gl = gmsC, g5 = gm5C, id = idC, et = {1., -1., -1., -1.}, mz = N[mZ], mq = N[mQ], mc = N[mC], f = N[fF],
+     gz = N[gZ], y = N[yY], qv = N[qV], qa = N[qA]},
+   Compile[{{s, _Real}, {c, _Real}, {sgnv, _Real}},
+    Module[{rs, pa, e1, e2, k0, sn1, p1, p2, p3, k, ps, pu, pt, t, u, sps, spu, sp2, sp3, qm, xs, xb, pr, tot, d, g0},
+     rs = Sqrt[s];
+     pa = Sqrt[Max[(s - (mz + mq)^2) (s - (mz - mq)^2), 0.]]/(2. rs);
+     e1 = Sqrt[pa^2 + mz^2]; e2 = Sqrt[pa^2 + mq^2]; k0 = (s - mq^2)/(2. rs); sn1 = Sqrt[Max[1. - c^2, 0.]];
+     p1 = {e1, 0., 0., pa}; p2 = {e2, 0., 0., -pa}; p3 = {rs - k0, -k0 sn1, 0., -k0 c}; k = {k0, k0 sn1, 0., k0 c};
+     ps = p1 + p2; pu = p2 - k; pt = p1 - k;
+     t = pt[[1]]^2 - pt[[2]]^2 - pt[[3]]^2 - pt[[4]]^2; u = pu[[1]]^2 - pu[[2]]^2 - pu[[3]]^2 - pu[[4]]^2;
+     sps = ps[[1]] gl[[1]] - ps[[2]] gl[[2]] - ps[[3]] gl[[3]] - ps[[4]] gl[[4]] + mq id;
+     spu = pu[[1]] gl[[1]] - pu[[2]] gl[[2]] - pu[[3]] gl[[3]] - pu[[4]] gl[[4]] + mq id;
+     sp2 = p2[[1]] gl[[1]] - p2[[2]] gl[[2]] - p2[[3]] gl[[3]] - p2[[4]] gl[[4]] + mq id;
+     sp3 = p3[[1]] gl[[1]] - p3[[2]] gl[[2]] - p3[[3]] gl[[3]] - p3[[4]] gl[[4]] + mq id;
+     qm = sgnv qv id - qa g5; g0 = gl[[1]];
+     (* X_mu for the polarization basis vector of index mu: e-slash = eta_{mu mu} gamma^mu, e.k = eta_{mu mu} k^mu *)
+     xs = Table[-gz y (g5 . sps . (et[[i]] gl[[i]]) . qm/(s - mq^2) + (et[[i]] gl[[i]]) . qm . spu . g5/(u - mq^2)) +
+        (2. mz/f) y et[[i]] k[[i]]/(t - mc^2) id, {i, 4}];
+     xb = Table[g0 . Conjugate[Transpose[xs[[j]]]] . g0, {j, 4}];
+     pr = Table[If[i == j, -et[[i]], 0.] + p1[[i]] p1[[j]]/mz^2, {i, 4}, {j, 4}];
+     tot = 0. + 0. I;
+     Do[If[pr[[i, j]] != 0., d = sp3 . xs[[i]] . sp2 . xb[[j]]; tot += pr[[i, j]] (d[[1, 1]] + d[[2, 2]] + d[[3, 3]] + d[[4, 4]])],
+      {i, 4}, {j, 4}];
+     Re[tot]]]];
+sumZZC = With[{et = {1., -1., -1., -1.}, mz = N[mZ], ms = N[mS], mc = N[mC], f = N[fF]},
+   Compile[{{s, _Real}, {c, _Real}, {width, _Real}, {tu, _Real}},
+    Module[{e, pa, sn1, p1, p2, k1, k2, pt, pv, t, u, r, ipi, ds, cc, kk, tt, pr1, pr2, d},
+     e = Sqrt[s]/2.; pa = Sqrt[Max[e^2 - mz^2, 0.]]; sn1 = Sqrt[Max[1. - c^2, 0.]];
+     p1 = {e, 0., 0., pa}; p2 = {e, 0., 0., -pa}; k1 = {e, e sn1, 0., e c}; k2 = {e, -e sn1, 0., -e c};
+     pt = p1 - k1; pv = p1 - k2;
+     t = pt[[1]]^2 - pt[[2]]^2 - pt[[3]]^2 - pt[[4]]^2; u = pv[[1]]^2 - pv[[2]]^2 - pv[[3]]^2 - pv[[4]]^2;
+     r = mz^2/s;
+     ipi = width s^2/(32. Pi f^2) (1. + If[4. r < 1., Sqrt[1. - 4. r] (1. - 4. r + 12. r^2), 0.]);
+     ds = 1./(s - ms^2 + I ipi);
+     cc = 4. mz^2/f^2;
+     kk = k1[[1]] k2[[1]] - k1[[2]] k2[[2]] - k1[[3]] k2[[3]] - k1[[4]] k2[[4]];
+     tt = Table[cc kk ds If[i == j, et[[i]], 0.] + cc tu (et[[i]] k1[[i]] et[[j]] k2[[j]]/(t - mc^2) +
+          et[[i]] k2[[i]] et[[j]] k1[[j]]/(u - mc^2)), {i, 4}, {j, 4}];
+     pr1 = Table[If[i == j, -et[[i]], 0.] + p1[[i]] p1[[j]]/mz^2, {i, 4}, {j, 4}];
+     pr2 = Table[If[i == j, -et[[i]], 0.] + p2[[i]] p2[[j]]/mz^2, {i, 4}, {j, 4}];
+     d = tt . pr2 . Conjugate[Transpose[tt]] . pr1;
+     Re[d[[1, 1]] + d[[2, 2]] + d[[3, 3]] + d[[4, 4]]]]]];
+(* the compiled functions against the vertex construction (machine precision) *)
+imPi[s_] := Module[{r = mZ^2/s}, s^2/(32 Pi fF^2) (1 + If[4 r < 1, Sqrt[1 - 4 r] (1 - 4 r + 12 r^2), 0])];
+kinZZ[s_, c_] := Module[{e = Sqrt[s]/2, pa, sn1}, pa = Sqrt[Max[e^2 - mZ^2, 0]]; sn1 = Sqrt[1 - c^2];
+   {{e, 0, 0, pa}, {e, 0, 0, -pa}, {e, e sn1, 0, e c}, {e, -e sn1, 0, -e c}}];
+sumZZGen[s_, c_, width_, tu_] := Module[{kin = kinZZ[s, c], tt},
+   tt = -I iTensZZ[kin, {mZ, mS, mC, fF}, If[width, (I/(# - mS^2 + I imPi[#]) &), (I/(# - mS^2) &)], tu];
+   Re[Tr[tt . projV[kin[[2]], mZ] . ConjugateTranspose[tt] . projV[kin[[1]], mZ]]]];
+cmpDev = Max[Join[
+    Flatten[Table[Abs[sumConvC[sOfQ[q, mZ, mQ], c, sg1]/sumConvGen[sOfQ[q, mZ, mQ], c, sg1 < 0] - 1],
+      {q, {0.01, 0.7, 5.}}, {c, {-0.95, 0.1, 0.8}}, {sg1, {1., -1.}}]],
+    Flatten[Table[Abs[sumZZC[sOfQ[q, mZ, mZ], c, w, tu]/sumZZGen[sOfQ[q, mZ, mZ], c, w == 1., tu] - 1],
+      {q, {0.01, 0.7, 5.}}, {c, {-0.95, 0.1, 0.8}}, {w, {0., 1.}}, {tu, {0., 1.}}]]]];
+check["ZR03-wl", ward1 < 1*^-40 && ward0 > 1*^-3 && cpDev < 1*^-40 && isoDev < 1*^-40 && Abs[svCVthr/rSvCV - 1] < 2*^-6 &&
+   Abs[svCVthr/svZZthr/rRatio - 1] < 1*^-5 && eqDev < 1*^-6 && cmpDev < 1*^-11,
+  "zeta Psi -> Psi a built from the vertex factors: Ward identity p1_mu M^mu = -i M_z M_G between on-shell spinors " <>
+   "(polarization replaced by p1/M_z against the eaten phase, 48 points from threshold to q = 100 M, quasi-particle " <>
+   "and antiparticle) at 50 digits: " <> fe[ward1, 2] <> " with the contact vertex (y/F) G a Psibar Psi, " <>
+   fe[ward0, 2] <> " without it; the factor -i per longitudinal zeugon agrees with (-i)^2 = -1 of ZR02-wl; CP (summed " <>
+   "|M|^2 on a quasi-particle and on its antiparticle): " <> fe[cpDev, 2] <> "; at threshold the summed |M|^2 does not " <>
+   "depend on the axion direction (" <> fe[isoDev, 2] <> ") and sigma v = " <> fe[svCVthr, 10] <> "/M^2 (Rust " <>
+   fe[rSvCV, 7] <> "), " <> fe[svCVthr/svZZthr, 7] <> " times the pair value (Rust " <> fe[rRatio, 6] <> "); " <>
+   "longitudinal zeugon / eaten phase at sqrt(s) = 3000 M, summed over spins: " <> fe[eqDev, 2] <> " from 1; the compiled " <>
+   "functions used for the integrals equal the vertex construction to " <> fe[cmpDev, 2]];
+lap["ZR03"];
+
+(* ================================================================== ZR04-wl  thermal averages *)
+fZZ[s_?NumericQ, c_?NumericQ, w_, tu_] := sumZZC[s, c, w, tu];
+fCV[s_?NumericQ, c_?NumericQ] := sumConvC[s, c, 1.];
+wZZ[s_?NumericQ, w_, tu_] := Sqrt[s]/2/(64 Pi^2 s) 2 Pi NIntegrate[fZZ[s, c, w, tu], {c, -1, 0, 1},
+     Method -> {"GlobalAdaptive", "SymbolicProcessing" -> 0}, PrecisionGoal -> 11, AccuracyGoal -> Infinity, MaxRecursion -> 40]/9/2;
+wCV[s_?NumericQ] := (s - mQ^2)/(2 Sqrt[s])/(64 Pi^2 s) 2 Pi NIntegrate[fCV[s, c],
+     {c, -1, -1 + 10^-6, -1 + 10^-4, -1 + 10^-2, -1/2, 0, 1/2, 1},
+     Method -> {"GlobalAdaptive", "SymbolicProcessing" -> 0}, PrecisionGoal -> 11, AccuracyGoal -> Infinity, MaxRecursion -> 40]/6;
+thermalAvg[wf_, m1_, m2_, temp_, zmax_] := NIntegrate[
+     With[{rs = m1 + m2 + z temp}, Exp[-z] rs^2 wf[rs^2] pcm[rs^2, m1, m2] kSc[1, rs/temp]], {z, 0, 1, 4, zmax},
+     Method -> {"GlobalAdaptive", "SymbolicProcessing" -> 0}, PrecisionGoal -> 10, AccuracyGoal -> Infinity, MaxRecursion -> 40]/
+   (m1^2 m2^2 kSc[2, m1/temp] kSc[2, m2/temp]);
+rt = rdCSV["sigmav_tables.csv"];     (* x, M^2 <sigma v>: pairs, pairs (s-channel), conversion *)
+rtX = rt[[All, 1]];
+pickRow[xt_] := First[Ordering[Abs[Log[rtX] - Log[xt]], 1]];
+rows = pickRow /@ {3., 10., 25., 60., 150., 1000., 1.*^4};
+direct = Table[With[{x = rtX[[i]]},
+     {thermalAvg[wZZ[#, 1., 1.] &, mZ, mZ, 1/x, 64.], thermalAvg[wZZ[#, 1., 0.] &, mZ, mZ, 1/x, 64.],
+      thermalAvg[wCV, mZ, mQ, 1/x, 64.]}], {i, rows}];
+devDirect = Max[Abs[direct/rt[[rows, 2 ;; 4]] - 1]];
+lap["ZR04 direct thermal averages"];
+(* tables of W against the centre-of-mass momentum q of the initial particles (q = 16 (i/240)^2), for the
+   Boltzmann equations *)
+qNodes = Table[16. (i/240)^2, {i, 0, 240}];
+wzzTab = Interpolation[Transpose[{qNodes, wZZ[sOfQ[#, mZ, mZ], 1., 1.] & /@ qNodes}], InterpolationOrder -> 3];
+wcvTab = Interpolation[Transpose[{qNodes, wCV[sOfQ[#, mZ, mQ]] & /@ qNodes}], InterpolationOrder -> 3];
+qMid = Table[16. ((i + 0.5)/240)^2, {i, 2, 238, 12}];
+devWtab = Max[Join[Abs[wzzTab[#]/wZZ[sOfQ[#, mZ, mZ], 1., 1.] - 1] & /@ qMid, Abs[wcvTab[#]/wCV[sOfQ[#, mZ, mQ]] - 1] & /@ qMid]];
+zCap[m1_, m2_, x_] := Min[(Sqrt[sOfQ[16., m1, m2]] - m1 - m2) x, 64.];
+svFromTab[tab_, m1_, m2_, x_] := thermalAvg[tab[pcm[#, m1, m2]] &, m1, m2, 1/x, zCap[m1, m2, x]];
+uNodes = Subdivide[Log[2.5], Log[1.2*^5], 96];
+svZZu = Interpolation[Transpose[{uNodes, svFromTab[wzzTab, mZ, mZ, Exp[#]] & /@ uNodes}], InterpolationOrder -> 3];
+svCVu = Interpolation[Transpose[{uNodes, svFromTab[wcvTab, mZ, mQ, Exp[#]] & /@ uNodes}], InterpolationOrder -> 3];
+devUtab = Max[Abs[svZZu[Log[rtX]]/rt[[All, 2]] - 1], Abs[svCVu[Log[rtX]]/rt[[All, 4]] - 1]];
+check["ZR04-wl", devDirect < 1*^-6 && devWtab < 1*^-7 && devUtab < 1*^-5,
+  "thermal averages (adaptive Gauss-Kronrod quadrature in the angle with break points towards the u-channel peak, " <>
+   "NIntegrate in z with its end-point singularity handler, no table): M^2 <sigma v> at x = M/T_d = " <>
+   fl[rtX[[rows]], 4] <> ": pairs " <> fl[direct[[All, 1]], 8] <> "; pairs, s-channel alone " <> fl[direct[[All, 2]], 8] <>
+   "; conversion " <> fl[direct[[All, 3]], 8] <> "; largest relative difference from the Rust tables " <> fe[devDirect, 2] <>
+   "; the tables of W(q) used below (241 nodes, cubic) against direct values between the nodes: " <> fe[devWtab, 2] <>
+   "; the Wolfram tables of M^2 <sigma v> against u = ln x (97 nodes, cubic) against all 1441 rows of the Rust tables: " <>
+   fe[devUtab, 2]];
+lap["ZR04"];
+
+(* ================================================================== Boltzmann equations with IDA *)
+MPl = 2.435*^18; rhocH2 = 1.05375*^-5; s0cm = 2891.2; hbarc = 1.97326980*^-14;
+rhocPerH2 = rhocH2 hbarc^3; s0 = s0cm hbarc^3; s0O = s0/rhocPerH2;
+aeff = 0.15 Pi; svQ[m_] := Pi aeff^2/m^2;
+stT = {3.0*^-4, 0.12, 0.2, 0.6, 1.5, 20., 45.}; stG = {10.75, 17.25, 61.75, 75.75, 86.25, 96.25, 106.75};
+th1[l_, i_] := 0.5 (1 + Tanh[(l - Log[stT[[i]]])/0.25]);
+gL[l_] := 3.36 + (10.75 - 3.36) th1[l, 1] + Sum[(stG[[i]] - stG[[i - 1]]) th1[l, i], {i, 2, 7}];
+gsL[l_] := 3.91 + (10.75 - 3.91) th1[l, 1] + Sum[(stG[[i]] - stG[[i - 1]]) th1[l, i], {i, 2, 7}];
+(* free-gas thermodynamics per degree of freedom from the Bessel series (r = m/T; sgn = +1 bosons, -1 fermions):
+   rho/T^4 = (1/2 pi^2) Sum_k sgn^(k+1) [3 r^2 K_2(k r)/k^2 + r^3 K_1(k r)/k], p/T^4 = (1/2 pi^2) Sum_k sgn^(k+1) r^2 K_2(k r)/k^2;
+   g_rho = rho/(pi^2 T^4/30), g_s = (rho + p)/(2 pi^2 T^4/45); terms with k r > 600 are below 1e-260 and dropped *)
+bessDof[r_, sgn_] := Module[{rho = 0. r, p = 0. r, kr, mask, k1, k2},
+   Do[kr = k r; mask = UnitStep[600. - kr]; kr = Clip[kr, {1.*^-6, 600.}]; k2 = BesselK[2, kr]; k1 = BesselK[1, kr];
+    rho += mask sgn^(k + 1) (3 r^2 k2/k^2 + r^3 k1/k)/(2 Pi^2); p += mask sgn^(k + 1) r^2 k2/k^2/(2 Pi^2), {k, 80}];
+   {30/Pi^2 rho, 45/(2 Pi^2) (rho + p)}];
+(* the condensed dark sector at x = M/T_d: 8 fermionic states of mass M, the zeugon (3 states), TWO amplitude modes
+   (sigma and chi) and the massless axion; returns {g_ds, g_drho} *)
+darkDof2[x_, {muz_, mus_}] := Module[{q = bessDof[x, -1], zz = bessDof[muz x, 1], a = bessDof[mus x, 1]},
+   {8 q[[2]] + 3 zz[[2]] + 2 a[[2]] + 1, 8 q[[1]] + 3 zz[[1]] + 2 a[[1]] + 1}];
+uGrid = Subdivide[Log[2.], Log[2.*^5], 6000];
+specZ = Module[{tab = darkDof2[Exp[uGrid], {mZ, mS}]},
+   {Interpolation[Transpose[{uGrid, tab[[1]]}], Method -> "Spline"], Interpolation[Transpose[{uGrid, tab[[2]]}], Method -> "Spline"]}];
+lap["dark-sector thermodynamics"];
+nSolve = 0; nLoose = 0; nFail = 0;
+idaSolve[eqs_, vars_, {nv_, a_, b_}] := Module[{sol = $Failed, k = 0, goals = {{12, 10}, {11, 9}, {10, 8}}},
+   nSolve++;
+   While[sol === $Failed && k < Length[goals], k++;
+    sol = Quiet[NDSolve[eqs, vars, {nv, a, b}, Method -> {"IDA"}, AccuracyGoal -> goals[[k, 1]],
+        PrecisionGoal -> goals[[k, 2]], MaxSteps -> 10^7], {NDSolve::nderr, NDSolve::mxst}];
+    If[Head[sol] =!= List || (First[vars] /. sol[[1]])["Domain"][[1, 2]] < b - 1*^-9 (Abs[b] + 1), sol = $Failed]];
+   If[k > 1, nLoose++]; If[sol === $Failed, nFail++];
+   If[sol === $Failed, $Failed, sol[[1]]]];
+lnYeq[gq_, mass_, ltdv_, ltv_] := Log[gq/(2 Pi^2)] + 2 Log[mass] + ltdv + Log[BesselK[2, mass Exp[-ltdv]]] -
+   Log[2 Pi^2/45 gsL[ltv] Exp[3 ltv]];
+(* one coupled integration for the quasi-particle mass m (GeV), xi_h and the factor fc on the conversion rate *)
+relic[m_?NumericQ, xi_?NumericQ, fc_?NumericQ] := Module[
+   {lnM = Log[m], x0 = 3., gdsI, gdrI, wq, wz, lt, ltd, n, sE, hE, wqE, wzE, rq, rz, rc, cons, vars, lt0, ltd0, lnC1,
+    lnC2, nOf, n1, n2, sol1, sol2, st1, l, ic},
+   {gdsI, gdrI} = specZ;
+   ltd0 = Log[m/x0];
+   lt0 = l /. FindRoot[Log[gsL[l]] + 3 l == Log[gdsI[Log[x0]]] + 3 ltd0 - Log[9 xi^3/106.75], {l, ltd0 - Log[xi]},
+       AccuracyGoal -> 15, PrecisionGoal -> 15];
+   lnC1 = Log[gsL[lt0]] + 3 lt0; lnC2 = Log[gdsI[Log[x0]]] + 3 ltd0;
+   sE = 2 Pi^2/45 gsL[lt[n]] Exp[3 lt[n]];
+   hE = Sqrt[Pi^2/90 (gL[lt[n]] Exp[4 lt[n]] + gdrI[lnM - ltd[n]] Exp[4 ltd[n]])]/MPl;
+   wqE = lnYeq[2, m, ltd[n], lt[n]]; wzE = lnYeq[3, mZ m, ltd[n], lt[n]];
+   rq = sE svQ[m]/hE; rz = sE svZZu[lnM - ltd[n]]/(m^2 hE); rc = fc sE svCVu[lnM - ltd[n]]/(m^2 hE);
+   cons = {Log[gsL[lt[n]]] + 3 lt[n] == lnC1 - 3 n, Log[gdsI[lnM - ltd[n]]] + 3 ltd[n] == lnC2 - 3 n};
+   vars = {wq, wz, lt, ltd};
+   nOf[xx_] := (lnC2 - Log[gdsI[Log[xx]]] - 3 (lnM - Log[xx]))/3;
+   n1 = nOf[200.]; n2 = nOf[1.*^5];
+   ic = {wq[0] == lnYeq[2, m, ltd0, lt0], wz[0] == lnYeq[3, mZ m, ltd0, lt0], lt[0] == lt0, ltd[0] == ltd0};
+   sol1 = idaSolve[Join[{wq'[n] == -rq (Exp[wq[n]] - Exp[2 wqE - wq[n]]),
+        wz'[n] == -rz (Exp[wz[n]] - Exp[2 wzE - wz[n]]) - 4 rc Exp[wq[n]] (1 - Exp[wzE - wz[n]])}, cons, ic], vars, {n, 0, n1}];
+   If[sol1 === $Failed, Return[$Failed, Module]];
+   st1 = Through[(vars /. sol1)[n1]];
+   (* the interpolated temperatures at n1 meet the entropy equations only to about 1e-11, which IDA rejects as an
+      inconsistent start; solve the algebraic equations at n1 again *)
+   st1[[3]] = l /. FindRoot[Log[gsL[l]] + 3 l == lnC1 - 3 n1, {l, st1[[3]]}, AccuracyGoal -> 15, PrecisionGoal -> 15];
+   st1[[4]] = l /. FindRoot[Log[gdsI[lnM - l]] + 3 l == lnC2 - 3 n1, {l, st1[[4]]}, AccuracyGoal -> 15, PrecisionGoal -> 15];
+   sol2 = idaSolve[Join[{wq'[n] == -rq Exp[wq[n]], wz'[n] == -rz Exp[wz[n]] - 4 rc Exp[wq[n]]}, cons,
+       Thread[Through[vars[n1]] == st1]], vars, {n, n1, n2}];
+   If[sol2 === $Failed, Return[$Failed, Module]];
+   <|"Oq" -> 4 m Exp[wq[n2] /. sol2] s0O, "Oz" -> mZ m Exp[wz[n2] /. sol2] s0O, "sol1" -> sol1, "sol2" -> sol2,
+     "vars" -> vars, "n1" -> n1, "n2" -> n2, "nOf" -> nOf, "m" -> m|>];
+(* {x, ln Y_q, ln Y_z, ln T, ln T_d} at N *)
+stateAt[res_, nn_] := Module[{v = Through[(res["vars"] /. If[nn <= res["n1"], res["sol1"], res["sol2"]])[nn]]},
+   {res["m"] Exp[-v[[4]]], v[[1]], v[[2]], v[[3]], v[[4]]}];
+stateAtX[res_, xx_] := stateAt[res, res["nOf"][xx]];
+
+rNC = rdCSV["relic_noconv.csv"]; rCV = rdCSV["relic_conv.csv"]; rTR = rdCSV["traj_benchmark.csv"];
+r2C = rdCSV["two_component.csv"];
+bIdx = First[Flatten[Position[rCV[[All, 1]], _?(Abs[# - 0.5] < 1*^-9 &)]]];
+mB = rCV[[bIdx, 2]]; xiB = 0.5;
+resNC = relic[mB, xiB, 0.]; resCV = relic[mB, xiB, 1.];
+lap["benchmark relics"];
+
+(* ZR05-wl: the quasi-particles *)
+check["ZR05-wl", Abs[resNC["Oq"]/0.12 - 1] < 1*^-4 && Abs[resCV["Oq"]/resNC["Oq"] - 1] < 1*^-7 &&
+   Abs[resNC["Oq"]/rNC[[bIdx, 3]] - 1] < 2*^-5,
+  "quasi-particle relic at the benchmark xi_h = 0.5, M = " <> fe[mB] <> " GeV (IDA, four species, two amplitude modes in " <>
+   "the dark entropy): Omega_q h^2 = " <> fe[resNC["Oq"], 8] <> " (Rust " <> fe[rNC[[bIdx, 3]], 8] <> "), unchanged by the " <>
+   "conversion to " <> fe[Abs[resCV["Oq"]/resNC["Oq"] - 1], 2]];
+(* ZR06-wl, ZR07-wl: the zeugons *)
+devNC = Abs[resNC["Oz"]/rNC[[bIdx, 6]] - 1]; devCV = Abs[resCV["Oz"]/rCV[[bIdx, 4]] - 1];
+check["ZR06-wl", devNC < 1*^-4,
+  "zeugon relic WITHOUT the conversion at the benchmark (temperature-dependent <sigma v> of zeta zeta -> a a with the " <>
+   "width of sigma, IDA in N = ln a): Omega_z h^2 = " <> fe[resNC["Oz"], 8] <> " against Rust " <> fe[rNC[[bIdx, 6]], 8] <>
+   " (relative difference " <> fe[devNC, 2] <> ")"];
+trX = {10., 30., 60., 100., 300., 1000., 1.*^4};
+trIdx = First[Ordering[Abs[Log[rTR[[All, 1]]] - Log[#]], 1]] & /@ trX;
+trDev = Max[Flatten[Table[Module[{xr = rTR[[i, 1]], sc = stateAtX[resCV, rTR[[i, 1]]], sn0 = stateAtX[resNC, rTR[[i, 1]]]},
+      {Abs[sc[[2]] - rTR[[i, 2]]], Abs[sc[[3]] - rTR[[i, 4]]], Abs[sn0[[3]] - rTR[[i, 6]]]}], {i, trIdx}]]];
+check["ZR07-wl", devCV < 1*^-4 && trDev < 1*^-4,
+  "zeugon relic WITH the conversion zeta Psi -> Psi a at the benchmark: Omega_z h^2 = " <> fe[resCV["Oz"], 8] <>
+   " against Rust " <> fe[rCV[[bIdx, 4]], 8] <> " (relative difference " <> fe[devCV, 2] <> "); ln Y_q and ln Y_z (with " <>
+   "and without the conversion) at x = " <> fl[rTR[[trIdx, 1]], 4] <> " agree with the Rust trajectories within " <>
+   fe[trDev, 2] <> " (absolute)"];
+lap["ZR05-ZR07"];
+
+(* ZR08-wl: conversion factors for 100, 10 and 1 per cent *)
+fPc = {grab["100 per cent at f = " ~~ x : nstr :> x], grab["; 10 per cent at f = " ~~ x : nstr :> x],
+   grab["; 1 per cent at f = " ~~ x : nstr :> x]};
+ozPc = (relic[mB, xiB, #]["Oz"] & /@ fPc)/(0.12 {1, 0.1, 0.01});
+check["ZR08-wl", Max[Abs[ozPc - 1]] < 1*^-3,
+  "at the benchmark the conversion factors f = " <> fl[fPc, 5] <> " (Rust, for 100, 10 and 1 per cent of the observed " <>
+   "density) give Omega_z h^2/(0.120 x fraction) = " <> fl[ozPc, 6] <> " (f printed by Rust with 5 digits)"];
+lap["ZR08"];
+
+(* ZR09-wl: two-component dark matter at the Rust masses *)
+tot2 = Table[Module[{rc1 = relic[r2C[[i, 6]], r2C[[i, 1]], 1.], rn1 = relic[r2C[[i, 2]], r2C[[i, 1]], 0.]},
+     {rc1["Oq"] + rc1["Oz"], rn1["Oq"] + rn1["Oz"], rc1["Oz"]/(rc1["Oq"] + rc1["Oz"])}], {i, Length[r2C]}];
+dev2 = Max[Abs[tot2[[All, 1 ;; 2]]/0.12 - 1]];
+check["ZR09-wl", dev2 < 2*^-4 && nFail == 0,
+  "quasi-particles and zeugons together at the Rust masses M = " <> fl[r2C[[All, 6]], 6] <> " GeV (with the conversion, " <>
+   "xi_h = " <> fl[r2C[[All, 1]], 4] <> "): Omega h^2 = " <> fl[tot2[[All, 1]], 6] <> ", zeugon fraction " <>
+   fl[tot2[[All, 3]], 4] <> "; at M = " <> fl[r2C[[All, 2]], 5] <> " GeV (conversion absent): " <> fl[tot2[[All, 2]], 6] <>
+   "; largest relative difference from 0.120: " <> fe[dev2, 2] <> "; IDA bookkeeping: " <> ToString[nSolve] <>
+   " solves, " <> ToString[nFail] <> " failed, " <> ToString[nLoose] <> " needed looser goals (absolute 1e-11 / relative " <>
+   "1e-9, or 1e-10 / 1e-8)"];
+lap["ZR09"];
+
+(* ================================================================== ZR10-wl  widths of the amplitude mode *)
+qqW = Sqrt[msy^2/4 - mzy^2];
+k1w = {msy/2, 0, 0, qqW}; k2w = {msy/2, 0, 0, -qqW};
+vSw = 2 mzy^2/fy eta;      (* sigma -> zeta zeta: M = e1^mu (2 M_z^2/F) eta_{mu nu} e2^nu (the factor i dropped) *)
+sumW = Simplify[Tr[vSw . projV[k2w, mzy] . vSw . projV[k1w, mzy]]];
+gamZZs = qqW/(8 Pi msy^2) sumW/2;
+okW = Simplify[gamZZs - msy^3/(32 Pi fy^2) Sqrt[1 - 4 rr] (1 - 4 rr + 12 rr^2) /. rr -> mzy^2/msy^2,
+     Assumptions -> {msy > 2 mzy, mzy > 0, fy > 0}] === 0;
+gamAAs = (msy/2)/(8 Pi msy^2) (2 (1/fy) (msy^2/2))^2/2;      (* sigma -> a a: |M| = 2 (k1.k2)/F, k1.k2 = m^2/2 *)
+okWa = Simplify[gamAAs - msy^3/(32 Pi fy^2)] === 0;
+wNum = {gamAAs, gamZZs} /. {msy -> msL, mzy -> mzL, fy -> fL};
+rGam = {grab["Gamma(sigma -> a a) = " ~~ x : nstr :> x],
+   grab["Gamma(sigma -> a a) = " ~~ nstr ~~ ", Gamma(sigma -> zeta zeta) = " ~~ x : nstr :> x], grab["Gamma/m_sigma = " ~~ x : nstr :> x]};
+wVals = {wNum[[1]], wNum[[2]], Total[wNum]/msL};
+check["ZR10-wl", okW && okWa && Max[Abs[wVals/rGam - 1]] < 5*^-4,
+  "widths of the amplitude mode from the covariant polarization sum in closed form: Gamma(sigma -> zeta zeta) = " <>
+   "(m^3/(32 pi F^2)) sqrt(1 - 4r)(1 - 4r + 12r^2) and Gamma(sigma -> a a) = m^3/(32 pi F^2): " <> tf[okW && okWa] <>
+   "; in units of the cutoff " <> fl[wNum, 5] <> " and Gamma/m_sigma = " <> fe[wVals[[3]], 5] <> " (Rust " <>
+   fl[rGam, 4] <> ")"];
+
+(* ================================================================== ZR11-wl  Sommerfeld factors with IDA *)
+somm[kap_] := Module[{ph, r, r0 = 1.*^-6, sol},
+   sol = NDSolve[{ph''[r] == -kap Exp[-r] ph[r]/r, ph[r0] == r0 - kap r0^2/2, ph'[r0] == 1 - kap r0}, ph, {r, r0, 60},
+      Method -> {"IDA"}, AccuracyGoal -> 14, PrecisionGoal -> 13, MaxSteps -> 10^7];
+   1/(ph'[60] /. sol[[1]])^2];
+kapZZ = 2 (mZ/2) (gZ^2/(4 Pi))/mS; kapZQ = 2 (mZ mQ/(mZ + mQ)) (gZ yY/(4 Pi))/mS;
+sZZ = somm[kapZZ]; sZQ = somm[kapZQ];
+rS = {grab["zeugon pairs (alpha = " ~~ Shortest[__] ~~ "): S = " ~~ x : nstr :> x],
+   grab["zeugon on quasi-particle (alpha = " ~~ Shortest[__] ~~ "): S = " ~~ x : nstr :> x]};
+cw[k_] := (somm[k] - 1 - 2 k)/k^2;
+c2 = 2 cw[1.*^-3] - cw[2.*^-3];      (* removes the term linear in kappa *)
+check["ZR11-wl", Max[Abs[{sZZ, sZQ}/rS - 1]] < 1*^-5 && Abs[c2 - (1 + 2 Log[2])] < 1*^-3,
+  "Sommerfeld factors at zero velocity from phi'' = -kappa e^-rho phi/rho (IDA, rho to 60), S = 1/phi'(oo)^2: zeugon " <>
+   "pairs kappa = " <> fe[kapZZ, 5] <> ", S = " <> fe[sZZ, 7] <> "; zeugon on quasi-particle kappa = " <> fe[kapZQ, 5] <>
+   ", S = " <> fe[sZQ, 7] <> " (Rust " <> fl[rS, 6] <> "); weak coupling (S - 1 - 2 kappa)/kappa^2 extrapolated to " <>
+   "kappa = 0: " <> fe[c2, 6] <> " against 1 + 2 ln 2 = " <> fe[1 + 2 Log[2], 7]];
+lap["ZR10-ZR11"];
+
+(* ================================================================== figure: yields at the benchmark *)
+oi = {RGBColor[0, 114/255, 178/255], RGBColor[213/255, 94/255, 0], RGBColor[0, 158/255, 115/255],
+   RGBColor[204/255, 121/255, 167/255], RGBColor[230/255, 159/255, 0], RGBColor[86/255, 180/255, 233/255], Black};
+sub[a_, b_] := Subscript[a, b];
+nGrid[res_] := Subdivide[0., res["n2"], 700];
+curves = Module[{stC = stateAt[resCV, #] & /@ nGrid[resCV], stN = stateAt[resNC, #] & /@ nGrid[resNC]},
+   {Transpose[{stC[[All, 1]], Exp[stC[[All, 2]]]}],
+    Select[Transpose[{stC[[All, 1]], Exp[lnYeq[2, mB, #[[5]], #[[4]]] & /@ stC]}], #[[1]] < 60 &],
+    Transpose[{stC[[All, 1]], Exp[stC[[All, 3]]]}],
+    Transpose[{stN[[All, 1]], Exp[stN[[All, 3]]]}],
+    Select[Transpose[{stC[[All, 1]], Exp[lnYeq[3, mZ mB, #[[5]], #[[4]]] & /@ stC]}], #[[1]] < 150 &]}];
+rustPts = With[{tr = rTR[[1 ;; -1 ;; 25]]}, {Transpose[{tr[[All, 1]], Exp[tr[[All, 2]]]}],
+    Transpose[{tr[[All, 1]], Exp[tr[[All, 4]]]}], Transpose[{tr[[All, 1]], Exp[tr[[All, 6]]]}]}];
+fig = Show[
+   ListLogLogPlot[curves, Joined -> True, PlotRange -> {{3, 1.*^5}, {1.*^-16, 1.*^-2}},
+    PlotStyle -> {Directive[oi[[1]], Thick], Directive[oi[[1]], Dotted], Directive[oi[[2]], Thick],
+      Directive[oi[[3]], Thick, Dashed], Directive[oi[[2]], Dotted]},
+    PlotLegends -> Placed[LineLegend[{"quasi-particles (one species)", "quasi-particles, equilibrium",
+        "zeugons, with conversion", "zeugons, without conversion", "zeugons, equilibrium"}], {0.72, 0.72}],
+    Frame -> True, FrameLabel -> {Row[{"x = M/", sub["T", "d"]}], "yield Y = n/s"},
+    BaseStyle -> {FontFamily -> "DejaVu Sans", FontSize -> 11}, ImageSize -> 520],
+   ListLogLogPlot[rustPts, PlotStyle -> Black, PlotMarkers -> {{"\[EmptyCircle]", 9}, {"\[EmptySquare]", 9}, {"\[EmptyDiamond]", 9}}]];
+figPath = FileNameJoin[{root, "figures", "dmde", "fig_zeugon_yields.pdf"}];
+Export[figPath, fig];
+note["# figure: figures/dmde/fig_zeugon_yields.pdf (lines: Wolfram IDA; open markers: every 25th point of the Rust trajectories)"];
+lap["figure"];
+
+note["# run time " <> ToString[Round[AbsoluteTime[] - tStart, 0.1]] <> " s"];
+AppendTo[out, "# SUMMARY " <> ToString[np] <> " PASS, " <> ToString[nf] <> " FAIL"];
+Export[FileNameJoin[{root, "reports", "zrelic_wolfram.txt"}], StringRiffle[out, "\n"] <> "\n", "Text"];
+Print[StringRiffle[out, "\n"]];
