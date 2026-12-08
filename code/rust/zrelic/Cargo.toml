@@ -1,0 +1,9 @@
+[package]
+name = "zrelic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Revision 6 of Stage 4 of PROJECT axion_composite: relic density of the stable zeugon (annihilation into axions and conversion on quasi-particles; CVODE BDF only)"
+
+[dependencies]
+odes = { path = "../odes" }

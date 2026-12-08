@@ -1,0 +1,1484 @@
+//! zrelic -- PROJECT axion_composite, revision 6 of Stage 4 (dark matter): the relic density of the stable zeugon in
+//! the quasi-particle scenario.
+//!
+//! Every time integration uses CVODE (BDF, dense Newton) of the pure-Rust SUNDIALS 7.8.0 port (crate `odes`); the
+//! Runge-Kutta method of order 4 is never used.
+//!
+//! WHY.  The zeugon is stable: charge conjugation is a symmetry of the model, the zeugon is odd under it, the axion and
+//! the amplitude mode are even, and every other odd state is heavier.  Whether the relic zeugons exceed the observed
+//! density of dark matter depends on how fast they are removed once the dark sector is colder than their mass.  This
+//! program computes, at tree level in the effective theory of the condensed phase, BOTH processes that remove zeugons,
+//! and solves the Boltzmann equations of the quasi-particles and of the zeugon together:
+//!   (1) annihilation zeta zeta -> a a, through the amplitude mode sigma (s-channel) and the relative amplitude mode
+//!       chi (t- and u-channels);
+//!   (2) conversion on the relic quasi-particles, zeta Psi -> Psi a, through the quasi-particle (s- and u-channels)
+//!       and chi (t-channel); it removes one zeugon and leaves the number of quasi-particles unchanged.
+//!
+//! EFFECTIVE THEORY (unitary gauge; every mass in units of the quasi-particle mass M = Delta of the HS vacuum of set A;
+//! metric (+,-,-,-)).
+//!   Pair fields Phi_L = (v + s_L) e^{i theta/2}/sqrt2 and Phi_R = (v + s_R) e^{-i theta/2}/sqrt2, both of zeugon
+//!   charge 1, covariant derivative D = d - i g Z, decay constant F = sqrt2 v, axion a = F theta/2,
+//!   sigma = (s_L + s_R)/sqrt2 (even under charge conjugation), chi = (s_L - s_R)/sqrt2 (odd), zeugon mass M_z = g F.
+//!   Expanding |D Phi_L|^2 + |D Phi_R|^2 gives
+//!     (1/2)(da)^2 + (1/2) M_z^2 Z.Z + (1/F) sigma (da)^2 + (M_z^2/F) sigma Z.Z - (2 M_z/F) chi Z.da
+//!   plus terms with two heavy fields, which do not enter the tree amplitudes below.
+//!   The quasi-particles of the left-handed pair form the Dirac field Psi = (mho1_L, conj(mho2_L)) of mass M; its two
+//!   chiral components carry the zeugon charges 2 and 1, and the phase and the size of Phi_L enter its mass term
+//!   -M (1 + s_L/v) Psibar exp(i theta gamma5/2) Psi.  To first order in the fields:
+//!     g Psibar gamma^mu (QV - QA gamma5) Psi Z_mu - i y a Psibar gamma5 Psi - y (sigma + chi) Psibar Psi,
+//!     QV = 3/2, QA = 1/2, y = M/F.
+//!   The right-handed pair gives the same couplings after the relabelling Z -> -Z, chi -> -chi, so both pairs have the
+//!   same cross-sections.  The relative amplitude mode has the mass of the amplitude mode, m_chi = m_sigma.
+//!   The amplitude mode decays into two axions and two zeugons, its width is large (ZR10), and its pole
+//!   s = m_sigma^2 = 4 M^2 lies inside the physical region of zeta zeta -> a a.  The thermal averages therefore use the
+//!   propagator 1/(s - m_sigma^2 + i Im Pi(s)) with the one-loop Im Pi(s) of these two decay channels; the checks of
+//!   the Feynman rules (ZR02) use the tree-level propagator.  The decay into two quasi-particles opens at s = 4 M^2,
+//!   where the effective theory ends; it is not included, and that region enters the thermal averages with a weight
+//!   below e^{-1.17 x}.
+//!
+//! FEYNMAN RULES (vertex = i times the coefficient in the Lagrangian; d -> -i p for an incoming and +i k for an
+//! outgoing particle) and the amplitudes iM used here:
+//!   zeta(p1,e1) zeta(p2,e2) -> a(k1) a(k2):
+//!     iM = i (4 M_z^2/F^2) [ (k1.k2)(e1.e2)/(s - m_s^2) + (e1.k1)(e2.k2)/(t - m_c^2) + (e1.k2)(e2.k1)/(u - m_c^2) ];
+//!   zeta(p1,e) Psi(p2) -> Psi(p3) a(k):  iM = ubar(p3) Gamma u(p2) with
+//!     Gamma = -g y [ gamma5 (Ps/ + M) e/ Q/(s - M^2) + e/ Q (Pu/ + M) gamma5/(u - M^2) ]
+//!             + (2 M_z/F) y (e.k)/(t - m_c^2),        Q = QV - QA gamma5,  Ps = p1 + p2,  Pu = p2 - k.
+//!   For the antiparticle of Psi the same formula holds with QV -> -QV (the vector current is odd and the axial current,
+//!   the scalar and the pseudoscalar densities are even under charge conjugation).
+//!   Goldstone-boson equivalence: for a longitudinal zeugon at high energy these amplitudes approach those of the eaten
+//!   phase G = F theta_+, which couples, in the theory without the gauge field, exactly like the axion:
+//!     -i y G Psibar gamma5 Psi,  (1/F) sigma (dG)^2,  (2/F) chi dG.da,  (y/F) G a Psibar Psi;
+//!   the last coupling comes from the second order of the mass term -M Psibar exp(i (G + a) gamma5/F) Psi.
+//!   In the theory without the gauge field the eaten phase is massless, so its amplitudes are evaluated on light-like
+//!   momenta at the same s and angle.
+//!
+//! CHECKS (each prints "CHECK <id>-rs PASS|FAIL ..." to reports/zrelic_rust.txt)
+//!   ZR01  tools: Clifford algebra of the gamma matrices, gamma5 = i gamma0 gamma1 gamma2 gamma3; the recurrence
+//!         K2 = K0 + (2/x) K1 of the Bessel functions computed by quadrature; Gauss-Legendre exact for polynomials.
+//!   ZR02  zeta zeta -> a a (tree-level propagator): the polarization sum at threshold equals the closed form
+//!         16 M_z^4/F^4 (3A^2 + 2AB + B^2), A = 2 M_z^2/(m_s^2 - 4 M_z^2), B = 2 M_z^2/(M_z^2 + m_c^2); the s-channel
+//!         alone gives sigma v = M_z^6/(3 pi F^4 (m_s^2 - 4 M_z^2)^2); at high energy the longitudinal amplitude equals
+//!         minus the Goldstone amplitude (light-like momenta) and tends to (m_s^2 + 2 m_c^2)/F^2; on the massive
+//!         momenta of the zeugons the Goldstone amplitude is off its mass shell and differs from minus the
+//!         longitudinal amplitude by 4 M_z^2/F^2 (the leading E^2 terms cancel, so this term of order M_z^2/F^2 is
+//!         not suppressed at high energy).
+//!   ZR03  zeta Psi -> Psi a: equal summed |M|^2 on a quasi-particle and on its antiparticle (CP); Ward identity:
+//!         with the polarization replaced by p1/M_z the zeugon matrix equals the Goldstone matrix between on-shell
+//!         spinors, at every energy, for the quasi-particle and its antiparticle; at high energy the longitudinal
+//!         amplitude equals the Goldstone amplitude; threshold value.
+//!   ZR04  thermal averages (Gondolo-Gelmini; unequal masses): constant cross-section gives the mean Moller speed
+//!         4/sqrt(pi x) (1 - 25/(16 x)) to first order in 1/x; interpolation errors of the tables; non-relativistic
+//!         limits of both processes.
+//!   ZR05  the coupled solver reproduces the masses that give Omega h^2 = 0.120 for the quasi-particles alone at
+//!         xi_h = 1, 0.8691405 (the N_eff limit), 0.7, 0.5, 0.3 (cross-section pi alpha_eff^2/M^2).
+//!   ZR06  zeugon relic without conversion (the s-channel threshold value as a constant; the s-channel and the full
+//!         annihilation with their temperature dependence); after freeze-out the solver obeys
+//!         1/Y(x_end) - 1/Y(x1) = Int lam_z dx.
+//!   ZR07  zeugon relic with the conversion on the relic quasi-particles; the quasi-particle relic is unchanged; after
+//!         freeze-out the solver obeys the closed solution of du/dx = lam_z + 4 lam_c Y_q u, u = 1/Y_z.
+//!   ZR08  sensitivity: the zeugon relic at the benchmark xi_h = 0.5 when the conversion rate is multiplied by f; the
+//!         factors at which the zeugons make 100, 10 and 1 per cent of the observed density.
+//!   ZR09  two-component dark matter: the mass M for which quasi-particles and zeugons together give 0.120, with and
+//!         without the conversion.
+//!   ZR10  widths of the amplitude mode: the explicit polarization sum of sigma -> zeta zeta against the closed form
+//!         (m^3/(32 pi F^2)) sqrt(1 - 4r)(1 - 4r + 12 r^2); side results (unitarity bound on the self-interaction of
+//!         the quasi-particles; the width at the zeugon threshold).
+//!   ZR11  Sommerfeld factors at zero relative velocity from the radial Schroedinger equation (CVODE) for the Yukawa
+//!         potentials of sigma exchange between two zeugons and between a zeugon and a quasi-particle; the
+//!         weak-coupling expansion S = 1 + 2 kappa + (1 + 2 ln 2) kappa^2, kappa = 2 mu alpha/m_sigma, is reproduced.
+//!
+//! CITED INPUTS: reduced Planck mass 2.435e18 GeV; rho_crit/h^2 = 1.05375e-5 GeV cm^-3; s0 = 2891.2 cm^-3 (Review of
+//!   Particle Physics, PDG 2024, Astrophysical constants); Omega_c h^2 = 0.120 (Planck 2018 VI, A&A 641 A6); plateau
+//!   values of the effective numbers of relativistic degrees of freedom of the Standard Model (Kolb & Turner, The
+//!   Early Universe, 1990); thermal average of sigma v (Gondolo & Gelmini, Nucl. Phys. B 360 (1991) 145; Edsjo &
+//!   Gondolo, Phys. Rev. D 56 (1997) 1879); Sommerfeld factor as the squared wave function at the origin of the
+//!   zero-energy scattering state and the unitarity bound sigma <= 4 pi/k^2 of one partial wave (standard quantum
+//!   mechanics).
+//! INPUTS FROM THE PROJECT: data/condensate/summary.csv (the HS vacuum of set A, in units of the cutoff).
+//! OUTPUT: reports/zrelic_rust.txt, data/zrelic/*.csv
+//! RUN:    cargo run --release --manifest-path code/rust/Cargo.toml -p zrelic
+#![allow(non_snake_case)]
+
+use odes::cv;
+use std::f64::consts::PI;
+use std::fs;
+use std::ops::{Add, Mul, Neg, Sub};
+use std::sync::OnceLock;
+use std::time::Instant;
+
+// ------------------------------------------------------------------ cited constants
+const MPL: f64 = 2.435e18; // reduced Planck mass (GeV)
+const RHOC_PER_H2_CM3: f64 = 1.05375e-5; // GeV cm^-3
+const S0_CM3: f64 = 2891.2; // cm^-3
+const HBARC: f64 = 1.97326980e-14; // GeV cm
+const GEV_IN_G: f64 = 1.78266192e-24; // grams per GeV
+const OMEGA_C_H2: f64 = 0.120;
+const C_KM_S: f64 = 2.99792458e5;
+/// Coupling of the assumed s-wave cross-section of the quasi-particles, <sigma v> = pi alpha_eff^2/M^2,
+/// alpha_eff = pi lambda with lambda = 0.15 (set A), as in the quasi-particle scenario of Stage 4.
+const ALPHA_EFF: f64 = 0.15 * PI;
+/// Symmetric (uncondensed) dark sector: g_d = 2 + (7/8) 8 = 9; the Standard Model with every particle relativistic.
+const G_DARK_HOT: f64 = 9.0;
+const G_SM_HOT: f64 = 106.75;
+/// Standard Model entropy degrees of freedom when the neutrinos decouple (Kolb & Turner).
+const G_SM_NUDEC: f64 = 10.75;
+/// N_eff: Standard Model value 3.044; measured 2.99 +- 0.17 (Planck 2018 VI, A&A 641 A6).
+const NEFF_SM: f64 = 3.044;
+const NEFF_OBS: f64 = 2.99;
+const NEFF_ERR: f64 = 0.17;
+/// End of every freeze-out integration, x = M/T_d.
+const X_END: f64 = 1e5;
+/// Start of every freeze-out integration (the masses of the condensed phase are taken at zero temperature below M/3).
+const X_START: f64 = 3.0;
+/// The temperature ratios xi_h = T_d/T of the hot epoch in the quasi-particle scenario of Stage 4: 1; the largest value
+/// allowed by N_eff, from Delta N_eff = (4/7) (9 x 10.75/106.75)^(4/3) xi_h^4 <= 2.99 + 2 (0.17) - 3.044 (all dark
+/// entropy ends in the light axion), which gives xi_max = 0.8691405; 0.7; 0.5; 0.3.  The exact xi_max is used, as in
+/// Stage 4 (the rounded 0.8691 changes M by 3e-5).
+fn xi_list() -> [f64; 5] {
+    let c9 = 4.0 / 7.0 * (G_DARK_HOT * G_SM_NUDEC / G_SM_HOT).powf(4.0 / 3.0);
+    let xi_max = ((NEFF_OBS + 2.0 * NEFF_ERR - NEFF_SM) / c9).powf(0.25);
+    [1.0, xi_max, 0.7, 0.5, 0.3]
+}
+/// Masses (GeV) that give Omega h^2 = 0.120 for the quasi-particles alone with one amplitude mode in the dark entropy
+/// (quasi-particle scenario of Stage 4) at the five values of xi_list(); recomputed here (ZR05).
+const M_DMDE: [f64; 5] = [6.14223e3, 6.74252e3, 7.69444e3, 9.32244e3, 1.23643e4];
+
+fn cm3() -> f64 {
+    HBARC.powi(3)
+}
+fn rho_crit_per_h2() -> f64 {
+    RHOC_PER_H2_CM3 * cm3()
+}
+fn s0() -> f64 {
+    S0_CM3 * cm3()
+}
+
+// ------------------------------------------------------------------ complex numbers and Dirac matrices
+#[derive(Clone, Copy, Debug, PartialEq)]
+struct C {
+    re: f64,
+    im: f64,
+}
+const C0: C = C { re: 0.0, im: 0.0 };
+const C1: C = C { re: 1.0, im: 0.0 };
+const CI: C = C { re: 0.0, im: 1.0 };
+impl C {
+    fn conj(self) -> C {
+        C { re: self.re, im: -self.im }
+    }
+    fn abs(self) -> f64 {
+        self.re.hypot(self.im)
+    }
+    fn norm2(self) -> f64 {
+        self.re * self.re + self.im * self.im
+    }
+}
+impl Add for C {
+    type Output = C;
+    fn add(self, o: C) -> C {
+        C { re: self.re + o.re, im: self.im + o.im }
+    }
+}
+impl Sub for C {
+    type Output = C;
+    fn sub(self, o: C) -> C {
+        C { re: self.re - o.re, im: self.im - o.im }
+    }
+}
+impl Mul for C {
+    type Output = C;
+    fn mul(self, o: C) -> C {
+        C { re: self.re * o.re - self.im * o.im, im: self.re * o.im + self.im * o.re }
+    }
+}
+impl Mul<f64> for C {
+    type Output = C;
+    fn mul(self, o: f64) -> C {
+        C { re: self.re * o, im: self.im * o }
+    }
+}
+impl Neg for C {
+    type Output = C;
+    fn neg(self) -> C {
+        C { re: -self.re, im: -self.im }
+    }
+}
+/// A 4x4 complex matrix (row, column).
+type M4 = [[C; 4]; 4];
+fn mzero() -> M4 {
+    [[C0; 4]; 4]
+}
+fn mid() -> M4 {
+    let mut a = mzero();
+    for (i, row) in a.iter_mut().enumerate() {
+        row[i] = C1;
+    }
+    a
+}
+fn mmul(a: &M4, b: &M4) -> M4 {
+    let mut c = mzero();
+    for i in 0..4 {
+        for k in 0..4 {
+            let aik = a[i][k];
+            if aik.re == 0.0 && aik.im == 0.0 {
+                continue;
+            }
+            for j in 0..4 {
+                c[i][j] = c[i][j] + aik * b[k][j];
+            }
+        }
+    }
+    c
+}
+fn madd(a: &M4, b: &M4) -> M4 {
+    let mut c = *a;
+    for i in 0..4 {
+        for j in 0..4 {
+            c[i][j] = c[i][j] + b[i][j];
+        }
+    }
+    c
+}
+fn msub(a: &M4, b: &M4) -> M4 {
+    let mut c = *a;
+    for i in 0..4 {
+        for j in 0..4 {
+            c[i][j] = c[i][j] - b[i][j];
+        }
+    }
+    c
+}
+fn mscale(a: &M4, z: C) -> M4 {
+    let mut c = *a;
+    for row in c.iter_mut() {
+        for x in row.iter_mut() {
+            *x = *x * z;
+        }
+    }
+    c
+}
+fn mscale_r(a: &M4, r: f64) -> M4 {
+    let mut c = *a;
+    for row in c.iter_mut() {
+        for x in row.iter_mut() {
+            *x = *x * r;
+        }
+    }
+    c
+}
+fn mdag(a: &M4) -> M4 {
+    let mut c = mzero();
+    for i in 0..4 {
+        for j in 0..4 {
+            c[i][j] = a[j][i].conj();
+        }
+    }
+    c
+}
+fn mtr(a: &M4) -> C {
+    a[0][0] + a[1][1] + a[2][2] + a[3][3]
+}
+fn mmaxabs(a: &M4) -> f64 {
+    a.iter().flat_map(|r| r.iter()).map(|z| z.abs()).fold(0.0, f64::max)
+}
+/// Dirac matrices in the chiral representation: gamma^0 = [[0, 1], [1, 0]], gamma^k = [[0, sigma^k], [-sigma^k, 0]],
+/// gamma5 = diag(-1, -1, 1, 1).
+struct Dirac {
+    g: [M4; 4],
+    g5: M4,
+}
+fn dirac() -> &'static Dirac {
+    static D: OnceLock<Dirac> = OnceLock::new();
+    D.get_or_init(|| {
+        let s1 = [[C0, C1], [C1, C0]];
+        let s2 = [[C0, -CI], [CI, C0]];
+        let s3 = [[C1, C0], [C0, -C1]];
+        let mut g = [mzero(); 4];
+        for i in 0..2 {
+            g[0][i][i + 2] = C1;
+            g[0][i + 2][i] = C1;
+        }
+        for (k, s) in [s1, s2, s3].iter().enumerate() {
+            for i in 0..2 {
+                for j in 0..2 {
+                    g[k + 1][i][j + 2] = s[i][j];
+                    g[k + 1][i + 2][j] = -s[i][j];
+                }
+            }
+        }
+        let mut g5 = mzero();
+        for i in 0..2 {
+            g5[i][i] = -C1;
+            g5[i + 2][i + 2] = C1;
+        }
+        Dirac { g, g5 }
+    })
+}
+/// Minkowski four-vector with upper (contravariant) components.
+type V4 = [f64; 4];
+fn dot(a: &V4, b: &V4) -> f64 {
+    a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3]
+}
+fn vadd(a: &V4, b: &V4) -> V4 {
+    [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]]
+}
+fn vsub(a: &V4, b: &V4) -> V4 {
+    [a[0] - b[0], a[1] - b[1], a[2] - b[2], a[3] - b[3]]
+}
+/// p/ = gamma^mu p_mu = gamma^0 p^0 - gamma^k p^k.
+fn slash(p: &V4) -> M4 {
+    let d = dirac();
+    let mut a = mscale_r(&d.g[0], p[0]);
+    for k in 1..4 {
+        a = madd(&a, &mscale_r(&d.g[k], -p[k]));
+    }
+    a
+}
+/// The three real polarization vectors of a massive vector of mass m, energy e and momentum of size pa along +z
+/// (dir = +1) or -z (dir = -1): two transverse ones and the longitudinal (pa, 0, 0, dir e)/m.
+fn pols(e: f64, pa: f64, m: f64, dir: f64) -> [V4; 3] {
+    [[0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [pa / m, 0.0, 0.0, dir * e / m]]
+}
+
+// ------------------------------------------------------------------ quadrature, Bessel functions, spline, roots
+/// Gauss-Legendre nodes and weights on [-1, 1] (Newton iteration on P_n).
+fn gauss_legendre(n: usize) -> (Vec<f64>, Vec<f64>) {
+    let mut x = vec![0.0; n];
+    let mut w = vec![0.0; n];
+    for i in 0..n {
+        let mut z = (PI * (i as f64 + 0.75) / (n as f64 + 0.5)).cos();
+        for _ in 0..100 {
+            let (mut p1, mut p2) = (1.0, 0.0);
+            for j in 0..n {
+                let p3 = p2;
+                p2 = p1;
+                p1 = ((2 * j + 1) as f64 * z * p2 - j as f64 * p3) / (j + 1) as f64;
+            }
+            let pp = n as f64 * (z * p1 - p2) / (z * z - 1.0);
+            let z1 = z;
+            z = z1 - p1 / pp;
+            x[i] = z;
+            w[i] = 2.0 / ((1.0 - z * z) * pp * pp);
+            if (z - z1).abs() < 1e-15 {
+                break;
+            }
+        }
+    }
+    (x, w)
+}
+fn gl10() -> &'static (Vec<f64>, Vec<f64>) {
+    static GL: OnceLock<(Vec<f64>, Vec<f64>)> = OnceLock::new();
+    GL.get_or_init(|| gauss_legendre(10))
+}
+fn gl8() -> &'static (Vec<f64>, Vec<f64>) {
+    static GL: OnceLock<(Vec<f64>, Vec<f64>)> = OnceLock::new();
+    GL.get_or_init(|| gauss_legendre(8))
+}
+/// e^x K_n(x) for n = 0, 1, 2, from K_n(x) = Int_0^oo exp(-x cosh t) cosh(n t) dt (composite Gauss-Legendre on
+/// [0, acosh(1 + 80/x)], where the integrand has fallen by e^-80).
+fn kn_scaled(n: i32, x: f64) -> f64 {
+    let (gx, gw) = gl10();
+    let tmax = (1.0 + 80.0 / x).acosh();
+    let npan = 8;
+    let h = tmax / npan as f64;
+    let mut acc = 0.0;
+    for k in 0..npan {
+        for i in 0..10 {
+            let t = h * (k as f64 + 0.5 * (gx[i] + 1.0));
+            acc += 0.5 * h * gw[i] * (-x * (t.cosh() - 1.0)).exp() * (n as f64 * t).cosh();
+        }
+    }
+    acc
+}
+/// Natural cubic spline through (x_i, y_i), x increasing.
+struct Spline {
+    x: Vec<f64>,
+    y: Vec<f64>,
+    m: Vec<f64>, // second derivatives at the nodes
+}
+impl Spline {
+    fn new(x: Vec<f64>, y: Vec<f64>) -> Spline {
+        let n = x.len();
+        let mut m = vec![0.0; n];
+        let mut c = vec![0.0; n];
+        let mut d = vec![0.0; n];
+        // tridiagonal system for the interior second derivatives (Thomas algorithm), m_0 = m_{n-1} = 0
+        for i in 1..n - 1 {
+            let h0 = x[i] - x[i - 1];
+            let h1 = x[i + 1] - x[i];
+            let a = h0 / 6.0;
+            let b = (h0 + h1) / 3.0;
+            let cc = h1 / 6.0;
+            let r = (y[i + 1] - y[i]) / h1 - (y[i] - y[i - 1]) / h0;
+            let denom = b - a * c[i - 1];
+            c[i] = cc / denom;
+            d[i] = (r - a * d[i - 1]) / denom;
+        }
+        for i in (1..n - 1).rev() {
+            m[i] = d[i] - c[i] * m[i + 1];
+        }
+        Spline { x, y, m }
+    }
+    fn eval(&self, t: f64) -> f64 {
+        let n = self.x.len();
+        let t = t.clamp(self.x[0], self.x[n - 1]);
+        let (mut lo, mut hi) = (0usize, n - 1);
+        while hi - lo > 1 {
+            let mid = (lo + hi) / 2;
+            if self.x[mid] > t { hi = mid } else { lo = mid }
+        }
+        let h = self.x[hi] - self.x[lo];
+        let a = (self.x[hi] - t) / h;
+        let b = (t - self.x[lo]) / h;
+        a * self.y[lo] + b * self.y[hi] + ((a * a * a - a) * self.m[lo] + (b * b * b - b) * self.m[hi]) * h * h / 6.0
+    }
+}
+/// Root of f on [a, b] with f(a) f(b) <= 0 by the Illinois variant of regula falsi (the bracket is kept and the
+/// convergence is superlinear).  Stops when |f| <= ftol or the bracket is narrower than xtol.  Returns the root and the
+/// number of evaluations.
+fn root_illinois<Ff: Fn(f64) -> f64>(f: Ff, a: f64, b: f64, xtol: f64, ftol: f64) -> Result<(f64, usize), String> {
+    let (mut a, mut b) = (a, b);
+    let (mut fa, mut fb) = (f(a), f(b));
+    let mut nev = 2;
+    if !(fa.is_finite() && fb.is_finite()) || fa * fb > 0.0 {
+        return Err(format!("no sign change on [{:.6e}, {:.6e}]: f = {:.6e}, {:.6e}", a, b, fa, fb));
+    }
+    if fa == 0.0 {
+        return Ok((a, nev));
+    }
+    if fb == 0.0 {
+        return Ok((b, nev));
+    }
+    let mut side = 0;
+    for _ in 0..200 {
+        let c = (a * fb - b * fa) / (fb - fa);
+        let fc = f(c);
+        nev += 1;
+        if fc.abs() <= ftol || (b - a).abs() <= xtol {
+            return Ok((c, nev));
+        }
+        if fc * fb > 0.0 {
+            b = c;
+            fb = fc;
+            if side == -1 {
+                fa *= 0.5;
+            }
+            side = -1;
+        } else {
+            a = c;
+            fa = fc;
+            if side == 1 {
+                fb *= 0.5;
+            }
+            side = 1;
+        }
+    }
+    Err("no convergence in 200 steps".into())
+}
+/// Apply f to every item on its own thread (std::thread::scope) and return the results in order.
+fn par_map<T: Sync, R: Send, F: Fn(&T) -> R + Sync>(items: &[T], f: F) -> Vec<R> {
+    std::thread::scope(|sc| {
+        let f = &f;
+        let hs: Vec<_> = items.iter().map(|it| sc.spawn(move || f(it))).collect();
+        hs.into_iter().map(|h| h.join().expect("worker thread")).collect()
+    })
+}
+
+// ------------------------------------------------------------------ the model: parameters in units of M
+#[derive(Clone, Copy)]
+struct Par {
+    m: f64,  // quasi-particle mass (= 1)
+    mz: f64, // zeugon mass
+    f: f64,  // decay constant
+    ms: f64, // amplitude mode sigma
+    mc: f64, // relative amplitude mode chi
+    g: f64,  // zeugon coupling, M_z = g F
+    y: f64,  // quasi-particle couplings to the axion and to sigma, chi: M/F
+    qv: f64, // vector charge of Psi
+    qa: f64, // axial charge of Psi
+}
+/// Mandelstam s, t = (p1 - k1)^2, u = (p1 - k2)^2.
+fn mandelstam(p1: &V4, p2: &V4, k1: &V4, k2: &V4) -> (f64, f64, f64) {
+    let ps = vadd(p1, p2);
+    let qt = vsub(p1, k1);
+    let qu = vsub(p1, k2);
+    (dot(&ps, &ps), dot(&qt, &qt), dot(&qu, &qu))
+}
+/// Imaginary part of the one-loop self-energy of the amplitude mode at s from its decays into two axions and (above
+/// s = 4 M_z^2) two zeugons: Im Pi(s) = sqrt(s) Gamma(sqrt(s)) = (s^2/(32 pi F^2)) [1 + sqrt(1 - 4r)(1 - 4r + 12 r^2)],
+/// r = M_z^2/s.
+fn im_pi_sigma(pr: &Par, s: f64) -> f64 {
+    let r = pr.mz * pr.mz / s;
+    let zz = if 4.0 * r < 1.0 { (1.0 - 4.0 * r).sqrt() * (1.0 - 4.0 * r + 12.0 * r * r) } else { 0.0 };
+    s * s / (32.0 * PI * pr.f * pr.f) * (1.0 + zz)
+}
+/// Propagator of the amplitude mode: 1/(s - m_sigma^2 + i Im Pi(s)) (width = true) or 1/(s - m_sigma^2).
+fn prop_sigma(pr: &Par, s: f64, width: bool) -> C {
+    let d = s - pr.ms * pr.ms;
+    if !width {
+        return C { re: 1.0 / d, im: 0.0 };
+    }
+    let g = im_pi_sigma(pr, s);
+    let den = d * d + g * g;
+    C { re: d / den, im: -g / den }
+}
+/// Tree amplitude M of zeta(p1,e1) zeta(p2,e2) -> a(k1) a(k2) for real polarization vectors (s_only: the s-channel
+/// alone; width: the propagator of sigma with its width).
+#[allow(clippy::too_many_arguments)]
+fn amp_zz(pr: &Par, p1: &V4, p2: &V4, k1: &V4, k2: &V4, e1: &V4, e2: &V4, s_only: bool, width: bool) -> C {
+    let (s, t, u) = mandelstam(p1, p2, k1, k2);
+    let c = 4.0 * pr.mz * pr.mz / (pr.f * pr.f);
+    let a_s = prop_sigma(pr, s, width) * (c * dot(k1, k2) * dot(e1, e2));
+    if s_only {
+        return a_s;
+    }
+    let a_tu = dot(e1, k1) * dot(e2, k2) / (t - pr.mc * pr.mc) + dot(e1, k2) * dot(e2, k1) / (u - pr.mc * pr.mc);
+    a_s + C { re: c * a_tu, im: 0.0 }
+}
+/// Tree amplitude of G(p1) G(p2) -> a(k1) a(k2) for the eaten phase G in the theory without the gauge field
+/// (couplings (1/F) sigma (dG)^2, (1/F) sigma (da)^2, (2/F) chi dG.da; tree-level propagators).
+fn amp_gg(pr: &Par, p1: &V4, p2: &V4, k1: &V4, k2: &V4) -> f64 {
+    let (s, t, u) = mandelstam(p1, p2, k1, k2);
+    -(4.0 / (pr.f * pr.f))
+        * (dot(p1, p2) * dot(k1, k2) / (s - pr.ms * pr.ms)
+            + dot(p1, k1) * dot(p2, k2) / (t - pr.mc * pr.mc)
+            + dot(p1, k2) * dot(p2, k1) / (u - pr.mc * pr.mc))
+}
+/// Centre-of-mass kinematics of zeta zeta -> a a at s, with the first axion at polar angle theta (cos = cth):
+/// returns p1, p2, k1, k2 and the initial momentum.
+fn kin_zz(pr: &Par, s: f64, cth: f64) -> (V4, V4, V4, V4, f64) {
+    let e = 0.5 * s.sqrt();
+    let pa = (e * e - pr.mz * pr.mz).max(0.0).sqrt();
+    let sn = (1.0 - cth * cth).max(0.0).sqrt();
+    ([e, 0.0, 0.0, pa], [e, 0.0, 0.0, -pa], [e, e * sn, 0.0, e * cth], [e, -e * sn, 0.0, -e * cth], pa)
+}
+/// Sum over the 3 x 3 polarizations of |M|^2 for zeta zeta -> a a.
+fn sumsq_zz(pr: &Par, s: f64, cth: f64, s_only: bool, width: bool) -> f64 {
+    let (p1, p2, k1, k2, pa) = kin_zz(pr, s, cth);
+    let e = p1[0];
+    let e1s = pols(e, pa, pr.mz, 1.0);
+    let e2s = pols(e, pa, pr.mz, -1.0);
+    let mut acc = 0.0;
+    for e1 in e1s.iter() {
+        for e2 in e2s.iter() {
+            acc += amp_zz(pr, &p1, &p2, &k1, &k2, e1, e2, s_only, width).norm2();
+        }
+    }
+    acc
+}
+/// Angular rule on cos theta in [-1, 1]: Gauss-Legendre (8 points) on panels graded towards both ends (edges at
+/// +-(1 - 10^-k), k = 1..7, and at -0.5, 0, 0.5), so that peaks of width down to 1e-7 near the ends are resolved.
+fn angular_rule() -> &'static Vec<(f64, f64)> {
+    static R: OnceLock<Vec<(f64, f64)>> = OnceLock::new();
+    R.get_or_init(|| {
+        let mut edges = vec![-1.0];
+        for k in (1..=7).rev() {
+            edges.push(-1.0 + 10f64.powi(-k));
+        }
+        edges.extend_from_slice(&[-0.5, 0.0, 0.5]);
+        for k in 1..=7 {
+            edges.push(1.0 - 10f64.powi(-k));
+        }
+        edges.push(1.0);
+        let (gx, gw) = gl8();
+        let mut nodes = Vec::new();
+        for w in edges.windows(2) {
+            let (a, b) = (w[0], w[1]);
+            for i in 0..8 {
+                nodes.push((0.5 * (a + b) + 0.5 * (b - a) * gx[i], 0.5 * (b - a) * gw[i]));
+            }
+        }
+        nodes
+    })
+}
+/// Momentum of either initial particle in the centre-of-mass frame, for masses m1, m2 at s.
+fn pcm(s: f64, m1: f64, m2: f64) -> f64 {
+    let a = (s - (m1 + m2).powi(2)) * (s - (m1 - m2).powi(2));
+    a.max(0.0).sqrt() / (2.0 * s.sqrt())
+}
+/// W(s) = sigma(s) p(s) for zeta zeta -> a a, averaged over the 9 initial polarizations, with the factor 1/2 for two
+/// identical axions:  W = (p_f/(64 pi^2 s)) 2 pi Int dcos (Sum|M|^2/9) (1/2),  p_f = sqrt(s)/2.
+fn w_zz(pr: &Par, s: f64, s_only: bool, width: bool) -> f64 {
+    let pf = 0.5 * s.sqrt();
+    let mut acc = 0.0;
+    for &(c, w) in angular_rule().iter() {
+        acc += w * sumsq_zz(pr, s, c, s_only, width);
+    }
+    pf / (64.0 * PI * PI * s) * 2.0 * PI * acc / 9.0 * 0.5
+}
+/// The matrix Gamma of zeta(p1,e) Psi(p2) -> Psi(p3) a(k), iM = ubar(p3) Gamma u(p2) (header).  anti = true gives the
+/// antiparticle of Psi (QV -> -QV).
+fn gamma_conv(pr: &Par, p1: &V4, p2: &V4, k: &V4, e: &V4, anti: bool) -> M4 {
+    let d = dirac();
+    let qv = if anti { -pr.qv } else { pr.qv };
+    let q = msub(&mscale_r(&mid(), qv), &mscale_r(&d.g5, pr.qa));
+    let ps = vadd(p1, p2);
+    let pu = vsub(p2, k);
+    let s = dot(&ps, &ps);
+    let qt = vsub(p1, k);
+    let t = dot(&qt, &qt);
+    let u = dot(&pu, &pu);
+    let mm = mscale_r(&mid(), pr.m);
+    let eq = mmul(&slash(e), &q);
+    let gs = mmul(&mmul(&d.g5, &madd(&slash(&ps), &mm)), &eq);
+    let gu = mmul(&mmul(&eq, &madd(&slash(&pu), &mm)), &d.g5);
+    let gam = madd(&mscale_r(&gs, -pr.g * pr.y / (s - pr.m * pr.m)), &mscale_r(&gu, -pr.g * pr.y / (u - pr.m * pr.m)));
+    let ct = 2.0 * pr.mz / pr.f * pr.y * dot(e, k) / (t - pr.mc * pr.mc);
+    madd(&gam, &mscale_r(&mid(), ct))
+}
+/// The same for the eaten phase G(p1) in place of the zeugon (theory without the gauge field):
+/// Gamma_G = y^2 [ gamma5 (Ps/ + M) gamma5/(s - M^2) + gamma5 (Pu/ + M) gamma5/(u - M^2) ] + (2/F) y (p1.k)/(t - m_c^2)
+///           + y/F,
+/// up to an overall factor i.  The last term is the contact vertex (y/F) G a Psibar Psi from the second order of the
+/// mass term -M Psibar exp(i (G + a) gamma5/F) Psi.  Between on-shell spinors, Gamma_G equals the zeugon matrix Gamma
+/// with the polarization replaced by p1/M_z exactly (this uses 2 QA = 1 and M_z = g F; checked in ZR03).
+fn gamma_conv_goldstone(pr: &Par, p1: &V4, p2: &V4, k: &V4) -> M4 {
+    let d = dirac();
+    let ps = vadd(p1, p2);
+    let pu = vsub(p2, k);
+    let s = dot(&ps, &ps);
+    let qt = vsub(p1, k);
+    let t = dot(&qt, &qt);
+    let u = dot(&pu, &pu);
+    let mm = mscale_r(&mid(), pr.m);
+    let gs = mmul(&mmul(&d.g5, &madd(&slash(&ps), &mm)), &d.g5);
+    let gu = mmul(&mmul(&d.g5, &madd(&slash(&pu), &mm)), &d.g5);
+    let gam = madd(&mscale_r(&gs, pr.y * pr.y / (s - pr.m * pr.m)), &mscale_r(&gu, pr.y * pr.y / (u - pr.m * pr.m)));
+    madd(&gam, &mscale_r(&mid(), pr.y / pr.f + 2.0 / pr.f * pr.y * dot(p1, k) / (t - pr.mc * pr.mc)))
+}
+/// Sum over the spins of the two quasi-particles of |ubar(p3) Gamma u(p2)|^2 = Tr[(p3/ + M) Gamma (p2/ + M) Gammabar],
+/// Gammabar = gamma0 Gamma^dagger gamma0.
+fn spin_sum(pr: &Par, gam: &M4, p2: &V4, p3: &V4) -> f64 {
+    let d = dirac();
+    let mm = mscale_r(&mid(), pr.m);
+    let gbar = mmul(&mmul(&d.g[0], &mdag(gam)), &d.g[0]);
+    let a = mmul(&mmul(&madd(&slash(p3), &mm), gam), &mmul(&madd(&slash(p2), &mm), &gbar));
+    mtr(&a).re
+}
+/// Centre-of-mass kinematics of zeta Psi -> Psi a at s, with the axion at polar angle theta from the zeugon:
+/// returns p1 (zeugon, +z), p2 (Psi, -z), p3, k, the initial momentum and the energy of the zeugon.
+fn kin_conv(pr: &Par, s: f64, cth: f64) -> (V4, V4, V4, V4, f64, f64) {
+    let rs = s.sqrt();
+    let pa = pcm(s, pr.mz, pr.m);
+    let e1 = (pa * pa + pr.mz * pr.mz).sqrt();
+    let e2 = (pa * pa + pr.m * pr.m).sqrt();
+    let k0 = (s - pr.m * pr.m) / (2.0 * rs);
+    let sn = (1.0 - cth * cth).max(0.0).sqrt();
+    let k = [k0, k0 * sn, 0.0, k0 * cth];
+    let p3 = [rs - k0, -k0 * sn, 0.0, -k0 * cth];
+    ([e1, 0.0, 0.0, pa], [e2, 0.0, 0.0, -pa], p3, k, pa, e1)
+}
+/// Sum over the 3 polarizations of the zeugon and the spins of |M|^2 for zeta Psi -> Psi a.
+fn sumsq_conv(pr: &Par, s: f64, cth: f64, anti: bool) -> f64 {
+    let (p1, p2, p3, k, pa, e1) = kin_conv(pr, s, cth);
+    let mut acc = 0.0;
+    for e in pols(e1, pa, pr.mz, 1.0).iter() {
+        acc += spin_sum(pr, &gamma_conv(pr, &p1, &p2, &k, e, anti), &p2, &p3);
+    }
+    acc
+}
+/// W(s) = sigma(s) p(s) for zeta Psi -> Psi a, averaged over 3 x 2 initial states:
+/// W = (p_f/(64 pi^2 s)) 2 pi Int dcos (Sum|M|^2/6),  p_f = (s - M^2)/(2 sqrt(s)).
+fn w_conv(pr: &Par, s: f64) -> f64 {
+    let pf = (s - pr.m * pr.m) / (2.0 * s.sqrt());
+    let mut acc = 0.0;
+    for &(c, w) in angular_rule().iter() {
+        acc += w * sumsq_conv(pr, s, c, false);
+    }
+    pf / (64.0 * PI * PI * s) * 2.0 * PI * acc / 6.0
+}
+/// Thermal average of sigma v (Moller velocity) for two particles of masses m1, m2 at temperature t, Maxwell-Boltzmann
+/// statistics:  <sigma v> = [1/(2 m1^2 m2^2 T K2(m1/T) K2(m2/T))] Int_{(m1+m2)^2}^oo ds sigma p^2 sqrt(s) K1(sqrt(s)/T).
+/// With W = sigma p, sqrt(s) = m1 + m2 + z T and z = y^2 the exponentials of the Bessel functions cancel:
+///   <sigma v> = [1/(m1^2 m2^2 k2(m1/T) k2(m2/T))] Int_0^oo 2 y dy s W(s) p(s) e^{-y^2} k1(sqrt(s)/T),  k_n = e^x K_n.
+/// The integrand vanishes like y^2 at y = 0; composite Gauss-Legendre on [0, 8] (e^-64 at the end).
+fn thermal_avg<Fw: Fn(f64) -> f64>(w: &Fw, m1: f64, m2: f64, t: f64) -> f64 {
+    let (gx, gw) = gl10();
+    let rs0 = m1 + m2;
+    let npan = 16;
+    let h = 8.0 / npan as f64;
+    let mut acc = 0.0;
+    for kp in 0..npan {
+        for i in 0..10 {
+            let y = h * (kp as f64 + 0.5 * (gx[i] + 1.0));
+            let rs = rs0 + y * y * t;
+            let s = rs * rs;
+            let wt = 0.5 * h * gw[i];
+            acc += wt * 2.0 * y * s * w(s) * pcm(s, m1, m2) * (-y * y).exp() * kn_scaled(1, rs / t);
+        }
+    }
+    acc / (m1 * m1 * m2 * m2 * kn_scaled(2, m1 / t) * kn_scaled(2, m2 / t))
+}
+/// W tabulated against the initial momentum q = p(s) on q_i = Q_MAX (i/N)^2 and interpolated by a natural cubic spline.
+const Q_MAX: f64 = 16.0;
+const NQ: usize = 600;
+struct WTable {
+    sp: Spline,
+    m1: f64,
+    m2: f64,
+}
+impl WTable {
+    fn new<Fw: Fn(f64) -> f64>(w: &Fw, m1: f64, m2: f64) -> WTable {
+        let mut qs = Vec::with_capacity(NQ + 1);
+        let mut ws = Vec::with_capacity(NQ + 1);
+        for i in 0..=NQ {
+            let q = Q_MAX * (i as f64 / NQ as f64).powi(2);
+            qs.push(q);
+            ws.push(w(s_of_q(q.max(1e-9), m1, m2)));
+        }
+        WTable { sp: Spline::new(qs, ws), m1, m2 }
+    }
+    fn at(&self, s: f64) -> f64 {
+        let q = pcm(s, self.m1, self.m2);
+        assert!(q <= Q_MAX, "momentum beyond the table");
+        self.sp.eval(q)
+    }
+}
+/// s at which the centre-of-mass momentum of masses m1, m2 equals q.
+fn s_of_q(q: f64, m1: f64, m2: f64) -> f64 {
+    let rs = (q * q + m1 * m1).sqrt() + (q * q + m2 * m2).sqrt();
+    rs * rs
+}
+/// The tables used by the Boltzmann equations: M^2 <sigma v> against u = ln x, x = M/T_d.
+struct Tables {
+    zz: Spline,
+    zz_s: Spline,
+    conv: Spline,
+}
+static TABLES: OnceLock<Tables> = OnceLock::new();
+const NX: usize = 1441;
+const X_TAB_LO: f64 = 2.5;
+const X_TAB_HI: f64 = 1.2e5;
+
+// ------------------------------------------------------------------ thermodynamics of the two sectors
+/// Effective numbers of relativistic degrees of freedom of the Standard Model at temperature T (GeV): energy g,
+/// entropy g_s and d g_s/d ln T; the cited plateaus joined by tanh steps at 0.3 MeV, 120 MeV, 200 MeV, 600 MeV,
+/// 1.5 GeV, 20 GeV and 45 GeV (the same model as in the quasi-particle freeze-out of Stage 4).
+fn gstar_full(t: f64) -> (f64, f64, f64) {
+    let steps = [(3.0e-4, 10.75), (0.12, 17.25), (0.2, 61.75), (0.6, 75.75), (1.5, 86.25), (20.0, 96.25), (45.0, 106.75)];
+    let (mut g, mut gs, mut dgs) = (3.36, 3.91, 0.0);
+    let mut prev = (3.36, 3.91);
+    for &(tt, gv) in steps.iter() {
+        let u = (t / tt).ln() / 0.25;
+        let w = 0.5 * (1.0 + u.tanh());
+        let dw = if u.abs() < 300.0 { 2.0 / (u.cosh() * u.cosh()) } else { 0.0 };
+        g += w * (gv - prev.0);
+        gs += w * (gv - prev.1);
+        dgs += dw * (gv - prev.1);
+        prev = (gv, gv);
+    }
+    (g, gs, dgs)
+}
+/// One degree of freedom of mass m at temperature T, r = m/T (Bose: fermion = false, Fermi: true), no chemical
+/// potential: (g_rho, g_s, d g_s/d ln T) defined by rho = (pi^2/30) g_rho T^4 and s = (2 pi^2/45) g_s T^3.
+fn free_dof(r: f64, fermion: bool) -> (f64, f64, f64) {
+    if r > 500.0 {
+        return (0.0, 0.0, 0.0);
+    }
+    let (gx, gw) = gl10();
+    let sg = if fermion { 1.0 } else { -1.0 };
+    let ymax = (140.0 * r + 4900.0).sqrt();
+    let npan = 40;
+    let h = ymax / npan as f64;
+    let (mut ir, mut is, mut id) = (0.0, 0.0, 0.0);
+    for k in 0..npan {
+        for i in 0..10 {
+            let y = h * (k as f64 + 0.5 * (gx[i] + 1.0));
+            let w = 0.5 * h * gw[i];
+            let e = (y * y + r * r).sqrt();
+            let ex = (-e).exp();
+            let den = 1.0 + sg * ex;
+            let occ = ex / den;
+            let docc = -ex / (den * den);
+            let fs = y * y * e + y.powi(4) / (3.0 * e);
+            let dfs = y * y * r / e - y.powi(4) * r / (3.0 * e * e * e);
+            ir += w * y * y * e * occ;
+            is += w * fs * occ;
+            id += w * (dfs * occ + fs * docc * r / e);
+        }
+    }
+    let c = 45.0 / (4.0 * PI.powi(4));
+    (15.0 / PI.powi(4) * ir, c * is, -r * c * id)
+}
+/// Mass ratios of the condensed dark sector in units of M and the number of amplitude modes (sigma and chi: 2).
+#[derive(Clone, Copy)]
+struct DarkSpec {
+    mu_z: f64,
+    mu_s: f64,
+    n_amp: f64,
+}
+/// The condensed dark sector at x = M/T_d as an ideal gas: 8 fermionic degrees of freedom of mass M, 3 of the zeugon,
+/// n_amp amplitude modes and the massless axion.  Returns (g_s, g_rho, d g_s/d ln T_d).
+fn dark_dof(x: f64, d: &DarkSpec) -> (f64, f64, f64) {
+    let q = free_dof(x, true);
+    let z = free_dof(d.mu_z * x, false);
+    let a = free_dof(d.mu_s * x, false);
+    (8.0 * q.1 + 3.0 * z.1 + d.n_amp * a.1 + 1.0, 8.0 * q.0 + 3.0 * z.0 + d.n_amp * a.0 + 1.0, 8.0 * q.2 + 3.0 * z.2 + d.n_amp * a.2)
+}
+/// The Standard-Model temperature T (GeV) at which g_s(T) T^3 = k.
+fn t_of_entropy(k: f64) -> f64 {
+    let mut t = (k / G_SM_HOT).cbrt();
+    for _ in 0..400 {
+        let (_, gs, _) = gstar_full(t);
+        let tn = (k / gs).cbrt();
+        if ((tn - t) / t).abs() < 1e-15 {
+            return tn;
+        }
+        t = tn;
+    }
+    t
+}
+
+// ------------------------------------------------------------------ coupled Boltzmann equations
+// Unknowns y = [ln Y_q, ln Y_z]: Y_q the yield of ONE of the four two-state quasi-particle species (each annihilates
+// only with its own antiparticle), Y_z the yield of the zeugon (3 states, its own antiparticle).  Independent variable
+// x = M/T_d.  Parameter vector:
+const P_M: usize = 0; // quasi-particle mass M (GeV)
+const P_XI: usize = 1; // xi_h = T_d/T at the hot epoch
+const P_MUZ: usize = 2; // M_z/M
+const P_MUS: usize = 3; // m_sigma/M = m_chi/M
+const P_NAMP: usize = 4; // amplitude modes in the dark entropy
+const P_SVQ: usize = 5; // <sigma v> of a quasi-particle and its own antiparticle (GeV^-2)
+const P_FC: usize = 6; // factor on the conversion rate (1 = tree level, 0 = no conversion)
+const P_FZ: usize = 7; // factor on the annihilation rate of zeugon pairs
+const P_ZMODE: usize = 8; // 0: temperature-dependent table (all channels); 1: constant P_SVZ; 2: table, s-channel only
+const P_SVZ: usize = 9; // constant <sigma v> of zeugon pairs (GeV^-2), used when P_ZMODE = 1
+const NPAR: usize = 10;
+
+struct Bath {
+    s: f64,
+    h: f64,
+    gam: f64,
+    td: f64,
+}
+/// Thermodynamics at x: the dark entropy ratio s_d/s_SM = 9 xi_h^3/106.75 is conserved; T follows from it; the
+/// expansion rate includes the energy density of the dark sector; gam = d ln g_ds/d ln T_d.
+fn bath(x: f64, p: &[f64]) -> Bath {
+    let m = p[P_M];
+    let td = m / x;
+    let d = DarkSpec { mu_z: p[P_MUZ], mu_s: p[P_MUS], n_amp: p[P_NAMP] };
+    let (gds, gdr, dgds) = dark_dof(x, &d);
+    let ratio = G_DARK_HOT * p[P_XI].powi(3) / G_SM_HOT;
+    let t = t_of_entropy(gds * td.powi(3) / ratio);
+    let (g, gs, _) = gstar_full(t);
+    let h = (PI * PI / 90.0 * (g * t.powi(4) + gdr * td.powi(4))).sqrt() / MPL;
+    Bath { s: 2.0 * PI * PI / 45.0 * gs * t.powi(3), h, gam: dgds / gds, td }
+}
+/// ln Y_eq = ln[n_eq/s], n_eq = g/(2 pi^2) m^2 T_d K2(m/T_d) (Maxwell-Boltzmann statistics).
+fn ln_yeq(gq: f64, mass: f64, td: f64, s: f64) -> f64 {
+    let z = mass / td;
+    (gq / (2.0 * PI * PI)).ln() + 2.0 * mass.ln() + td.ln() + kn_scaled(2, z).ln() - z - s.ln()
+}
+/// The rates at x: (lam_q, lam_z, lam_c, ln Y_q,eq, ln Y_z,eq, gam) with
+///   dY_q/dx = -lam_q (Y_q^2 - Y_q,eq^2),
+///   dY_z/dx = -lam_z (Y_z^2 - Y_z,eq^2) - lam_c (4 Y_q) (Y_z - Y_z,eq),
+/// lam = s <sigma v> (1 + gam/3)/(x H)  (dx/dt = H x/(1 + gam/3) from the conservation of the dark entropy).
+fn rates(x: f64, p: &[f64]) -> (f64, f64, f64, f64, f64, f64) {
+    let b = bath(x, p);
+    let m = p[P_M];
+    let fac = b.s * (1.0 + b.gam / 3.0) / (x * b.h);
+    let tb = TABLES.get().expect("tables");
+    let u = x.ln();
+    let svz = match p[P_ZMODE] as i32 {
+        1 => p[P_SVZ],
+        2 => tb.zz_s.eval(u) / (m * m),
+        _ => tb.zz.eval(u) / (m * m),
+    };
+    let svc = tb.conv.eval(u) / (m * m);
+    let wq = ln_yeq(2.0, m, b.td, b.s);
+    let wz = ln_yeq(3.0, p[P_MUZ] * m, b.td, b.s);
+    (fac * p[P_SVQ], fac * svz * p[P_FZ], fac * svc * p[P_FC], wq, wz, b.gam)
+}
+fn rel_rhs(x: f64, y: &[f64], yd: &mut [f64], p: &[f64]) {
+    let (lq, lz, lc, wq, wz, _) = rates(x, p);
+    yd[0] = -lq * (y[0].exp() - (2.0 * wq - y[0]).exp());
+    yd[1] = -lz * (y[1].exp() - (2.0 * wz - y[1]).exp()) - lc * 4.0 * y[0].exp() * (1.0 - (wz - y[1]).exp());
+}
+/// One coupled integration from X_START (both species at equilibrium) to X_END.
+struct RelOut {
+    y_q: f64,
+    ln_yz: f64,
+    x_fz: f64,
+    traj: Vec<[f64; 5]>, // x, ln Y_q, ln Y_q,eq, ln Y_z, ln Y_z,eq
+}
+static N_SOLVE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+static N_LOOSE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+fn rel_solve(p: &[f64]) -> Result<RelOut, String> {
+    let (_, _, _, wq0, wz0, _) = rates(X_START, p);
+    let n = 500;
+    let touts: Vec<f64> = (1..=n).map(|i| X_START * (X_END / X_START).powf(i as f64 / n as f64)).collect();
+    // In the equilibrium regime the right side is -2 lam Y_eq (W - W_eq) with lam Y_eq up to about 1e7, so rounding
+    // errors are amplified; if the error test of CVODE fails at the tightest tolerance the integration is repeated
+    // with a looser one (counted and reported).
+    let mut res = Err(String::new());
+    let mut used = 0.0;
+    for &rtol in [1e-10, 1e-9, 1e-8].iter() {
+        res = cv::solve(rel_rhs, p, &[wq0, wz0], X_START, &touts, rtol, 1e-2 * rtol, 10_000_000);
+        if res.is_ok() {
+            used = rtol;
+            break;
+        }
+    }
+    let (ys, _) = res?;
+    N_SOLVE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    if used > 1e-10 {
+        N_LOOSE.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+    let mut traj = Vec::with_capacity(n);
+    let mut x_fz = f64::NAN;
+    let mut prev: Option<(f64, f64)> = None;
+    for (k, y) in ys.iter().enumerate() {
+        let (_, _, _, wq, wz, _) = rates(touts[k], p);
+        traj.push([touts[k], y[0], wq, y[1], wz]);
+        let dev = y[1] - wz - 2f64.ln();
+        if x_fz.is_nan() {
+            if dev > 0.0 {
+                x_fz = match prev {
+                    Some((xp, dp)) => xp + dp / (dp - dev) * (touts[k] - xp),
+                    None => touts[k],
+                };
+            }
+            prev = Some((touts[k], dev));
+        }
+    }
+    let last = ys.last().expect("output");
+    Ok(RelOut { y_q: last[0].exp(), ln_yz: last[1], x_fz, traj })
+}
+/// Omega h^2 of the quasi-particles (four species) and of the zeugons, for the parameters p.
+fn omegas(p: &[f64]) -> (f64, f64, RelOut) {
+    let o = rel_solve(p).expect("cvode failed at every tolerance");
+    let c = s0() / rho_crit_per_h2();
+    let om_q = 4.0 * p[P_M] * o.y_q * c;
+    let om_z = p[P_MUZ] * p[P_M] * o.ln_yz.exp() * c;
+    (om_q, om_z, o)
+}
+/// The parameter vector for mass m (GeV), xi_h, conversion factor fc, zeugon mode zmode (constant <sigma v> svz).
+fn params(m: f64, xi: f64, spec: &DarkSpec, fc: f64, zmode: f64, svz: f64) -> Vec<f64> {
+    let mut p = vec![0.0; NPAR];
+    p[P_M] = m;
+    p[P_XI] = xi;
+    p[P_MUZ] = spec.mu_z;
+    p[P_MUS] = spec.mu_s;
+    p[P_NAMP] = spec.n_amp;
+    p[P_SVQ] = PI * ALPHA_EFF * ALPHA_EFF / (m * m);
+    p[P_FC] = fc;
+    p[P_FZ] = 1.0;
+    p[P_ZMODE] = zmode;
+    p[P_SVZ] = svz;
+    p
+}
+/// The mass M (GeV) at which target(Omega_q, Omega_z) = 0.120 for xi_h and the conversion factor fc: root in ln M on
+/// [m_ref/10, 3 m_ref] by the Illinois method (the left side grows with M).
+fn m_for<Ft: Fn(f64, f64) -> f64>(xi: f64, m_ref: f64, spec: &DarkSpec, fc: f64, target: &Ft) -> Result<f64, String> {
+    let g = |lm: f64| {
+        let (oq, oz, _) = omegas(&params(lm.exp(), xi, spec, fc, 0.0, 0.0));
+        (target(oq, oz) / OMEGA_C_H2).ln()
+    };
+    let (lm, _) = root_illinois(g, (0.1 * m_ref).ln(), (3.0 * m_ref).ln(), 1e-11, 1e-9)?;
+    Ok(lm.exp())
+}
+/// Check of the integration after the zeugons have left equilibrium.  For Y_z >> Y_z,eq the zeugon equation is
+///   dY_z/dx = -lam_z Y_z^2 - 4 lam_c Y_q Y_z,
+/// so u = 1/Y_z obeys the linear equation du/dx = lam_z + 4 lam_c Y_q u, solved by
+///   u(x_end) = e^{G} [u(x1) + Int_{x1}^{x_end} lam_z e^{-G(x)} dx],   G(x) = Int_{x1}^{x} 4 lam_c Y_q dx'.
+/// The integrals are done by composite Gauss-Legendre quadrature in ln x (40 panels of 10 points; G at each node by a
+/// further 10-point rule from the start of its panel), Y_q by a natural cubic spline of ln Y_q along the trajectory.
+/// x1 is the first output point at or after xmin where Y_z > 1e8 Y_z,eq.  Returns (|ln u_quadrature - ln u_CVODE|, x1,
+/// Y_z/Y_z,eq at x1).
+fn after_freezeout_check(p: &[f64], o: &RelOut, xmin: f64) -> Result<(f64, f64, f64), String> {
+    let k1 = o
+        .traj
+        .iter()
+        .position(|r| r[0] >= xmin && r[3] - r[4] > 1e8f64.ln())
+        .ok_or("no output point after xmin with Y_z > 1e8 Y_z,eq")?;
+    let x1 = o.traj[k1][0];
+    let lx: Vec<f64> = o.traj.iter().map(|r| r[0].ln()).collect();
+    let lyq = Spline::new(lx, o.traj.iter().map(|r| r[1]).collect());
+    // the two integrands in d ln x: lam_z x and 4 lam_c Y_q x
+    let integrands = |l: f64| -> (f64, f64) {
+        let x = l.exp();
+        let (_, lz, lc, _, _, _) = rates(x, p);
+        (lz * x, 4.0 * lc * lyq.eval(l).exp() * x)
+    };
+    let (gx, gw) = gl10();
+    let (a, b) = (x1.ln(), X_END.ln());
+    let npan = 40;
+    let h = (b - a) / npan as f64;
+    let mut g0 = 0.0; // G at the start of the current panel
+    let mut j = 0.0; // Int lam_z e^{-G} dx
+    for k in 0..npan {
+        let l0 = a + h * k as f64;
+        for i in 0..10 {
+            let l = l0 + 0.5 * h * (gx[i] + 1.0);
+            let hl = l - l0;
+            let mut gn = g0;
+            for q in 0..10 {
+                gn += 0.5 * hl * gw[q] * integrands(l0 + 0.5 * hl * (gx[q] + 1.0)).1;
+            }
+            j += 0.5 * h * gw[i] * integrands(l).0 * (-gn).exp();
+        }
+        for i in 0..10 {
+            g0 += 0.5 * h * gw[i] * integrands(l0 + 0.5 * h * (gx[i] + 1.0)).1;
+        }
+    }
+    let ln_u1 = -o.traj[k1][3];
+    let ln_u_quad = g0 + (ln_u1.exp() + j).ln();
+    Ok(((ln_u_quad + o.ln_yz).abs(), x1, (o.traj[k1][3] - o.traj[k1][4]).exp()))
+}
+
+// ------------------------------------------------------------------ Sommerfeld factor at zero velocity
+/// Zero-energy radial s-wave equation for the attractive Yukawa potential V = -alpha e^{-m r}/r, in rho = m r:
+/// phi'' = -kappa e^{-rho} phi/rho, kappa = 2 mu alpha/m; y = [phi, phi'], p = [kappa].
+fn radial_rhs(rho: f64, y: &[f64], yd: &mut [f64], p: &[f64]) {
+    yd[0] = y[1];
+    yd[1] = -p[0] * (-rho).exp() * y[0] / rho;
+}
+/// Sommerfeld factor at zero relative velocity, S = |psi(0)|^2 = 1/phi'(oo)^2 for the regular solution with
+/// phi'(0) = 1 (far away phi = A (rho - a); the scattering state normalized to a unit incoming plane wave then has
+/// psi(0) = 1/A).  Started at rho0 = 1e-6 from the series phi = rho - kappa rho^2/2, phi' = 1 - kappa rho; integrated
+/// with CVODE to rho = 60, where the potential has fallen by e^-60.
+fn sommerfeld0(kappa: f64) -> Result<f64, String> {
+    let r0 = 1e-6;
+    let y0 = [r0 - 0.5 * kappa * r0 * r0, 1.0 - kappa * r0];
+    let (ys, _) = cv::solve(radial_rhs, &[kappa], &y0, r0, &[60.0], 1e-12, 1e-14, 1_000_000)?;
+    Ok(1.0 / (ys[0][1] * ys[0][1]))
+}
+
+// ------------------------------------------------------------------ report
+struct Report {
+    lines: Vec<String>,
+    nfail: usize,
+    npass: usize,
+}
+impl Report {
+    fn check(&mut self, id: &str, ok: bool, d: String) {
+        if ok { self.npass += 1 } else { self.nfail += 1 }
+        let l = format!("CHECK {}-rs {}  {}", id, if ok { "PASS" } else { "FAIL" }, d);
+        println!("{}", l);
+        self.lines.push(l);
+    }
+    fn note(&mut self, s: String) {
+        println!("{}", s);
+        self.lines.push(s);
+    }
+}
+fn csv(path: &str, header: &str, rows: &[Vec<f64>]) {
+    let mut s = String::from(header);
+    s.push('\n');
+    for r in rows {
+        s.push_str(&r.iter().map(|x| format!("{:.10e}", x)).collect::<Vec<_>>().join(","));
+        s.push('\n');
+    }
+    fs::write(path, s).expect("write csv");
+}
+fn root() -> String {
+    format!("{}/../../..", env!("CARGO_MANIFEST_DIR"))
+}
+/// The HS vacuum of set A (units of the cutoff): (Delta, F, M_zeta, m_sigma).
+fn read_hs() -> (f64, f64, f64, f64) {
+    let txt = fs::read_to_string(format!("{}/data/condensate/summary.csv", root())).expect("summary.csv");
+    let mut lines = txt.lines();
+    let hdr: Vec<&str> = lines.next().expect("header").split(',').collect();
+    let row: Vec<f64> = lines.next().expect("row").split(',').map(|x| x.trim().parse().expect("number")).collect();
+    let g = |name: &str| row[hdr.iter().position(|h| *h == name).expect(name)];
+    (g("HS_Delta"), g("HS_F"), g("HS_Mzeta"), g("HS_msigma"))
+}
+/// Comma-separated list of numbers with prec digits (scientific notation when sci).
+fn fmt_list(v: &[f64], prec: usize, sci: bool) -> String {
+    v.iter().map(|x| if sci { format!("{:.*e}", prec, x) } else { format!("{:.*}", prec, x) }).collect::<Vec<_>>().join(", ")
+}
+
+fn main() {
+    let t_start = Instant::now();
+    let lap = |what: &str| eprintln!("[time] {} done at {:.1} s", what, t_start.elapsed().as_secs_f64());
+    let r = root();
+    fs::create_dir_all(format!("{}/data/zrelic", r)).expect("mkdir");
+    let mut rep = Report {
+        lines: vec!["# zrelic (pure Rust, CVODE BDF of the SUNDIALS 7.8.0 port) -- revision 6 of Stage 4: relic density of the stable zeugon".into()],
+        nfail: 0,
+        npass: 0,
+    };
+    let (delta, f_l, mz_l, ms_l) = read_hs();
+    // every mass in units of the quasi-particle mass M = Delta
+    let pr = Par { m: 1.0, mz: mz_l / delta, f: f_l / delta, ms: ms_l / delta, mc: ms_l / delta, g: mz_l / f_l, y: delta / f_l, qv: 1.5, qa: 0.5 };
+    rep.note(format!("# HS vacuum of set A (units of the cutoff): Delta = {:.6e}, F = {:.6e}, M_zeta = {:.6e}, m_sigma = {:.6e}; in units of M = Delta: M_zeta = {:.6}, F = {:.6}, m_sigma = m_chi = {:.8}; g = M_zeta/F = {:.6} (alpha_zeta = {:.6}), y = M/F = {:.6} (y^2/(4 pi) = {:.4})",
+        delta, f_l, mz_l, ms_l, pr.mz, pr.f, pr.ms, pr.g, pr.g * pr.g / (4.0 * PI), pr.y, pr.y * pr.y / (4.0 * PI)));
+    let idx: Vec<usize> = (0..5).collect();
+    let xis = xi_list();
+
+    // ============================================================ ZR01 tools
+    let d = dirac();
+    let eta = [1.0, -1.0, -1.0, -1.0];
+    let mut cliff = 0.0f64;
+    for mu in 0..4 {
+        for nu in 0..4 {
+            let ac = madd(&mmul(&d.g[mu], &d.g[nu]), &mmul(&d.g[nu], &d.g[mu]));
+            let target = if mu == nu { mscale_r(&mid(), 2.0 * eta[mu]) } else { mzero() };
+            cliff = cliff.max(mmaxabs(&msub(&ac, &target)));
+        }
+        let anti = madd(&mmul(&d.g5, &d.g[mu]), &mmul(&d.g[mu], &d.g5));
+        cliff = cliff.max(mmaxabs(&anti));
+    }
+    let g5c = mscale(&mmul(&mmul(&d.g[0], &d.g[1]), &mmul(&d.g[2], &d.g[3])), CI);
+    let g5err = mmaxabs(&msub(&g5c, &d.g5)).max(mmaxabs(&msub(&mmul(&d.g5, &d.g5), &mid())));
+    let mut krec = 0.0f64;
+    for &x in [0.3, 1.0, 3.0, 10.0, 100.0, 1e4].iter() {
+        let (k0, k1, k2) = (kn_scaled(0, x), kn_scaled(1, x), kn_scaled(2, x));
+        krec = krec.max(((k0 + 2.0 / x * k1) / k2 - 1.0).abs());
+    }
+    let (gx, gw) = gauss_legendre(8);
+    let mut glerr = 0.0f64;
+    for pw in 0..16 {
+        let num: f64 = gx.iter().zip(gw.iter()).map(|(x, w)| w * x.powi(pw)).sum();
+        let exact = if pw % 2 == 0 { 2.0 / (pw as f64 + 1.0) } else { 0.0 };
+        glerr = glerr.max((num - exact).abs());
+    }
+    let angsum: f64 = angular_rule().iter().map(|(_, w)| w).sum();
+    let ang14: f64 = angular_rule().iter().map(|(c, w)| w * c.powi(14)).sum();
+    let angerr = (angsum - 2.0).abs().max((ang14 - 2.0 / 15.0).abs());
+    rep.check("ZR01", cliff < 1e-15 && g5err < 1e-15 && krec < 1e-12 && glerr < 1e-14 && angerr < 1e-14,
+        format!("tools: Clifford algebra {{gamma^mu, gamma^nu}} = 2 eta^munu and {{gamma5, gamma^mu}} = 0 to {:.1e}; gamma5 = i gamma0 gamma1 gamma2 gamma3 and gamma5^2 = 1 to {:.1e}; Bessel functions by quadrature obey K2 = K0 + (2/x) K1 to {:.1e} (x = 0.3 to 1e4), K1(1) = {:.15}, K2(1) = {:.15}; 8-point Gauss-Legendre exact for x^0..x^15 to {:.1e}; the graded angular rule integrates 1 and c^14 to {:.1e}",
+            cliff, g5err, krec, kn_scaled(1, 1.0) * (-1.0f64).exp(), kn_scaled(2, 1.0) * (-1.0f64).exp(), glerr, angerr));
+
+    // ============================================================ ZR02 zeta zeta -> a a
+    let s_thr = 4.0 * pr.mz * pr.mz * (1.0 + 1e-12);
+    let mut avg = 0.0;
+    for &(c, w) in angular_rule().iter() {
+        avg += 0.5 * w * sumsq_zz(&pr, s_thr, c, false, false);
+    }
+    let aa = 2.0 * pr.mz * pr.mz / (pr.ms * pr.ms - 4.0 * pr.mz * pr.mz);
+    let bb = 2.0 * pr.mz * pr.mz / (pr.mz * pr.mz + pr.mc * pr.mc);
+    let closed = 16.0 * pr.mz.powi(4) / pr.f.powi(4) * (3.0 * aa * aa + 2.0 * aa * bb + bb * bb);
+    // threshold sigma v = 2 W/M_z
+    let sv0 = 2.0 * w_zz(&pr, s_thr, false, false) / pr.mz;
+    let sv0_closed = pr.mz * pr.mz * (3.0 * aa * aa + 2.0 * aa * bb + bb * bb) / (36.0 * PI * pr.f.powi(4));
+    let sv0s = 2.0 * w_zz(&pr, s_thr, true, false) / pr.mz;
+    let sv0s_closed = pr.mz.powi(6) / (3.0 * PI * pr.f.powi(4) * (pr.ms * pr.ms - 4.0 * pr.mz * pr.mz).powi(2));
+    // with the width of sigma
+    let sv0w = 2.0 * w_zz(&pr, s_thr, false, true) / pr.mz;
+    let sv0sw = 2.0 * w_zz(&pr, s_thr, true, true) / pr.mz;
+    // equivalence theorem: longitudinal zeugons against the eaten phase, at sqrt(s) = 200 M_z and 2e4 M_z.  In the
+    // theory without the gauge field the eaten phase is massless: its amplitude is taken on light-like momenta at the
+    // same s and angle (the axion momenta are the same).  On the massive momenta of the zeugons the Goldstone amplitude
+    // is off its mass shell; there M_LL + M_GG tends to 4 M_z^2/F^2 (s + t + u = 2 M_z^2 instead of 0).
+    let mut eqv: f64 = 0.0;
+    let mut r200: f64 = 0.0;
+    let mut offs: f64 = 0.0;
+    let mut a_hi: f64 = 0.0;
+    let off_ref = 4.0 * pr.mz * pr.mz / (pr.f * pr.f);
+    for &rs in [200.0 * pr.mz, 2e4 * pr.mz].iter() {
+        for &c in [-0.7, -0.2, 0.3, 0.8].iter() {
+            let (p1, p2, k1, k2, pa) = kin_zz(&pr, rs * rs, c);
+            let el1 = pols(p1[0], pa, pr.mz, 1.0)[2];
+            let el2 = pols(p2[0], pa, pr.mz, -1.0)[2];
+            let al = amp_zz(&pr, &p1, &p2, &k1, &k2, &el1, &el2, false, false).re;
+            let e = p1[0];
+            let ag = amp_gg(&pr, &[e, 0.0, 0.0, e], &[e, 0.0, 0.0, -e], &k1, &k2);
+            let ag_off = amp_gg(&pr, &p1, &p2, &k1, &k2);
+            if rs > 1000.0 * pr.mz {
+                eqv = eqv.max((al / ag + 1.0).abs());
+                offs = offs.max(((al + ag_off) / off_ref - 1.0).abs());
+                a_hi = a_hi.max(al.abs());
+            } else {
+                r200 = r200.max((al / ag + 1.0).abs());
+            }
+        }
+    }
+    let lim = (pr.ms * pr.ms + 2.0 * pr.mc * pr.mc) / (pr.f * pr.f);
+    rep.check("ZR02", (avg / closed - 1.0).abs() < 1e-9 && (sv0 / sv0_closed - 1.0).abs() < 1e-9 && (sv0s / sv0s_closed - 1.0).abs() < 1e-9 && eqv < 1e-6 && offs < 1e-5 && (a_hi / lim - 1.0).abs() < 1e-5,
+        format!("zeta zeta -> a a (units of M, tree-level propagators): angle-averaged polarization sum at threshold {:.10e} = closed form 16 M_z^4/F^4 (3A^2+2AB+B^2) = {:.10e} (A = {:.6}, B = {:.6}); threshold sigma v = {:.8e}/M^2 (closed form {:.8e}), s-channel alone {:.8e} (M_z^6/(3 pi F^4 (m_s^2-4M_z^2)^2) = {:.8e}); the t- and u-channel exchange of chi multiplies the threshold rate by {:.5}; in units of the cutoff sigma v = {:.5} (s-channel {:.5}); the width of sigma changes the threshold value by {:.2e} (s-channel alone {:.2e}); Goldstone equivalence (the eaten phase on light-like momenta): longitudinal amplitude = -(Goldstone amplitude) within {:.1e} at sqrt(s) = 200 M_z and {:.1e} at 2e4 M_z, where |M_LL| = {:.6} against (m_s^2 + 2 m_c^2)/F^2 = {:.6}; on the massive zeugon momenta (off the mass shell of the eaten phase) M_LL + M_GG = 4 M_z^2/F^2 = {:.6} within {:.1e} at 2e4 M_z",
+            avg, closed, aa, bb, sv0, sv0_closed, sv0s, sv0s_closed, sv0 / sv0s, sv0 / (delta * delta), sv0s / (delta * delta), sv0w / sv0 - 1.0, sv0sw / sv0s - 1.0, r200, eqv, a_hi, lim, off_ref, offs));
+
+    // ============================================================ ZR03 zeta Psi -> Psi a
+    let mut cp = 0.0f64;
+    for &q in [1e-3, 0.1, 0.5, 2.0, 8.0].iter() {
+        let s = s_of_q(q, pr.mz, pr.m);
+        for &c in [-0.9, -0.3, 0.4, 0.95].iter() {
+            let a = sumsq_conv(&pr, s, c, false);
+            let b = sumsq_conv(&pr, s, c, true);
+            cp = cp.max((a / b - 1.0).abs());
+        }
+    }
+    // Ward identity: with e = p1/M_z the zeugon matrix equals the Goldstone matrix between on-shell spinors, i.e.
+    // (p3/ + M) [Gamma(p1/M_z) - Gamma_G] (p2/ + M) = 0, for the quasi-particle and its antiparticle, at every energy
+    let mut ward = 0.0f64;
+    for &q in [1e-3, 0.1, 0.5, 2.0, 8.0, 100.0].iter() {
+        let s = s_of_q(q, pr.mz, pr.m);
+        for &c in [-0.9, -0.3, 0.4, 0.95].iter() {
+            let (p1, p2, p3, k, _, _) = kin_conv(&pr, s, c);
+            let ep = [p1[0] / pr.mz, p1[1] / pr.mz, p1[2] / pr.mz, p1[3] / pr.mz];
+            let pp3 = madd(&slash(&p3), &mscale_r(&mid(), pr.m));
+            let pp2 = madd(&slash(&p2), &mscale_r(&mid(), pr.m));
+            let gg = mmul(&mmul(&pp3, &gamma_conv_goldstone(&pr, &p1, &p2, &k)), &pp2);
+            for &anti in [false, true].iter() {
+                let gz = mmul(&mmul(&pp3, &gamma_conv(&pr, &p1, &p2, &k, &ep, anti)), &pp2);
+                ward = ward.max(mmaxabs(&msub(&gz, &gg)) / mmaxabs(&gg));
+            }
+        }
+    }
+    let mut eqc = 0.0f64;
+    let mut eqc_lo = 0.0f64;
+    for &rs in [30.0, 3000.0].iter() {
+        for &c in [-0.6, -0.1, 0.5, 0.9].iter() {
+            let (p1, p2, p3, k, pa, e1) = kin_conv(&pr, rs * rs, c);
+            let el = pols(e1, pa, pr.mz, 1.0)[2];
+            let tl = spin_sum(&pr, &gamma_conv(&pr, &p1, &p2, &k, &el, false), &p2, &p3);
+            let tg = spin_sum(&pr, &gamma_conv_goldstone(&pr, &p1, &p2, &k), &p2, &p3);
+            if rs > 100.0 { eqc = eqc.max((tl / tg - 1.0).abs()) } else { eqc_lo = eqc_lo.max((tl / tg - 1.0).abs()) }
+        }
+    }
+    let wc0 = w_conv(&pr, s_of_q(1e-7, pr.mz, pr.m));
+    let svc0 = wc0 * (pr.m + pr.mz) / (pr.m * pr.mz);
+    rep.check("ZR03", cp < 1e-10 && ward < 1e-11 && eqc < 1e-3 && eqc_lo < 0.2,
+        format!("zeta Psi -> Psi a (units of M): the summed |M|^2 on a quasi-particle and on its antiparticle agree to {:.1e} (CP); Ward identity (polarization replaced by p1/M_z, between on-shell spinors, particle and antiparticle, 24 points from threshold to q = 100 M): zeugon matrix = Goldstone matrix (with the contact vertex (y/F) G a Psibar Psi) within {:.1e}; longitudinal zeugon / eaten phase, summed over spins: within {:.2e} of 1 at sqrt(s) = 30 M and {:.2e} at 3000 M (Goldstone equivalence); threshold sigma v = {:.6e}/M^2, {:.4} times the threshold sigma v of zeugon pairs; in units of the cutoff {:.6e}",
+            cp, ward, eqc_lo, eqc, svc0, svc0 / sv0, svc0 / (delta * delta)));
+    lap("ZR01-ZR03");
+
+    // ============================================================ ZR04 thermal averages and tables
+    // (a) constant cross-section sigma0 = 1, equal masses m = 1: <sigma v> -> 4/sqrt(pi x) (1 + O(1/x))
+    let wconst = |s: f64| pcm(s, 1.0, 1.0);
+    let xbig = 1e4;
+    let tc = thermal_avg(&wconst, 1.0, 1.0, 1.0 / xbig);
+    // first order in 1/x from K_n(z) = sqrt(pi/(2z)) e^-z (1 + (4n^2 - 1)/(8z) + ...): 4/sqrt(pi x) (1 - 25/(16 x))
+    let tc_ref = 4.0 / (PI * xbig).sqrt() * (1.0 - 25.0 / (16.0 * xbig));
+    // (b) tables of W against q (sigma with its width) and the direct values in between
+    let wzz = WTable::new(&|s| w_zz(&pr, s, false, true), pr.mz, pr.mz);
+    let wzzs = WTable::new(&|s| w_zz(&pr, s, true, true), pr.mz, pr.mz);
+    let wcv = WTable::new(&|s| w_conv(&pr, s), pr.mz, pr.m);
+    let mut werr = 0.0f64;
+    for i in (7..NQ).step_by(20) {
+        let q = Q_MAX * ((i as f64 + 0.5) / NQ as f64).powi(2);
+        let a = wzz.sp.eval(q) / w_zz(&pr, s_of_q(q, pr.mz, pr.mz), false, true) - 1.0;
+        let b = wcv.sp.eval(q) / w_conv(&pr, s_of_q(q, pr.mz, pr.m)) - 1.0;
+        werr = werr.max(a.abs()).max(b.abs());
+    }
+    // (c) tables of M^2 <sigma v> against u = ln x
+    let mut us = Vec::with_capacity(NX);
+    let (mut tz, mut tzs, mut tcv) = (Vec::new(), Vec::new(), Vec::new());
+    for i in 0..NX {
+        let u = X_TAB_LO.ln() + (X_TAB_HI / X_TAB_LO).ln() * i as f64 / (NX - 1) as f64;
+        let t = (-u).exp();
+        us.push(u);
+        tz.push(thermal_avg(&|s| wzz.at(s), pr.mz, pr.mz, t));
+        tzs.push(thermal_avg(&|s| wzzs.at(s), pr.mz, pr.mz, t));
+        tcv.push(thermal_avg(&|s| wcv.at(s), pr.mz, pr.m, t));
+    }
+    let tables = Tables { zz: Spline::new(us.clone(), tz.clone()), zz_s: Spline::new(us.clone(), tzs.clone()), conv: Spline::new(us.clone(), tcv.clone()) };
+    let mut xerr = 0.0f64;
+    for i in (3..NX - 1).step_by(23) {
+        let u = 0.5 * (us[i] + us[i + 1]);
+        let t = (-u).exp();
+        let a = tables.zz.eval(u) / thermal_avg(&|s| wzz.at(s), pr.mz, pr.mz, t) - 1.0;
+        let b = tables.conv.eval(u) / thermal_avg(&|s| wcv.at(s), pr.mz, pr.m, t) - 1.0;
+        xerr = xerr.max(a.abs()).max(b.abs());
+    }
+    let nr_zz = tz[NX - 1] / sv0w - 1.0;
+    let nr_zzs = tzs[NX - 1] / sv0sw - 1.0;
+    let nr_cv = tcv[NX - 1] / svc0 - 1.0;
+    let trows: Vec<Vec<f64>> = (0..NX).map(|i| vec![us[i].exp(), tz[i], tzs[i], tcv[i]]).collect();
+    csv(&format!("{}/data/zrelic/sigmav_tables.csv", r), "x,M2_sv_zz,M2_sv_zz_s_only,M2_sv_conv", &trows);
+    let at = |sp: &Spline, x: f64| sp.eval(x.ln());
+    rep.check("ZR04", (tc / tc_ref - 1.0).abs() < 1e-6 && werr < 1e-6 && xerr < 1e-6 && nr_zz.abs() < 1e-3 && nr_zzs.abs() < 1e-3 && nr_cv.abs() < 1e-3,
+        format!("thermal averages: constant sigma, equal masses, x = 1e4: <sigma v>/sigma = {:.8e} against 4/sqrt(pi x) (1 - 25/(16 x)) = {:.8e} (Bessel functions to first order in 1/x); W tables against direct values: {:.1e}; tables of <sigma v>(x) against direct values between the nodes: {:.1e}; at x = 1.2e5 the averages are within {:.1e} (pairs), {:.1e} (pairs, s-channel) and {:.1e} (conversion) of the threshold values; M^2 <sigma v> of zeugon pairs at x = 10, 25, 60, 150: {:.5e}, {:.5e}, {:.5e}, {:.5e} (s-channel alone at x = 60: {:.5e}); of the conversion: {:.5e}, {:.5e}, {:.5e}, {:.5e}",
+            tc, tc_ref, werr, xerr, nr_zz, nr_zzs, nr_cv, at(&tables.zz, 10.0), at(&tables.zz, 25.0), at(&tables.zz, 60.0), at(&tables.zz, 150.0), at(&tables.zz_s, 60.0),
+            at(&tables.conv, 10.0), at(&tables.conv, 25.0), at(&tables.conv, 60.0), at(&tables.conv, 150.0)));
+    if TABLES.set(tables).is_err() {
+        panic!("tables set twice");
+    }
+    lap("ZR04");
+
+    // ============================================================ ZR05 quasi-particles reproduced
+    let spec = DarkSpec { mu_z: pr.mz, mu_s: pr.ms, n_amp: 2.0 };
+    let mq: Vec<f64> = par_map(&idx, |&i| m_for(xis[i], M_DMDE[i], &spec, 0.0, &|oq: f64, _oz: f64| oq).unwrap_or(f64::NAN));
+    let dev_m = mq.iter().zip(M_DMDE.iter()).map(|(a, b)| (a / b - 1.0).abs()).fold(0.0, f64::max);
+    rep.check("ZR05", mq.iter().all(|m| m.is_finite()) && dev_m < 2e-5,
+        format!("the quasi-particle relic of the coupled solver (two amplitude modes in the dark entropy) gives Omega h^2 = 0.120 for M = {} GeV at xi_h = 1, {:.7} (the N_eff limit), 0.7, 0.5, 0.3, within {:.1e} of the values {} GeV with one amplitude mode",
+            fmt_list(&mq, 5, true), xis[1], dev_m, fmt_list(&M_DMDE, 5, true)));
+    lap("ZR05");
+
+    // ============================================================ ZR06 zeugons without conversion
+    struct NoConv {
+        oq: f64,
+        oz_c: f64,
+        oz_st: f64,
+        oz: f64,
+        o_c: RelOut,
+        o: RelOut,
+    }
+    let nc: Vec<NoConv> = par_map(&idx, |&i| {
+        let (m, xi) = (M_DMDE[i], xis[i]);
+        let (_, oz_c, o_c) = omegas(&params(m, xi, &spec, 0.0, 1.0, sv0s / (m * m)));
+        let (_, oz_st, _) = omegas(&params(m, xi, &spec, 0.0, 2.0, 0.0));
+        let (oq, oz, o) = omegas(&params(m, xi, &spec, 0.0, 0.0, 0.0));
+        NoConv { oq, oz_c, oz_st, oz, o_c, o }
+    });
+    let rows6: Vec<Vec<f64>> = (0..5).map(|i| vec![xis[i], M_DMDE[i], nc[i].oq, nc[i].oz_c, nc[i].oz_st, nc[i].oz, nc[i].o.x_fz, nc[i].o.x_fz * pr.mz]).collect();
+    csv(&format!("{}/data/zrelic/relic_noconv.csv", r), "xi_h,M_GeV,Omega_qp,Omega_z_s_channel_const,Omega_z_s_channel_T,Omega_z_tree,x_fz,xz_fz", &rows6);
+    let mb = M_DMDE[3];
+    let xb = xis[3];
+    let id_c = after_freezeout_check(&params(mb, xb, &spec, 0.0, 1.0, sv0s / (mb * mb)), &nc[3].o_c, 10.0 * nc[3].o_c.x_fz);
+    let id_t = after_freezeout_check(&params(mb, xb, &spec, 0.0, 0.0, 0.0), &nc[3].o, 10.0 * nc[3].o.x_fz);
+    let id_ok = |r: &Result<(f64, f64, f64), String>| matches!(r, Ok((dev, _, _)) if *dev < 1e-6);
+    let id_str = |r: &Result<(f64, f64, f64), String>| match r {
+        Ok((dev, x1, ratio)) => format!("{:.1e} (from x1 = {:.1}, where Y_z/Y_z,eq = {:.1e})", dev, x1, ratio),
+        Err(e) => format!("not evaluated: {}", e),
+    };
+    let finite6 = nc.iter().all(|n| n.oz.is_finite() && n.oz > 0.0 && n.oz_c.is_finite() && n.oz_st.is_finite() && n.o.x_fz.is_finite());
+    let svz_b = sv0s / (mb * mb) * HBARC * HBARC * C_KM_S * 1e5;
+    rep.check("ZR06", finite6 && id_ok(&id_c) && id_ok(&id_t),
+        format!("zeugon relic WITHOUT the conversion on quasi-particles, at the quasi-particle masses of xi_h = 1, 0.86914, 0.7, 0.5, 0.3: the s-channel threshold value as a constant <sigma v> ({:.4e} cm^3/s at the benchmark xi_h = 0.5) gives Omega_z h^2 = {}; the s-channel with its temperature dependence {}; the full tree-level annihilation (sigma and chi exchange, temperature-dependent <sigma v>) {}, the zeugons leaving equilibrium (Y = 2 Y_eq) at x = M/T_d = {} (M_z/T_d = {:.2} at the benchmark); after freeze-out the CVODE yield obeys 1/Y(x_end) - 1/Y(x1) = Int lam dx to {} (constant <sigma v>) and {} (full annihilation)",
+            svz_b, fmt_list(&nc.iter().map(|n| n.oz_c).collect::<Vec<_>>(), 4, false), fmt_list(&nc.iter().map(|n| n.oz_st).collect::<Vec<_>>(), 4, false),
+            fmt_list(&nc.iter().map(|n| n.oz).collect::<Vec<_>>(), 4, false), fmt_list(&nc.iter().map(|n| n.o.x_fz).collect::<Vec<_>>(), 2, false), nc[3].o.x_fz * pr.mz,
+            id_str(&id_c), id_str(&id_t)));
+    lap("ZR06");
+
+    // ============================================================ ZR07 zeugons with conversion
+    struct Conv {
+        oq: f64,
+        oz: f64,
+        o: RelOut,
+        gam_h: f64,
+    }
+    let cr: Vec<Conv> = par_map(&idx, |&i| {
+        let (m, xi) = (M_DMDE[i], xis[i]);
+        let p = params(m, xi, &spec, 1.0, 0.0, 0.0);
+        let (oq, oz, o) = omegas(&p);
+        // Gamma_c/H at the freeze-out point of the zeugons without conversion: 4 Y_q s <sigma v>_c/H
+        // = 4 Y_q lam_c x/(1 + gam/3)
+        let xf = nc[i].o.x_fz;
+        let (_, _, lc, _, _, gam) = rates(xf, &p);
+        let near = o.traj.iter().min_by(|a, b| (a[0] - xf).abs().total_cmp(&(b[0] - xf).abs())).expect("trajectory");
+        let gam_h = lc * 4.0 * near[1].exp() * xf / (1.0 + gam / 3.0);
+        Conv { oq, oz, o, gam_h }
+    });
+    let rows7: Vec<Vec<f64>> = (0..5).map(|i| vec![xis[i], M_DMDE[i], cr[i].oq, cr[i].oz, cr[i].o.ln_yz, cr[i].o.x_fz, cr[i].gam_h]).collect();
+    csv(&format!("{}/data/zrelic/relic_conv.csv", r), "xi_h,M_GeV,Omega_qp,Omega_z,lnYz_end,x_fz,GammaC_over_H_at_xf_noconv", &rows7);
+    let tr: Vec<Vec<f64>> = cr[3].o.traj.iter().zip(nc[3].o.traj.iter()).map(|(a, b)| vec![a[0], a[1], a[2], a[3], a[4], b[3]]).collect();
+    csv(&format!("{}/data/zrelic/traj_benchmark.csv", r), "x,lnYq,lnYq_eq,lnYz_conv,lnYz_eq,lnYz_noconv", &tr);
+    let dq = (0..5).map(|i| (cr[i].oq / nc[i].oq - 1.0).abs()).fold(0.0, f64::max);
+    let xmin7 = if cr[3].o.x_fz.is_finite() { (10.0 * cr[3].o.x_fz).min(1e4) } else { 1e3 };
+    let id7 = after_freezeout_check(&params(mb, xb, &spec, 1.0, 0.0, 0.0), &cr[3].o, xmin7);
+    rep.check("ZR07", cr.iter().all(|c| c.oz.is_finite() && c.oz > 0.0) && dq < 1e-7 && id_ok(&id7),
+        format!("zeugon relic WITH the conversion zeta Psi -> Psi a on the relic quasi-particles (tree level): Omega_z h^2 = {} at xi_h = 1, 0.86914, 0.7, 0.5, 0.3 (ln Y_z at x = 1e5: {}); the zeugons leave equilibrium (Y = 2 Y_eq) at x = M/T_d = {}; at the freeze-out point without conversion the conversion rate per zeugon is Gamma_c/H = {}; the quasi-particle relic is unchanged by the conversion to {:.1e}; after freeze-out the CVODE yield obeys the closed solution of du/dx = lam_z + 4 lam_c Y_q u to {}",
+            fmt_list(&cr.iter().map(|c| c.oz).collect::<Vec<_>>(), 3, true), fmt_list(&cr.iter().map(|c| c.o.ln_yz).collect::<Vec<_>>(), 2, false),
+            fmt_list(&cr.iter().map(|c| c.o.x_fz).collect::<Vec<_>>(), 1, false), fmt_list(&cr.iter().map(|c| c.gam_h).collect::<Vec<_>>(), 2, false), dq, id_str(&id7)));
+    lap("ZR07");
+
+    // ============================================================ ZR08 sensitivity to the conversion rate
+    let fs = [0.0, 1e-3, 3e-3, 1e-2, 3e-2, 0.1, 0.3, 1.0, 3.0];
+    let scan: Vec<(f64, f64, f64)> = par_map(&fs, |&fc| {
+        let (oq, oz, o) = omegas(&params(mb, xb, &spec, fc, 0.0, 0.0));
+        (oq, oz, o.x_fz)
+    });
+    let rows8: Vec<Vec<f64>> = fs.iter().zip(scan.iter()).map(|(f, s)| vec![*f, s.0, s.1, s.2]).collect();
+    csv(&format!("{}/data/zrelic/sensitivity.csv", r), "f_conv,Omega_qp,Omega_z,x_fz", &rows8);
+    let mono = scan.windows(2).all(|w| w[1].1 <= w[0].1 * (1.0 + 1e-9));
+    let targets = [OMEGA_C_H2, 0.1 * OMEGA_C_H2, 0.01 * OMEGA_C_H2];
+    let roots: Vec<Result<(f64, f64), String>> = par_map(&targets, |&tg| {
+        let g = |lf: f64| {
+            let (_, oz, _) = omegas(&params(mb, xb, &spec, lf.exp(), 0.0, 0.0));
+            (oz / tg).ln()
+        };
+        let (lf, _) = root_illinois(g, (1e-6f64).ln(), (10.0f64).ln(), 1e-9, 1e-7)?;
+        let (_, oz, _) = omegas(&params(mb, xb, &spec, lf.exp(), 0.0, 0.0));
+        Ok((lf.exp(), oz / tg - 1.0))
+    });
+    let root_ok = roots.iter().all(|r| match r {
+        Ok((_, res)) => res.abs() < 1e-5,
+        Err(e) => e.starts_with("no sign change"),
+    });
+    let root_str = roots
+        .iter()
+        .zip(["100", "10", "1"].iter())
+        .map(|(r, pc)| match r {
+            Ok((f, res)) => format!("{} per cent at f = {:.4e} (residual {:.1e})", pc, f, res),
+            Err(e) => format!("{} per cent not reached for f in [1e-6, 10] ({})", pc, e),
+        })
+        .collect::<Vec<_>>()
+        .join("; ");
+    rep.check("ZR08", mono && root_ok,
+        format!("benchmark xi_h = 0.5, M = {:.5e} GeV, conversion rate multiplied by f = {}: Omega_z h^2 = {} (decreasing in f); the zeugons make {}",
+            mb, fmt_list(&fs, 3, false), fmt_list(&scan.iter().map(|s| s.1).collect::<Vec<_>>(), 4, true), root_str));
+    lap("ZR08");
+
+    // ============================================================ ZR09 two-component dark matter
+    let jobs: Vec<(usize, f64)> = (0..5).flat_map(|i| [(i, 0.0), (i, 1.0)]).collect();
+    let m2: Vec<f64> = par_map(&jobs, |&(i, fc)| m_for(xis[i], M_DMDE[i], &spec, fc, &|oq: f64, oz: f64| oq + oz).unwrap_or(f64::NAN));
+    let jm: Vec<(usize, f64, f64)> = jobs.iter().zip(m2.iter()).map(|(&(i, fc), &m)| (i, fc, m)).collect();
+    let om2: Vec<(f64, f64)> = par_map(&jm, |&(i, fc, m)| {
+        if !m.is_finite() {
+            return (f64::NAN, f64::NAN);
+        }
+        let (oq, oz, _) = omegas(&params(m, xis[i], &spec, fc, 0.0, 0.0));
+        (oq, oz)
+    });
+    let rows9: Vec<Vec<f64>> = (0..5)
+        .map(|i| {
+            let (a, b) = (2 * i, 2 * i + 1);
+            vec![xis[i], m2[a], om2[a].0, om2[a].1, m2[a] / delta, m2[b], om2[b].0, om2[b].1, m2[b] / delta]
+        })
+        .collect();
+    csv(&format!("{}/data/zrelic/two_component.csv", r), "xi_h,M_noconv_GeV,Omega_qp_noconv,Omega_z_noconv,LambdaUV_noconv_GeV,M_conv_GeV,Omega_qp_conv,Omega_z_conv,LambdaUV_conv_GeV", &rows9);
+    let tot_err = om2.iter().map(|(a, b)| ((a + b) / OMEGA_C_H2 - 1.0).abs()).fold(0.0, f64::max);
+    let all_fin = om2.iter().all(|(a, b)| a.is_finite() && b.is_finite());
+    let m_nc: Vec<f64> = (0..5).map(|i| m2[2 * i]).collect();
+    let m_c: Vec<f64> = (0..5).map(|i| m2[2 * i + 1]).collect();
+    let rat_nc: Vec<f64> = (0..5).map(|i| m_nc[i] / mq[i]).collect();
+    let rat_c: Vec<f64> = (0..5).map(|i| m_c[i] / mq[i]).collect();
+    let fz_nc: Vec<f64> = (0..5).map(|i| om2[2 * i].1 / (om2[2 * i].0 + om2[2 * i].1)).collect();
+    let fz_c: Vec<f64> = (0..5).map(|i| om2[2 * i + 1].1 / (om2[2 * i + 1].0 + om2[2 * i + 1].1)).collect();
+    rep.check("ZR09", all_fin && tot_err < 1e-6,
+        format!("quasi-particles and zeugons together give Omega h^2 = 0.120 (to {:.1e}) at M = {} GeV WITH the conversion (ratio to the quasi-particle-only masses {}, zeugon fraction {}), and at M = {} GeV if the conversion were absent (ratio {}, zeugon fraction {}; Lambda_UV = M/Delta = {:.4e} GeV at xi_h = 0.5)",
+            tot_err, fmt_list(&m_c, 5, true), fmt_list(&rat_c, 6, false), fmt_list(&fz_c, 3, true), fmt_list(&m_nc, 4, true), fmt_list(&rat_nc, 4, false), fmt_list(&fz_nc, 3, false), m_nc[3] / delta));
+    lap("ZR09");
+
+    // ============================================================ ZR10 widths of the amplitude mode and side results
+    // sigma (rest frame, mass m) -> zeta(p1) zeta(p2), amplitude M = 2 (M_z^2/F) e1.e2 for real polarization vectors;
+    // Gamma = (1/2)(p/(8 pi m^2)) Sum|M|^2 (identical zeugons)
+    let m = pr.ms;
+    let e = 0.5 * m;
+    let pz = (e * e - pr.mz * pr.mz).sqrt();
+    let mut sum = 0.0;
+    for e1 in pols(e, pz, pr.mz, 1.0).iter() {
+        for e2 in pols(e, pz, pr.mz, -1.0).iter() {
+            let a = 2.0 * pr.mz * pr.mz / pr.f * dot(e1, e2);
+            sum += a * a;
+        }
+    }
+    let g_zz_pol = 0.5 * pz / (8.0 * PI * m * m) * sum;
+    let rr = (pr.mz / m).powi(2);
+    let g_aa = m.powi(3) / (32.0 * PI * pr.f * pr.f);
+    let g_zz = g_aa * (1.0 - 4.0 * rr).sqrt() * (1.0 - 4.0 * rr + 12.0 * rr * rr);
+    // unitarity bound on the self-interaction of the quasi-particles at 1000 km/s, benchmark mass
+    let v = 1000.0 / C_KM_S;
+    let kq = 0.5 * mb * v;
+    let sig_max = 4.0 * PI / (kq * kq) * HBARC * HBARC / (mb * GEV_IN_G);
+    // the width of sigma at the zeugon threshold: |1/(s - m^2 + i Im Pi)|^2 against |1/(s - m^2)|^2
+    let s_z = 4.0 * pr.mz * pr.mz;
+    let wcorr = (im_pi_sigma(&pr, s_z) / (pr.ms * pr.ms - s_z)).powi(2);
+    rep.check("ZR10", (g_zz_pol / g_zz - 1.0).abs() < 1e-12,
+        format!("amplitude mode: the explicit polarization sum gives Gamma(sigma -> zeta zeta) = {:.12e} M against the closed form (m^3/(32 pi F^2)) sqrt(1-4r)(1-4r+12r^2) = {:.12e} M (r = M_z^2/m_sigma^2 = {:.5}); in units of the cutoff Gamma(sigma -> a a) = {:.4}, Gamma(sigma -> zeta zeta) = {:.4} ({:.4} of the former), total {:.4}, Gamma/m_sigma = {:.3}; side results: the width changes |1/(s - m_sigma^2)|^2 at the zeugon threshold by {:.1e}; at 1000 km/s and the benchmark M = {:.4e} GeV (k = {:.3} GeV, k/M_zeta = {:.2e}) one partial wave allows at most sigma/M = 4 pi/(k^2 M) = {:.3e} cm^2/g for the self-interaction of the quasi-particles",
+            g_zz_pol, g_zz, rr, g_aa * delta, g_zz * delta, g_zz / g_aa, (g_aa + g_zz) * delta, (g_aa + g_zz) / m, wcorr, mb, kq, kq / (pr.mz * mb), sig_max));
+
+    // ============================================================ ZR11 Sommerfeld factors at zero velocity
+    // kappa = 2 mu alpha/m_sigma: zeta zeta (sigma exchange, alpha = g^2/(4 pi), mu = M_z/2); zeta Psi (sigma exchange,
+    // alpha = g y/(4 pi), mu = M M_z/(M + M_z)); both potentials are attractive.
+    let a_zz = pr.g * pr.g / (4.0 * PI);
+    let k_zz = 2.0 * (0.5 * pr.mz) * a_zz / pr.ms;
+    let a_zp = pr.g * pr.y / (4.0 * PI);
+    let k_zp = 2.0 * (pr.m * pr.mz / (pr.m + pr.mz)) * a_zp / pr.ms;
+    let c2 = |k: f64| -> f64 { (sommerfeld0(k).expect("radial equation") - 1.0 - 2.0 * k) / (k * k) };
+    let (ka, kb) = (2e-3, 4e-3);
+    let c2_0 = 2.0 * c2(ka) - c2(kb);
+    let c2_exact = 1.0 + 2.0 * 2f64.ln();
+    let s_zz = sommerfeld0(k_zz).expect("radial equation");
+    let s_zp = sommerfeld0(k_zp).expect("radial equation");
+    rep.check("ZR11", (c2_0 - c2_exact).abs() < 1e-4 && s_zz.is_finite() && s_zp.is_finite(),
+        format!("Sommerfeld factors at zero relative velocity from the zero-energy radial equation (CVODE): weak coupling (S - 1 - 2 kappa)/kappa^2 extrapolated to kappa = 0 is {:.6} against 1 + 2 ln 2 = {:.6}; zeugon pairs (alpha = {:.4}, kappa = {:.5}): S = {:.5} (Born 1 + 2 kappa = {:.5}); zeugon on quasi-particle (alpha = {:.4}, kappa = {:.5}): S = {:.5} (Born {:.5})",
+            c2_0, c2_exact, a_zz, k_zz, s_zz, 1.0 + 2.0 * k_zz, a_zp, k_zp, s_zp, 1.0 + 2.0 * k_zp));
+    lap("ZR10-ZR11");
+
+    rep.note(format!("# freeze-out integrations: {} in all, {} needed a relative tolerance looser than 1e-10", N_SOLVE.load(std::sync::atomic::Ordering::Relaxed), N_LOOSE.load(std::sync::atomic::Ordering::Relaxed)));
+    rep.note(format!("# SUMMARY {} PASS, {} FAIL", rep.npass, rep.nfail));
+    fs::write(format!("{}/reports/zrelic_rust.txt", r), rep.lines.join("\n") + "\n").expect("report");
+}

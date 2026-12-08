@@ -3,7 +3,7 @@
 # Run one program:    cargo run --release --manifest-path code/rust/Cargo.toml -p <name>
 [workspace]
 resolver = "2"
-members = ["model_algebra", "condensate", "odes", "dmde", "lord"]
+members = ["model_algebra", "condensate", "odes", "dmde", "lord", "zrelic"]
 
 [workspace.package]
 version = "0.1.0"
