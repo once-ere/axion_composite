@@ -150,9 +150,41 @@ revised document introduces; the rows $a$, $\sigma$, $\Phi$, $w$, $E$, $V$ and a
 table (Section 7); and a decision "Revision 4 of the dark-matter and dark-energy document" at the end of Section 9,
 which lists the renames.
 
-**What did not change.** The model and condensation documents keep their symbols in this revision; the registry
-records their meanings beside those of the dark-matter document wherever the two differ ($a$ for the angle of the
-Peccei-Quinn rotation, $w(k)$ for the weight of the averaged zeugon propagator, $\xi$ for the gauge parameter).
+**The model and condensation documents.** In this first step the model and condensation documents kept their
+symbols, and the registry recorded their meanings beside those of the dark-matter document wherever the two differ
+($a$ for the angle of the Peccei-Quinn rotation, $w(k)$ for the weight of the averaged zeugon propagator, $\xi$ for
+the gauge parameter). Their own revision 4 followed and renamed several symbols; Section 11 records it.
 
 **Build.** `bash code/scripts/build_docs.sh provenance/MASTER_symbols.md`; the result is recorded in the commit
 that contains this section.
+
+# 11. Revision 4 of the model and condensation documents
+
+**Why.** The same round of the audit found glyphs with several meanings in the model document: $c$ (a charge and a
+channel label), $X$ (a channel, a global group and an operator), $x$ and $y$ (two operators of the Fierz identities,
+while $x$ is the space-time point in the other documents), $E$ (the matrix $i\sigma_2$, while the dark-matter
+document has an axion energy) and the angles $a$, $b$, $\beta_3$ of the phase groups. It also asked both documents
+to keep the pair amplitude apart from the gap, and to define a number of words and symbols.
+
+**How.** The two documents were revised first; their provenances record the changes of the text. Their symbols were
+then listed from their Appendices B and from regular-expression searches of their Markdown sources, and compared
+with Sections 5.1 to 5.9 of the registry. The comparison found one difference that the audit had not listed: the
+condensation document writes the chirality matrix $\gamma^{\rm ch}$ as $\gamma_5$ in its Euclidean formulas. The
+document says so where it first does it, and the registry now has a row for it.
+
+**Changes of the registry.**
+
+* Section 5.2: a row for $\mathbb Z_2$, which records that the unbroken internal group of the paired vacuum at
+  $m_\mho=0$ is $(\mathrm{UNK}\times\mathrm U(1)_{\rm cust})/\mathbb Z_2$.
+* Section 5.9, revised rows: $\Delta$ (the three roles, and the convention on the word gap), $a$ (no bare use in the
+  two documents), $\beta_{\rm PQ}$ (now with $\beta_{\rm A3}$, $\beta_{\rm D3}$ and $\beta$), $p$, $k$, $\ell$ (also
+  in the model document), $K$ (with $K_*$), $J$ ($O(4)$ spin in both documents), $S$, $\Gamma$ (with $\Gamma_X$ and
+  $\Gamma_{\rm pair}$), $X$, $x$, $y$ and $u$. The row $c$ was split into a row for the charge $q$, $q_\Delta$ and a
+  row for the channel label $c$ and the Fierz coefficients $c_X$, $c_S$, $c_P$.
+* Section 5.9, new rows: the Euclidean $\gamma_\mu$ and $\gamma_5$, $\mathsf E$, $\mathcal O_1$, $\mathcal O_2$,
+  $\mathcal O$, $U$, $K^\mu_{\rm CS}$, $d_{\rm PS}$, $\alpha_c$ and $W(u)$.
+* Section 7: the row $a$ (bare $a$ is now only the scale factor of the dark-matter document).
+* Section 9: the decision "Revision 4 of the model and condensation documents".
+
+**Build.** `bash code/scripts/build_docs.sh provenance/MASTER_symbols.md`; the result is recorded in the commit that
+contains this section.

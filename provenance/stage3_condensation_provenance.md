@@ -230,3 +230,98 @@ lines of at most 3.8 points (all in one table of numbers).
 `code/scripts/md2tex.py` passed to LaTeX unescaped, so the first build of this file stopped with a LaTeX error. The
 converter now escapes a dollar sign inside code. The `.tex` files of the Stage 2, Stage 3 and Stage 4 documents and of
 the symbol registry were converted again with the corrected converter and are byte for byte the same as before.
+
+# 9. Revision 4 (after the third independent audit)
+
+**Why.** Round 3 of the independent audit (`audit/stage2_3_4_audit_round3.md`; the reviewer saw only the documents of
+Stages 2, 3 and 4 and the claims ledger) accepted revision 3 of this document with revisions. The reviewer reproduced
+the central numbers independently: the CJT solutions of sets A, R and Z in both gauges, HS and KS, the stability
+eigenvalue and the critical lines. The required changes were these:
+
+* the word gap had been used for the pair amplitude, and the two had been called equal also for the
+  momentum-dependent CJT pair amplitude, for which the gap is the pole mass, which is not computed (finding C3);
+* the statement that the zeugon mass does not depend on the gauge, while the computed values differ (A6);
+* an untagged item of the overview and an untagged negative statement (B13);
+* a sentence which said that set R is given in the Feynman gauge only, while the document tests set R in both gauges
+  (B12);
+* the words *normal vacuum* for the channels that were computed without a condensate (B9);
+* a tag that cited the scan of the window for the sets R and Z, which the scan does not contain (B7).
+
+The notes of the reviewer asked for the following:
+
+* the reason for the failure of set R in the Landau gauge (A5);
+* the range of $K$ in which the second stationary point of KS is a maximum (A7);
+* a clause on continuity in the stationarity of the CJT potential (A10);
+* the procedure by which the KS ground state is found (A11);
+* how the known critical couplings of the ladder are reproduced on a finite grid (A13);
+* a symmetry argument for the equality of each channel with its $\gamma_5$ partner (B2);
+* tags for the Landau-gauge critical lines (B6);
+* the computed coefficient of the pair operator in the contact interaction (B8);
+* references for results taken from the literature (B10);
+* three statements of the ledger that did not match the text (B11);
+* the angle of the PQ rotation, renamed $\beta_{\rm PQ}$ in all documents (C2);
+* definitions of six words and one symbol with three meanings (D2);
+* the use of $\Sigma(0)$ as an estimate of the mass of a quasi-particle (E7).
+
+**New checks, run before the revised text was written** (program, then output, then sentence):
+
+* CS16b-rs and CP20-py (`code/rust/condensate/src/main.rs`, `code/python/condensate_check.py`): the second
+  stationary point of the KS potential at three values of $K$, namely 0.900, 1.149 and 2.826; it is a maximum for
+  $K<K_*=1/\tilde I(0.74187^2)=2.3256$ and a minimum above. Both programs also evaluate the projected average
+  $\langle\!\langle\bar D\rangle\!\rangle$ on a grid of pair amplitudes in $[10^{-4},1]$ and squared zeugon masses in
+  $[0,0.04]$. Its largest value is 2.0012 (Rust) and 2.0122 (Python), at the smallest pair amplitude and zero mass;
+  the excess over 2 is the error of the quadrature at the kink $p=k$ of the kernel. The text proves the exact bound
+  $\langle\!\langle\bar D\rangle\!\rangle\le2$, which gives $K\le\kappa+2\lambda\le1.45<K_*$ at every set of couplings
+  of the document (ledger entry CS-KSMAX revised).
+* CS12A-rs, CS12R-rs and CS12Z-rs now print the CJT axion ratio $4\sqrt{J_\Sigma}/F$ (1.958724 for set A), so the
+  claim CS-CJTAX is computed in Rust as well as in Python (MP09-py). CS13AHS-rs, CS13AKS-rs and their set-R versions
+  print $F$, the projected coupling $K$ and the ratio $m_\sigma/\Delta$.
+* The extrapolation of the critical couplings of the massless ladder (CH04-rs in
+  `code/rust/condensate/src/bin/channels.rs`) was not changed; the revised text describes what it does. It solves the
+  linearized problem on grids whose lowest node is at $\ln k^2=-30$, $-45$ and $-60$ and extrapolates linearly in
+  the inverse square of that node from the two finest grids, giving 0.25002 (Feynman) and 0.33336 (Landau).
+* Commands: `cargo run --release --manifest-path code/rust/Cargo.toml -p condensate --bin condensate` (about 28 s)
+  and `python3 code/python/condensate_check.py` (about 63 s). Output: `reports/condensate_rust.txt`,
+  `reports/condensate_python.txt`. Each program writes its report itself. A second run of both programs, made while
+  this revision was written, rewrote both reports; the only line that changed is the run time of the Rust program
+  (27.69 s instead of 27.75 s).
+
+**Ledger.** New entries: the cited results LIT-PAGELS (Pagels and Stokar, 1979), LIT-FUKUGO (Fukuda and Kugo, 1976),
+LIT-MIRANSKY (Miransky, 1985) and LIT-THOOFT ('t Hooft, 1980), and MA-QUOT (the quotient by $\mathbb Z_2$ of the
+unbroken group). Statements made precise: CS-SETA (which values are checked in Rust only), CS-CJTAX (Rust and Python),
+CS-KSMAX (the range of $K$ and the bound), CS-EFT (the Higgs relation for any kinetic coefficient) and CH-GAUGE
+(the symbol $r_c$ of the text).
+
+**Changes of the text.** Each finding of the audit is answered; the audit file lists them one by one (its Section 3).
+The main changes:
+
+* Section 2 separates the pair amplitude from the gap. It states that the two are equal only for a constant pair
+  amplitude at $m_\mho=0$, that the CJT gap is a pole mass which is NOT COMPUTED, and that the word gap in the names
+  *gap equation*, *gap condition*, *gap function* and *constant-gap method* refers to the pair amplitude by
+  convention. Every other use of the word for the pair amplitude was replaced.
+* Section 2 gives the zeugon propagator in a general covariant gauge, which is correct for every value of the gauge
+  parameter. The formula of revision 3 was correct only for the two values used, 0 and 1, so no computed result
+  changes; the error was found while this revision was written, not by the reviewer. Section 2 also states that the contact term does not depend on the gauge, while the zeugon mass inherits the gauge
+  dependence of the decay constant.
+* Section 3 cites Miransky for the essential-singularity scaling and Fukuda and Kugo for the critical coupling of
+  the Landau gauge, and derives the Feynman-gauge value from it.
+* Section 4 tags the coefficient of the pair operator as computed and its sign as assumed. It gives the
+  Landau-gauge critical lines, and proves the bound on the projected coupling.
+* Section 5 restricts the statement about the second stationary point of KS to $K<K_*$ and describes how the KS
+  ground state is found.
+* Section 6 gives the formula of Pagels and Stokar with its reference, states which decay constant enters the axion
+  mass at a nonzero bare mass, and calls $\Sigma(0)$ an estimate of the mass of a quasi-particle where it is used as
+  one.
+* Section 7.1 describes the extrapolation of the critical couplings and gives the symmetry argument for the equality
+  of each channel with its $\gamma_5$ partner. Section 7.2 says that the other channels were computed in the normal
+  vacuum, and that the stability of the paired vacuum against them is NOT COMPUTED.
+* Section 8 gives both reasons for the failure of set R.
+* Section 9 updates the list of results checked in one language only and the list of results not computed.
+* Appendices A and B define the new words and symbols: density-functional theory, fermion determinant, hole, Nambu
+  Hamiltonian, normal vacuum, two-particle-irreducible, wave-function factor, $\beta_{\rm PQ}$, $\beta$, $K_*$,
+  $\alpha_c$, $W(u)$ and the three roles of $\Delta$.
+* The figure labels were checked for the word gap: they use it only in the names *gap condition* and *constant gap*
+  of the stated convention, so no figure was redrawn.
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage3_condensation.md`: gate 0 problems, 29 pages, seven overfull
+lines of at most 3.8 points (all in one table of numbers).

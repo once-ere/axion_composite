@@ -142,4 +142,59 @@ Outputs: \texttt{reports/\allowbreak{}channels\_\allowbreak{}rust.\allowbreak{}t
 
 \textbf{The document converter.} This provenance contains a dollar sign inside a piece of code, which \texttt{code/\allowbreak{}scripts/\allowbreak{}md2tex.\allowbreak{}py} passed to LaTeX unescaped, so the first build of this file stopped with a LaTeX error. The converter now escapes a dollar sign inside code. The \texttt{.\allowbreak{}tex} files of the Stage 2, Stage 3 and Stage 4 documents and of the symbol registry were converted again with the corrected converter and are byte for byte the same as before.
 
+\section{Revision 4 (after the third independent audit)}
+\textbf{Why.} Round 3 of the independent audit (\texttt{audit/\allowbreak{}stage2\_\allowbreak{}3\_\allowbreak{}4\_\allowbreak{}audit\_\allowbreak{}round3.\allowbreak{}md}; the reviewer saw only the documents of Stages 2, 3 and 4 and the claims ledger) accepted revision 3 of this document with revisions. The reviewer reproduced the central numbers independently: the CJT solutions of sets A, R and Z in both gauges, HS and KS, the stability eigenvalue and the critical lines. The required changes were these:
+
+\begin{itemize}
+\item the word gap had been used for the pair amplitude, and the two had been called equal also for the momentum-dependent CJT pair amplitude, for which the gap is the pole mass, which is not computed (finding C3);
+\item the statement that the zeugon mass does not depend on the gauge, while the computed values differ (A6);
+\item an untagged item of the overview and an untagged negative statement (B13);
+\item a sentence which said that set R is given in the Feynman gauge only, while the document tests set R in both gauges (B12);
+\item the words \emph{normal vacuum} for the channels that were computed without a condensate (B9);
+\item a tag that cited the scan of the window for the sets R and Z, which the scan does not contain (B7).
+\end{itemize}
+The notes of the reviewer asked for the following:
+
+\begin{itemize}
+\item the reason for the failure of set R in the Landau gauge (A5);
+\item the range of $K$ in which the second stationary point of KS is a maximum (A7);
+\item a clause on continuity in the stationarity of the CJT potential (A10);
+\item the procedure by which the KS ground state is found (A11);
+\item how the known critical couplings of the ladder are reproduced on a finite grid (A13);
+\item a symmetry argument for the equality of each channel with its $\gamma_5$ partner (B2);
+\item tags for the Landau-gauge critical lines (B6);
+\item the computed coefficient of the pair operator in the contact interaction (B8);
+\item references for results taken from the literature (B10);
+\item three statements of the ledger that did not match the text (B11);
+\item the angle of the PQ rotation, renamed $\beta_{\rm PQ}$ in all documents (C2);
+\item definitions of six words and one symbol with three meanings (D2);
+\item the use of $\Sigma(0)$ as an estimate of the mass of a quasi-particle (E7).
+\end{itemize}
+\textbf{New checks, run before the revised text was written} (program, then output, then sentence):
+
+\begin{itemize}
+\item CS16b-rs and CP20-py (\texttt{code/\allowbreak{}rust/\allowbreak{}condensate/\allowbreak{}src/\allowbreak{}main.\allowbreak{}rs}, \texttt{code/\allowbreak{}python/\allowbreak{}condensate\_\allowbreak{}check.\allowbreak{}py}): the second stationary point of the KS potential at three values of $K$, namely 0.900, 1.149 and 2.826; it is a maximum for $K<K_*=1/\tilde I(0.74187^2)=2.3256$ and a minimum above. Both programs also evaluate the projected average $\langle\!\langle\bar D\rangle\!\rangle$ on a grid of pair amplitudes in $[10^{-4},1]$ and squared zeugon masses in $[0,0.04]$. Its largest value is 2.0012 (Rust) and 2.0122 (Python), at the smallest pair amplitude and zero mass; the excess over 2 is the error of the quadrature at the kink $p=k$ of the kernel. The text proves the exact bound $\langle\!\langle\bar D\rangle\!\rangle\le2$, which gives $K\le\kappa+2\lambda\le1.45<K_*$ at every set of couplings of the document (ledger entry CS-KSMAX revised).
+\item CS12A-rs, CS12R-rs and CS12Z-rs now print the CJT axion ratio $4\sqrt{J_\Sigma}/F$ (1.958724 for set A), so the claim CS-CJTAX is computed in Rust as well as in Python (MP09-py). CS13AHS-rs, CS13AKS-rs and their set-R versions print $F$, the projected coupling $K$ and the ratio $m_\sigma/\Delta$.
+\item The extrapolation of the critical couplings of the massless ladder (CH04-rs in \texttt{code/\allowbreak{}rust/\allowbreak{}condensate/\allowbreak{}src/\allowbreak{}bin/\allowbreak{}channels.\allowbreak{}rs}) was not changed; the revised text describes what it does. It solves the linearized problem on grids whose lowest node is at $\ln k^2=-30$, $-45$ and $-60$ and extrapolates linearly in the inverse square of that node from the two finest grids, giving 0.25002 (Feynman) and 0.33336 (Landau).
+\item Commands: \texttt{cargo run -{}\allowbreak{}-{}\allowbreak{}release -{}\allowbreak{}-{}\allowbreak{}manifest-{}\allowbreak{}path code/\allowbreak{}rust/\allowbreak{}Cargo.\allowbreak{}toml -{}\allowbreak{}p condensate -{}\allowbreak{}-{}\allowbreak{}bin condensate} (about 28 s) and \texttt{python3 code/\allowbreak{}python/\allowbreak{}condensate\_\allowbreak{}check.\allowbreak{}py} (about 63 s). Output: \texttt{reports/\allowbreak{}condensate\_\allowbreak{}rust.\allowbreak{}txt}, \texttt{reports/\allowbreak{}condensate\_\allowbreak{}python.\allowbreak{}txt}. Each program writes its report itself. A second run of both programs, made while this revision was written, rewrote both reports; the only line that changed is the run time of the Rust program (27.69 s instead of 27.75 s).
+\end{itemize}
+\textbf{Ledger.} New entries: the cited results LIT-PAGELS (Pagels and Stokar, 1979), LIT-FUKUGO (Fukuda and Kugo, 1976), LIT-MIRANSKY (Miransky, 1985) and LIT-THOOFT ('t Hooft, 1980), and MA-QUOT (the quotient by $\mathbb Z_2$ of the unbroken group). Statements made precise: CS-SETA (which values are checked in Rust only), CS-CJTAX (Rust and Python), CS-KSMAX (the range of $K$ and the bound), CS-EFT (the Higgs relation for any kinetic coefficient) and CH-GAUGE (the symbol $r_c$ of the text).
+
+\textbf{Changes of the text.} Each finding of the audit is answered; the audit file lists them one by one (its Section 3). The main changes:
+
+\begin{itemize}
+\item Section 2 separates the pair amplitude from the gap. It states that the two are equal only for a constant pair amplitude at $m_\mho=0$, that the CJT gap is a pole mass which is NOT COMPUTED, and that the word gap in the names \emph{gap equation}, \emph{gap condition}, \emph{gap function} and \emph{constant-gap method} refers to the pair amplitude by convention. Every other use of the word for the pair amplitude was replaced.
+\item Section 2 gives the zeugon propagator in a general covariant gauge, which is correct for every value of the gauge parameter. The formula of revision 3 was correct only for the two values used, 0 and 1, so no computed result changes; the error was found while this revision was written, not by the reviewer. Section 2 also states that the contact term does not depend on the gauge, while the zeugon mass inherits the gauge dependence of the decay constant.
+\item Section 3 cites Miransky for the essential-singularity scaling and Fukuda and Kugo for the critical coupling of the Landau gauge, and derives the Feynman-gauge value from it.
+\item Section 4 tags the coefficient of the pair operator as computed and its sign as assumed. It gives the Landau-gauge critical lines, and proves the bound on the projected coupling.
+\item Section 5 restricts the statement about the second stationary point of KS to $K<K_*$ and describes how the KS ground state is found.
+\item Section 6 gives the formula of Pagels and Stokar with its reference, states which decay constant enters the axion mass at a nonzero bare mass, and calls $\Sigma(0)$ an estimate of the mass of a quasi-particle where it is used as one.
+\item Section 7.1 describes the extrapolation of the critical couplings and gives the symmetry argument for the equality of each channel with its $\gamma_5$ partner. Section 7.2 says that the other channels were computed in the normal vacuum, and that the stability of the paired vacuum against them is NOT COMPUTED.
+\item Section 8 gives both reasons for the failure of set R.
+\item Section 9 updates the list of results checked in one language only and the list of results not computed.
+\item Appendices A and B define the new words and symbols: density-functional theory, fermion determinant, hole, Nambu Hamiltonian, normal vacuum, two-particle-irreducible, wave-function factor, $\beta_{\rm PQ}$, $\beta$, $K_*$, $\alpha_c$, $W(u)$ and the three roles of $\Delta$.
+\item The figure labels were checked for the word gap: they use it only in the names \emph{gap condition} and \emph{constant gap} of the stated convention, so no figure was redrawn.
+\end{itemize}
+\textbf{Build.} \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh docs/\allowbreak{}stage3\_\allowbreak{}condensation.\allowbreak{}md}: gate 0 problems, 29 pages, seven overfull lines of at most 3.8 points (all in one table of numbers).
+
 \end{document}

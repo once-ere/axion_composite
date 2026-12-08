@@ -199,3 +199,78 @@ The audit file records the resolution of every finding (its Section 3).
 
 **Build.** `bash code/scripts/build_docs.sh docs/stage2_model.md`: gate 0 problems, 15 pages, one overfull line of
 1.2 points.
+
+# 9. Revision 4 (after the third independent audit)
+
+**Why.** Round 3 of the independent audit (`audit/stage2_3_4_audit_round3.md`; the reviewer saw only the documents of
+Stages 2, 3 and 4 and the claims ledger) accepted revision 3 of this document with revisions. It required four
+changes:
+
+* remove a sentence, left over from revision 2, which said that pairs of one species were excluded by an argument
+  (finding B1);
+* tag the second item of the overview (B13);
+* correct the statement that the pair amplitude equals the gap, which holds only for a constant pair amplitude (C3);
+* cite the computation of the excluded point of the window, MC-WINDOWX, and list the results checked in one
+  language only (B4).
+
+The notes of the reviewer asked for the following:
+
+* the quotient by $\mathbb Z_2$ of the unbroken group (A8);
+* the decay constant used in the axion mass at a nonzero bare mass (A9);
+* a symmetry argument for the equality of each channel with its partner (B2);
+* the source of the charges of the mass term (B5);
+* the words *normal vacuum* where a test is made without a condensate (B9);
+* references for results taken from the literature (B10);
+* definitions of the words a first-year student needs (D1);
+* *within these two computations* and no *bound pair* (E6);
+* new names for symbols that meant different things in the three documents (C2).
+
+**New checks, run before the revised text was written** (program, then output, then sentence):
+
+* MA13f-rs and MA13f-py (`code/rust/model_algebra/src/main.rs`, `code/python/model_algebra_check.py`): the map from
+  $\mathrm U(1)_{\rm A3}\times\mathrm U(1)_{\rm D3}$ into the torus of chiral phases has the Smith invariants 1 and 2,
+  so its kernel has two elements, the identity and the pair of angles $(\pi,\pi)$. Both programs find the same
+  kernel by enumerating a lattice of angles, and both show that every element $(x,y,-x,-y)$ of the subgroup that
+  leaves the two condensates invariant is the image of some pair of angles: Rust inverts the map for 1000
+  pseudo-random points in floating point and also computes the Smith normal form of the integer charge matrix, and
+  Python finds an exact rational preimage for 500 points. New ledger entry MA-QUOT.
+* MA13b in Rust and Python now also prints and asserts the charges of the Dirac mass term (the reviewer's finding B5;
+  ledger entry MA-BREAK2 extended); the Wolfram version of MA13b already showed that only D3 survives the mass.
+* The commands are `cargo run --release --manifest-path code/rust/Cargo.toml -p model_algebra` (under one second)
+  and `python3 code/python/model_algebra_check.py` (under one second). Output: `reports/model_algebra_rust.txt`,
+  `reports/model_algebra_python.txt`. Each program writes its report itself. A second run of both programs, made
+  while this revision was written, rewrote both reports without changing a line.
+
+The other computed results that the revised text uses were already in the ledger. The new checks of the condensation
+document (CS16b-rs, CP20-py, CS12A-rs) are described in its provenance.
+
+**Ledger.** New entries MA-QUOT and the cited results LIT-PAGELS (Pagels and Stokar, 1979), LIT-THOOFT ('t Hooft,
+1980), LIT-FUKUGO (Fukuda and Kugo, 1976) and LIT-MIRANSKY (Miransky, 1985). Statements made precise: MA-BREAK2 (the
+charges of the mass term), CS-EFT (the Higgs relation for any kinetic coefficient), CS-SETA and CS-CJTAX (which
+language computes the axion ratio of the CJT method).
+
+**Changes of the text.** Each finding of the audit is answered; the audit file lists them one by one (its Section 3).
+The main changes:
+
+* The stale sentence about pairs of one species was removed. Section 6.2 reports the computed channels and says that
+  they were computed in the normal vacuum, and that the stability of the paired vacuum against them is NOT COMPUTED.
+* Section 6.1 defines the self-energy, the wave-function factor, the pair amplitude, Euclidean momenta, the gap and
+  the gap equation, and states the convention by which the word gap in *gap equation* refers to the pair amplitude.
+  It gives the formula of Pagels and Stokar with its reference and the propagators of the zeugon in the Feynman and
+  Landau gauges.
+* Section 6.2 gives the symmetry argument for the equality of each channel with its $\gamma^{\rm ch}$ partner and
+  calls the Rust check CH-G5 a confirmation in one language. It defines the quasi-particle, the hole, the zero-point
+  energy and the superfluid.
+* Section 6.3 states the unbroken group as $(\mathrm U(1)_{\rm A3}\times\mathrm U(1)_{\rm D3})/\mathbb Z_2$ and explains
+  the quotient.
+* Section 7 states which decay constant enters the axion mass at a nonzero bare mass, and that only the limit 2 is
+  free of this choice. It cites 't Hooft's anomaly matching and gives the argument for the absence of finite-action
+  instantons of an abelian field in flat space.
+* Section 9 lists the results checked in one language only.
+* Renamed symbols: the matrix $i\sigma_2$ is $\mathsf E$; the operators $x,y,X$ of the Fierz identities are
+  $\mathcal O_1,\mathcal O_2,\mathcal O$; the charge $c$ is $q$; the angles $a,b,\beta_3$ are
+  $\beta_{\rm PQ},\beta_{\rm A3},\beta_{\rm D3}$.
+* Appendices A and B list every new word and symbol.
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage2_model.md`: gate 0 problems, 17 pages, one overfull line of
+1.2 points.
