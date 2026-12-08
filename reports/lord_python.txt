@@ -1,0 +1,70 @@
+# lord_check.py (Python): Sections 1, 2 and 4 of E. A. Lord (1971) and the association of Lord's SL(2,C)
+# with the unit bi-quaternions of the project.  Jets of total degree 3 at x = 0; independent of the Rust program.
+CHECK LD1.02-py PASS sigmabar^mu = -eps sigma^(mu T) eps = (1, -sigma): residual 0.0e+00
+CHECK LD1.03-py PASS (1/2)(sigma^mu sigmabar^nu + sigma^nu sigmabar^mu) = eta^(mu nu): residual 0.0e+00
+CHECK LD1.05-py PASS commutator (1.5) of the sigma^(mu nu): residual 0.0e+00
+CHECK LD1.07-py PASS sigma_(mu nu) = (1/2) i eps_(mu nu rho sigma) sigma^(rho sigma) (self-dual, (1.6)-(1.7)): residual 0.0e+00 (anti-self-dual residual 2.00)
+CHECK LD1.10-py PASS (1/2){gamma^mu, gamma^nu} = eta^(mu nu): residual 0.0e+00
+CHECK LD1.11-py PASS gamma^mu gamma^5 + gamma^5 gamma^mu = 0, (gamma^5)^2 = 1: residuals 0.0e+00, 0.0e+00
+CHECK LD1.13-py PASS gamma^5 = -i gamma^0 gamma^1 gamma^2 gamma^3 = -(1/24) i eps gamma gamma gamma gamma = diag(1,1,-1,-1): residual 0.0e+00
+CHECK LD1.14-py PASS C gamma^mu C^-1 = -gamma^(mu T), C = diag(eps, -eps): residual 0.0e+00
+CHECK LD1.15-py PASS gamma^(mu nu) = diag(sigma^(mu nu), -sigma^(mu nu dag)): residual 0.0e+00
+CHECK LD1.17-py PASS gamma_5 gamma_(mu nu) = gamma_(mu nu) gamma_5 = dual of gamma_(mu nu) (1.17): residual 0.0e+00
+CHECK LD1.23-py PASS eps S = (S^T)^-1 eps for a unimodular S: residual 2.2e-16
+CHECK LD1.08-py PASS L = 1 + (1/4) lambda_(mu nu) sigma^(mu nu) solves (1.8) to first order: residual 2.2e-16 (with -1/4: 3.67)
+CHECK LD2.01-py PASS (2.1): for self-dual psi_(mu nu), psi_AB = (1/2) psi^(mu nu)(gamma_(mu nu) C^-1)_AB is symmetric (0.0e+00) with gamma_5 psi = psi (0.0e+00), psi_(mu nu) = -(1/4)(C gamma_(mu nu))^AB psi_AB recovers it (0.0e+00), and the image has dimension 3 (3)
+CHECK LD2.02-py PASS spin 1: the BW equation gamma^(mu E)_A d_mu psi_EB = 0 and (2.2) d^mu psi_(mu nu) = 0 have the same solutions: ranks 4, 4, stacked 4 (4 equations)
+CHECK LD2.04-py PASS spin 1: (2.2) for psi = f + fbar with f real is equivalent to (2.3) and (2.4) together: ranks 8, 8, stacked 8 (8 real equations)
+CHECK LD2.07-py PASS (2.7)-(2.15): the tensor of a symmetric spinor with gamma_5 = +1 has the symmetries (2.8) (0.0e+00), is self-dual in each pair (2.9) (0.0e+00), traceless (2.13) (0.0e+00), cyclic (2.14) (0.0e+00); the first line of (2.7) recovers the spinor (0.0e+00); 5 independent components (5)
+CHECK LD2.17-py PASS spin 2: the BW equation (2.16) and (2.17) d^mu psi_(mu nu rho sigma) = 0 have the same solutions: ranks 8, 8, stacked 8 (8 equations)
+CHECK LD2.22-py PASS real tensor A = Re psi (10 components, found 10): A with both pairs dualized is A (2.22) (0.0e+00); psi = A + A_(mu nu dual) (2.23) (0.0e+00); (2.24) d^mu A_(mu nu rho sigma) = 0, (2.25) d^mu A_(mu nu dual, rho sigma) = 0 and the cyclic form d_(mu A_(nu rho)) sigma lambda = 0 have the same solutions: ranks 16, 16, 16, stacked 16, 16 (16 equations)
+CHECK LD4.01-py PASS S(x) unimodular: 2.2e-16
+CHECK LD4.04-py PASS (4.2) with (4.3) gives (4.4): residual 2.3e-16
+CHECK LD4.05-py PASS (4.5): gamma^a -> S gamma^a S^-1 with S = diag(S, (S^dag)^-1): residual 2.3e-16
+CHECK LD4.05b-py PASS frame fields: {gamma^a, gamma^b} = 2 eta^(ab) (4.4e-16); arbitrary Hermitian sigma^a: {gamma^a, gamma^b} = 2 N(sigma^a, sigma^b), N the polarized determinant (4.4e-16), which differs from eta^(ab) (0.45)
+CHECK LD4.06-py PASS Leibniz rule and d_a(constant) = 0: residual 8.4e-17
+CHECK LD4.07-py PASS [d_a, d_b] = X_ab^c d_c: residual 1.2e-16
+CHECK LD4.07a-py PASS Jacobi identity (4.7a): residual 1.1e-16
+CHECK LD4.08-py PASS (4.8) with L(x) = S L0 S^-1 and Lambda^a_b = (1/2) eta_bb tr(sigmabar^a L0 sigma^b L0^dag), a Lorentz matrix (4.4e-16, inverse 4.4e-16): residual 8.9e-16
+CHECK LD4.09-py PASS (4.9): generators (1/4) lambda_ab sigma^ab(x): residual 4.4e-16 (with -1/4: 4.07)
+CHECK LD4.12a-py PASS gamma^a = Lambda^a_b L gamma^b L^-1 (4.10), (4.12): residual 8.9e-16
+CHECK LD4.12b-py PASS (4.11) is not invariant under (4.12): the anomaly is L gamma^b L^-1 (d_b L) psi (4.0e-16), of size 0.481 at x = 0
+CHECK LD4.13-py PASS (4.13): D_a(psibar psi) = d_a(psibar psi): residual 3.1e-16
+CHECK LD4.14-py PASS covariance needs Gamma_a -> (Lambda^-1)_a^b [L Gamma_b L^-1 + (d_b L) L^-1] (4.3e-16); the printed + L d_a L^-1 read as L (d_a L^-1) fails (0.298; with (Lambda^-1) 0.392); (d_a L) L^-1 without (Lambda^-1) fails (0.115)
+CHECK LD4.15-py PASS (4.15) as printed: tr(gamma_bc Gamma_a) = -4 g a_abc: residual 7.9e-16
+CHECK LD4.16-py PASS a_abc -> (Lambda^-1)^3 a - (1/(4g)) tr[gamma_bc (d'_a L) L^-1] (6.7e-16); printed form fails (1.665); two factors Lambda^-1 fail (0.619); coefficient 1/g fails (0.895)
+CHECK LD4.18-py PASS (4.17), (4.18): D_a(v_b w^b) = d_a(v_b w^b): residual 1.7e-16
+CHECK LD4.19-py PASS (4.19): C_ba^e read off the upper-right block also fits the lower-left block, D_a gamma_b = 0: residual 5.6e-16
+CHECK LD4.20-py PASS C_ba^e = 2 g a_ab^e + (1/4) tr[(d_a gamma_b) gamma^e] with (4.15) as printed (3.9e-16); g a_ab^e + (1/4) tr[...] with Gamma_a = (1/4) g a_abc gamma^bc (2.4e-16); the printed g a_ab^e + (1/2) tr[...] fails (0.676)
+CHECK LD4.23-py PASS (4.21) = tensor part of (4.23) + (Lambda^-1)_a^f tr[gamma_b^e (d_f L) L^-1] (4.5e-16); the printed + (1/2) tr[gamma_b^e L d_a L^-1] fails (1.555)
+CHECK LD4.23b-py PASS C_ba^e is a tensor under (4.12): residual 1.1e-15
+CHECK LD4.24-py PASS C_bae = -C_eab (4.0e-16); (d_a gamma_b) gamma_e + gamma_b d_a gamma_e: zero trace (8.2e-16), not the zero matrix (0.492)
+CHECK LD4.25-py PASS (4.25): C_fe^f = 0 and the four C terms of D_e eps_abcd cancel: residual 4.3e-16
+CHECK LD4.26-py PASS C gamma^a(x) C^-1 = -gamma^a(x)^T (0.0e+00); S C^-1 S^T = C^-1 (4.0e-17); Gamma_a C^-1 + C^-1 Gamma_a^T = 0 (1.1e-16); D_a(gamma_bc C^-1) = 0 (8.4e-16)
+CHECK LD4.30-py PASS gamma^5 invariant under S = diag(S, (S^dag)^-1): residual 4.0e-17
+CHECK LD4.31-py PASS Gamma_a -> S Gamma_a S^-1 + (d_a S) S^-1 (4.0e-16); the printed + S (d_a S^-1) fails (0.548)
+CHECK LD4.32-py PASS a_abc -> a_abc - (1/(4g)) tr[gamma'_bc (d_a S) S^-1] (4.0e-16); the printed - (1/g) tr[gamma_bc S d_a S^-1] fails (old gamma 1.006, new gamma 1.109)
+CHECK LD4.32b-py PASS C_ba^e invariant under the gauge group: residual 6.7e-16
+CHECK LD4.36-py PASS (4.34), (4.36): eta_ab = h_a^mu h_b mu: residual 6.7e-16
+CHECK LD4.37-py PASS (4.37) read with d_a h_b^rho and (4.38) read with D_a v^rho: (4.38) agrees with (4.18) (3.3e-16), D_mu g_(rho sigma) = 0 (1.4e-15); the printed d_a h_a^rho taken literally is not metric-compatible (0.575)
+CHECK LD4.39-py PASS (4.39): [d_mu, d_nu] = Y_(mu nu)^rho d_rho: residual 2.2e-16
+CHECK LD4.41-py PASS (4.40), (4.41): Y transforms as a tensor plus -(G^-1)(G^-1)(d_a G^rho_l - d_l G^rho_a) (2.4e-16; the bracket is 0.220 here; det G = 1.119, not 1)
+CHECK LD4.42-py PASS (4.42) with the summed upper index beta on the first factor: residual 7.8e-16 (det G = 1.801)
+CHECK LD4.44-py PASS (4.44): the torsion is a tensor: residual 6.7e-16
+CHECK LD4.43-py PASS (4.43): symmetric part = Christoffel + (1/2) g^(rho sigma)(T_(nu sigma mu) + T_(mu sigma nu)) (1.2e-15); not the Christoffel symbol alone (1.117)
+CHECK LD4.45-py PASS (4.45), (4.46): Ricci identity with torsion for a covector: residual 2.8e-16
+CHECK LD4.47-py PASS (4.47): [D_mu, D_nu] psi = F_(mu nu) psi + T_(mu nu)^sigma D_sigma psi, F the right side of (4.48): residual 5.0e-16
+CHECK LD4.48-py PASS F_(mu nu) = (1/4) R_(mu nu alpha beta) gamma^(alpha beta) (8.0e-16); the printed 1/2 fails (2.015)
+CHECK LD4.49-py PASS (4.49): Jacobi identity of the D_mu on a covector: residual 4.4e-16
+CHECK LD4.50a-py PASS general connection: second Bianchi identity (4.50), D_(lambda R_(mu nu))rho^sigma = -T_(lambda mu)^alpha R_(nu)alpha rho^sigma: residual 1.7e-16
+CHECK LD4.51a-py PASS general connection: first Bianchi identity R_(lambda mu nu)^sigma = +D_(lambda T_(mu nu))^sigma + T_(lambda mu)^alpha T_(nu)alpha^sigma (2.2e-16); the printed signs fail (1.253)
+CHECK LD4.50b-py PASS connection (4.37): second Bianchi identity (4.50), D_(lambda R_(mu nu))rho^sigma = -T_(lambda mu)^alpha R_(nu)alpha rho^sigma: residual 1.8e-15
+CHECK LD4.51b-py PASS connection (4.37): first Bianchi identity R_(lambda mu nu)^sigma = +D_(lambda T_(mu nu))^sigma + T_(lambda mu)^alpha T_(nu)alpha^sigma (8.9e-16); the printed signs fail (5.802)
+CHECK LA01-py PASS g -> M_LL(gtilde) is a homomorphism of the unit bi-quaternions onto unimodular matrices: residual 6.3e-16
+CHECK LA02-py PASS Lord's diag(S, (S^dag)^-1) with S = M_LL(gtilde) is S_LL(g) = diag(M_LL(gtilde), M_LL(g)): residual 8.0e-16
+CHECK LA03-py PASS sigma^mu = M_LL(f_mu) and S sigma^mu S^dag = M_LL(gtilde f_mu gtilde^dag): residual 8.9e-16
+CHECK LA04-py PASS gamma^5 = -gamma^ch_LL; C = i gamma^2 gamma^0 = C_LL: residual 0.0e+00
+CHECK LA05-py PASS super-loop spinor charges psi'(b gbar) = M_LL(g) psi'(b) = (S^dag)^-1 psi'(b), Lord's chi law: residual 1.6e-15
+CHECK LA06-py PASS Lord's Lambda for L = M_LL(gtilde) is the project's L_LL(g): residual 0.0e+00
+CHECK LA07-py PASS generators: M_LL(utilde) = (1/4) lambda_(mu nu) sigma^(mu nu), lambda_(rho nu) = eta_rho rho dL_LL/dt: residual 2.2e-16
+# SUMMARY 67 PASS, 0 FAIL; run time 1.3 s
