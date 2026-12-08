@@ -3,10 +3,11 @@
 # grid: t = ln k^2 in [-40, 0], 400 Gauss-Legendre nodes
 CHECK CS01-rs PASS  closed forms of I, I_2 and the HS loop agree with quadrature: max errors 3.66e-15, 5.00e-15, 5.01e-15
 CHECK CS02-rs PASS  HS critical contact coupling G_c = 1/(4 I(0)) = 39.478417604357 = 4 pi^2
-CHECK CS03-rs PASS  HS: amplitude mode m_sigma = 2 Delta (derivative expansion, Z = 4 I_2) for kappa = 1.2..3; max rel. dev. 1.24e-8
+CHECK CS03-rs PASS  HS: amplitude mode m_sigma = 2 Delta (derivative expansion, Z = 4 I_2) for kappa = 1.05, 1.1, 1.149, 1.2, 1.5, 2, 3 (1.149 is the total coupling K of the HS vacuum of set A); max rel. dev. 5.41e-8
 CHECK CS04-rs PASS  CJT linearized critical line reproduces kappa_c = (1+sqrt(1-4 lambda))^2/4 for lambda = 0..0.24; max |dev| 8.20e-4
 CHECK CS05-rs PASS  constant-gap (HS/KS) projection at Delta -> 0, M -> 0: <<D>> = 2.0018677, 2.0004727, 2.0001185 with 60, 120, 240 panels, converging to 2 (kernel kink limits the order); kappa_c = 1 - 2 lambda
 CHECK CS16-rs PASS  KS functional (kappa = 0.9, lambda = 0): V(0.5) = 8.1511e-4 > 0 but V(5) = -2.2975e-2 < 0: unbounded below for Delta > Lambda (cutoff artifact); KS is restricted to Delta <= Lambda
+CHECK CS16b-rs PASS  KS at fixed K: second stationary point (Itil = 2 Delta^2 I2til) at Delta = 0.74187, independent of K; it is a maximum: (K, dV/dDelta, d2V/dDelta2) = ["(0.900, -1.0e-11, -1.1618e-2)", "(1.149, -2.3e-11, -9.5889e-3)"]
 CHECK CS06-rs PASS  naive local HS: (2/(Delta^2 I2til)) Itil > 2 > 1 for all Delta in [1e-6, 10] (min 2.013311); the local gap equation has no root (runaway)
 CHECK CS07a-rs PASS  gamma^ch = i g0 g1 g2 g3 = diag(-1,-1,1,1) in the chiral basis
 CHECK CS07b-rs PASS  BdG: S-channel pairing Delta_S (K = C g^ch) with bare mass m: all 8 quasi-particle masses = sqrt(Delta^2 + m^2) (Delta=0.7, m=0.4)
@@ -58,5 +59,5 @@ GRID set A: max rel. change vs 800 nodes: 200 nodes 2.82e-5, 400 nodes (producti
 GRID set R: max rel. change vs 800 nodes: 200 nodes 1.79e-3, 400 nodes (production) 6.80e-5
 GRID set Z: max rel. change vs 800 nodes: 200 nodes 1.10e-2, 400 nodes (production) 1.50e-3
 CHECK CS19-rs PASS  set A production values (400 nodes) differ from 800-node values by at most 1.6e-7 (relative); see the GRID lines for sets R and Z
-# elapsed 27.72 s
-# SUMMARY 31 PASS, 0 FAIL
+# elapsed 27.94 s
+# SUMMARY 32 PASS, 0 FAIL

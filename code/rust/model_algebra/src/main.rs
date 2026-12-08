@@ -11,7 +11,7 @@
 //!     MA01-rs  Clifford relation and gch
 //!     MA02-rs  Lorentz invariance of the pair matrices for 200 random elements of SL(2,C)
 //!     MA03-rs  parity of the scalar and pseudoscalar pairs
-//!     MA04-rs  the Peccei-Quinn rotation mixes Sing and C (at 50 angles)
+//!     MA04-rs  the Peccei-Quinn rotation mixes Sing and C (at 50 angles), for U = exp(-i a gch) and U = exp(+i a gch)
 //!     MA05-rs  Fierz coefficients of the particle-particle channels (256 x 256 complex linear system
 //!              solved by Gaussian elimination with partial pivoting): c_S = c_P = 1, no S-P cross term
 //!     MA05c-rs all particle-particle coefficients of the contact operator: S, P = 1, vector/axial = -(1/2) eta, tensor 0
@@ -23,6 +23,7 @@
 //!     MA13a-rs the old basis {zeta, D, D3, PQ} is redundant; {zeta, D3, PQ, A3} generates all chiral phases (kernel of order 8)
 //!     MA13b-rs condensate and mass charges; unbroken U(1)_A3 x U(1)_D3 (A3 exact only at m = 0)
 //!     MA13c-rs anomaly traces of the new basis
+//!     MA13e-rs the remaining traces with D3 (Tr zeta D3 PQ = 6, Tr zeta D3 A3 = 2) and the 't Hooft traces of A3 x D3
 //!     MA13d-rs same-species pairs repulsive in the zeugon ladder
 //!
 //! Run:   cargo run --release --manifest-path code/rust/Cargo.toml -p model_algebra
@@ -295,7 +296,22 @@ fn main() {
         let rhs = addm(&scale(&sing, Cx::new((2.0 * a).cos(), 0.0)), &scale(&cm, Cx::new(0.0, -(2.0 * a).sin())));
         e4 = e4.max(maxdiff(&lhs, &rhs));
     }
-    check("MA04-rs", e4 < 1e-14, format!("U^T Sing U = cos 2a Sing - i sin 2a C at 50 angles (max error {e4:.1e})"));
+    // MA04 (document convention): U = exp(+i a gch) = diag(e^{-ia}, e^{-ia}, e^{ia}, e^{ia}) gives the opposite sign,
+    // U^T Sing U = cos 2a Sing + i sin 2a C (the documents write the PQ rotation with exp(+i a gch)).
+    let mut e4p: f64 = 0.0;
+    for k in 0..50 {
+        let a = 0.13 * k as f64;
+        let mut u = zero4();
+        for j in 0..4 {
+            let ph = a * gch[j][j].re;
+            u[j][j] = Cx::new(ph.cos(), ph.sin());
+        }
+        let lhs = mul(&mul(&tr(&u), &sing), &u);
+        let rhs = addm(&scale(&sing, Cx::new((2.0 * a).cos(), 0.0)), &scale(&cm, Cx::new(0.0, (2.0 * a).sin())));
+        e4p = e4p.max(maxdiff(&lhs, &rhs));
+    }
+    check("MA04-rs", e4 < 1e-14 && e4p < 1e-14,
+          format!("U = exp(-i a gch): U^T Sing U = cos 2a Sing - i sin 2a C; U = exp(+i a gch) (convention of the documents): U^T Sing U = cos 2a Sing + i sin 2a C; 50 angles each (max errors {e4:.1e}, {e4p:.1e})"));
 
     // ---------------- MA05: Fierz rearrangement, particle-particle ----------------
     // basis Gamma_X: 1, gch, g^mu, g^mu gch, sigma^{mu nu} (mu<nu)
@@ -512,6 +528,10 @@ fn main() {
     let an = [t3(zw, zw, zw), t3(zw, one, one), t3(pw, zw, zw), t3(aw, zw, zw), t3(dw, zw, zw), t3(pw, one, one), t3(aw, one, one), t3(zw, pw, pw), t3(zw, aw, aw), t3(zw, pw, aw)];
     check("MA13c-rs", an == [0, 0, 10, 6, 0, 4, 0, 0, 0, 0] && 3 * an[2] - 5 * an[3] == 0,
           format!("Tr zeta^3, zeta, PQ zeta^2, A3 zeta^2, D3 zeta^2, PQ, A3, zeta PQ^2, zeta A3^2, zeta PQ A3 = {:?}; 3 PQ - 5 A3 is free of the zeta^2 anomaly", an));
+    // (c') the remaining mixed traces with one zeugon charge, and the 't Hooft traces of the unbroken group (A3, D3)
+    let ane = [t3(zw, dw, dw), t3(zw, dw, pw), t3(zw, dw, aw), t3(dw, one, one), t3(aw, aw, aw), t3(aw, aw, dw), t3(aw, dw, dw), t3(dw, dw, dw)];
+    check("MA13e-rs", ane == [0, 6, 2, 0, 0, 0, 0, 0],
+          format!("Tr zeta D3^2, zeta D3 PQ, zeta D3 A3, D3, A3^3, A3^2 D3, A3 D3^2, D3^3 = {:?}: two traces linear in zeta are NOT zero (zeta D3 PQ = 6, zeta D3 A3 = 2); the unbroken A3 x D3 has no pure 't Hooft anomaly", ane));
     // (d) particle-particle ladder strength -q_a q_b
     let qs = [2i64, -1];
     let st = [-qs[0] * qs[0], -qs[1] * qs[1], -qs[0] * qs[1]];

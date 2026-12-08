@@ -22,5 +22,8 @@ PAIRED set R gf 0.75 method CJT: mu = 1.43233 (Rust 1.44773) -> UNSTABLE
 CHECK MP07-py PASS  stability of the paired vacua against Dirac masses agrees with the Rust program in every case (set A stable, set R unstable); max relative difference of mu 1.1e-02 (different grids)
 MASS PHASE: set A Landau m(0) = 0.000e+00; set A Feynman m(0) = 5.0791e-03, V = -3.8368e-12 (paired -5.8380e-05); set R Feynman m(0) = 3.2286e-01, V = -3.0632e-05 (paired -3.8715e-06)
 CHECK MP08-py PASS  set A: no mass phase in the Landau gauge, and in the Feynman gauge the mass phase lies far above the paired vacuum; set R: the mho_1 mass phase lies BELOW the paired vacuum
+WINDOW point (0.8, 0.10) gauge factor 1.0: CJT Sigma(0) = 3.6088e-02, HS Delta = 6.8092e-03, KS Delta = 5.9096e-03
+WINDOW point (0.8, 0.10) gauge factor 0.75: CJT Sigma(0) = 0.0000e+00, HS Delta = 0.0000e+00, KS Delta = 0.0000e+00
+CHECK MP10-py PASS  (kappa, lambda) = (0.8, 0.10): Landau gauge: no gap in CJT, HS or KS (0.00e+00, 0.00e+00, 0.00e+00); Feynman gauge: CJT Sigma(0) = 3.6088e-02, HS Delta = 6.809e-03, KS Delta = 5.910e-03 (Rust MC09b: 3.50e-2, 1.74e-3, 1.48e-3)
 CHECK MP09-py PASS  set A, momentum-dependent CJT gap: m_ax/m from V''(pi/2)/F^2 by finite differences = 1.958691; closed form 4 sqrt(J)/F = 1.958724; Rust 1.958724
-# SUMMARY: 8 PASS, 0 FAIL; run time 28 s
+# SUMMARY: 9 PASS, 0 FAIL; run time 38 s

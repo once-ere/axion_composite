@@ -51,7 +51,8 @@
 //! CHECKS: MC01 gauge algebra; MC02 regression against the condensation program (Feynman gauge); MC03 Landau-gauge
 //!   ground states; MC04 two-mass Nambu spectrum; MC05 curvature of the one-loop energy; MC06 normal-vacuum critical
 //!   couplings (Feynman 1/4, Landau 1/3); MC07 stability of the paired vacua; MC08 pure mass phase vs paired phase;
-//!   MC09 scan of (kappa, lambda): where all requirements hold at once (the viable window).
+//!   MC09 scan of (kappa, lambda): where all requirements hold at once (the viable window);
+//!   MC09b the gaps of the six (method, gauge) cases at the excluded point (0.8, 0.10): no gap in the Landau gauge.
 //! OUTPUT: reports/masschannel_rust.txt, data/masschannel/*.csv.
 //! RUN: cargo run --release --manifest-path code/rust/Cargo.toml -p condensate --bin masschannel
 #![allow(clippy::needless_range_loop)]
@@ -694,6 +695,7 @@ fn main() {
     // (d) paired CJT energy below the pure mho_1 mass phase in both gauges.
     let mut wrows = Vec::new();
     let mut viable: Vec<String> = Vec::new();
+    let mut wgaps: Vec<(f64, f64, f64, f64, f64, f64)> = Vec::new();
     for &kap in &[0.8f64, 0.9, 0.95] {
         for &lam in &[0.10f64, 0.15, 0.20, 0.25] {
             let mut ok_b = true;
@@ -706,6 +708,9 @@ fn main() {
                 let (dh, mh, _, _, _) = const_gap(&g, kap, lk, lam, true);
                 let (dk, mk, _, _, _) = const_gap(&g, kap, lk, lam, false);
                 gmin = gmin.min(c.sig0).min(dh).min(dk);
+                rep.note(format!("WINDOW-GAPS kappa = {:.2} lambda = {:.2} {}: CJT Sigma(0) = {:.4e}, HS Delta = {:.4e}, KS Delta = {:.4e}",
+                    kap, lam, if gf == 1.0 { "Feynman" } else { "Landau " }, c.sig0, dh, dk));
+                wgaps.push((kap, lam, gf, c.sig0, dh, dk));
                 if c.sig0 <= 1e-6 || dh <= 1e-6 || dk <= 1e-6 { ok_b = false; continue; }
                 for (gap, m2z) in [(c.sig.clone(), c.m2z), (vec![dh; n], mh), (vec![dk; n], mk)] {
                     let (mu, _) = top_eig(&mass_operator(&g, lk, m2z, &gap));
@@ -724,6 +729,13 @@ fn main() {
     csv(&format!("{}/viable_window.csv", ddir), "kappa,lambda,min_gap,max_mu_mass,paired_below_mass_phase,viable", &wrows);
     rep.check("MC09-rs", viable.contains(&"(0.9, 0.15)".to_string()),
         format!("viable (kappa, lambda) on the scan kappa in {{0.8, 0.9, 0.95}}, lambda in {{0.10, 0.15, 0.20, 0.25}}: [{}]; set A = (0.9, 0.15) is viable", viable.join(", ")));
+    // MC09b: why (0.8, 0.10) is excluded: the gaps of the six (method, gauge) cases at that point
+    let ex: Vec<&(f64, f64, f64, f64, f64, f64)> = wgaps.iter().filter(|w| (w.0 - 0.8).abs() < 1e-12 && (w.1 - 0.10).abs() < 1e-12).collect();
+    let fey = ex.iter().find(|w| w.2 == 1.0).unwrap();
+    let lan = ex.iter().find(|w| w.2 == 0.75).unwrap();
+    rep.check("MC09b-rs", fey.3 > 1e-6 && fey.4 > 1e-6 && fey.5 > 1e-6 && lan.3 <= 1e-6 && lan.4 <= 1e-6 && lan.5 <= 1e-6,
+        format!("(kappa, lambda) = (0.8, 0.10) is excluded by the Landau gauge, in which none of the three methods has a gap; in the Feynman gauge all three condense, HS and KS only weakly: Feynman CJT {:.4e}, HS {:.4e}, KS {:.4e}; Landau CJT {:.4e}, HS {:.4e}, KS {:.4e}",
+            fey.3, fey.4, fey.5, lan.3, lan.4, lan.5));
 
     rep.note(format!("# SUMMARY: {} PASS, {} FAIL; run time {:.1} s", rep.npass, rep.nfail, t0.elapsed().as_secs_f64()));
     fs::write(format!("{}/reports/masschannel_rust.txt", base), rep.lines.join("\n") + "\n").expect("write report");

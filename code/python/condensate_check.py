@@ -517,6 +517,26 @@ d40h = const_gap(hs_at, 0.40, 0.3)[0]
 d40k = const_gap(ks_at, 0.40, 0.3)[0]
 check("CP09b", d40h < 1e-2 and d40k < 1e-2, f"recursion step kappa = 0.40, lambda = 0.3: HS and KS gaps {d40h:.2e}, {d40k:.2e} < 0.01 Lambda (not yet admitted)")
 
+# CP20: at fixed total coupling K the KS potential V = -Loop + Delta^2 Itil/(2 pi^2) - K Delta^2 Itil^2/(4 pi^2) has
+# dV/dDelta^2 = (Itil - 2 Delta^2 I2til)(1 - K Itil)/(4 pi^2): a second stationary point where Itil = 2 Delta^2 I2til.
+def fz(x): return itil(x) - 2 * x * i2til(x)
+lo, hi = 0.1, 2.0
+for _ in range(200):
+    mid = 0.5 * (lo + hi)
+    if fz(lo) * fz(mid) <= 0:
+        hi = mid
+    else:
+        lo = mid
+dst = math.sqrt(0.5 * (lo + hi))
+def vksK(d, K):
+    x = d * d
+    return -loop4(x) + x * itil(x) / (2 * PI2) - K * x * itil(x) ** 2 / (4 * PI2)
+h = 1e-4
+cv = [(K, (vksK(dst + h, K) - vksK(dst - h, K)) / (2 * h), (vksK(dst + h, K) - 2 * vksK(dst, K) + vksK(dst - h, K)) / h ** 2) for K in (0.9, 1.149)]
+check("CP20", abs(dst - 0.7419) < 1e-3 and all(abs(s) < 1e-8 and c < 0 for _, s, c in cv),
+      f"KS at fixed K: second stationary point where Itil = 2 Delta^2 I2til, at Delta = {dst:.5f} for every K; a maximum: "
+      + ", ".join(f"K = {K}: dV/dDelta = {s:.1e}, d2V/dDelta2 = {c:.4e}" for K, s, c in cv))
+
 note(f"# SUMMARY {npass} PASS, {nfail} FAIL")
 os.makedirs(os.path.join(ROOT, 'reports'), exist_ok=True)
 with open(os.path.join(ROOT, 'reports', 'condensate_python.txt'), 'w') as fh:

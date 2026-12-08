@@ -2,7 +2,7 @@ model_algebra (Rust)
 CHECK MA01-rs PASS Clifford relation (max error 0.0e0) and gch = diag(-1,-1,1,1)
 CHECK MA02-rs PASS S^T Sing S = Sing and S^T C S = C for 200 random SL(2,C) elements (max error 4.6e-16); both antisymmetric
 CHECK MA03-rs PASS g0^T Sing g0 = +Sing, g0^T C g0 = -C
-CHECK MA04-rs PASS U^T Sing U = cos 2a Sing - i sin 2a C at 50 angles (max error 2.2e-16)
+CHECK MA04-rs PASS U = exp(-i a gch): U^T Sing U = cos 2a Sing - i sin 2a C; U = exp(+i a gch) (convention of the documents): U^T Sing U = cos 2a Sing + i sin 2a C; 50 angles each (max errors 2.2e-16, 2.2e-16)
 CHECK MA05-rs PASS Fierz particle-particle: c_S = 1.000000000000, c_P = 1.000000000000, |S-P cross| = 0.0e0
 CHECK MA05c-rs PASS all particle-particle coefficients of the contact operator: S, P = +1; vector, axial-vector = -(1/2) eta_mu_mu; tensor = 0; off-diagonal 0 (max deviation 0.0e0, tensor 0.0e0, off-diagonal 0.0e0); list: c[1][1] = 1.000000+0.000000i, c[gch][gch] = 1.000000+0.000000i, c[g0][g0] = -0.500000+0.000000i, c[g1][g1] = 0.500000+0.000000i, c[g2][g2] = 0.500000+0.000000i, c[g3][g3] = 0.500000+0.000000i, c[g0gch][g0gch] = -0.500000+0.000000i, c[g1gch][g1gch] = 0.500000+0.000000i, c[g2gch][g2gch] = 0.500000+0.000000i, c[g3gch][g3gch] = 0.500000+0.000000i
 CHECK MA05b-rs PASS Fierz particle-antiparticle: k_SS = -1.000000000000, k(gch,gch) = 1.000000000000
@@ -12,4 +12,5 @@ CHECK MA11-rs PASS Sum_f q_zeta(f) Q_em(f) = 0
 CHECK MA13a-rs PASS old basis redundant (2 zeta = D + 3 D3 on every field, D - 2 zeta = -3 D3); det[zeta, D3, PQ, A3] = -8: the four phases generate the whole torus of chiral phases, kernel of order 8 containing (PQ, A3) = (pi, pi)
 CHECK MA13b-rs PASS condensate charges (Delta_LL, Delta_RR) per generator [[1, 1], [0, 0], [2, -2], [0, 0]]; unbroken by the condensate: ["D3", "A3"]; also by the Dirac mass: ["D3"]
 CHECK MA13c-rs PASS Tr zeta^3, zeta, PQ zeta^2, A3 zeta^2, D3 zeta^2, PQ, A3, zeta PQ^2, zeta A3^2, zeta PQ A3 = [0, 0, 10, 6, 0, 4, 0, 0, 0, 0]; 3 PQ - 5 A3 is free of the zeta^2 anomaly
+CHECK MA13e-rs PASS Tr zeta D3^2, zeta D3 PQ, zeta D3 A3, D3, A3^3, A3^2 D3, A3 D3^2, D3^3 = [0, 6, 2, 0, 0, 0, 0, 0]: two traces linear in zeta are NOT zero (zeta D3 PQ = 6, zeta D3 A3 = 2); the unbroken A3 x D3 has no pure 't Hooft anomaly
 CHECK MA13d-rs PASS particle-particle zeugon ladder strength -q_a q_b for (11, 22, 12) = [-4, -1, 2]: same-species pairs are repulsive, the mixed pair attractive; particle-antiparticle strength +q_a q_b = [4, 1, -2]

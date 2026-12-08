@@ -491,6 +491,21 @@ note(f"MASS PHASE: set A Landau m(0) = {mA_L[0]:.3e}; set A Feynman m(0) = {mA_F
 check("MP08", mA_L[0] == 0.0 and mA_F[1] > res[('A', 1.0)][3] and mR_F[1] < res[('R', 1.0)][3],
       "set A: no mass phase in the Landau gauge, and in the Feynman gauge the mass phase lies far above the paired vacuum; set R: the mho_1 mass phase lies BELOW the paired vacuum")
 
+# ---------------------------------------------------------------- MP10 the excluded point of the window, (0.8, 0.10)
+# The Rust scan (MC09b) excludes (kappa, lambda) = (0.8, 0.10). Here the six (method, gauge) gaps are recomputed with the
+# independent Python solvers: in the Landau gauge no method may have a gap (the negative claim); the Feynman-gauge
+# values are reported (the point lies on the constant-gap critical line kappa = 1 - 2 lambda, so HS and KS are marginal).
+g10 = {}
+for gf in (1.0, 0.75):
+    _, s0_10, _, _, _ = cjt(0.8, gf * 0.10, 0.10)
+    dh10 = const_gap(hs_at, 0.8, gf * 0.10, 0.10)[0]
+    dk10 = const_gap(ks_at, 0.8, gf * 0.10, 0.10)[0]
+    g10[gf] = (s0_10, dh10, dk10)
+    note(f"WINDOW point (0.8, 0.10) gauge factor {gf}: CJT Sigma(0) = {s0_10:.4e}, HS Delta = {dh10:.4e}, KS Delta = {dk10:.4e}")
+check("MP10", max(g10[0.75]) <= 1e-6 and g10[1.0][0] > 1e-6,
+      f"(kappa, lambda) = (0.8, 0.10): Landau gauge: no gap in CJT, HS or KS ({g10[0.75][0]:.2e}, {g10[0.75][1]:.2e}, {g10[0.75][2]:.2e}); "
+      f"Feynman gauge: CJT Sigma(0) = {g10[1.0][0]:.4e}, HS Delta = {g10[1.0][1]:.3e}, KS Delta = {g10[1.0][2]:.3e} (Rust MC09b: 3.50e-2, 1.74e-3, 1.48e-3)")
+
 # ---------------------------------------------------------------- MP09 CJT axion mass from the momentum-dependent gap of set A
 # V(theta) = -2 Int dmu sum_pm ln(1 + M_pm^2/k^2), M_pm^2 = Sigma^2 + m^2 -/+ 2 Sigma m cos(theta) (Sigma(k) frozen, leading
 # order in m); m_ax^2 = V''(pi/2)/F^2, compared with the closed form 16 m^2 J/F^2, J = Int dmu Sigma^2/(k^2+Sigma^2)^2.

@@ -9,7 +9,8 @@
      MA03  parity: g0^T.Sing.g0 = +Sing (the pair Y1^T Sing Y2 is a scalar, 0^+) and
            g0^T.C.g0 = -C (the pair Y1^T C Y2 is a pseudoscalar, 0^-)
      MA04  the Peccei-Quinn rotation Y -> exp(-i a gch) Y turns Sing into
-           cos(2a) Sing - i sin(2a) C: it rotates the scalar pair into the pseudoscalar pair
+           cos(2a) Sing - i sin(2a) C: it rotates the scalar pair into the pseudoscalar pair;
+           with the convention of the documents, Y -> exp(+i a gch) Y, the sign of the C term is +
      MA05  Fierz rearrangement of the current-current product (Yb1 g^mu Y1)(Yb2 g_mu Y2) into
            particle-particle channels: the coefficients of the scalar (Sing) and pseudoscalar (C)
            channels are equal and positive, so that one-zeugon exchange,
@@ -33,7 +34,8 @@
            condensate has zeta-charge q1 + q2 = 1, so the zeugon mass is fixed by it alone and
            rho_zeta = 1; a same-species admixture would change rho_zeta (value printed)
      MA13  corrected group {zeta, D3, PQ, A3}: redundancy of the old basis, kernel, unbroken subgroup, anomalies,
-           same-species repulsion
+           same-species repulsion; MA13e: the remaining traces with D3 (Tr zeta D3 PQ = 6, Tr zeta D3 A3 = 2 are
+           NOT zero) and the 't Hooft traces of the unbroken A3 x D3 (all zero)
      MA11  darkness: the zeugon-photon kinetic mixing at one loop is proportional to
            Sum_f q_zeta(f) Q_em(f) over all fermions; it is exactly zero (the dark spinors have no
            electric charge and the fermions of the Standard Model have no zeta charge)
@@ -79,8 +81,11 @@ check["MA03", Transpose[g[[1]]].Sing.g[[1]] == Sing && Transpose[g[[1]]].Cm.g[[1
   "parity: g0^T Sing g0 = +Sing (scalar pair), g0^T C g0 = -C (pseudoscalar pair)"];
 
 U[a_] := MatrixExp[-I a gch];
-check["MA04", Simplify[Transpose[U[a]].Sing.U[a] - (Cos[2 a] Sing - I Sin[2 a] Cm)] == zero4,
-  "PQ rotation: U^T Sing U = cos(2a) Sing - i sin(2a) C"];
+(* the documents write the PQ rotation as Uplus[a] = exp(+i a gch); it gives the opposite sign of the C term *)
+Uplus[a_] := MatrixExp[I a gch];
+check["MA04", Simplify[Transpose[U[a]].Sing.U[a] - (Cos[2 a] Sing - I Sin[2 a] Cm)] == zero4 &&
+   Simplify[Transpose[Uplus[a]].Sing.Uplus[a] - (Cos[2 a] Sing + I Sin[2 a] Cm)] == zero4,
+  "PQ rotation: U = exp(-i a gch) gives U^T Sing U = cos(2a) Sing - i sin(2a) C; U = exp(+i a gch) (convention of the documents) gives cos(2a) Sing + i sin(2a) C"];
 
 (* ---------- MA05: Fierz rearrangement into particle-particle channels ----------
    Grassmann monomials are ordered as psibar1_a psi1_b psibar2_c psi2_d.
@@ -193,6 +198,10 @@ an13 = {Total[zw^3], Total[zw], Total[pw zw^2], Total[aw zw^2], Total[dw zw^2], 
 comb13 = Solve[x Total[pw zw^2] + y Total[aw zw^2] == 0 && x == 3, {x, y}];
 check["MA13c", an13 == {0, 0, 10, 6, 0, 4, 0, 0, 0, 0} && (y /. First[comb13]) == -5,
   "Tr {zeta^3, zeta, PQ zeta^2, A3 zeta^2, D3 zeta^2, PQ, A3, zeta PQ^2, zeta A3^2, zeta PQ A3} = " <> ToString[an13] <> "; zeta^2-anomaly-free axial combination 3 PQ - 5 A3"];
+an13e = {Total[zw dw^2], Total[zw dw pw], Total[zw dw aw], Total[dw], Total[aw^3], Total[aw^2 dw], Total[aw dw^2], Total[dw^3]};
+check["MA13e", an13e == {0, 6, 2, 0, 0, 0, 0, 0},
+  "Tr {zeta D3^2, zeta D3 PQ, zeta D3 A3, D3, A3^3, A3^2 D3, A3 D3^2, D3^3} = " <> ToString[an13e] <>
+   ": two traces linear in zeta are not zero (zeta D3 PQ = 6, zeta D3 A3 = 2); the unbroken A3 x D3 has no pure 't Hooft anomaly"];
 st13 = {-q1 q1, -q2 q2, -q1 q2};
 pa13 = {q1 q1, q2 q2, q1 q2};
 check["MA13d", st13[[1]] < 0 && st13[[2]] < 0 && st13[[3]] == 2 && pa13 == {4, 1, -2},

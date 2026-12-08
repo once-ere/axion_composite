@@ -566,11 +566,12 @@ fn main() {
 
     // ---------------- CS03: HS amplitude mode m_sigma = 2 Delta and decay constant (no zeugon)
     let mut worst: f64 = 0.0;
-    for &kap in &[1.2, 1.5, 2.0, 3.0] {
+    // the list includes K = 1.149, the total coupling K = 1/Itil(Delta^2) of the HS vacuum of set A (Feynman gauge)
+    for &kap in &[1.05, 1.1, 1.149, 1.2, 1.5, 2.0, 3.0] {
         let r = hs_solve(&g, kap, 0.0, 0.3);
         worst = worst.max((r.msig / (2.0 * r.delta) - 1.0).abs());
     }
-    rep.check("CS03-rs", worst < 1e-5, format!("HS: amplitude mode m_sigma = 2 Delta (derivative expansion, Z = 4 I_2) for kappa = 1.2..3; max rel. dev. {:.2e}", worst));
+    rep.check("CS03-rs", worst < 1e-5, format!("HS: amplitude mode m_sigma = 2 Delta (derivative expansion, Z = 4 I_2) for kappa = 1.05, 1.1, 1.149, 1.2, 1.5, 2, 3 (1.149 is the total coupling K of the HS vacuum of set A); max rel. dev. {:.2e}", worst));
 
     // ---------------- CS04: critical lines kappa_c(lambda)
     let gl = LogGrid::new(-60.0, 60, 8);
@@ -630,6 +631,27 @@ fn main() {
     let vk_hi = v_ks(&g, 5.0, 0.9, 0.0, 0.0);
     rep.check("CS16-rs", vk_lo > 0.0 && vk_hi < 0.0,
         format!("KS functional (kappa = 0.9, lambda = 0): V(0.5) = {:.4e} > 0 but V(5) = {:.4e} < 0: unbounded below for Delta > Lambda (cutoff artifact); KS is restricted to Delta <= Lambda", vk_lo, vk_hi));
+
+    // CS16b: at fixed K the KS potential has dV/dDelta^2 = (Itil - 2 Delta^2 I2til)(1 - K Itil)/(4 pi^2): besides the HS
+    // root K Itil = 1 it is stationary where Itil = 2 Delta^2 I2til, independent of K; find that point and its curvature
+    let fz = |x: f64| itil(x) - 2.0 * x * i2til(x);
+    let (mut lo, mut hi) = (0.1f64, 2.0f64);
+    for _ in 0..200 {
+        let mid = 0.5 * (lo + hi);
+        if fz(lo) * fz(mid) <= 0.0 { hi = mid; } else { lo = mid; }
+    }
+    let dstat = (0.5 * (lo + hi)).sqrt();
+    let h = 1e-4;
+    let mut curv = Vec::new();
+    for &kk in &[0.9f64, 1.149] {
+        let vks_k = |d: f64| { let d2 = d * d; let it = itil(d2); -loop4(d2) + d2 * it / (2.0 * PI2) - d2 * it * it * kk / (4.0 * PI2) };
+        let slope = (vks_k(dstat + h) - vks_k(dstat - h)) / (2.0 * h);
+        let c2 = (vks_k(dstat + h) - 2.0 * vks_k(dstat) + vks_k(dstat - h)) / (h * h);
+        curv.push((kk, slope, c2));
+    }
+    rep.check("CS16b-rs", (dstat - 0.7419).abs() < 1e-3 && curv.iter().all(|&(_, s, c)| s.abs() < 1e-8 && c < 0.0),
+        format!("KS at fixed K: second stationary point (Itil = 2 Delta^2 I2til) at Delta = {:.5}, independent of K; it is a maximum: (K, dV/dDelta, d2V/dDelta2) = {:?}", dstat,
+            curv.iter().map(|&(k, s, c)| format!("({:.3}, {:.1e}, {:.4e})", k, s, c)).collect::<Vec<_>>()));
 
     // ---------------- CS06: naive local HS (contact zeugon G_zeta = 2 g^2/M^2, M^2 = g^2 F^2) has no gap root
     //   gap function: (kappa + 2/(Delta^2 I2til)) * Itil(Delta^2); we show min over Delta > 1 for kappa = 0

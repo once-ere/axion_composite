@@ -38,17 +38,42 @@ MASS PHASE set R Landau : mho_1 mass m(0) = 1.43466e-1, V_mass = -1.602676e-6 (c
 MASS PHASE set Z Feynman: mho_1 mass m(0) = 3.20124e-1, V_mass = -2.930140e-5 (converged true) vs paired CJT V = -2.564515e-12: MASS PHASE LOWER
 MASS PHASE set Z Landau : mho_1 mass m(0) = 1.43466e-1, V_mass = -1.602676e-6 (converged true) vs paired CJT V = 0.000000e0: MASS PHASE LOWER
 CHECK MC08-rs PASS  set A: the paired CJT vacuum has lower energy than the pure mho_1 mass phase in both gauges (see MASS PHASE lines for sets R, Z)
+WINDOW-GAPS kappa = 0.80 lambda = 0.10 Feynman: CJT Sigma(0) = 3.5038e-2, HS Delta = 1.7414e-3, KS Delta = 1.4833e-3
+WINDOW-GAPS kappa = 0.80 lambda = 0.10 Landau : CJT Sigma(0) = 0.0000e0, HS Delta = 0.0000e0, KS Delta = 0.0000e0
 WINDOW kappa = 0.80 lambda = 0.10: min gap over methods and gauges = 0.0000e0; max mass-channel mu = 0.6756; paired below mass phase: true -> excluded
+WINDOW-GAPS kappa = 0.80 lambda = 0.15 Feynman: CJT Sigma(0) = 1.5336e-1, HS Delta = 1.2145e-1, KS Delta = 1.1120e-1
+WINDOW-GAPS kappa = 0.80 lambda = 0.15 Landau : CJT Sigma(0) = 7.3534e-2, HS Delta = 5.0178e-2, KS Delta = 4.5083e-2
 WINDOW kappa = 0.80 lambda = 0.15: min gap over methods and gauges = 4.5083e-2; max mass-channel mu = 0.5481; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.80 lambda = 0.20 Feynman: CJT Sigma(0) = 2.2838e-1, HS Delta = 1.8501e-1, KS Delta = 1.7036e-1
+WINDOW-GAPS kappa = 0.80 lambda = 0.20 Landau : CJT Sigma(0) = 1.5036e-1, HS Delta = 1.1968e-1, KS Delta = 1.0981e-1
 WINDOW kappa = 0.80 lambda = 0.20: min gap over methods and gauges = 1.0981e-1; max mass-channel mu = 0.5908; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.80 lambda = 0.25 Feynman: CJT Sigma(0) = 2.8862e-1, HS Delta = 2.3463e-1, KS Delta = 2.1621e-1
+WINDOW-GAPS kappa = 0.80 lambda = 0.25 Landau : CJT Sigma(0) = 2.0685e-1, HS Delta = 1.6810e-1, KS Delta = 1.5503e-1
 WINDOW kappa = 0.80 lambda = 0.25: min gap over methods and gauges = 1.5503e-1; max mass-channel mu = 0.6306; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.90 lambda = 0.10 Feynman: CJT Sigma(0) = 1.5448e-1, HS Delta = 1.3314e-1, KS Delta = 1.2512e-1
+WINDOW-GAPS kappa = 0.90 lambda = 0.10 Landau : CJT Sigma(0) = 1.0192e-1, HS Delta = 8.7483e-2, KS Delta = 8.2120e-2
 WINDOW kappa = 0.90 lambda = 0.10: min gap over methods and gauges = 8.2120e-2; max mass-channel mu = 0.3520; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.90 lambda = 0.15 Feynman: CJT Sigma(0) = 2.3282e-1, HS Delta = 1.9924e-1, KS Delta = 1.8692e-1
+WINDOW-GAPS kappa = 0.90 lambda = 0.15 Landau : CJT Sigma(0) = 1.7425e-1, HS Delta = 1.5058e-1, KS Delta = 1.4166e-1
 WINDOW kappa = 0.90 lambda = 0.15: min gap over methods and gauges = 1.4166e-1; max mass-channel mu = 0.4256; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.90 lambda = 0.20 Feynman: CJT Sigma(0) = 2.9504e-1, HS Delta = 2.5023e-1, KS Delta = 2.3403e-1
+WINDOW-GAPS kappa = 0.90 lambda = 0.20 Landau : CJT Sigma(0) = 2.2945e-1, HS Delta = 1.9722e-1, KS Delta = 1.8530e-1
 WINDOW kappa = 0.90 lambda = 0.20: min gap over methods and gauges = 1.8530e-1; max mass-channel mu = 0.4842; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.90 lambda = 0.25 Feynman: CJT Sigma(0) = 3.4795e-1, HS Delta = 2.9279e-1, KS Delta = 2.7291e-1
+WINDOW-GAPS kappa = 0.90 lambda = 0.25 Landau : CJT Sigma(0) = 2.7575e-1, HS Delta = 2.3556e-1, KS Delta = 2.2090e-1
 WINDOW kappa = 0.90 lambda = 0.25: min gap over methods and gauges = 2.2090e-1; max mass-channel mu = 0.5318; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.95 lambda = 0.10 Feynman: CJT Sigma(0) = 1.9793e-1, HS Delta = 1.7544e-1, KS Delta = 1.6672e-1
+WINDOW-GAPS kappa = 0.95 lambda = 0.10 Landau : CJT Sigma(0) = 1.5413e-1, HS Delta = 1.3840e-1, KS Delta = 1.3204e-1
 WINDOW kappa = 0.95 lambda = 0.10: min gap over methods and gauges = 1.3204e-1; max mass-channel mu = 0.3069; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.95 lambda = 0.15 Feynman: CJT Sigma(0) = 2.6794e-1, HS Delta = 2.3351e-1, KS Delta = 2.2064e-1
+WINDOW-GAPS kappa = 0.95 lambda = 0.15 Landau : CJT Sigma(0) = 2.1483e-1, HS Delta = 1.9014e-1, KS Delta = 1.8060e-1
 WINDOW kappa = 0.95 lambda = 0.15: min gap over methods and gauges = 1.8060e-1; max mass-channel mu = 0.3836; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.95 lambda = 0.20 Feynman: CJT Sigma(0) = 3.2576e-1, HS Delta = 2.8031e-1, KS Delta = 2.6356e-1
+WINDOW-GAPS kappa = 0.95 lambda = 0.20 Landau : CJT Sigma(0) = 2.6451e-1, HS Delta = 2.3146e-1, KS Delta = 2.1901e-1
 WINDOW kappa = 0.95 lambda = 0.20: min gap over methods and gauges = 2.1901e-1; max mass-channel mu = 0.4436; paired below mass phase: true -> VIABLE
+WINDOW-GAPS kappa = 0.95 lambda = 0.25 Feynman: CJT Sigma(0) = 3.7583e-1, HS Delta = 3.2016e-1, KS Delta = 2.9967e-1
+WINDOW-GAPS kappa = 0.95 lambda = 0.25 Landau : CJT Sigma(0) = 3.0737e-1, HS Delta = 2.6650e-1, KS Delta = 2.5132e-1
 WINDOW kappa = 0.95 lambda = 0.25: min gap over methods and gauges = 2.5132e-1; max mass-channel mu = 0.4924; paired below mass phase: true -> VIABLE
 CHECK MC09-rs PASS  viable (kappa, lambda) on the scan kappa in {0.8, 0.9, 0.95}, lambda in {0.10, 0.15, 0.20, 0.25}: [(0.8, 0.15), (0.8, 0.2), (0.8, 0.25), (0.9, 0.1), (0.9, 0.15), (0.9, 0.2), (0.9, 0.25), (0.95, 0.1), (0.95, 0.15), (0.95, 0.2), (0.95, 0.25)]; set A = (0.9, 0.15) is viable
-# SUMMARY: 9 PASS, 0 FAIL; run time 68.3 s
+CHECK MC09b-rs PASS  (kappa, lambda) = (0.8, 0.10) is excluded by the Landau gauge, in which none of the three methods has a gap; in the Feynman gauge all three condense, HS and KS only weakly: Feynman CJT 3.5038e-2, HS 1.7414e-3, KS 1.4833e-3; Landau CJT 0.0000e0, HS 0.0000e0, KS 0.0000e0
+# SUMMARY: 10 PASS, 0 FAIL; run time 67.9 s

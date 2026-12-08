@@ -18,6 +18,11 @@ Checks (one line each: CHECK <id> PASS|FAIL <text>):
     MA13a-py  the old basis {zeta, D, D3, PQ} is redundant; the new basis {zeta, D3, PQ, A3} generates all chiral phases (finite kernel of order 8)
     MA13b-py  condensate and mass-term charges; unbroken subgroup U(1)_A3 x U(1)_D3 (A3 exact only at m = 0)
     MA13c-py  all anomaly traces of the new basis; the zeta-anomaly-free axial combination 3 PQ - 5 A3
+    MA13e-py  the remaining traces with D3: Tr zeta D3 PQ = 6 and Tr zeta D3 A3 = 2 are NOT zero; the unbroken
+              A3 x D3 has no pure 't Hooft anomaly
+    MA04-py   the PQ rotation: U = exp(+i a gch) gives U^T Sing U = cos 2a Sing + i sin 2a C, and U = exp(-i a gch)
+              gives the opposite sign of the C term (exact, at the angles with (cos a, sin a) = (3/5, 4/5), (5/13, 12/13),
+              (8/17, 15/17) and (0, 1), where every entry is a Gaussian rational)
     MA13d-py  same-species pairs are repulsive in the zeugon ladder; the custodial U(1)_D3 survives dynamically
 
 Run:   python3 code/python/model_algebra_check.py
@@ -94,6 +99,19 @@ def blk2(a, d):
 negE2 = [[-x for x in r] for r in E2]
 check("MA12-py", eq(Cm, blk2(E2, negE2)) and eq(Sing, blk2(negE2, negE2)),
       "explicit forms (exact): C = diag(E, -E) and Sing = C gch = diag(-E, -E) with E = i sigma_2 = [[0,1],[-1,0]]")
+
+# MA04-py: PQ rotation, exactly; exp(i s a gch) = cos a + i s sin a gch because gch is diagonal with entries -1, +1
+ok04 = True
+for (ca, sa) in ((F(3, 5), F(4, 5)), (F(5, 13), F(12, 13)), (F(8, 17), F(15, 17)), (F(0), F(1))):
+    c2, s2 = ca * ca - sa * sa, 2 * sa * ca
+    for sgn in (1, -1):
+        U = [[(G(ca, sgn * sa * gch[j][j].a) if i == j else Z) for j in range(4)] for i in range(4)]
+        lhs = mm(mm(tp(U), Sing), U)
+        rhs = ad(sc(Sing, G(c2)), sc(Cm, G(0, sgn * s2)))
+        ok04 = ok04 and eq(lhs, rhs)
+check("MA04-py", ok04,
+      "PQ rotation (exact, four angles): U = exp(+i a gch) gives U^T Sing U = cos 2a Sing + i sin 2a C (convention of the documents); "
+      "U = exp(-i a gch) gives cos 2a Sing - i sin 2a C")
 
 check("MA03-py", eq(mm(mm(tp(g[0]), Sing), g[0]), Sing) and eq(mm(mm(tp(g[0]), Cm), g[0]), sc(Cm, -O)),
       "g0^T Sing g0 = +Sing, g0^T C g0 = -C (exact)")
@@ -262,13 +280,19 @@ check("MA13c-py", anoms["zeta^3"] == 0 and anoms["zeta"] == 0 and anoms["PQ zeta
       and anoms["D3 zeta^2"] == 0 and anoms["PQ"] == 4 and anoms["A3"] == 0 and anoms["zeta PQ^2"] == 0 and anoms["zeta A3^2"] == 0
       and anoms["zeta PQ A3"] == 0 and comb == 0,
       "anomalies (LH Weyl fields): " + ", ".join(f"Tr {k} = {v}" for k, v in anoms.items()) + "; the combination 3 PQ - 5 A3 has no zeta^2 anomaly")
+# (d') the remaining traces with D3 and the 't Hooft traces of the unbroken group A3 x D3
+one = [1, 1, 1, 1]
+an_e = {"zeta D3^2": tr(z, d3w, d3w), "zeta D3 PQ": tr(z, d3w, pq), "zeta D3 A3": tr(z, d3w, a3), "D3": tr(d3w),
+        "A3^3": tr(a3, a3, a3), "A3^2 D3": tr(a3, a3, d3w), "A3 D3^2": tr(a3, d3w, d3w), "D3^3": tr(d3w, d3w, d3w)}
+check("MA13e-py", [an_e[k] for k in an_e] == [0, 6, 2, 0, 0, 0, 0, 0],
+      "remaining traces: " + ", ".join(f"Tr {k} = {v}" for k, v in an_e.items())
+      + "; two traces linear in zeta are NOT zero (zeta D3 PQ = 6, zeta D3 A3 = 2); the unbroken A3 x D3 has no pure 't Hooft anomaly")
 # (e) same-species and mixed particle-particle channels: ladder attraction is proportional to -q_a q_b; contact only in (1,2)
 qs = {1: 2, 2: -1}
 sgn = {(a, b): -qs[a] * qs[b] for a, b in ((1, 1), (2, 2), (1, 2))}
 pa = {(a, b): qs[a] * qs[b] for a, b in ((1, 1), (2, 2), (1, 2))}   # particle-antiparticle (mbar_a m_b): +q_a q_b
 check("MA13d-py", sgn[(1, 1)] < 0 and sgn[(2, 2)] < 0 and sgn[(1, 2)] == 2 and pa[(1, 1)] == 4 and pa[(2, 2)] == 1 and pa[(1, 2)] == -2,
       f"particle-particle zeugon ladder strength -q_a q_b: (1,1) {sgn[(1,1)]}, (2,2) {sgn[(2,2)]} (repulsive), (1,2) {sgn[(1,2)]} (attractive); "
-      "the contact term J_1.J_2 couples only (1,2): no same-species pair forms in the ladder, so U(1)_D3 stays unbroken and rho_zeta = 1; "
       f"particle-antiparticle strength +q_a q_b: (1,1) {pa[(1,1)]}, (2,2) {pa[(2,2)]} (attractive, twice and half the pair value 2), (1,2) {pa[(1,2)]} (repulsive)")
 
 with open(os.path.join(ROOT, "reports", "model_algebra_python.txt"), "w") as f:

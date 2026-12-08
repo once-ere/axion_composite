@@ -21,4 +21,5 @@ CHECK CP14-py PASS  set A: superfluid in CJT, HS and KS, absent without the zeug
 CHECK CP09-py PASS  recursion end point (kappa = 0.45, lambda = 0.3): all three methods superfluid with gap >= 0.01 Lambda
 CHECK CP18-py PASS  set Z (pure zeugon): CJT condenses (Sigma(0) = 3.7136e-03); HS and KS do not
 CHECK CP09b-py PASS  recursion step kappa = 0.40, lambda = 0.3: HS and KS gaps 6.68e-03, 5.74e-03 < 0.01 Lambda (not yet admitted)
-# SUMMARY 19 PASS, 0 FAIL
+CHECK CP20-py PASS  KS at fixed K: second stationary point where Itil = 2 Delta^2 I2til, at Delta = 0.74187 for every K; a maximum: K = 0.9: dV/dDelta = -1.0e-11, d2V/dDelta2 = -1.1618e-02, K = 1.149: dV/dDelta = -2.3e-11, d2V/dDelta2 = -9.5889e-03
+# SUMMARY 20 PASS, 0 FAIL
