@@ -1,6 +1,6 @@
 ---
 title: "Independent audit of the Stage 2, Stage 3 and Stage 4 documents, round 4"
-subtitle: "The report of a separate reviewer who saw only the three documents and the claims ledger, and how each finding was resolved"
+subtitle: "The report of a separate reviewer who saw only the three documents and the claims ledger, and how its findings are being resolved"
 date: "2026-12-08"
 gate: process
 ---
@@ -28,7 +28,7 @@ line ("Referee report on Stages 2, 3 and 4 of the composite-axion project") was 
 the absolute paths of the four files on the author's computer were shortened to paths relative to the repository, and
 the path of the reviewer's temporary scratch directory was replaced by the words "[temporary scratch directory]"; and
 long lines were broken so that they fit the page (a continuation line is indented by four more spaces). Line numbers
-in the report refer to the audited files. Section 3 records how each finding was resolved.
+in the report refer to the audited files. Section 3 records how the findings were resolved, and which are still open.
 
 # 2. The reviewer's report, verbatim
 
@@ -544,5 +544,26 @@ Once A1 is resolved and these changes are made, I expect S4 to be acceptable.
 
 # 3. Resolution of the findings
 
-Revision 5 of the three documents, which answers every finding, is in preparation; this section will record, finding
-by finding, what was changed and which program output supports each corrected statement.
+Revision 6 of the dark-matter document `docs/stage4_dmde.md` (S4) answers findings A1, A2, A4, B1, B2 and C1; revision 5
+of the three documents had answered the first part of A1. New checks were run before the text that uses them was
+written: the checks ZR01 to ZR13 of the programs of the zeugon relic, in Rust (with CVODE), in the Wolfram Language
+(with IDA) and in Python, whose results are the ledger entries with names that begin with ZR. The other findings are not
+yet resolved; they are listed after the table and are the next work of the project.
+
+| item | resolution |
+|:--|:--|
+| A1 (i) | Revision 5: S2 (Section 6) and S4 (now Section 7) state the dark charge conjugation. It is a symmetry of the Lagrangian with the zeugon odd [C:SP-CPARITY]; followed by a zeugon gauge rotation it leaves the paired vacuum invariant, with the axion even [C:SP-CVAC]; and the zeugon is the lightest odd state, so it is stable [C:SP-ZSTABLE]. The bound on the thermal history of the axion scenario became $T_{\rm d}\le M/154$, as the reviewer computed [C:SP-ZRELIC] [A:AS-NOTHERM]. |
+| A1 (ii) | Revision 6, S4 Section 7: the zeugon relic is computed at tree level in the effective theory of the condensed phase [A:AS-TREE]. With the reviewer's input, the s-channel cross-section at threshold, $1.97\times10^{-27}$ cm$^3$/s, taken as a constant, the Rust program gives $\Omega_\zeta h^2=1.2147$ at the benchmark, against the reviewer's $1.22$ (check ZR06-rs). The full tree-level annihilation, with the exchange of the odd amplitude mode in the t- and u-channels and the temperature dependence of the thermal average, gives $0.6736$ [C:ZR-NOCONV], and the conversion of zeugons into axions on the relic quasi-particles lowers it to $0.2260$ [C:ZR-CONV]. At every mass at which the quasi-particles alone give the observed density the zeugons add $0.22$ to $0.24$, so at tree level the quasi-particles alone cannot be the dark matter [C:ZR-QPONLY]. Result 2, the Viability paragraph and the table of Section 8 now state the first direction that the reviewer named, a two-component dark matter of quasi-particles and zeugons at a lower cutoff: quasi-particles of $3.86$ to $7.24$ TeV, with zeugons about two thirds of the density [C:ZR-TWOCOMP]. The assumption AS-ZEQ was removed from the ledger. The reactions through the anomaly of the Peccei-Quinn symmetry with two zeugons [C:SP-ANOMDARK] are NOT COMPUTED, and S4 says so. |
+| A2 | Revision 6, S4 Section 7: the widths of the amplitude mode $s_{\rm amp}$ into two axions and into two zeugons are $0.2717$ and $0.2100$ in units of the cutoff, and the total width is $1.209$ times the mass, as the reviewer found [C:ZR-WIDTHS]; the two partial widths have their own symbols, $\Gamma_{\sigma,\rm ax}$ and $\Gamma_{\sigma,\zeta}$. |
+| A4 | Revision 6, S4 Section 6, new paragraph "A bound from unitarity": at 1000 km/s the s-wave allows at most $6.2611\times10^{-9}$ cm$^2$/g for two quasi-particles at the two-component benchmark ($1.218\times10^{-9}$ cm$^2$/g at the mass of the quasi-particles alone, the reviewer's case), and $3.4876\times10^{-7}$ and $4.3683\times10^{-8}$ cm$^2$/g per unit zeugon mass for two zeugons and for a zeugon on a quasi-particle, with $k_{\rm cm}/M_\zeta$ between $1.67\times10^{-3}$ and $4.0\times10^{-3}$ [C:ZR-UNIT]. The paragraph states why the s-wave dominates for an interaction of short range; the exchange of the massless axion between two quasi-particles has an infinite range, and its contribution beyond the s-wave is NOT COMPUTED. The sentence on a resonant enhancement is gone. |
+| B1 | Revision 6, S4 Section 9: the axion mass of the momentum-dependent CJT amplitude is stated as checked in Rust and in Python, and it is no longer counted among the results checked in one language only [C:CS-CJTAX]. |
+| B2 | Revision 6, S4 Section 9: the condensation energy $V_{\rm min}$ of set A and the total coupling $K$ of HS, which the ledger entry CS-SETA records as checked in Rust only, are added to that list, which now counts six results [C:CS-SETA]. |
+| C1 | Revision 6, S4 Section 2, paragraph "Which method is used where": the axion scenario takes $F$ and $M_\zeta$ from CJT; the scenario of quasi-particles and zeugons (Sections 6 and 7) takes every quantity from the HS vacuum of set A, with $M_\zeta/F=1.720721$ and $M/F=4.139804$ [C:ZR-COUPL], so that its decay constant is $F=M/4.1398$ [C:ZR-BENCH]. |
+
+**Not yet resolved.** In S4: A3 (the redshift at which a heavy axion starts to oscillate), B3 (the window of couplings
+checked in one language, lines 91-94 of the audited text), B6 (the tag of the axion mass in the table of Section 2), B7
+(the positivity of $\rho_{\rm DE}$), C2 (the sign of the axion field), C5 (the Higgs-phase caveat for "superfluid"), D1
+(terms of Section 2 used without a definition), D2 (the specification of the CPL fit), D4 (the phase of the pair field
+called a massless field) and E2 (the condition "for a constant pair amplitude" on the bound $27.4\,H_0$ in result 3 and
+in Section 8). In S2: B3, B8, C3, C4, D5, D6 and E1. In S3: B3, B4, B5, C3, C4 and D3. Revisions 5 and 5.1 may have
+answered some of these in part; each will be checked against the current text, answered, and recorded here.

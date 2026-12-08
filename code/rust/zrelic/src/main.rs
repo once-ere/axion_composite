@@ -92,7 +92,8 @@
 //!         quasi-particle-only cutoff of the benchmark must equal, digit for digit, the values printed by the
 //!         dark-energy program of Stage 4); the largest xi_h allowed by the ACT DR6 values of N_eff (same rule as
 //!         xi_max) and the two-component and quasi-particle-only masses there; at the benchmark xi_h = 0.5 the zeugon
-//!         mass, the decay constant, the unitarity bound on the self-interaction at 1000 km/s and the Born transfer
+//!         mass, the decay constant, the unitarity bounds at 1000 km/s on the scattering of two quasi-particles, of two
+//!         zeugons and of a zeugon on a quasi-particle, and the Born transfer
 //!         cross-section of zeugon exchange (whose value at the quasi-particle-only benchmark must equal, digit for
 //!         digit, the one printed by the dark-energy program); the zero-velocity Sommerfeld factors of ZR11 applied to
 //!         both rates (an estimate of their effect on the mass); the share of the dark entropy that the relic
@@ -1599,6 +1600,18 @@ fn main() {
     let v12 = 1000.0 / C_KM_S;
     let kb2 = 0.5 * mb2 * v12;
     let sig_b2 = 4.0 * PI / (kb2 * kb2) * HBARC * HBARC / (mb2 * GEV_IN_G);
+    //     The zeugons are about two thirds of this dark matter, so their scattering is bounded too.  Two identical
+    //     zeugons (k = M_zeta v/2): the symmetrized amplitude f(theta) + f(pi - theta) is at most twice the amplitude of
+    //     one partial wave, so sigma <= 16 pi/k^2 whatever the counting of the final states.  A zeugon on a
+    //     quasi-particle (distinguishable particles, k = mu v with the reduced mass mu = M M_zeta/(M + M_zeta)):
+    //     sigma <= 4 pi/k^2.  Both per unit mass of the zeugon, the lighter of the partners (the larger ratio).  The
+    //     ratios k/M_zeta measure k times the longest range of the exchanged particles (1/M_zeta).
+    let mzb2 = pr.mz * mb2;
+    let kzz = 0.5 * mzb2 * v12;
+    let sig_zz = 16.0 * PI / (kzz * kzz) * HBARC * HBARC / (mzb2 * GEV_IN_G);
+    let mu_zq = mb2 * mzb2 / (mb2 + mzb2);
+    let kzq = mu_zq * v12;
+    let sig_zq = 4.0 * PI / (kzq * kzq) * HBARC * HBARC / (mzb2 * GEV_IN_G);
     //     The Born transfer cross-section of zeugon exchange between two quasi-particles (Feng, Kaplinghat & Yu, PRL 104
     //     151301, 2010), sigma_T = (8 pi alpha_eff^2/(M^2 v^4)) [ln(1 + R^2) - R^2/(1 + R^2)], R = M v/M_zeta, per unit
     //     mass in cm^2/g; R does not depend on M, so sigma_T/M falls as 1/M^3.  At the quasi-particle-only benchmark
@@ -1652,11 +1665,11 @@ fn main() {
     csv(&format!("{}/data/zrelic/two_component_extra.csv", r), "case,both,xi_h,f_conv,f_pair,M_GeV,Omega_qp,Omega_z,LambdaUV_GeV,overshoot", &rows12);
     // masses grow as xi_h falls: M(0.7) < M(xi_ACT,BBN-free) < M(xi_ACT with BBN) < M(0.5)
     let order_ok = m_c[2] < m12[0] && m12[0] < m12[1] && m12[1] < m_c[3] && mq[2] < m12[2] && m12[2] < m12[3] && m12[3] < mq[3];
-    rep.check("ZR12", fin12 && err12 < 1e-6 && order_ok && rho_str == rho_printed && ov_str == ov_printed && born_str == born_printed && born_b2 < 1.0 && c_vac < 0.0 && ent_ok,
-        format!("two-component dark matter with the conversion: Lambda_UV = M/Delta = {} GeV at xi_h = 1, {:.7}, 0.7, 0.5, 0.3; the vacuum energy {:.4e} Lambda_UV^4 of the dark sector is negative and exceeds rho_DE = {} eV^4 in size by {} (rho_DE and the overshoot {} at the quasi-particle-only cutoff {:.4e} GeV of the benchmark equal the values printed by the dark-energy program: {}, {}); ACT DR6: xi_h <= {:.4} (N_eff = 2.86 +- 0.13) and {:.4} (2.89 +- 0.11 with BBN data), where quasi-particles and zeugons together give 0.120 (to {:.1e}) at M = {:.5e} and {:.5e} GeV (zeugon fraction {:.4}, {:.4}; Lambda_UV = {:.4e}, {:.4e} GeV; overshoot {:.3e}, {:.3e}) and the quasi-particles alone at M = {:.5e} and {:.5e} GeV; benchmark xi_h = 0.5: M = {:.5e} GeV, M_zeta = {:.4e} GeV, F = {:.4e} GeV, one partial wave at 1000 km/s (k = {:.4} GeV) allows sigma/M <= {:.4e} cm^2/g, the Born transfer cross-section of zeugon exchange is sigma_T/M = {:.4e} cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = {:.4}; at M = {:.5e} GeV {} cm^2/g, as printed by the dark-energy program: {}); with the zero-velocity Sommerfeld factors on both rates (S = {:.5} on the conversion, {:.5} on the pairs) the benchmark mass is {:.5e} GeV ({:.4} of the tree-level value, zeugon fraction {:.4}); when the microwave background is released (z_* = 1089.9, T = {:.4e} eV, g_s = {:.4}) the relic quasi-particles and zeugons of the five two-component solutions number at most {:.3e} times the axions and keep at most the fraction {:.3e} of the dark entropy (Sackur-Tetrode entropy at T_d; per solution {})",
+    rep.check("ZR12", fin12 && err12 < 1e-6 && order_ok && rho_str == rho_printed && ov_str == ov_printed && born_str == born_printed && born_b2 < 1.0 && sig_b2 < 1.0 && sig_zz < 1.0 && sig_zq < 1.0 && c_vac < 0.0 && ent_ok,
+        format!("two-component dark matter with the conversion: Lambda_UV = M/Delta = {} GeV at xi_h = 1, {:.7}, 0.7, 0.5, 0.3; the vacuum energy {:.4e} Lambda_UV^4 of the dark sector is negative and exceeds rho_DE = {} eV^4 in size by {} (rho_DE and the overshoot {} at the quasi-particle-only cutoff {:.4e} GeV of the benchmark equal the values printed by the dark-energy program: {}, {}); ACT DR6: xi_h <= {:.4} (N_eff = 2.86 +- 0.13) and {:.4} (2.89 +- 0.11 with BBN data), where quasi-particles and zeugons together give 0.120 (to {:.1e}) at M = {:.5e} and {:.5e} GeV (zeugon fraction {:.4}, {:.4}; Lambda_UV = {:.4e}, {:.4e} GeV; overshoot {:.3e}, {:.3e}) and the quasi-particles alone at M = {:.5e} and {:.5e} GeV; benchmark xi_h = 0.5: M = {:.5e} GeV, M_zeta = {:.4e} GeV, F = {:.4e} GeV, one partial wave at 1000 km/s (k = {:.4} GeV) allows sigma/M <= {:.4e} cm^2/g for two quasi-particles, for two zeugons (k = {:.4} GeV, k/M_zeta = {:.2e}; identical particles, 16 pi/k^2) sigma/M_zeta <= {:.4e} cm^2/g and for a zeugon on a quasi-particle (k = {:.4} GeV, k/M_zeta = {:.2e}; 4 pi/k^2 with the reduced mass) sigma/M_zeta <= {:.4e} cm^2/g, the Born transfer cross-section of zeugon exchange is sigma_T/M = {:.4e} cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = {:.4}; at M = {:.5e} GeV {} cm^2/g, as printed by the dark-energy program: {}); with the zero-velocity Sommerfeld factors on both rates (S = {:.5} on the conversion, {:.5} on the pairs) the benchmark mass is {:.5e} GeV ({:.4} of the tree-level value, zeugon fraction {:.4}); when the microwave background is released (z_* = 1089.9, T = {:.4e} eV, g_s = {:.4}) the relic quasi-particles and zeugons of the five two-component solutions number at most {:.3e} times the axions and keep at most the fraction {:.3e} of the dark entropy (Sackur-Tetrode entropy at T_d; per solution {})",
             fmt_list(&lam_c, 5, true), xis[1], c_vac, rho_str, fmt_list(&ov_c, 3, true), ov_str, lam_qb, rho_printed, ov_printed,
             xi_act[0], xi_act[1], err12, m12[0], m12[1], fz12[0], fz12[1], m12[0] / delta, m12[1] / delta, over(m12[0] / delta), over(m12[1] / delta),
-            m12[2], m12[3], mb2, pr.mz * mb2, pr.f * mb2, kb2, sig_b2, born_b2, ALPHA_EFF / pr.mz, M_DMDE[3], born_str, born_printed,
+            m12[2], m12[3], mb2, pr.mz * mb2, pr.f * mb2, kb2, sig_b2, kzz, kzz / mzb2, sig_zz, kzq, kzq / mzb2, sig_zq, born_b2, ALPHA_EFF / pr.mz, M_DMDE[3], born_str, born_printed,
             s_zp, s_zz, m12[4], m12[4] / mb2, fz12[4], t_rec * 1e9, gs_rec, nrat_max, frac_max,
             ent.iter().map(|e| format!("{:.3e}", e.1)).collect::<Vec<_>>().join(", ")));
     lap("ZR12");

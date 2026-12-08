@@ -776,7 +776,7 @@ that pass, no problem.
 | 62 | 630 | confirmed in part | The steps are now shown: parity exchanges the two pair fields; PQ minus twice the zeugon charge has charge 0 on the left-handed pair field [C:MA-BREAK2]; its one phase carries the zeugon charge and is eaten. The conclusion stays a step of reasoning [Def], and the vacuum itself is NOT COMPUTED. |
 | 63 | 654 | confirmed | [R:LIT-AKLR2003] added in the table. |
 | 64 | 698 | confirmed | [A:AS-PQQUAL] added. |
-| 65 | 707 | confirmed | The estimate is marked NOT COMPUTED. [C:SP-ZRELIC] is not cited here, because it concerns the axion scenario, not the quasi-particle scenario of this item. |
+| 65 | 707 | confirmed | The estimate is marked NOT COMPUTED. [C:SP-ZRELIC] is not cited here, because it concerns the axion scenario, not the quasi-particle scenario of this item. Later, revision 6 of the dark-matter document computed the zeugon relic at tree level; the item now states that result with [C:ZR-QPONLY] and [C:ZR-TWOCOMP], and the assumption AS-ZEQ was removed from the ledger. |
 | 66 | 711 | confirmed | [R:LIT-XUE2022] added (Xue's operators are of the Einstein-Cartan type); the same in Section 4.1. |
 | 67 | 716 | confirmed | Now: the paired vacuum of set A, and the phase named as in the entry. |
 | 68 | 720 | confirmed | The rough calculation is reported as a suggestion, and the answer is NOT COMPUTED. |

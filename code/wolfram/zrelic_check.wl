@@ -95,7 +95,8 @@
               dark-energy density and the overshoot |c_vac| Lambda_UV^4/rho_DE of the vacuum energy of the dark sector;
               the bounds on xi_h from the ACT DR6 values of N_eff (Solve on the quartic) and, with IDA, the relic at the
               Rust masses there (two-component and quasi-particles alone); the zeugon mass, the decay constant, the
-              unitarity bound and the Born transfer cross-section of zeugon exchange at the two-component benchmark;
+              unitarity bounds on the scattering of two quasi-particles, of two zeugons and of a zeugon on a
+              quasi-particle and the Born transfer cross-section of zeugon exchange at the two-component benchmark;
               with IDA, the relic at the Rust mass obtained with the zero-velocity Sommerfeld factors on both rates
               (factors compared with ZR11-wl); from the IDA relics of ZR09-wl, the share of the dark entropy that the
               relic quasi-particles and zeugons keep when the microwave background is released (bound: the
@@ -687,6 +688,11 @@ dev13 = Max[Abs[res13[[All, 1]]/0.12 - 1]];
 (* the two-component benchmark xi_h = 0.5: zeugon mass, decay constant, one partial wave at 1000 km/s *)
 mB2 = r2C[[First[Flatten[Position[r2C[[All, 1]], _?(Abs[# - 0.5] < 1*^-9 &)]]], 6]];
 kU2 = mB2/2 1000./cKms; sigU2 = 4 Pi/(kU2^2 mB2) hbarc^2/gramPerGeV;
+(* the zeugons, about two thirds of this dark matter: two identical zeugons (k = M_zeta v/2), whose symmetrized
+   amplitude is at most twice that of one partial wave, sigma <= 16 pi/k^2; a zeugon on a quasi-particle (k = mu v,
+   mu = M M_zeta/(M + M_zeta)), sigma <= 4 pi/k^2; both per unit mass of the zeugon, the lighter partner *)
+mzB2 = mZ mB2; kZZ = mzB2/2 1000./cKms; sigZZ = 16 Pi/(kZZ^2 mzB2) hbarc^2/gramPerGeV;
+muZQ = mB2 mzB2/(mB2 + mzB2); kZQ = muZQ 1000./cKms; sigZQ = 4 Pi/(kZQ^2 mzB2) hbarc^2/gramPerGeV;
 (* the Born transfer cross-section of zeugon exchange between two quasi-particles,
    sigma_T = (8 pi alpha_eff^2/(M^2 v^4)) [ln(1 + R^2) - R^2/(1 + R^2)], R = M v/M_zeta = v/(M_zeta/M), per unit mass in
    cm^2/g; R^2 is about 6e-5, so the bracket (about R^4/2) is evaluated with 30 digits to avoid the cancellation *)
@@ -706,6 +712,10 @@ p12 = <|
    "xi" -> {g12["xi_h <= " ~~ x : nstr ~~ " (N_eff = 2.86" :> x], g12["and " ~~ x : nstr ~~ " (2.89" :> x]},
    "mz" -> g12["M_zeta = " ~~ x : nstr ~~ " GeV, F" :> x], "fd" -> g12["GeV, F = " ~~ x : nstr ~~ " GeV, one" :> x],
    "k" -> g12["(k = " ~~ x : nstr ~~ " GeV)" :> x], "sig" -> g12["sigma/M <= " ~~ x : nstr ~~ " cm^2/g" :> x],
+   "kzz" -> g12["for two zeugons (k = " ~~ x : nstr ~~ " GeV" :> x],
+   "szz" -> g12["16 pi/k^2) sigma/M_zeta <= " ~~ x : nstr ~~ " cm^2/g" :> x],
+   "kzq" -> g12["on a quasi-particle (k = " ~~ x : nstr ~~ " GeV" :> x],
+   "szq" -> g12["reduced mass) sigma/M_zeta <= " ~~ x : nstr ~~ " cm^2/g" :> x],
    "fr" -> {g12["(zeugon fraction " ~~ x : nstr ~~ ", " :> x], g12["(zeugon fraction " ~~ nstr ~~ ", " ~~ x : nstr ~~ ";" :> x],
      g12["of the tree-level value, zeugon fraction " ~~ x : nstr ~~ ")" :> x]},
    "rat" -> g12["GeV (" ~~ x : nstr ~~ " of the tree-level value" :> x],
@@ -741,7 +751,9 @@ relOK[val_, str_String] := Module[{p = StringSplit[str, "e"]},
    Abs[val - toNum[str]] <= 0.5 10.^(toNum[p[[2]]] - StringLength[Last[StringSplit[p[[1]], "."]]]) + 1*^-6 Abs[val]];
 entOK = And[Max[entW[[All, 2]]] < 1*^-6, relOK[tRec 10.^9, p12["tRec"]], relOK[Max[entW[[All, 1]]], p12["nrat"]],
    relOK[Max[entW[[All, 2]]], p12["frac"]], Length[p12["fracs"]] == 5, And @@ MapThread[relOK, {entW[[All, 2]], p12["fracs"]}]];
-check["ZR13-wl", devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && devSf < 1*^-5 && dev13 < 2*^-4 && okPrint && nFail == 0 && cVac < 0 && bornB2 < 1 && entOK,
+okUZ = And[decOK[kZZ, p12["kzz"]], sciOK[sigZZ, p12["szz"]], decOK[kZQ, p12["kzq"]], sciOK[sigZQ, p12["szq"]],
+   sigU2 < 1, sigZZ < 1, sigZQ < 1];
+check["ZR13-wl", okUZ && devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && devSf < 1*^-5 && dev13 < 2*^-4 && okPrint && nFail == 0 && cVac < 0 && bornB2 < 1 && entOK,
   "two-component dark matter with the conversion: Lambda_UV = M/Delta = " <> fl[lamW[[1 ;; 5]], 6] <> " GeV; rho_DE = " <>
    fe[rhoDE, 5] <> " eV^4; the vacuum energy " <> fe[cVac, 5] <> " Lambda_UV^4 exceeds it in size by " <> fl[ovW[[1 ;; 5]], 4] <>
    "; ACT DR6 (Solve on the quartic): xi_h <= " <> fl[xiAct, 6] <> "; with IDA at the Rust masses there, quasi-particles " <>
@@ -749,7 +761,10 @@ check["ZR13-wl", devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && devSf < 1*^
    fl[res13[[1 ;; 2, 2]], 5] <> "; Lambda_UV = " <> fl[lamW[[6 ;; 7]], 5] <> " GeV, overshoot " <> fl[ovW[[6 ;; 7]], 4] <>
    ") and the quasi-particles alone " <> fl[res13[[3 ;; 4, 1]], 8] <> " (M = " <> fl[r2X[[8 ;; 9, 6]], 6] <> " GeV); benchmark M = " <>
    fe[mB2, 6] <> " GeV: M_zeta = " <> fe[mZ mB2, 6] <> " GeV, F = " <> fe[fF mB2, 6] <> " GeV, k = " <> fe[kU2, 6] <>
-   " GeV at 1000 km/s, sigma/M <= " <> fe[sigU2, 6] <> " cm^2/g, Born transfer cross-section of zeugon exchange " <>
+   " GeV at 1000 km/s, sigma/M <= " <> fe[sigU2, 6] <> " cm^2/g; two zeugons: k = " <> fe[kZZ, 6] <> " GeV, " <>
+   "sigma/M_zeta <= 16 pi/(k^2 M_zeta) = " <> fe[sigZZ, 6] <> " cm^2/g; a zeugon on a quasi-particle: k = " <> fe[kZQ, 6] <>
+   " GeV, sigma/M_zeta <= 4 pi/(k^2 M_zeta) = " <> fe[sigZQ, 6] <> " cm^2/g (Rust " <> p12["szz"] <> ", " <> p12["szq"] <>
+   "): " <> tf[okUZ] <> "; Born transfer cross-section of zeugon exchange " <>
    "sigma_T/M = " <> fe[bornB2, 6] <> " cm^2/g (Born parameter alpha_eff M/M_zeta = " <> fe[aeff/mZ, 6] <> "; at M = " <>
    fe[mB, 6] <> " GeV " <> fe[bornQ, 6] <> " cm^2/g); with the Sommerfeld factors of ZR11-wl on both rates (" <>
    fl[{sZQ, sZZ}, 7] <> "; Rust used " <> fl[r2X[[10, {4, 5}]], 7] <> ") the relic at the Rust mass " <> fe[r2X[[10, 6]], 6] <>
