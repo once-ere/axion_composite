@@ -37,7 +37,9 @@
 //!   CH00 Euclidean Clifford algebra;  CH01 each structure list is complete (full three-sphere quadrature, residual of
 //!   the projection);  CH02 the projected kernels are real;  CH03 each channel and its gamma5 partner are degenerate;
 //!   CH04 the scalar channel reproduces the known massless ladder limits 1/4 (Feynman) and 1/3 (Landau);
-//!   CH05 eigen-solver residual (inverse iteration);  CH06 which channel leads, per gauge and zeugon mass.
+//!   CH05 eigen-solver residual (inverse iteration);  CH06 which channel leads, per gauge and zeugon mass;
+//!   CH07 normalization of the contact (four-fermion) operator;  CH08 which channel leads with contact AND zeugon for the
+//!   benchmark sets A (kappa 0.9, lambda 0.15), R (0.45, 0.3), Z (0, 0.3) of the condensation program.
 //!
 //! NAMES (program -> document symbols): lambda -> lambda_zeta; M2 -> M_zeta^2; Sigma -> Delta_gap; e[mu] -> the Euclidean
 //!   Dirac matrices gamma^E_mu built from the project's chiral basis gamma^mu_LL: gamma^E_4 = gamma^0_LL,
@@ -456,6 +458,37 @@ fn operator(ch: &Channel, tb: &Tables, grid: &LogGrid, m2: f64, xi: f64) -> Vec<
                     }
                 }
             }
+            for i in 0..n {
+                for j in 0..n {
+                    a[i * nn + ia][j * nn + jb] = 0.25 * grid.wk2[jb] * kk[i][j];
+                }
+            }
+        }
+    }
+    a
+}
+
+/// The contact (four-fermion) operator in the same channel: the current-current operator G (mhobar_1 gamma^mu mho_1)
+/// (mhobar_2 gamma_mu mho_2) is the local limit of zeugon exchange, D_{mu nu} -> delta_{mu nu} x constant, so its ladder
+/// kernel is the Feynman numerator with the denominator (q^2 + M^2) replaced by 1.  With the factor 1/4 of the zeugon
+/// operator the scalar channel gives A_c = wk2_b, i.e. the coupling of this operator is kappa = kappa_4f = G/G_c of the
+/// condensation program (Sigma(p) = Int dk^2 k^2 [kappa + lambda Dav] Sigma/(k^2+Sigma^2)).  The model_algebra check
+/// MA05c lists the particle-particle Fierz coefficients of this operator: S and P with +1, vector and axial-vector pairs
+/// with -(1/2) eta_{mu mu}, tensor pairs with 0; the contact operator therefore competes in the J1 channels too.
+fn contact_operator(ch: &Channel, tb: &Tables, grid: &LogGrid) -> Vec<Vec<f64>> {
+    let n = ch.nstruct;
+    let nn = grid.len();
+    let mut kk = vec![vec![0.0; n]; n];
+    for s in 0..tb.w.len() {
+        for i in 0..n {
+            for j in 0..n {
+                kk[i][j] += tb.w[s] * tb.f[s][i][j];
+            }
+        }
+    }
+    let mut a = vec![vec![0.0; n * nn]; n * nn];
+    for ia in 0..nn {
+        for jb in 0..nn {
             for i in 0..n {
                 for j in 0..n {
                     a[i * nn + ia][j * nn + jb] = 0.25 * grid.wk2[jb] * kk[i][j];
@@ -968,6 +1001,7 @@ fn main() {
         let _ = tb;
         let tsm = tables(&g, ch, 16);
         write_matrix(&format!("{}/small_{}.csv", ddir, ch.name), &operator(ch, &tsm, &small, 0.01, 0.3));
+        write_matrix(&format!("{}/small_contact_{}.csv", ddir, ch.name), &contact_operator(ch, &tsm, &small));
     }
 
     // main scan
@@ -1052,6 +1086,57 @@ fn main() {
         }
     }
     rep.check("CH06-rs", lead_ok, "the Lorentz-scalar gap channel (J0-even, degenerate with J0-even-g5) has the smallest critical coupling in both gauges for M2 = 0, 0.0064, 0.04".into());
+
+    // CH07: contact check -- the scalar contact kernel is exactly wk2 (so kappa_c = 1 for a constant gap at Delta -> 0
+    // with the grid's integral Int dk^2 = 1: largest eigenvalue of the rank-one matrix wk2 is sum wk2 = 1 - e^{t0})
+    let ac0 = contact_operator(&CHANNELS[0], &tabs[0], &grid);
+    let (mu0, _, _) = leading(&ac0);
+    let sumw: f64 = grid.wk2.iter().sum();
+    rep.check("CH07-rs", (mu0 - sumw).abs() < 1e-12, format!("contact operator, scalar channel: largest eigenvalue {:.12} = Int dk^2 over the grid {:.12} (so kappa_c = 1 at lambda = 0)", mu0, sumw));
+
+    // CH08: the competition with the contact AND the zeugon, for the benchmark sets of the condensation program.
+    // For each channel, s_c = 1/mu_max(kappa A_c + lambda A_z) is the factor by which both couplings must be scaled for
+    // the channel to pair; s_c < 1 means the channel is unstable at the set's couplings; the smallest s_c leads.
+    let sets = [("A", 0.9, 0.15), ("R", 0.45, 0.3), ("Z", 0.0, 0.3)];
+    let mut csv2 = String::from("set,kappa,lambda,xi,M2,channel,mu_max,s_c\n");
+    let mut comb_ok = true;
+    let mut unstable_other = Vec::new();
+    for &(sn, kap, lam) in &sets {
+        for &xi in &[1.0, 0.0] {
+            for &m2 in &[0.0, 0.0064] {
+                let mut rs: Vec<(String, f64)> = Vec::new();
+                for (ch, tb) in CHANNELS.iter().zip(tabs.iter()) {
+                    let az = operator(ch, tb, &grid, m2, xi);
+                    let ac = contact_operator(ch, tb, &grid);
+                    let comb: Vec<Vec<f64>> = az.iter().zip(ac.iter()).map(|(r1, r2)| r1.iter().zip(r2.iter()).map(|(x, y)| lam * x + kap * y).collect()).collect();
+                    let (mu, _, _) = leading(&comb);
+                    let sc = if mu > 0.0 { 1.0 / mu } else { f64::INFINITY };
+                    csv2.push_str(&format!("{},{},{},{},{},{},{:.12e},{:.12e}\n", sn, kap, lam, xi, m2, ch.name, mu, sc));
+                    if sn == "A" && xi == 1.0 && m2 == 0.0064 {
+                        write_matrix(&format!("{}/operator_setA_{}_xi1_M2_0.0064.csv", ddir, ch.name), &comb);
+                    }
+                    rs.push((ch.name.to_string(), sc));
+                }
+                rs.sort_by(|a, b| a.1.partial_cmp(&b.1).unwrap());
+                if !rs[0].0.starts_with("J0-even") {
+                    comb_ok = false;
+                }
+                for r in rs.iter().filter(|r| !r.0.starts_with("J0-even") && r.1 < 1.0) {
+                    unstable_other.push(format!("{} (set {}, xi={}, M2={}): s_c = {:.4}", r.0, sn, xi, m2, r.1));
+                }
+                let next = rs.iter().find(|r| !r.0.starts_with("J0-even")).unwrap();
+                rep.note(format!("  set {} (kappa={}, lambda={}) xi={} M2={}: s_c lead {} {:.4}; next {} {:.4} (ratio {:.3}); all: {}", sn, kap, lam, xi, m2, rs[0].0, rs[0].1, next.0, next.1, next.1 / rs[0].1,
+                    rs.iter().map(|r| format!("{} {:.3}", r.0, r.1)).collect::<Vec<_>>().join(", ")));
+            }
+        }
+    }
+    fs::write(format!("{}/combined_sets.csv", ddir), csv2).expect("write combined");
+    rep.check("CH08-rs", comb_ok, "with the contact operator AND the zeugon (benchmark sets A, R, Z; both gauges; M2 = 0, 0.0064) the Lorentz-scalar gap channel needs the smallest coupling scale s_c".into());
+    rep.note(if unstable_other.is_empty() {
+        "  no channel other than the Lorentz-scalar gap is unstable (s_c < 1) at the couplings of the sets".to_string()
+    } else {
+        format!("  channels OTHER than the scalar gap that are also unstable (s_c < 1) at the couplings of the sets: {}", unstable_other.join("; "))
+    });
 
     rep.note(format!("# {} PASS, {} FAIL; run time {:.1} s", rep.npass, rep.nfail, t0.elapsed().as_secs_f64()));
     fs::write(format!("{}/reports/channels_rust.txt", base), rep.lines.join("\n") + "\n").expect("write report");

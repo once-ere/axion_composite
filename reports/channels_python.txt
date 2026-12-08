@@ -12,7 +12,20 @@ CHECK CHP0-py PASS  the exported grid equals an independently built Gauss-Legend
   J2s-even     max |A_py - A_rs| / max|A_rs| = 5.9e-16;  leading eigenvalue py 2.263921016256e-01  rs 2.263921016256e-01
   J2s-odd      max |A_py - A_rs| / max|A_rs| = 8.0e-15;  leading eigenvalue py 7.049265043588e-02  rs 7.049265043588e-02
   J2s-odd-g5   max |A_py - A_rs| / max|A_rs| = 8.0e-15;  leading eigenvalue py 7.049265043588e-02  rs 7.049265043588e-02
+  contact J0-even      max |A_py - A_rs| / max|A_rs| = 0.0e+00
+  contact J0-even-g5   max |A_py - A_rs| / max|A_rs| = 0.0e+00
+  contact J0-odd       max |A_py - A_rs| / max|A_rs| = 0.0e+00
+  contact J0-odd-g5    max |A_py - A_rs| / max|A_rs| = 0.0e+00
+  contact J1-even      max |A_py - A_rs| / max|A_rs| = 0.0e+00
+  contact J1-odd       max |A_py - A_rs| / max|A_rs| = 2.1e-17
+  contact J1-odd-g5    max |A_py - A_rs| / max|A_rs| = 2.1e-17
+  contact J2a-even     max |A_py - A_rs| / max|A_rs| = 0.0e+00
+  contact J2a-odd      max |A_py - A_rs| / max|A_rs| = 3.6e-17
+  contact J2s-even     max |A_py - A_rs| / max|A_rs| = 2.0e-17
+  contact J2s-odd      max |A_py - A_rs| / max|A_rs| = 2.3e-17
+  contact J2s-odd-g5   max |A_py - A_rs| / max|A_rs| = 2.3e-17
+CHECK CHP4-py PASS  every element of every contact (four-fermion) operator agrees with Rust (worst relative difference 3.6e-17, J2a-odd)
 CHECK CHP1-py PASS  every element of every channel operator agrees with Rust (worst relative difference 8.0e-15, J2s-odd; xi = 0.3, M2 = 0.01)
 CHECK CHP2-py PASS  the projected kernels are real in the Python evaluation (largest imaginary part 1.2e-14)
 CHECK CHP3-py PASS  leading eigenvalues of the attractive small operators agree (worst relative difference 2.0e-14)
-# 4 PASS, 0 FAIL
+# 5 PASS, 0 FAIL

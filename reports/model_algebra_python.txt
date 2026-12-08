@@ -1,6 +1,7 @@
 model_algebra_check.py (Python, exact Gaussian rationals)
 CHECK MA03-py PASS g0^T Sing g0 = +Sing, g0^T C g0 = -C (exact)
 CHECK MA05-py PASS Fierz particle-particle (exact): c_S = 1+0i, c_P = 1+0i, S-P cross terms 0+0i, 0+0i
+CHECK MA05c-py PASS all particle-particle coefficients of the contact operator, exactly: S, P = 1; vector, axial-vector = -(1/2) eta_mu_mu; tensor = 0; off-diagonal 0 (diagonal: ['1+0i', '1+0i', '-1/2+0i', '1/2+0i', '1/2+0i', '1/2+0i', '-1/2+0i', '1/2+0i', '1/2+0i', '1/2+0i', '0+0i', '0+0i', '0+0i', '0+0i', '0+0i', '0+0i'])
 CHECK MA05b-py PASS Fierz particle-antiparticle (exact): k_SS = -1+0i, k(gch,gch) = 1+0i
 CHECK MA06-py PASS Tr Q^3 = 0, Tr Q = 0; Tr PQ Q^2 = 10, Tr PQ = 4
 CHECK MA07-py PASS the condensate charge qL - qR equals the gravitational anomaly Tr Q; no solution on the grid (k/7)^2, |k| <= 40

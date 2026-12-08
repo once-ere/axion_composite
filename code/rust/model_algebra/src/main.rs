@@ -14,6 +14,7 @@
 //!     MA04-rs  the Peccei-Quinn rotation mixes Sing and C (at 50 angles)
 //!     MA05-rs  Fierz coefficients of the particle-particle channels (256 x 256 complex linear system
 //!              solved by Gaussian elimination with partial pivoting): c_S = c_P = 1, no S-P cross term
+//!     MA05c-rs all particle-particle coefficients of the contact operator: S, P = 1, vector/axial = -(1/2) eta, tensor 0
 //!     MA05b-rs Fierz coefficients of the particle-antiparticle channels: k_SS = -1, k(gch,gch) = +1
 //!     MA06-rs  anomaly sums with the charges q1 = +2, q2 = -1
 //!     MA07-rs  no charge pair (qL, qR) on a grid of rational numbers satisfies the three requirements
@@ -336,6 +337,36 @@ fn main() {
     let cross = sol[1].abs().max(sol[16].abs());
     check("MA05-rs", (c_s - ONE).abs() < 1e-12 && (c_p - ONE).abs() < 1e-12 && cross < 1e-12,
           format!("Fierz particle-particle: c_S = {:.12}, c_P = {:.12}, |S-P cross| = {:.1e}", c_s.re, c_p.re, cross));
+
+    // MA05c: the complete list of particle-particle coefficients c[y][x] of the contact operator (not only S, P).
+    // Basis labels, in the order of `gam`: 1, gch, g^0..g^3, g^0 gch..g^3 gch, sigma^{01},02,03,12,13,23.
+    let labels = ["1", "gch", "g0", "g1", "g2", "g3", "g0gch", "g1gch", "g2gch", "g3gch", "s01", "s02", "s03", "s12", "s13", "s23"];
+    let mut nonzero = Vec::new();
+    let mut offdiag: f64 = 0.0;
+    for y in 0..16 {
+        for x in 0..16 {
+            let v = sol[y * 16 + x];
+            if v.abs() > 1e-12 {
+                nonzero.push(format!("c[{}][{}] = {:.6}{:+.6}i", labels[y], labels[x], v.re, v.im));
+                if x != y {
+                    offdiag = offdiag.max(v.abs());
+                }
+            }
+        }
+    }
+    // the operator acts only on the pairs whose matrix C Gamma_X is antisymmetric (Fermi statistics with two different
+    // species does not forbid the symmetric ones, so every nonzero coefficient is listed, whatever its symmetry)
+    // expected (and verified here): c_S = c_P = 1; vector and axial-vector pairs -(1/2) eta_{mu mu}; tensor pairs 0;
+    // nothing off the diagonal.  The contact operator therefore attracts also in the J = 1 pair channels; their
+    // competition with the scalar pair is computed by the program `channels` (check CH08).
+    let mut dev: f64 = (sol[0] - ONE).abs().max((sol[17] - ONE).abs());
+    for m in 0..4 {
+        let want = Cx::new(-0.5 * eta[m], 0.0);
+        dev = dev.max((sol[(2 + m) * 17] - want).abs()).max((sol[(6 + m) * 17] - want).abs());
+    }
+    let ten: f64 = (10..16).map(|x| sol[x * 17].abs()).fold(0.0, f64::max);
+    check("MA05c-rs", dev < 1e-12 && ten < 1e-12 && offdiag < 1e-12,
+          format!("all particle-particle coefficients of the contact operator: S, P = +1; vector, axial-vector = -(1/2) eta_mu_mu; tensor = 0; off-diagonal 0 (max deviation {dev:.1e}, tensor {ten:.1e}, off-diagonal {offdiag:.1e}); list: {}", nonzero.join(", ")));
 
     // MA05b: particle-antiparticle channels, monomial sign -1, tensor -(G_x)_ad (G_y)_cb
     let mut amat2 = vec![vec![ZERO; 256]; 256];

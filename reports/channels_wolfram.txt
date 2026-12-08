@@ -15,5 +15,18 @@ CHECK CHW2 PASS exact: Clifford algebra of the Euclidean gammas; gamma_mu gamma_
   J2s-odd: mu_max Wolfram = 0.2065581776973, Rust = 0.2065581776973, largest real part of any eigenvalue 0.206558
 CHECK CHW3 PASS Wolfram eigenvalues of the 12 exported channel operators (xi = 1, M2 = 0.0064) equal the Rust values for every binding channel (mu_max > 0.01; worst relative difference 1.30e-13)
 CHECK CHW4 PASS the largest mu_max (smallest critical coupling) belongs to J0-even (lambda_c = 0.405722)
+  set A J0-even-g5: mu_max Wolfram = 1.1967632120560, Rust = 1.1967632120560
+  set A J0-even: mu_max Wolfram = 1.1967632120560, Rust = 1.1967632120560
+  set A J0-odd-g5: mu_max Wolfram = 7.4710107351680e-19, Rust = 2.2493630001790e-19
+  set A J0-odd: mu_max Wolfram = 7.4710107351680e-19, Rust = 2.2493630001790e-19
+  set A J1-even: mu_max Wolfram = 0.0995888774814, Rust = 0.0995888774814
+  set A J1-odd-g5: mu_max Wolfram = 0.3266604639350, Rust = 0.3266604639350
+  set A J1-odd: mu_max Wolfram = 0.3266604639350, Rust = 0.3266604639350
+  set A J2a-even: mu_max Wolfram = 0.0000000000000, Rust = 0.0000000000000
+  set A J2a-odd: mu_max Wolfram = 0.0497944387407, Rust = 0.0497944387407
+  set A J2s-even: mu_max Wolfram = 0.0442664540290, Rust = 0.0442664540290
+  set A J2s-odd-g5: mu_max Wolfram = 0.0309837266546, Rust = 0.0309837266546
+  set A J2s-odd: mu_max Wolfram = 0.0309837266546, Rust = 0.0309837266546
+CHECK CHW5 PASS set A (kappa 0.9, lambda 0.15, contact + zeugon, Feynman, M2 = 0.0064): Wolfram eigenvalues equal Rust (worst relative difference 1.10e-13); the leading channel is J0-even with mu_max = 1.196760 > 1 (unstable: it pairs)
 # figure written: figures/channels/fig_channel_ranking.pdf (channels with mu_max <= 0.01 do not bind and are not drawn; dashed line: lambda = 0.15 of benchmark set A)
-# SUMMARY 4 PASS, 0 FAIL
+# SUMMARY 5 PASS, 0 FAIL

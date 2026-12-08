@@ -7,6 +7,7 @@ Wolfram Language program (code/wolfram/model_algebra.wl).
 Checks (one line each: CHECK <id> PASS|FAIL <text>):
     MA03-py   parity of the scalar pair (Sing) and of the pseudoscalar pair (C)
     MA05-py   Fierz coefficients of the particle-particle channels, exactly: c_S = c_P = 1, no S-P cross term
+    MA05c-py  every particle-particle coefficient: S, P = 1, vector/axial = -(1/2) eta, tensor = 0, off-diagonal 0
     MA05b-py  Fierz coefficients of the particle-antiparticle channels, exactly: k_SS = -1, k(gch,gch) = +1
     MA06-py   anomaly sums for the zeta charges q1 = +2, q2 = -1
     MA07-py   the single-Dirac-field statement, by exact algebra: anomaly freedom forces qR = qL
@@ -123,6 +124,14 @@ sol = solve(rows, [T(*t) for t in idx])
 cP, cS = sol[0], sol[17]
 check("MA05-py", sol is not None and cS == O and cP == O and sol[1].iszero() and sol[16].iszero(),
       f"Fierz particle-particle (exact): c_S = {cS}, c_P = {cP}, S-P cross terms {sol[1]}, {sol[16]}")
+
+# MA05c: every particle-particle coefficient, exactly (basis order 1, gch, g^mu, g^mu gch, sigma^{mu<nu})
+want = [O, O] + [G(F(-1, 2) * eta[m]) for m in range(4)] + [G(F(-1, 2) * eta[m]) for m in range(4)] + [Z] * 6
+diag_ok = all(sol[x * 17] == want[x] for x in range(16))
+off_ok = all(sol[y * 16 + x].iszero() for y in range(16) for x in range(16) if x != y)
+check("MA05c-py", diag_ok and off_ok,
+      "all particle-particle coefficients of the contact operator, exactly: S, P = 1; vector, axial-vector = -(1/2) eta_mu_mu; "
+      f"tensor = 0; off-diagonal 0 (diagonal: {[str(sol[x * 17]) for x in range(16)]})")
 
 rows2 = [[-(gam[x][a][d] * gam[y][c][b]) for x in range(16) for y in range(16)] for (a, b, c, d) in idx]
 sol2 = solve(rows2, [T(*t) for t in idx])

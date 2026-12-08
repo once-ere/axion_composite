@@ -22,6 +22,9 @@
      CHW3  the largest real eigenvalue of every exported operator (xi = 1, M2 = 0.0064, 180-node grid), computed here
            with the Wolfram eigenvalue solver, equals the Rust value in data/channels/critical_couplings.csv
      CHW4  the Lorentz-scalar gap channel J0-even has the smallest lambda_c among the exported operators
+     CHW5  benchmark set A (contact coupling kappa = 0.9 AND zeugon lambda = 0.15): the eigenvalues of the 12 exported
+           combined operators kappa A_contact + lambda A_zeugon equal Rust, and the scalar gap channel leads with
+           mu_max > 1 (the contact operator is the current-current operator, the zeugon kernel with D_{mu nu} = delta)
    FIGURE (colour-blind-safe Okabe-Ito palette): figures/channels/fig_channel_ranking.pdf, the critical coupling of every
      channel for both gauges and M2 = 0, 0.0064, 0.04, read from data/channels/critical_couplings.csv.
 
@@ -60,7 +63,7 @@ cc = Import[FileNameJoin[{dataDir, "critical_couplings.csv"}], "CSV"];
 hdr = First[cc]; rows = Rest[cc];
 col[name_] := First[FirstPosition[hdr, name]];
 rustMu[ch_] := Select[rows, #[[col["channel"]]] == ch && #[[col["xi"]]] == 1 && Abs[#[[col["M2"]]] - 0.0064] < 10^-12 &][[1, col["mu_max"]]];
-files = FileNames["operator_*_xi1_M2_0.0064.csv", dataDir];
+files = Select[FileNames["operator_*_xi1_M2_0.0064.csv", dataDir], ! StringStartsQ[FileNameTake[#], "operator_setA_"] &];
 res = Table[
    Module[{ch, a, ev, re, mu},
     ch = StringReplace[FileNameTake[f], {"operator_" -> "", "_xi1_M2_0.0064.csv" -> ""}];
@@ -80,6 +83,24 @@ check["CHW3", Length[files] == 12 && dev < 10^-9,
 lead = First[SortBy[Select[res, #[[2]] > 0 &], -#[[2]] &]];
 check["CHW4", StringStartsQ[lead[[1]], "J0-even"],
   "the largest mu_max (smallest critical coupling) belongs to " <> lead[[1]] <> " (lambda_c = " <> ToString[NumberForm[1/lead[[2]], 6]] <> ")"];
+
+(* CHW5: benchmark set A with contact AND zeugon (Feynman gauge, M2 = 0.0064) *)
+cs = Import[FileNameJoin[{dataDir, "combined_sets.csv"}], "CSV"];
+ch2 = First[cs]; rows2 = Rest[cs];
+c2[name_] := First[FirstPosition[ch2, name]];
+filesA = FileNames["operator_setA_*_xi1_M2_0.0064.csv", dataDir];
+resA = Table[Module[{ch, ev, mu, rr},
+    ch = StringReplace[FileNameTake[f], {"operator_setA_" -> "", "_xi1_M2_0.0064.csv" -> ""}];
+    ev = Eigenvalues[N[Import[f, "CSV"]]];
+    mu = Max[Re[Select[ev, Abs[Im[#]] <= 10^-10 Max[Abs[ev]] &]]];
+    rr = Select[rows2, #[[c2["set"]]] == "A" && #[[c2["xi"]]] == 1 && Abs[#[[c2["M2"]]] - 0.0064] < 10^-12 && #[[c2["channel"]]] == ch &][[1, c2["mu_max"]]];
+    {ch, mu, rr}], {f, filesA}];
+Do[AppendTo[out, "  set A " <> r[[1]] <> ": mu_max Wolfram = " <> sci[r[[2]], 13] <> ", Rust = " <> sci[r[[3]], 13]]; Print[Last[out]], {r, resA}];
+devA = Max[Abs[#[[2]] - #[[3]]]/Abs[#[[3]]] & /@ Select[resA, #[[3]] > 10^-2 &]];
+leadA = First[SortBy[resA, -#[[2]] &]];
+check["CHW5", Length[filesA] == 12 && devA < 10^-9 && StringStartsQ[leadA[[1]], "J0-even"] && leadA[[2]] > 1,
+  "set A (kappa 0.9, lambda 0.15, contact + zeugon, Feynman, M2 = 0.0064): Wolfram eigenvalues equal Rust (worst relative difference " <> sci[devA, 2] <>
+   "); the leading channel is " <> leadA[[1]] <> " with mu_max = " <> sci[leadA[[2]], 6] <> " > 1 (unstable: it pairs)"];
 
 (* FIGURE: ranking of the channels *)
 oi = {RGBColor[0, 114/255, 178/255], RGBColor[213/255, 94/255, 0], RGBColor[0, 158/255, 115/255],

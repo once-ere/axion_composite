@@ -15,6 +15,8 @@ WHAT IS CHECKED
   its own structure lists and its own Gauss-Legendre nodes, and compares every matrix element of A on the small grid
   that Rust exported (xi = 0.3, M^2 = 0.01, 16 psi nodes; grid nodes in data/channels/small_grid.csv).  It then
   computes the largest real eigenvalue of each small operator by the power method on A + s I, for both matrices.
+  CHP4 does the same for the contact (four-fermion) operator, the current-current operator whose ladder kernel is the
+  one above with D_{mu nu} = delta_{mu nu} (no momentum dependence), exported as data/channels/small_contact_<channel>.csv.
 
 NAMES: M2 -> M_zeta^2 (zeugon mass squared, cutoff units); xi -> gauge parameter; gE[m] -> Euclidean Dirac matrices
   gamma^E_{m+1} built from the chiral basis gamma^mu_LL (gamma^E_4 = gamma^0_LL, gamma^E_j = -i gamma^j_LL);
@@ -203,7 +205,7 @@ def inverse(a):
     return [row[n:] for row in m]
 
 
-def build_operator(name, k2s, wk2s, m2, xi, npsi):
+def build_operator(name, k2s, wk2s, m2, xi, npsi, contact=False):
     ph = [0.0, 0.0, 0.0, 1.0]
     tp = structures(name, ph)
     n = len(tp)
@@ -231,7 +233,10 @@ def build_operator(name, k2s, wk2s, m2, xi, npsi):
             for w, kh, Y in angles:
                 q = [p[m] - km * kh[m] for m in range(4)]
                 q2 = sum(x * x for x in q)
-                D = [[(delta(mu, nu) - (1 - xi) * q[mu] * q[nu] / q2) / (q2 + m2) for nu in range(4)] for mu in range(4)]
+                if contact:  # current-current contact operator: D_{mu nu} = delta_{mu nu}
+                    D = [[delta(mu, nu) for nu in range(4)] for mu in range(4)]
+                else:
+                    D = [[(delta(mu, nu) - (1 - xi) * q[mu] * q[nu] / q2) / (q2 + m2) for nu in range(4)] for mu in range(4)]
                 for j in range(n):
                     for c in range(ncomp):
                         out = Z()
@@ -301,6 +306,19 @@ def main():
             worst, wname = d / scale, name
         if mu_r > 1e-6:
             eig_worst = max(eig_worst, de)
+    cworst, cname = 0.0, ''
+    for name in CHANNELS:
+        with open(os.path.join(DDIR, f'small_contact_{name}.csv')) as f:
+            R = [[float(x) for x in row.split(',')] for row in f.read().strip().split('\n')]
+        A, _ = build_operator(name, k2s, wk2s, 0.0, 1.0, 16, contact=True)
+        # an operator that vanishes identically (the contact kernel of some channels) is compared on the absolute scale
+        # of the grid weights (the scalar contact operator has entries wk2 <= 1)
+        scale = max(max(abs(x) for row in R for x in row), max(wk2s))
+        d = max(abs(A[i][j] - R[i][j]) for i in range(len(R)) for j in range(len(R)))
+        note(f"  contact {name:12} max |A_py - A_rs| / max|A_rs| = {d / scale:.1e}")
+        if d / scale > cworst:
+            cworst, cname = d / scale, name
+    check('CHP4', cworst < 1e-12, f"every element of every contact (four-fermion) operator agrees with Rust (worst relative difference {cworst:.1e}, {cname})")
     check('CHP1', worst < 1e-12, f"every element of every channel operator agrees with Rust (worst relative difference {worst:.1e}, {wname}; xi = 0.3, M2 = 0.01)")
     check('CHP2', imag_all < 1e-12, f"the projected kernels are real in the Python evaluation (largest imaginary part {imag_all:.1e})")
     check('CHP3', eig_worst < 1e-9, f"leading eigenvalues of the attractive small operators agree (worst relative difference {eig_worst:.1e})")
