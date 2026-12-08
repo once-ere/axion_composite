@@ -524,3 +524,30 @@ order of the lines of the audited version (two findings on one line in the order
 them); the script checked that this numbering agrees with the list on which the resolutions had been decided, and
 that the verdicts number 65 confirmed and 11 confirmed in part. Long lines of the findings were broken at about 105
 characters. This section gives the content of the record in brief and is complete without it.
+
+# 11. Changes after revision 6 of the dark-matter document
+
+**Why.** Revision 6 of the dark-matter document (Stage 4) computed the relic density of the stable zeugon at tree
+level. The zeugons that the quasi-particles leave would by themselves exceed the observed density of dark matter, so
+the quasi-particles alone cannot be the dark matter, while quasi-particles and zeugons together can (two-component dark
+matter). Several statements of this document rested on the earlier result, in which the quasi-particles alone were the
+dark matter and the zeugons were assumed to leave no relic (assumption AS-ZEQ, now removed from the ledger).
+
+**Changes, on 2026-12-08 before the commit of 15:31 PST.**
+
+* Section 2: the cutoffs of the two-component solutions, $1.9\times10^4$ to $3.6\times10^4$ GeV (DD-LAMRANGE), and the
+  statement that at tree level the quasi-particles alone cannot be the dark matter (ZR-QPONLY).
+* Section 4.4 (item CJO-OM4): at the bound of the ACT DR6 values of $N_{\rm eff}$ the two-component mass is
+  $4.739\times10^3$ GeV and the mass of the quasi-particles alone $8.225\times10^3$ GeV (ZR-ACT).
+* Section 4.5 (item CGN-O3): the Yukawa coupling of the quasi-particles in the effective theory is the ratio $M/F$
+  itself, 4.1398 in HS, whose square divided by $4\pi$ is 1.36 (ZR-LAG, ZR-COUPL); the annihilation cross-section of the
+  quasi-particles remains an estimate, its computation NOT COMPUTED (AS-SVFORM). Section 5.1 says the same in short.
+* Section 8: the rows of the items CJO-PE2, CJO-OM4 and CGN-O3 of the table.
+* Section 9: item 6 (the annihilation cross-section of the quasi-particles), item 7 (now "the zeugons beyond tree
+  level", which replaces the assumption AS-ZEQ by the computed tree-level result and the assumption AS-TREE), and items
+  15 and 17 (the scenario of quasi-particles and zeugons).
+* Section 10: a row of the summary for the two-component result (ZR-QPONLY, ZR-TWOCOMP, AS-TREE).
+* The record of the audit of this document: the resolution of finding 65 notes the change.
+
+**Gate and build.** `bash code/scripts/build_docs.sh docs/stage6_papers.md`: gate 0 problems, 23 pages. Committed
+with revision 6 of the dark-matter document (commit 713271a).

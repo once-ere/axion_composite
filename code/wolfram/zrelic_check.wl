@@ -51,11 +51,26 @@
          ln[g_s(T) T^3] = C1 - 3N,   ln[g_ds(x) T_d^3] = C2 - 3N,
      Y_q the yield of ONE of the four two-state quasi-particle species (each annihilates only with its own
      antiparticle, <sigma v>_q = pi alpha_eff^2/M^2, alpha_eff = 0.15 pi), Y_z the yield of the zeugon (3 states, its
-     own antiparticle); Y_eq = g/(2 pi^2) m^2 T_d K2(m/T_d)/s; H^2 = (pi^2/90)(g T^4 + g_drho T_d^4)/M_Pl^2; the dark
+     own antiparticle); Y_eq = g/(2 pi^2) m^2 T_d K2(m/T_d)/s; H^2 = (pi^2/90)(g_* T^4 + g_drho T_d^4)/M_Pl^2; the dark
      sector is an ideal gas of 8 fermionic states of mass M, the zeugon, two amplitude modes and the axion; the ratio
      of the dark to the Standard-Model entropy is 9 xi_h^3/106.75 (xi_h = T_d/T at the hot epoch).  Start at x = 3 in
      equilibrium; segment 1 to x = 200 with the equilibrium terms, segment 2 to x = 1e5 without them (there
      Y_eq/Y < 1e-20 and the terms would underflow).  Omega_q h^2 = 4 M Y_q s0/rho_c, Omega_z h^2 = M_z Y_z s0/rho_c.
+
+   NAMES (program -> symbols of the dark-matter document, Section 7).  As in the Rust program, the program writes
+     D = d - i g Z and the document D = d + i g_zeta Z (the same operator), so the program's Z, a and G are the
+     NEGATIVES of the document's fields, and every coupling with an odd total number of them has the opposite sign in
+     the document.
+     M -> M (the quasi-particle mass); M_z -> M_zeta; m_s -> m_sigma; m_c -> m_rel; g -> g_zeta (g in Y_eq is the
+     number of internal states g); y -> y_qp; v -> F/sqrt2; Z -> -Z_mu; a -> -a_ax (a in N = ln a is the scale
+     factor); G -> -G_eat (the eaten phase); h_L, h_R -> sqrt2 times the changes of the moduli of Phi_L, Phi_R;
+     sigma -> s_amp; chi -> s_rel; Psi, Psibar -> Psi_qp, Psibar_qp; gamma5 -> gamma^ch;
+     QV - QA gamma5 -> 3/2 - (1/2) gamma^ch; s, t, u in the amplitudes, in W(s) and in Pi(s) -> the Mandelstam
+     variables s-hat, t-hat, u-hat (s in Y = n/s and in s <sigma v> is the entropy density s); r -> M_zeta^2/s-hat in
+     Im Pi(s), and r_zeta = M_zeta^2/m_sigma^2 in the widths; Y_q, Y_z, Y_eq -> Y_qp, Y_zeta and their equilibrium
+     values; x -> M/T_d; Omega_q, Omega_z -> the relic density of the quasi-particles and Omega_zeta; s0, rho_c ->
+     s_0 and rho_crit; K2 -> K_2; k_n(x) -> e^x K_n(x); Sommerfeld: kappa -> b_Som (not kappa_4f of the condensation
+     programs); S -> S_Som; rho -> m_sigma r, the scaled distance (not an energy density).
 
    CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/zrelic_wolfram.txt)
      ZR01-wl  derivation of the effective Lagrangian (quadratic and cubic parts, unitary gauge, theory without the gauge

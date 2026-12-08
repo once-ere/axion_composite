@@ -46,6 +46,21 @@ THE MODEL (every mass in units of the quasi-particle mass M = Delta of the HS va
   Thermal average (Maxwell-Boltzmann, Moller velocity), with sqrt(s) = m1 + m2 + z T and k_n(x) = e^x K_n(x):
       <sigma v> = [1/(m1^2 m2^2 k2(m1/T) k2(m2/T))] Int_0^oo dz e^-z s W(s) p(s) k1(sqrt(s)/T).
 
+NAMES (program -> symbols of the dark-matter document, Section 7).  As in the Rust program, the program writes
+  D = d - i g Z and the document D = d + i g_zeta Z (the same operator), so the program's Z, a and G are the
+  NEGATIVES of the document's fields, and every coupling with an odd total number of them has the opposite sign in
+  the document.
+  M -> M (the quasi-particle mass); M_z -> M_zeta; m_s -> m_sigma; m_c -> m_rel; g -> g_zeta; y -> y_qp;
+  Z -> -Z_mu; a -> -a_ax; G -> -G_eat (the eaten phase); sigma -> s_amp; chi -> s_rel; Psi, Psibar -> Psi_qp,
+  Psibar_qp; gamma5 -> gamma^ch; Q = QV - QA gamma5 -> 3/2 - (1/2) gamma^ch; Gamma, Gamma_G -> the Dirac matrices
+  between the spinors of the conversion amplitudes (not widths); p.sigma, p.sigmabar -> p_mu sigma^mu and
+  p_mu sigmabar^mu with the Pauli matrices; xi in u(p) -> a two-component spin state (not the ratio xi_h);
+  s, t, u -> the Mandelstam variables s-hat, t-hat, u-hat; r -> M_zeta^2/s-hat in Im Pi(s), and
+  r_zeta = M_zeta^2/m_sigma^2 in the widths; sigma(s) and sigma v -> a cross-section; e, e1, e2 -> the polarization
+  vectors epsilon_1, epsilon_2; T in the thermal averages -> T_d; m1, m2 -> the masses of the two colliding
+  particles; mu -> m_red; K_n -> K_n; k_n(x) -> e^x K_n(x); Sommerfeld: alpha -> alpha_sigma; kappa -> b_Som (not
+  kappa_4f of the condensation programs); S -> S_Som; phi -> the radial function of the zero-energy scattering state.
+
 CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/zrelic_python.txt)
   ZR01-py  tools: generalized Gauss-Laguerre rules integrate z^(alpha+k) e^-z exactly; Gauss-Legendre exact for
            polynomials; K0, K1 against the Wronskian I0 K1 + I1 K0 = 1/x (power series of I_n) and against the

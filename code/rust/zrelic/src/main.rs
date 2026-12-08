@@ -52,6 +52,33 @@
 //!   In the theory without the gauge field the eaten phase is massless, so its amplitudes are evaluated on light-like
 //!   momenta at the same s and angle.
 //!
+//! NAMES (program -> symbols of the dark-matter document, Section 7).  The program writes the covariant derivative
+//!   D = d - i g Z and the document D = d + i g_zeta Z (the same operator), so the program's Z, a and G are the
+//!   NEGATIVES of the document's fields, and every coupling with an odd total number of them has the opposite sign
+//!   in the document; Phi_L and Phi_R are the same fields in both.
+//!   Masses and couplings: M -> M, the quasi-particle mass (= Delta of HS; in the condensation programs M is the
+//!   zeugon mass); M_z -> M_zeta; m_s, m_sigma -> m_sigma; m_c, m_chi -> m_rel; g -> g_zeta; y -> y_qp; F -> F;
+//!   v -> F/sqrt2.
+//!   Fields: Z -> -Z_mu (the zeugon); a -> -a_ax (the axion); G -> -G_eat (the eaten phase); sigma -> s_amp and
+//!   chi -> s_rel (the amplitude modes); s_L, s_R -> sqrt2 times the changes of the moduli of Phi_L, Phi_R;
+//!   Psi, Psibar -> Psi_qp, Psibar_qp; mho1_L, mho2_L -> mho_1L, mho_2L; gamma5 -> gamma^ch;
+//!   Q = QV - QA gamma5 -> 3/2 - (1/2) gamma^ch; Gamma in the conversion amplitude -> the Dirac matrix between the
+//!   spinors (not a width).
+//!   Phases: theta -> 2 theta_ax (twice the axion phase; not the shifted variable theta of the axion-potential
+//!   programs); theta_+ -> -G_eat/F, the common phase of the pair fields (not the angle theta_+ of the comparison
+//!   document, which is the sum of the two phases).
+//!   Kinematics: s, t, u in the amplitudes, in W(s) and in Pi(s) -> the Mandelstam variables s-hat, t-hat, u-hat;
+//!   e, e1, e2 -> the polarization vectors epsilon_1, epsilon_2; k at 1000 km/s -> k_cm; r in ZR10 and in the
+//!   width formula -> r_zeta = M_zeta^2/m_sigma^2; sigma in sigma v and sigma/M -> a cross-section.
+//!   Relic: s in Y = n/s and in s <sigma v> -> the entropy density s; Y_q, Y_z, Y_q,eq, Y_z,eq -> Y_qp, Y_zeta,
+//!   Y_qp,eq, Y_zeta,eq; x -> M/T_d; lam_q, lam_z, lam_c -> cal-J <sigma_ann v_rel>, cal-J <sigma_zetazeta v_rel>,
+//!   cal-J <sigma_conv v_rel>, with cal-J = s (1 + gam/3)/(x H) the factor of the Boltzmann equations;
+//!   gam -> d ln g_ds/d ln T_d; K0, K1, K2 -> K_0, K_1, K_2; Omega_z -> Omega_zeta.
+//!   Widths and Sommerfeld factors: Gamma(sigma -> a a), Gamma(sigma -> zeta zeta) -> Gamma_sigma,ax,
+//!   Gamma_sigma,zeta; alpha -> alpha_sigma; mu -> m_red; kappa -> b_Som (not kappa_4f of the condensation
+//!   programs); S -> S_Som; rho -> m_sigma r, the scaled distance (not an energy density); phi -> the radial function
+//!   of the zero-energy scattering state.
+//!
 //! CHECKS (each prints "CHECK <id>-rs PASS|FAIL ..." to reports/zrelic_rust.txt)
 //!   ZR01  tools: Clifford algebra of the gamma matrices, gamma5 = i gamma0 gamma1 gamma2 gamma3; the recurrence
 //!         K2 = K0 + (2/x) K1 of the Bessel functions computed by quadrature; Gauss-Legendre exact for polynomials.
