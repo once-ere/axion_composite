@@ -26,5 +26,5 @@ ONSET lambda = 0.15 kappa = 0.675: CJT Sigma(0) = 1.9489e-02, HS Delta = 0.0000e
 ONSET lambda = 0.15 kappa = 0.7: CJT Sigma(0) = 5.2824e-02, HS Delta = 7.0398e-03, KS Delta = 6.0346e-03
 ONSET lambda = 0.15 kappa = 0.725: CJT Sigma(0) = 8.1302e-02, HS Delta = 4.6848e-02, KS Delta = 4.1182e-02
 CHECK CP21-py PASS  onsets at lambda = 0.15 (Feynman): kappa 0.65: CJT 0.000e+00, HS 0.000e+00, KS 0.000e+00; kappa 0.675: CJT 1.949e-02, HS 0.000e+00, KS 0.000e+00; kappa 0.7: CJT 5.282e-02, HS 7.040e-03, KS 6.035e-03; kappa 0.725: CJT 8.130e-02, HS 4.685e-02, KS 4.118e-02
-CHECK CP20-py PASS  KS at fixed K: second stationary point where Itil = 2 Delta^2 I2til, at Delta = 0.74187 for every K; a maximum: K = 0.9: dV/dDelta = -1.0e-11, d2V/dDelta2 = -1.1618e-02, K = 1.149: dV/dDelta = -2.3e-11, d2V/dDelta2 = -9.5889e-03
+CHECK CP20-py PASS  KS at fixed K: second stationary point where Itil = 2 Delta^2 I2til, at Delta = 0.74187 for every K; a maximum for K < K* = 1/Itil = 2.3256 and a minimum above: K = 0.900: dV/dDelta = -1.0e-11, d2V/dDelta2 = -1.1618e-02, K = 1.149: dV/dDelta = -2.3e-11, d2V/dDelta2 = -9.5889e-03, K = 2.826: dV/dDelta = -1.1e-10, d2V/dDelta2 = 4.0750e-03; largest <<D>> on the grid: 2.012200 (Delta = 1e-04, M^2 = 0e+00), the exact bound 2 up to the quadrature error at p = k, so K <= kappa + 2 lambda <= 1.45 < K*
 # SUMMARY 21 PASS, 0 FAIL

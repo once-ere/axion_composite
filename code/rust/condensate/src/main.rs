@@ -650,9 +650,32 @@ fn main() {
         let c2 = (vks_k(dstat + h) - 2.0 * vks_k(dstat) + vks_k(dstat - h)) / (h * h);
         curv.push((kk, slope, c2));
     }
-    rep.check("CS16b-rs", (dstat - 0.7419).abs() < 1e-3 && curv.iter().all(|&(_, s, c)| s.abs() < 1e-8 && c < 0.0),
-        format!("KS at fixed K: second stationary point (Itil = 2 Delta^2 I2til) at Delta = {:.5}, independent of K; it is a maximum: (K, dV/dDelta, d2V/dDelta2) = {:?}", dstat,
-            curv.iter().map(|&(k, s, c)| format!("({:.3}, {:.1e}, {:.4e})", k, s, c)).collect::<Vec<_>>()));
+    // The curvature there is proportional to (1 - K Itil): the point is a maximum only for K < K* = 1/Itil(Delta*^2), a minimum
+    // above.  K* is compared with the largest projected coupling that the document meets: K = kappa + lambda_g <<D>> with
+    // <<D>> <= 2 (exact: Dav <= 1/max(p^2,k^2) and the weight is increasing; on the grid the value exceeds 2 only by the
+    // quadrature error at the kink p = k, below one per cent), so K <= kappa + 2 lambda <= 0.95 + 2 x 0.25 = 1.45 on the window
+    // of Section 8 and 1.05, 0.6 for the sets R and Z.
+    let kstar = 1.0 / itil(dstat * dstat);
+    for &kk in &[kstar + 0.5] {
+        let vks_k = |d: f64| { let d2 = d * d; let it = itil(d2); -loop4(d2) + d2 * it / (2.0 * PI2) - d2 * it * it * kk / (4.0 * PI2) };
+        let slope = (vks_k(dstat + h) - vks_k(dstat - h)) / (2.0 * h);
+        let c2 = (vks_k(dstat + h) - 2.0 * vks_k(dstat) + vks_k(dstat - h)) / (h * h);
+        curv.push((kk, slope, c2));
+    }
+    let mut dmax_avg: f64 = 0.0;
+    let mut dmax_at = (0.0f64, 0.0f64);
+    for &dd in &[1e-4f64, 1e-3, 1e-2, 0.05, 0.1, 0.2, 0.5, 1.0] {
+        for &mm in &[0.0f64, 1e-4, 1e-3, 0.0064, 0.04] {
+            let a = ddav(&g, dd * dd, mm);
+            if a > dmax_avg { dmax_avg = a; dmax_at = (dd, mm); }
+        }
+    }
+    let kmax_doc = 0.95 + 2.0 * 0.25;
+    rep.check("CS16b-rs", (dstat - 0.7419).abs() < 1e-3 && curv.iter().all(|&(k, s, c)| s.abs() < 1e-8 && ((k < kstar && c < 0.0) || (k > kstar && c > 0.0)))
+            && (kstar - 2.3255).abs() < 1e-3 && dmax_avg <= 2.0 * 1.01 && 0.95 + 0.25 * dmax_avg < kstar,
+        format!("KS at fixed K: second stationary point (Itil = 2 Delta^2 I2til) at Delta = {:.5}, independent of K; a maximum for K < K* = 1/Itil(Delta^2) = {:.4} and a minimum above: (K, dV/dDelta, d2V/dDelta2) = {:?}; largest <<D>> on the grid Delta in [1e-4, 1], M_zeta^2 in [0, 0.04]: {:.6} (at Delta = {:.0e}, M^2 = {:.0e}), the exact bound 2 up to the quadrature error at p = k, so K <= kappa + 2 lambda <= {:.2} < K* on every coupling of the document",
+            dstat, kstar,
+            curv.iter().map(|&(k, s, c)| format!("({:.3}, {:.1e}, {:.4e})", k, s, c)).collect::<Vec<_>>(), dmax_avg, dmax_at.0, dmax_at.1, kmax_doc));
 
     // ---------------- CS06: naive local HS (contact zeugon G_zeta = 2 g^2/M^2, M^2 = g^2 F^2) has no gap root
     //   gap function: (kappa + 2/(Delta^2 I2til)) * Itil(Delta^2); we show min over Delta > 1 for kappa = 0
@@ -819,13 +842,14 @@ fn main() {
                 format!("CJT set {}: stationary value -4 Int[ln(1+S^2/k^2) - S^2/(k^2+S^2)] = full 2PI functional ({:.10e} vs {:.10e})", name, a.v, a.vfun));
             rep.check(&format!("CS11{}-rs", name), a.v < 0.0 && a.converged,
                 format!("CJT set {}: converged superfluid with condensation energy V_min = {:.6e} < 0", name, a.v));
-            rep.check(&format!("CS12{}-rs", name), (a.m2z - 2.0 * PI2 * lam * a.f2).abs() <= 1e-8 * a.m2z,
-                format!("CJT set {}: zeugon mass self-consistent, M^2 = 2 pi^2 lambda F^2 = {:.6e}", name, a.m2z));
+            // the axion mass of the momentum-dependent gap at leading order in m: m_ax/m = 4 sqrt(J_Sigma)/F (closed form)
+            rep.check(&format!("CS12{}-rs", name), (a.m2z - 2.0 * PI2 * lam * a.f2).abs() <= 1e-8 * a.m2z && ma_cjt > 1.5 && ma_cjt < 2.5,
+                format!("CJT set {}: zeugon mass self-consistent, M^2 = 2 pi^2 lambda F^2 = {:.6e}; Sigma(0) = {:.6e}, M_zeta = {:.6e}, F = {:.6e}; axion mass at leading order in m, m_ax/m = 4 sqrt(J_Sigma)/F = {:.6}", name, a.m2z, a.sig0, a.m2z.sqrt(), a.f2.sqrt(), ma_cjt));
         }
         for (lab, r) in [("HS", &b), ("KS", &c)] {
             if r.delta > 0.0 {
-                rep.check(&format!("CS13{}{}-rs", name, lab), r.converged && r.v < 0.0 && (r.m2z - 2.0 * PI2 * lam * r.f2).abs() <= 1e-7 * r.m2z,
-                    format!("{} set {}: self-consistent superfluid, Delta = {:.6e}, V_min = {:.6e} < 0, M_zeta = {:.6e}, |M^2 - 2 pi^2 lambda F^2|/M^2 = {:.1e}", lab, name, r.delta, r.v, r.m2z.sqrt(), (r.m2z - 2.0 * PI2 * lam * r.f2).abs() / r.m2z));
+                rep.check(&format!("CS13{}{}-rs", name, lab), r.converged && r.v < 0.0 && (r.m2z - 2.0 * PI2 * lam * r.f2).abs() <= 1e-7 * r.m2z && r.msig > 0.0,
+                    format!("{} set {}: self-consistent superfluid, Delta = {:.6e}, V_min = {:.6e} < 0, M_zeta = {:.6e}, F = {:.6e}, projected coupling K = {:.6}, amplitude mode m_sigma/Delta = {:.6} (kinetic coefficient 2 I_2 assumed), |M^2 - 2 pi^2 lambda F^2|/M^2 = {:.1e}", lab, name, r.delta, r.v, r.m2z.sqrt(), r.f2.sqrt(), r.kk, r.msig / r.delta, (r.m2z - 2.0 * PI2 * lam * r.f2).abs() / r.m2z));
             }
         }
         // potentials for figures (HS at its fixed-point K, KS at its self-consistent M)

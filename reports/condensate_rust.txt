@@ -7,7 +7,7 @@ CHECK CS03-rs PASS  HS: amplitude mode m_sigma = 2 Delta (derivative expansion, 
 CHECK CS04-rs PASS  CJT linearized critical line reproduces kappa_c = (1+sqrt(1-4 lambda))^2/4 for lambda = 0..0.24; max |dev| 8.20e-4
 CHECK CS05-rs PASS  constant-gap (HS/KS) projection at Delta -> 0, M -> 0: <<D>> = 2.0018677, 2.0004727, 2.0001185 with 60, 120, 240 panels, converging to 2 (kernel kink limits the order); kappa_c = 1 - 2 lambda
 CHECK CS16-rs PASS  KS functional (kappa = 0.9, lambda = 0): V(0.5) = 8.1511e-4 > 0 but V(5) = -2.2975e-2 < 0: unbounded below for Delta > Lambda (cutoff artifact); KS is restricted to Delta <= Lambda
-CHECK CS16b-rs PASS  KS at fixed K: second stationary point (Itil = 2 Delta^2 I2til) at Delta = 0.74187, independent of K; it is a maximum: (K, dV/dDelta, d2V/dDelta2) = ["(0.900, -1.0e-11, -1.1618e-2)", "(1.149, -2.3e-11, -9.5889e-3)"]
+CHECK CS16b-rs PASS  KS at fixed K: second stationary point (Itil = 2 Delta^2 I2til) at Delta = 0.74187, independent of K; a maximum for K < K* = 1/Itil(Delta^2) = 2.3256 and a minimum above: (K, dV/dDelta, d2V/dDelta2) = ["(0.900, -1.0e-11, -1.1618e-2)", "(1.149, -2.3e-11, -9.5889e-3)", "(2.826, -1.1e-10, 4.0750e-3)"]; largest <<D>> on the grid Delta in [1e-4, 1], M_zeta^2 in [0, 0.04]: 2.001199 (at Delta = 1e-4, M^2 = 0e0), the exact bound 2 up to the quadrature error at p = k, so K <= kappa + 2 lambda <= 1.45 < K* on every coupling of the document
 CHECK CS06-rs PASS  naive local HS: (2/(Delta^2 I2til)) Itil > 2 > 1 for all Delta in [1e-6, 10] (min 2.013311); the local gap equation has no root (runaway)
 CHECK CS07a-rs PASS  gamma^ch = i g0 g1 g2 g3 = diag(-1,-1,1,1) in the chiral basis
 CHECK CS07b-rs PASS  BdG: S-channel pairing Delta_S (K = C g^ch) with bare mass m: all 8 quasi-particle masses = sqrt(Delta^2 + m^2) (Delta=0.7, m=0.4)
@@ -33,25 +33,25 @@ HS   Delta=1.99244008e-1  M_zeta=8.281632e-2  F=4.812885e-2  V_min=-5.54523243e-
 KS   Delta=1.86916593e-1  M_zeta=7.966932e-2  F=4.629996e-2  V_min=-5.66084696e-5  K=1.151407  m_sigma/Delta=1.960578  m_a/m(m=0.01Delta)=1.999962  outer=14 converged=true
 CHECK CS10A-rs PASS  CJT set A: stationary value -4 Int[ln(1+S^2/k^2) - S^2/(k^2+S^2)] = full 2PI functional (-5.8326115350e-5 vs -5.8326115350e-5)
 CHECK CS11A-rs PASS  CJT set A: converged superfluid with condensation energy V_min = -5.832612e-5 < 0
-CHECK CS12A-rs PASS  CJT set A: zeugon mass self-consistent, M^2 = 2 pi^2 lambda F^2 = 6.848568e-3
-CHECK CS13AHS-rs PASS  HS set A: self-consistent superfluid, Delta = 1.992440e-1, V_min = -5.545232e-5 < 0, M_zeta = 8.281632e-2, |M^2 - 2 pi^2 lambda F^2|/M^2 = 1.3e-16
-CHECK CS13AKS-rs PASS  KS set A: self-consistent superfluid, Delta = 1.869166e-1, V_min = -5.660847e-5 < 0, M_zeta = 7.966932e-2, |M^2 - 2 pi^2 lambda F^2|/M^2 = 1.1e-8
+CHECK CS12A-rs PASS  CJT set A: zeugon mass self-consistent, M^2 = 2 pi^2 lambda F^2 = 6.848568e-3; Sigma(0) = 2.328248e-1, M_zeta = 8.275608e-2, F = 4.809383e-2; axion mass at leading order in m, m_ax/m = 4 sqrt(J_Sigma)/F = 1.958724
+CHECK CS13AHS-rs PASS  HS set A: self-consistent superfluid, Delta = 1.992440e-1, V_min = -5.545232e-5 < 0, M_zeta = 8.281632e-2, F = 4.812885e-2, projected coupling K = 1.148936, amplitude mode m_sigma/Delta = 2.000000 (kinetic coefficient 2 I_2 assumed), |M^2 - 2 pi^2 lambda F^2|/M^2 = 1.3e-16
+CHECK CS13AKS-rs PASS  KS set A: self-consistent superfluid, Delta = 1.869166e-1, V_min = -5.660847e-5 < 0, M_zeta = 7.966932e-2, F = 4.629996e-2, projected coupling K = 1.151407, amplitude mode m_sigma/Delta = 1.960578 (kinetic coefficient 2 I_2 assumed), |M^2 - 2 pi^2 lambda F^2|/M^2 = 1.1e-8
 # ---- benchmark set R: kappa = 0.45, lambda = 0.3 (alpha_eff = 0.942478, alpha_zeta = 0.471239)
 CJT  Sigma(0)=1.26148001e-1  M_zeta=6.445510e-2  F=2.648694e-2  V_min=-3.85231727e-6  m_a/m=1.911542  iters=1134 converged=true
 HS   Delta=5.30713745e-2  M_zeta=4.539630e-2  F=1.865499e-2  V_min=-5.40144092e-7  K=1.016826  m_sigma/Delta=2.000000  m_a/m(m=0.01Delta)=1.999980  outer=9 converged=true
 KS   Delta=4.52896731e-2  M_zeta=3.997355e-2  F=1.642658e-2  V_min=-7.88888379e-7  K=1.022451  m_sigma/Delta=3.048735  m_a/m(m=0.01Delta)=1.999980  outer=18 converged=true
 CHECK CS10R-rs PASS  CJT set R: stationary value -4 Int[ln(1+S^2/k^2) - S^2/(k^2+S^2)] = full 2PI functional (-3.8523172692e-6 vs -3.8523172693e-6)
 CHECK CS11R-rs PASS  CJT set R: converged superfluid with condensation energy V_min = -3.852317e-6 < 0
-CHECK CS12R-rs PASS  CJT set R: zeugon mass self-consistent, M^2 = 2 pi^2 lambda F^2 = 4.154460e-3
-CHECK CS13RHS-rs PASS  HS set R: self-consistent superfluid, Delta = 5.307137e-2, V_min = -5.401441e-7 < 0, M_zeta = 4.539630e-2, |M^2 - 2 pi^2 lambda F^2|/M^2 = 3.6e-15
-CHECK CS13RKS-rs PASS  KS set R: self-consistent superfluid, Delta = 4.528967e-2, V_min = -7.888884e-7 < 0, M_zeta = 3.997355e-2, |M^2 - 2 pi^2 lambda F^2|/M^2 = 4.6e-8
+CHECK CS12R-rs PASS  CJT set R: zeugon mass self-consistent, M^2 = 2 pi^2 lambda F^2 = 4.154460e-3; Sigma(0) = 1.261480e-1, M_zeta = 6.445510e-2, F = 2.648694e-2; axion mass at leading order in m, m_ax/m = 4 sqrt(J_Sigma)/F = 1.911542
+CHECK CS13RHS-rs PASS  HS set R: self-consistent superfluid, Delta = 5.307137e-2, V_min = -5.401441e-7 < 0, M_zeta = 4.539630e-2, F = 1.865499e-2, projected coupling K = 1.016826, amplitude mode m_sigma/Delta = 2.000000 (kinetic coefficient 2 I_2 assumed), |M^2 - 2 pi^2 lambda F^2|/M^2 = 3.6e-15
+CHECK CS13RKS-rs PASS  KS set R: self-consistent superfluid, Delta = 4.528967e-2, V_min = -7.888884e-7 < 0, M_zeta = 3.997355e-2, F = 1.642658e-2, projected coupling K = 1.022451, amplitude mode m_sigma/Delta = 3.048735 (kinetic coefficient 2 I_2 assumed), |M^2 - 2 pi^2 lambda F^2|/M^2 = 4.6e-8
 # ---- benchmark set Z: kappa = 0, lambda = 0.3 (alpha_eff = 0.942478, alpha_zeta = 0.471239)
 CJT  Sigma(0)=3.58096612e-3  M_zeta=1.930171e-3  F=7.931775e-4  V_min=-2.56451549e-12  m_a/m=1.902938  iters=5611 converged=true
 HS   Delta=0.00000000e0  M_zeta=0.000000e0  F=0.000000e0  V_min=0.00000000e0  K=0.600361  m_sigma/Delta=0.000000  m_a/m(m=0.01Delta)=0.000000  outer=0 converged=true
 KS   Delta=0.00000000e0  M_zeta=0.000000e0  F=0.000000e0  V_min=0.00000000e0  K=0.600361  m_sigma/Delta=0.000000  m_a/m(m=0.01Delta)=0.000000  outer=0 converged=true
 CHECK CS10Z-rs PASS  CJT set Z: stationary value -4 Int[ln(1+S^2/k^2) - S^2/(k^2+S^2)] = full 2PI functional (-2.5645154874e-12 vs -2.5645154875e-12)
 CHECK CS11Z-rs PASS  CJT set Z: converged superfluid with condensation energy V_min = -2.564515e-12 < 0
-CHECK CS12Z-rs PASS  CJT set Z: zeugon mass self-consistent, M^2 = 2 pi^2 lambda F^2 = 3.725562e-6
+CHECK CS12Z-rs PASS  CJT set Z: zeugon mass self-consistent, M^2 = 2 pi^2 lambda F^2 = 3.725562e-6; Sigma(0) = 3.580966e-3, M_zeta = 1.930171e-3, F = 7.931775e-4; axion mass at leading order in m, m_ax/m = 4 sqrt(J_Sigma)/F = 1.902938
 CHECK CS18-rs PASS  set Z (pure zeugon, kappa = 0, lambda = 0.3 > 1/4): CJT condenses (Sigma(0) = 3.5810e-3; Sigma(0) exp(pi/sqrt(4 lambda - 1)) = 4.0257, the coefficient of the essential-singularity scaling), but the constant-gap methods HS and KS do not (kappa + 2 lambda = 0.6 < 1)
 CHECK CS14-rs PASS  set A (kappa = 0.9, lambda = 0.15): all three methods superfluid, while the same contact coupling without the zeugon is not (CS08): the zeugon mediates the pairing
 # wrote gap_vs_kappa_lambda015.csv (gap versus contact coupling at lambda = 0.15)
@@ -60,5 +60,5 @@ GRID set A: max rel. change vs 800 nodes: 200 nodes 2.82e-5, 400 nodes (producti
 GRID set R: max rel. change vs 800 nodes: 200 nodes 1.79e-3, 400 nodes (production) 6.80e-5
 GRID set Z: max rel. change vs 800 nodes: 200 nodes 1.10e-2, 400 nodes (production) 1.50e-3
 CHECK CS19-rs PASS  set A production values (400 nodes) differ from 800-node values by at most 1.6e-7 (relative); see the GRID lines for sets R and Z
-# elapsed 27.71 s
+# elapsed 27.75 s
 # SUMMARY 33 PASS, 0 FAIL

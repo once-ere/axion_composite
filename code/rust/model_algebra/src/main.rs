@@ -21,10 +21,11 @@
 //!              of the single-Dirac-field theorem (an independent search, not a proof)
 //!     MA11-rs  the zeugon-photon mixing sum is zero
 //!     MA13a-rs the old basis {zeta, D, D3, PQ} is redundant; {zeta, D3, PQ, A3} generates all chiral phases (kernel of order 8)
-//!     MA13b-rs condensate and mass charges; unbroken U(1)_A3 x U(1)_D3 (A3 exact only at m = 0)
+//!     MA13b-rs condensate and Dirac-mass charges; unbroken U(1)_A3 x U(1)_D3 (A3 exact only at m = 0)
 //!     MA13c-rs anomaly traces of the new basis
 //!     MA13e-rs the remaining traces with D3 (Tr zeta D3 PQ = 6, Tr zeta D3 A3 = 2) and the 't Hooft traces of A3 x D3
 //!     MA13d-rs same-species pairs repulsive in the zeugon ladder
+//!     MA13f-rs the unbroken group at m = 0 is (U(1)_A3 x U(1)_D3)/Z_2: A3(pi) = D3(pi) = -1 on every chiral field, no further element
 //!
 //! Run:   cargo run --release --manifest-path code/rust/Cargo.toml -p model_algebra
 //! The report is written to reports/model_algebra_rust.txt (path relative to the repository root,
@@ -507,10 +508,12 @@ fn main() {
     let mut unb = Vec::new();
     let mut unb_m = Vec::new();
     let mut cond_rows = Vec::new();
+    let mut mass_rows = Vec::new();
     for (i, gch) in mnew.iter().enumerate() {
         let c = [gch[0] + gch[2], gch[1] + gch[3]];
         let m = [gch[0] - gch[1], gch[2] - gch[3]];
         cond_rows.push(c);
+        mass_rows.push(m);
         if c == [0, 0] {
             unb.push(names[i]);
             if m == [0, 0] {
@@ -518,8 +521,61 @@ fn main() {
             }
         }
     }
-    check("MA13b-rs", unb == vec!["D3", "A3"] && unb_m == vec!["D3"] && cond_rows[0] == [1, 1] && cond_rows[2] == [2, -2],
-          format!("condensate charges (Delta_LL, Delta_RR) per generator {:?}; unbroken by the condensate: {:?}; also by the Dirac mass: {:?}", cond_rows, unb, unb_m));
+    // the Dirac mass terms Ybar_iR Y_iL (species 1, 2) carry the charge c(Y_iL) - c(Y_iR): (0,0) under zeta and D3, (2,2) under PQ, (2,-2) under A3
+    check("MA13b-rs", unb == vec!["D3", "A3"] && unb_m == vec!["D3"] && cond_rows[0] == [1, 1] && cond_rows[2] == [2, -2]
+            && mass_rows == vec![[0, 0], [0, 0], [2, 2], [2, -2]],
+          format!("condensate charges (Delta_LL, Delta_RR) per generator (zeta, D3, PQ, A3) {:?}; Dirac-mass charges (species 1, species 2) {:?}; unbroken by the condensate: {:?}; also by the Dirac mass: {:?}", cond_rows, mass_rows, unb, unb_m));
+    // (f) the unbroken group at m = 0.  The map U(1)_A3 x U(1)_D3 -> cg sends the angles (b, beta3) (in units of 2 pi) to the phases
+    // -(a3_f b + d3_f beta3) of the four chiral fields f.  The kernel of this map of tori is Z/d1 x Z/d2, with d1 the gcd of the
+    // entries and d1 d2 the gcd of the 2x2 minors of the 4x2 integer matrix (Smith normal form).  Every kernel element t obeys
+    // d2 t in Z^2, so the enumeration on the lattice (Z/24)^2 finds all of them.  The subgroup of cg that fixes the condensates
+    // Delta_LL = Y1L Y2L and Delta_RR = Y1R Y2R is {(x, y, -x, -y)}, a connected two-torus; it equals the image of the map,
+    // because the map to the first two phases (x, y) has determinant 2 and can be inverted for every (x, y).
+    fn gcd(a: i64, b: i64) -> i64 { if b == 0 { a.abs() } else { gcd(b, a % b) } }
+    let mut g1 = 0i64;
+    for f in 0..4 {
+        g1 = gcd(gcd(g1, a3[f]), d3[f]);
+    }
+    let mut g2 = 0i64;
+    for f in 0..4 {
+        for h2 in (f + 1)..4 {
+            g2 = gcd(g2, a3[f] * d3[h2] - a3[h2] * d3[f]);
+        }
+    }
+    let (sd1, sd2) = (g1, g2 / g1);
+    let nl = 24i64;
+    let mut ker_ad = Vec::new();
+    for n1 in 0..nl {
+        for n2 in 0..nl {
+            if (0..4).all(|f| (a3[f] * n1 + d3[f] * n2).rem_euclid(nl) == 0) {
+                ker_ad.push((n1, n2));
+            }
+        }
+    }
+    let par = |c: i64| if c.rem_euclid(2) == 0 { 1i64 } else { -1 };
+    let a3pi: Vec<i64> = a3.iter().map(|&c| par(c)).collect();
+    let d3pi: Vec<i64> = d3.iter().map(|&c| par(c)).collect();
+    // matrix of (b, beta3) -> (phase of Y1L, phase of Y1R)
+    let m2 = [[-a3[0], -d3[0]], [-a3[1], -d3[1]]];
+    let det2 = m2[0][0] * m2[1][1] - m2[0][1] * m2[1][0];
+    // inversion for pseudo-random (x, y) (linear congruential generator, fixed seed) and the image of every preimage
+    let mut seed: u64 = 20261208;
+    let mut rnd = || { seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); (seed >> 11) as f64 / (1u64 << 53) as f64 };
+    let frac = |t: f64| { let r = t - t.floor(); if r > 0.5 { r - 1.0 } else { r } };
+    let mut inv_err: f64 = 0.0;
+    for _ in 0..1000 {
+        let (x, y) = (rnd(), rnd());
+        let dt = det2 as f64;
+        let b = (m2[1][1] as f64 * x - m2[0][1] as f64 * y) / dt;
+        let bt = (-(m2[1][0] as f64) * x + m2[0][0] as f64 * y) / dt;
+        let ph: Vec<f64> = (0..4).map(|f| -(a3[f] as f64 * b + d3[f] as f64 * bt)).collect();
+        for (p, t) in ph.iter().zip([x, y, -x, -y]) {
+            inv_err = inv_err.max(frac(p - t).abs());
+        }
+    }
+    check("MA13f-rs", (sd1, sd2) == (1, 2) && ker_ad == vec![(0, 0), (12, 12)] && a3pi == vec![-1; 4] && d3pi == vec![-1; 4]
+            && det2.abs() == 2 && inv_err < 1e-12,
+          format!("unbroken group at m = 0: the map U(1)_A3 x U(1)_D3 -> cg has Smith invariants ({sd1}, {sd2}), so its kernel is Z_2; on the lattice of angles 2 pi n/24 the kernel is {:?} (in units of 2 pi/24), i.e. (0, 0) and (pi, pi); A3(pi) and D3(pi) both act as {:?} on (Y1L, Y1R, Y2L, Y2R); the stabilizer of both condensates in cg is the connected two-torus (x, y, -x, -y), and the map onto it has determinant {det2} and is inverted for 1000 pseudo-random points with largest phase error {:.1e}: the unbroken group is (U(1)_A3 x U(1)_D3)/Z_2, with no further element", ker_ad, a3pi, inv_err));
     // (c) anomalies over LH Weyl fields (Y1L, (Y1R)^c, Y2L, (Y2R)^c)
     let w = |g: [i64; 4]| [g[0], -g[1], g[2], -g[3]];
     let (zw, pw, aw, dw) = (w(zeta), w(pqc), w(a3), w(d3));

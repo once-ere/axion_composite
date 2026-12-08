@@ -17,6 +17,7 @@ Checks (one line each: CHECK <id> PASS|FAIL <text>):
     MA11-py   zeugon-photon mixing sum over all fermions of three generations
     MA13a-py  the old basis {zeta, D, D3, PQ} is redundant; the new basis {zeta, D3, PQ, A3} generates all chiral phases (finite kernel of order 8)
     MA13b-py  condensate and mass-term charges; unbroken subgroup U(1)_A3 x U(1)_D3 (A3 exact only at m = 0)
+    MA13f-py  the unbroken group at m = 0 is (U(1)_A3 x U(1)_D3)/Z_2: A3(pi) = D3(pi) = -1 on every chiral field
     MA13c-py  all anomaly traces of the new basis; the zeta-anomaly-free axial combination 3 PQ - 5 A3
     MA13e-py  the remaining traces with D3: Tr zeta D3 PQ = 6 and Tr zeta D3 A3 = 2 are NOT zero; the unbroken
               A3 x D3 has no pure 't Hooft anomaly
@@ -266,9 +267,41 @@ unb = [n for n, r in zip(("zeta", "D3", "PQ", "A3"), cond) if r == [0, 0]]
 # (c) Dirac mass terms Ybar_R Y_L of each species: charge = c(L) - c(R)
 mass = [[g[0] - g[1], g[2] - g[3]] for g in (ZETA, D3, PQ, A3)]
 unb_m = [n for n, r, c in zip(("zeta", "D3", "PQ", "A3"), mass, cond) if r == [0, 0] and c == [0, 0]]
-check("MA13b-py", rk_c == 2 and unb == ["D3", "A3"] and unb_m == ["D3"] and cond[2] == [2, -2] and cond[0] == [1, 1],
+check("MA13b-py", rk_c == 2 and unb == ["D3", "A3"] and unb_m == ["D3"] and cond[2] == [2, -2] and cond[0] == [1, 1]
+      and mass == [[0, 0], [0, 0], [2, 2], [2, -2]],
       f"condensate charges (zeta, D3, PQ, A3): Delta_LL {[r[0] for r in cond]}, Delta_RR {[r[1] for r in cond]}; broken: zeta, PQ; "
+      f"Dirac-mass charges c(Y_iL) - c(Y_iR) (species 1, species 2): {mass}; "
       f"unbroken: {unb} (UNK = U(1)_A3, cust = U(1)_D3); with the Dirac mass also: {unb_m} (A3 is exact only at m = 0)")
+# (b') the unbroken group at m = 0 as a subgroup of cg.  (b, beta3) in units of 2 pi -> phases -(A3_f b + D3_f beta3) of the
+# four chiral fields.  Exact rational arithmetic: the kernel is found by solving the congruences on the lattice (Z/24)^2,
+# which contains every element of order dividing 24 (the kernel has order 2 by the determinant of the restricted map);
+# the stabilizer {phases with Delta_LL and Delta_RR invariant} = {(x, y, -x, -y)} is reached from every (x, y) by an exact
+# rational preimage.  This shares no code with the Rust check MA13f-rs.
+import random
+rng = random.Random(8122026)
+ker2 = [(n1, n2) for n1 in range(24) for n2 in range(24) if all((A3[f] * n1 + D3[f] * n2) % 24 == 0 for f in range(4))]
+pi_a3 = [(-1) ** (c % 2) for c in A3]; pi_d3 = [(-1) ** (c % 2) for c in D3]
+Mr = [[-A3[0], -D3[0]], [-A3[1], -D3[1]]]
+det2 = Mr[0][0] * Mr[1][1] - Mr[0][1] * Mr[1][0]
+def fr(t):
+    t = t - (t.numerator // t.denominator)
+    return t
+ok_inv = True
+for _ in range(500):
+    x, y = F(rng.randrange(10 ** 6), 10 ** 6), F(rng.randrange(10 ** 6), 10 ** 6)
+    b = (Mr[1][1] * x - Mr[0][1] * y) / det2
+    bt = (-Mr[1][0] * x + Mr[0][0] * y) / det2
+    ph = [-(A3[f] * b + D3[f] * bt) for f in range(4)]
+    ok_inv = ok_inv and all(fr(p - t) == 0 for p, t in zip(ph, (x, y, -x, -y)))
+# in the stabilizer the two condensate phases vanish identically: check on the image of a grid of angles
+ok_img = all(fr(-(A3[0] * F(n1, 24) + D3[0] * F(n2, 24)) - (A3[2] * F(n1, 24) + D3[2] * F(n2, 24))) == 0
+             and fr(-(A3[1] * F(n1, 24) + D3[1] * F(n2, 24)) - (A3[3] * F(n1, 24) + D3[3] * F(n2, 24))) == 0
+             for n1 in range(24) for n2 in range(24))
+check("MA13f-py", ker2 == [(0, 0), (12, 12)] and pi_a3 == [-1] * 4 and pi_d3 == [-1] * 4 and abs(det2) == 2 and ok_inv and ok_img,
+      f"unbroken group at m = 0: kernel of U(1)_A3 x U(1)_D3 -> cg on the lattice 2 pi n/24: {ker2}, i.e. (0, 0) and (pi, pi); "
+      f"A3(pi) = {pi_a3}, D3(pi) = {pi_d3} on (Y1L, Y1R, Y2L, Y2R); the image leaves both condensates invariant, and every element "
+      f"(x, y, -x, -y) of their stabilizer has an exact rational preimage (500 points, determinant {det2}): the unbroken group is "
+      f"(U(1)_A3 x U(1)_D3)/Z_2 and no other element of cg leaves the condensates invariant")
 # (d) anomalies over left-handed Weyl fields (Y1L, (Y1R)^c, Y2L, (Y2R)^c): charges of (Y_R)^c are minus those of Y_R
 def weyl(g): return [g[0], -g[1], g[2], -g[3]]
 z, pq, a3, d3w = weyl(ZETA), weyl(PQ), weyl(A3), weyl(D3)

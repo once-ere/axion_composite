@@ -546,10 +546,21 @@ def vksK(d, K):
     x = d * d
     return -loop4(x) + x * itil(x) / (2 * PI2) - K * x * itil(x) ** 2 / (4 * PI2)
 h = 1e-4
-cv = [(K, (vksK(dst + h, K) - vksK(dst - h, K)) / (2 * h), (vksK(dst + h, K) - 2 * vksK(dst, K) + vksK(dst - h, K)) / h ** 2) for K in (0.9, 1.149)]
-check("CP20", abs(dst - 0.7419) < 1e-3 and all(abs(s) < 1e-8 and c < 0 for _, s, c in cv),
-      f"KS at fixed K: second stationary point where Itil = 2 Delta^2 I2til, at Delta = {dst:.5f} for every K; a maximum: "
-      + ", ".join(f"K = {K}: dV/dDelta = {s:.1e}, d2V/dDelta2 = {c:.4e}" for K, s, c in cv))
+# The curvature there is proportional to (1 - K Itil): a maximum only for K < K* = 1/Itil(Delta*^2), a minimum above.
+# The projected coupling K = kappa + lambda_g <<D>> obeys <<D>> <= 2 (exact; on the grid up to the quadrature error at the kink
+# p = k, below one per cent), so K <= kappa + 2 lambda <= 1.45.
+kstar = 1.0 / itil(dst * dst)
+cv = [(K, (vksK(dst + h, K) - vksK(dst - h, K)) / (2 * h), (vksK(dst + h, K) - 2 * vksK(dst, K) + vksK(dst - h, K)) / h ** 2)
+      for K in (0.9, 1.149, kstar + 0.5)]
+avg = [(ddav(d * d, m2), d, m2) for m2 in (0.0, 1e-4, 1e-3, 0.0064, 0.04) for d in (1e-4, 1e-3, 1e-2, 0.05, 0.1, 0.2, 0.5, 1.0)]
+amax = max(avg)
+kdoc = 0.95 + 2 * 0.25
+check("CP20", abs(dst - 0.7419) < 1e-3 and all(abs(s) < 1e-8 and ((K < kstar and c < 0) or (K > kstar and c > 0)) for K, s, c in cv)
+      and abs(kstar - 2.3255) < 1e-3 and amax[0] <= 2 * 1.01 and 0.95 + 0.25 * amax[0] < kstar,
+      f"KS at fixed K: second stationary point where Itil = 2 Delta^2 I2til, at Delta = {dst:.5f} for every K; a maximum for "
+      f"K < K* = 1/Itil = {kstar:.4f} and a minimum above: "
+      + ", ".join(f"K = {K:.3f}: dV/dDelta = {s:.1e}, d2V/dDelta2 = {c:.4e}" for K, s, c in cv)
+      + f"; largest <<D>> on the grid: {amax[0]:.6f} (Delta = {amax[1]:.0e}, M^2 = {amax[2]:.0e}), the exact bound 2 up to the quadrature error at p = k, so K <= kappa + 2 lambda <= {kdoc:.2f} < K*")
 
 note(f"# SUMMARY {npass} PASS, {nfail} FAIL")
 os.makedirs(os.path.join(ROOT, 'reports'), exist_ok=True)
