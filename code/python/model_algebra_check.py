@@ -15,6 +15,10 @@ Checks (one line each: CHECK <id> PASS|FAIL <text>):
     MA08-py   rank of the charge matrix of the condensates (two U(1) broken, two unbroken)
     MA10-py   custodial selection rule and rho_zeta
     MA11-py   zeugon-photon mixing sum over all fermions of three generations
+    MA13a-py  the old basis {zeta, D, D3, PQ} is redundant; the new basis {zeta, D3, PQ, A3} generates all chiral phases (finite kernel of order 8)
+    MA13b-py  condensate and mass-term charges; unbroken subgroup U(1)_A3 x U(1)_D3 (A3 exact only at m = 0)
+    MA13c-py  all anomaly traces of the new basis; the zeta-anomaly-free axial combination 3 PQ - 5 A3
+    MA13d-py  same-species pairs are repulsive in the zeugon ladder; the custodial U(1)_D3 survives dynamically
 
 Run:   python3 code/python/model_algebra_check.py
 Report: reports/model_algebra_python.txt
@@ -208,6 +212,61 @@ check("MA10-py", allowed == ["12"] and rho(1, 0, 0) == 1 and rho(10, 1, 0) == F(
 fermions = [(q1, F(0)), (q2, F(0))] + [(0, qe) for qe in [F(2, 3), F(-1, 3), F(-1), F(0)] * 3]
 mix = sum(F(qz) * qe for qz, qe in fermions)
 check("MA11-py", mix == 0, f"Sum_f q_zeta Q_em = {mix} over {len(fermions)} fermion fields")
+
+# ---- MA13: the corrected compact group cg = U(1)_zeta x U(1)_D3 x U(1)_PQ x U(1)_A3 (modulo a finite kernel) ----
+# Charges on the chiral components (Y1L, Y1R, Y2L, Y2R); a field with charge c goes to e^{+i c angle} (PQ: Y_L -> e^{+ia}).
+ZETA = [2, 2, -1, -1]; DD = [1, 1, 1, 1]; D3 = [1, 1, -1, -1]; PQ = [1, -1, 1, -1]; A3 = [1, -1, -1, 1]
+# (a) the old basis {zeta, D, D3, PQ} is redundant: zeta = D/2 + 3 D3/2 on every field, and D - 2 zeta = -3 D3
+red = all(F(z) == F(d, 2) + F(3 * t, 2) for z, d, t in zip(ZETA, DD, D3)) and all(d - 2 * z == -3 * t for z, d, t in zip(ZETA, DD, D3))
+rk_old = rank([ZETA, DD, D3, PQ])
+def det(M):
+    M = [[F(x) for x in r] for r in M]; n = len(M); dt = F(1)
+    for c in range(n):
+        piv = next((r for r in range(c, n) if M[r][c] != 0), None)
+        if piv is None: return F(0)
+        if piv != c: M[c], M[piv] = M[piv], M[c]; dt = -dt
+        dt *= M[c][c]
+        for r in range(c + 1, n):
+            f = M[r][c] / M[c][c]; M[r] = [x - f * y for x, y in zip(M[r], M[c])]
+    return dt
+dnew = det([ZETA, D3, PQ, A3])
+# kernel of the action: angles (t_zeta, t_D3, t_PQ, t_A3) = 2 pi (n_1, ..., n_4)/8 that give every chiral field the phase 1
+gens = (ZETA, D3, PQ, A3)
+kern = [n for n in __import__('itertools').product(range(8), repeat=4)
+        if all(sum(nn * g[f] for nn, g in zip(n, gens)) % 8 == 0 for f in range(4))]
+ker = len(kern) == abs(dnew) and (0, 0, 4, 4) in kern
+check("MA13a-py", red and rk_old == 3 and abs(dnew) == 8 and ker,
+      f"old basis redundant (zeta = D/2 + 3 D3/2 on the fields, D - 2 zeta = -3 D3; rank {rk_old}); new basis zeta, D3, PQ, A3 on (Y1L, Y1R, Y2L, Y2R): "
+      f"det = {dnew}, rank 4, so the four phases generate the whole torus of chiral phases U(1)^4, with a kernel of order {len(kern)} "
+      f"(angles/(2 pi/8): {kern}); it contains (PQ, A3) = (pi, pi)")
+# (b) condensate charges and the unbroken subgroup: Delta_LL = Y1L Y2L, Delta_RR = Y1R Y2R
+def chg(gen, i, j): return gen[i] + gen[j]
+cond = [[chg(g, 0, 2), chg(g, 1, 3)] for g in (ZETA, D3, PQ, A3)]
+rk_c = rank(cond)
+unb = [n for n, r in zip(("zeta", "D3", "PQ", "A3"), cond) if r == [0, 0]]
+# (c) Dirac mass terms Ybar_R Y_L of each species: charge = c(L) - c(R)
+mass = [[g[0] - g[1], g[2] - g[3]] for g in (ZETA, D3, PQ, A3)]
+unb_m = [n for n, r, c in zip(("zeta", "D3", "PQ", "A3"), mass, cond) if r == [0, 0] and c == [0, 0]]
+check("MA13b-py", rk_c == 2 and unb == ["D3", "A3"] and unb_m == ["D3"] and cond[2] == [2, -2] and cond[0] == [1, 1],
+      f"condensate charges (zeta, D3, PQ, A3): Delta_LL {[r[0] for r in cond]}, Delta_RR {[r[1] for r in cond]}; broken: zeta, PQ; "
+      f"unbroken: {unb} (UNK = U(1)_A3, cust = U(1)_D3); with the Dirac mass also: {unb_m} (A3 is exact only at m = 0)")
+# (d) anomalies over left-handed Weyl fields (Y1L, (Y1R)^c, Y2L, (Y2R)^c): charges of (Y_R)^c are minus those of Y_R
+def weyl(g): return [g[0], -g[1], g[2], -g[3]]
+z, pq, a3, d3w = weyl(ZETA), weyl(PQ), weyl(A3), weyl(D3)
+tr = lambda *vs: sum(F(1) * __import__('functools').reduce(lambda x, y: x * y, t) for t in zip(*vs))
+anoms = {"zeta^3": tr(z, z, z), "zeta": tr(z), "PQ zeta^2": tr(pq, z, z), "A3 zeta^2": tr(a3, z, z), "D3 zeta^2": tr(d3w, z, z),
+         "PQ": tr(pq), "A3": tr(a3), "zeta PQ^2": tr(z, pq, pq), "zeta A3^2": tr(z, a3, a3), "zeta PQ A3": tr(z, pq, a3)}
+comb = 3 * anoms["PQ zeta^2"] - 5 * anoms["A3 zeta^2"]
+check("MA13c-py", anoms["zeta^3"] == 0 and anoms["zeta"] == 0 and anoms["PQ zeta^2"] == 10 and anoms["A3 zeta^2"] == 6
+      and anoms["D3 zeta^2"] == 0 and anoms["PQ"] == 4 and anoms["A3"] == 0 and anoms["zeta PQ^2"] == 0 and anoms["zeta A3^2"] == 0
+      and anoms["zeta PQ A3"] == 0 and comb == 0,
+      "anomalies (LH Weyl fields): " + ", ".join(f"Tr {k} = {v}" for k, v in anoms.items()) + "; the combination 3 PQ - 5 A3 has no zeta^2 anomaly")
+# (e) same-species and mixed particle-particle channels: ladder attraction is proportional to -q_a q_b; contact only in (1,2)
+qs = {1: 2, 2: -1}
+sgn = {(a, b): -qs[a] * qs[b] for a, b in ((1, 1), (2, 2), (1, 2))}
+check("MA13d-py", sgn[(1, 1)] < 0 and sgn[(2, 2)] < 0 and sgn[(1, 2)] == 2,
+      f"particle-particle zeugon ladder strength -q_a q_b: (1,1) {sgn[(1,1)]}, (2,2) {sgn[(2,2)]} (repulsive), (1,2) {sgn[(1,2)]} (attractive); "
+      "the contact term J_1.J_2 couples only (1,2): no same-species pair forms in the ladder, so U(1)_D3 stays unbroken and rho_zeta = 1")
 
 with open(os.path.join(ROOT, "reports", "model_algebra_python.txt"), "w") as f:
     f.write("model_algebra_check.py (Python, exact Gaussian rationals)\n" + "\n".join(lines) + "\n")

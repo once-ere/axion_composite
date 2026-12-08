@@ -1,0 +1,25 @@
+# masschannel_check (Python 3, standard library): pairing versus Dirac mass; Landau gauge
+# grid: 20 x 6 Gauss-Legendre nodes in t = ln k^2 on [-40, 0] (120 nodes)
+CHECK MP01-py PASS  exact: g_mu g_nu delta_mu_nu = 4, g_mu g_nu (delta - q q/q^2)_mu_nu = 3 (Euclidean gammas, q = (3,-1,2,5)): Landau kernel = 3/4 Feynman kernel
+CHECK MP04-py PASS  exact: (H^2 - p^2)^2 - (2 Delta^2 + s)(H^2 - p^2) + [(Delta^2 + s/2)^2 - d^2/4 - Delta^2 (m_1-m_2)^2] = 0 for the 16x16 Nambu Hamiltonian (three rational (Delta, m_1, m_2)): the fermion determinant per momentum is P = (k^2+Delta^2+s/2)^2 - d^2/4 - Delta^2 (m_1-m_2)^2
+CHECK MP05-py PASS  exact: P = A^2 + A(m_1^2+m_2^2) - Delta^2 (m_1-m_2)^2 + O(m^4), so (1/4) dL/dm_1 = m_1/A - Delta^2 (m_1-m_2)/A^2 and (1/4) dL/dm_2 = m_2/A + Delta^2 (m_1-m_2)/A^2 at linear order
+CHECK MP06-py PASS  massless ladder on this grid: lam_c = 0.25426 (continuum 1/4), Landau 0.33901 (continuum 1/3); so 2 lambda mu: set A (lambda 0.15) Feynman 1.1799, Landau 0.8849; sets R, Z (0.30) Feynman 2.3598, Landau 1.7698
+BG set A gauge factor 1.0: CJT Sigma(0) = 2.32875e-01 (M = 8.2773e-02, V = -5.83796e-05, ok True); HS Delta = 1.99302e-01; KS Delta = 1.86984e-01
+BG set A gauge factor 0.75: CJT Sigma(0) = 1.74328e-01 (M = 6.9616e-02, V = -2.31271e-05, ok True); HS Delta = 1.50664e-01; KS Delta = 1.41756e-01
+BG set R gauge factor 1.0: CJT Sigma(0) = 1.26302e-01 (M = 6.4534e-02, V = -3.87150e-06, ok True); HS Delta = 5.35237e-02; KS Delta = 4.57770e-02
+BG set R gauge factor 0.75: CJT Sigma(0) = 5.92240e-03 (M = 3.6676e-03, V = -2.53386e-11, ok True); HS Delta = 0.00000e+00; KS Delta = 0.00000e+00
+CHECK MP03-py PASS  Landau gauge: set A superfluid in CJT/HS/KS (gaps 1.7433e-01, 1.5066e-01, 1.4176e-01); set R: HS and KS have NO superfluid solution and the CJT gap collapses to 5.922e-03 (Rust: 4.9e-3 on its grid)
+PAIRED set A gf 1.0 method CJT: mu = 0.40021 (Rust 0.40016) -> stable
+PAIRED set A gf 1.0 method HS: mu = 0.40962 (Rust 0.40958) -> stable
+PAIRED set A gf 1.0 method KS: mu = 0.42568 (Rust 0.42565) -> stable
+PAIRED set A gf 0.75 method CJT: mu = 0.35104 (Rust 0.35099) -> stable
+PAIRED set A gf 0.75 method HS: mu = 0.35899 (Rust 0.35895) -> stable
+PAIRED set A gf 0.75 method KS: mu = 0.36984 (Rust 0.36981) -> stable
+PAIRED set R gf 1.0 method CJT: mu = 1.13318 (Rust 1.13337) -> UNSTABLE
+PAIRED set R gf 1.0 method HS: mu = 1.35214 (Rust 1.35443) -> UNSTABLE
+PAIRED set R gf 1.0 method KS: mu = 1.40393 (Rust 1.40667) -> UNSTABLE
+PAIRED set R gf 0.75 method CJT: mu = 1.43233 (Rust 1.44773) -> UNSTABLE
+CHECK MP07-py PASS  stability of the paired vacua against Dirac masses agrees with the Rust program in every case (set A stable, set R unstable); max relative difference of mu 1.1e-02 (different grids)
+MASS PHASE: set A Landau m(0) = 0.000e+00; set A Feynman m(0) = 5.0791e-03, V = -3.8368e-12 (paired -5.8380e-05); set R Feynman m(0) = 3.2286e-01, V = -3.0632e-05 (paired -3.8715e-06)
+CHECK MP08-py PASS  set A: no mass phase in the Landau gauge, and in the Feynman gauge the mass phase lies far above the paired vacuum; set R: the mho_1 mass phase lies BELOW the paired vacuum
+# SUMMARY: 7 PASS, 0 FAIL; run time 28 s

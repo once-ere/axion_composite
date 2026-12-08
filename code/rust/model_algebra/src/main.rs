@@ -20,6 +20,10 @@
 //!     MA07-rs  no charge pair (qL, qR) on a grid of rational numbers satisfies the three requirements
 //!              of the single-Dirac-field theorem (an independent search, not a proof)
 //!     MA11-rs  the zeugon-photon mixing sum is zero
+//!     MA13a-rs the old basis {zeta, D, D3, PQ} is redundant; {zeta, D3, PQ, A3} generates all chiral phases (kernel of order 8)
+//!     MA13b-rs condensate and mass charges; unbroken U(1)_A3 x U(1)_D3 (A3 exact only at m = 0)
+//!     MA13c-rs anomaly traces of the new basis
+//!     MA13d-rs same-species pairs repulsive in the zeugon ladder
 //!
 //! Run:   cargo run --release --manifest-path code/rust/Cargo.toml -p model_algebra
 //! The report is written to reports/model_algebra_rust.txt (path relative to the repository root,
@@ -431,6 +435,87 @@ fn main() {
     let fields: Vec<(i64, i64)> = vec![(q1, 0), (q2, 0), (0, 2), (0, -1), (0, -3), (0, 0)];
     let mix: i64 = fields.iter().map(|(z, e)| z * e).sum();
     check("MA11-rs", mix == 0, format!("Sum_f q_zeta(f) Q_em(f) = {mix}"));
+
+    // ---------------- MA13: corrected compact group, basis {zeta, D3, PQ, A3} ----------------
+    // charges on the chiral components (Y1L, Y1R, Y2L, Y2R); a field of charge c goes to e^{+i c angle}
+    let zeta = [2i64, 2, -1, -1];
+    let dd = [1i64, 1, 1, 1];
+    let d3 = [1i64, 1, -1, -1];
+    let pqc = [1i64, -1, 1, -1];
+    let a3 = [1i64, -1, -1, 1];
+    // (a) old basis redundant: 2 zeta = D + 3 D3 on every field
+    let redundant = (0..4).all(|f| 2 * zeta[f] == dd[f] + 3 * d3[f] && dd[f] - 2 * zeta[f] == -3 * d3[f]);
+    // integer determinant by cofactor expansion
+    fn det_i(m: &[[i64; 4]; 4]) -> i64 {
+        fn det3(a: [[i64; 3]; 3]) -> i64 {
+            a[0][0] * (a[1][1] * a[2][2] - a[1][2] * a[2][1]) - a[0][1] * (a[1][0] * a[2][2] - a[1][2] * a[2][0])
+                + a[0][2] * (a[1][0] * a[2][1] - a[1][1] * a[2][0])
+        }
+        let mut d = 0;
+        for c in 0..4 {
+            let mut minor = [[0i64; 3]; 3];
+            for r in 1..4 {
+                let mut cc = 0;
+                for k in 0..4 {
+                    if k != c {
+                        minor[r - 1][cc] = m[r][k];
+                        cc += 1;
+                    }
+                }
+            }
+            let sgn = if c % 2 == 0 { 1 } else { -1 };
+            d += sgn * m[0][c] * det3(minor);
+        }
+        d
+    }
+    let mnew = [zeta, d3, pqc, a3];
+    let dnew = det_i(&mnew);
+    let mut kernel = Vec::new();
+    for n0 in 0..8i64 {
+        for n1 in 0..8i64 {
+            for n2 in 0..8i64 {
+                for n3 in 0..8i64 {
+                    let n = [n0, n1, n2, n3];
+                    if (0..4).all(|f| (0..4).map(|g| n[g] * mnew[g][f]).sum::<i64>().rem_euclid(8) == 0) {
+                        kernel.push(n);
+                    }
+                }
+            }
+        }
+    }
+    check("MA13a-rs", redundant && dnew.abs() == 8 && kernel.len() == 8 && kernel.contains(&[0, 0, 4, 4]),
+          format!("old basis redundant (2 zeta = D + 3 D3 on every field, D - 2 zeta = -3 D3); det[zeta, D3, PQ, A3] = {dnew}: the four phases generate the whole torus of chiral phases, kernel of order {} containing (PQ, A3) = (pi, pi)", kernel.len()));
+    // (b) condensates Delta_LL = Y1L Y2L, Delta_RR = Y1R Y2R and Dirac masses Ybar_R Y_L
+    let names = ["zeta", "D3", "PQ", "A3"];
+    let mut unb = Vec::new();
+    let mut unb_m = Vec::new();
+    let mut cond_rows = Vec::new();
+    for (i, gch) in mnew.iter().enumerate() {
+        let c = [gch[0] + gch[2], gch[1] + gch[3]];
+        let m = [gch[0] - gch[1], gch[2] - gch[3]];
+        cond_rows.push(c);
+        if c == [0, 0] {
+            unb.push(names[i]);
+            if m == [0, 0] {
+                unb_m.push(names[i]);
+            }
+        }
+    }
+    check("MA13b-rs", unb == vec!["D3", "A3"] && unb_m == vec!["D3"] && cond_rows[0] == [1, 1] && cond_rows[2] == [2, -2],
+          format!("condensate charges (Delta_LL, Delta_RR) per generator {:?}; unbroken by the condensate: {:?}; also by the Dirac mass: {:?}", cond_rows, unb, unb_m));
+    // (c) anomalies over LH Weyl fields (Y1L, (Y1R)^c, Y2L, (Y2R)^c)
+    let w = |g: [i64; 4]| [g[0], -g[1], g[2], -g[3]];
+    let (zw, pw, aw, dw) = (w(zeta), w(pqc), w(a3), w(d3));
+    let t3 = |a: [i64; 4], b: [i64; 4], c: [i64; 4]| (0..4).map(|f| a[f] * b[f] * c[f]).sum::<i64>();
+    let one = [1i64; 4];
+    let an = [t3(zw, zw, zw), t3(zw, one, one), t3(pw, zw, zw), t3(aw, zw, zw), t3(dw, zw, zw), t3(pw, one, one), t3(aw, one, one), t3(zw, pw, pw), t3(zw, aw, aw), t3(zw, pw, aw)];
+    check("MA13c-rs", an == [0, 0, 10, 6, 0, 4, 0, 0, 0, 0] && 3 * an[2] - 5 * an[3] == 0,
+          format!("Tr zeta^3, zeta, PQ zeta^2, A3 zeta^2, D3 zeta^2, PQ, A3, zeta PQ^2, zeta A3^2, zeta PQ A3 = {:?}; 3 PQ - 5 A3 is free of the zeta^2 anomaly", an));
+    // (d) particle-particle ladder strength -q_a q_b
+    let qs = [2i64, -1];
+    let st = [-qs[0] * qs[0], -qs[1] * qs[1], -qs[0] * qs[1]];
+    check("MA13d-rs", st[0] < 0 && st[1] < 0 && st[2] == 2,
+          format!("particle-particle zeugon ladder strength -q_a q_b for (11, 22, 12) = {:?}: same-species pairs are repulsive, the mixed pair attractive", st));
 
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../reports/model_algebra_rust.txt");
     std::fs::write(path, format!("model_algebra (Rust)\n{rep}")).expect("cannot write the report");

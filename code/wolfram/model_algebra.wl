@@ -32,6 +32,8 @@
            Y1^T Sing Y1 and Y2^T Sing Y2 (D3 charge +2 and -2); the only allowed spin-zero
            condensate has zeta-charge q1 + q2 = 1, so the zeugon mass is fixed by it alone and
            rho_zeta = 1; a same-species admixture would change rho_zeta (value printed)
+     MA13  corrected group {zeta, D3, PQ, A3}: redundancy of the old basis, kernel, unbroken subgroup, anomalies,
+           same-species repulsion
      MA11  darkness: the zeugon-photon kinetic mixing at one loop is proportional to
            Sum_f q_zeta(f) Q_em(f) over all fermions; it is exactly zero (the dark spinors have no
            electric charge and the fermions of the Standard Model have no zeta charge)
@@ -170,6 +172,30 @@ smQem = {2/3, -1/3, -1, 0, 2/3, -1/3, -1, 0, 2/3, -1/3, -1, 0};   (* three gener
 fields = Join[{{q1, 0}, {q2, 0}}, Table[{0, qq}, {qq, smQem}]];
 mix = Total[fields[[All, 1]] fields[[All, 2]]];
 check["MA11", mix == 0, "Sum_f q_zeta(f) Q_em(f) = " <> ToString[mix] <> ": no zeugon-photon mixing at one loop"];
+
+(* ---------- MA13: corrected compact group, basis {zeta, D3, PQ, A3} on (Y1L, Y1R, Y2L, Y2R) ---------- *)
+gZ = {2, 2, -1, -1}; gD = {1, 1, 1, 1}; gD3 = {1, 1, -1, -1}; gPQ = {1, -1, 1, -1}; gA3 = {1, -1, -1, 1};
+red13 = (gZ == gD/2 + 3 gD3/2) && (gD - 2 gZ == -3 gD3);
+M13 = {gZ, gD3, gPQ, gA3};
+ker13 = Select[Tuples[Range[0, 7], 4], AllTrue[Mod[# . M13, 8], # == 0 &] &];
+check["MA13a", red13 && MatrixRank[{gZ, gD, gD3, gPQ}] == 3 && Abs[Det[M13]] == 8 && Length[ker13] == 8 && MemberQ[ker13, {0, 0, 4, 4}],
+  "old basis {zeta, D, D3, PQ} has rank " <> ToString[MatrixRank[{gZ, gD, gD3, gPQ}]] <> " on the fields (zeta = D/2 + 3 D3/2); det{zeta, D3, PQ, A3} = " <>
+   ToString[Det[M13]] <> ": the four phases generate the torus of chiral phases with a kernel of order " <> ToString[Length[ker13]]];
+cond13 = Table[{g[[1]] + g[[3]], g[[2]] + g[[4]]}, {g, M13}];
+mass13 = Table[{g[[1]] - g[[2]], g[[3]] - g[[4]]}, {g, M13}];
+unb13 = NullSpace[Transpose[cond13]];
+unbM13 = NullSpace[Transpose[Join[cond13, mass13, 2]]];
+check["MA13b", MatrixRank[cond13] == 2 && Sort[unb13] == Sort[{{0, 1, 0, 0}, {0, 0, 0, 1}}] && unbM13 == {{0, 1, 0, 0}},
+  "condensate charges " <> ToString[cond13] <> "; unbroken combinations " <> ToString[unb13] <> " (D3 and A3); with the Dirac mass " <> ToString[unbM13] <> " (D3 only)"];
+wl13[g_] := {g[[1]], -g[[2]], g[[3]], -g[[4]]};
+{zw, pw, aw, dw} = wl13 /@ {gZ, gPQ, gA3, gD3};
+an13 = {Total[zw^3], Total[zw], Total[pw zw^2], Total[aw zw^2], Total[dw zw^2], Total[pw], Total[aw], Total[zw pw^2], Total[zw aw^2], Total[zw pw aw]};
+comb13 = Solve[x Total[pw zw^2] + y Total[aw zw^2] == 0 && x == 3, {x, y}];
+check["MA13c", an13 == {0, 0, 10, 6, 0, 4, 0, 0, 0, 0} && (y /. First[comb13]) == -5,
+  "Tr {zeta^3, zeta, PQ zeta^2, A3 zeta^2, D3 zeta^2, PQ, A3, zeta PQ^2, zeta A3^2, zeta PQ A3} = " <> ToString[an13] <> "; zeta^2-anomaly-free axial combination 3 PQ - 5 A3"];
+st13 = {-q1 q1, -q2 q2, -q1 q2};
+check["MA13d", st13[[1]] < 0 && st13[[2]] < 0 && st13[[3]] == 2,
+  "particle-particle zeugon ladder strength -q_a q_b (11, 22, 12) = " <> ToString[st13] <> ": same-species pairs repulsive, mixed pair attractive"];
 
 Export[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "reports", "model_algebra_wolfram.txt"}],
   StringRiffle[Join[{"model_algebra.wl  (" <> $Version <> ")", DateString[]}, out], "\n"], "Text"];

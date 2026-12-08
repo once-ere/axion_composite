@@ -9,3 +9,7 @@ CHECK MA07-py PASS the condensate charge qL - qR equals the gravitational anomal
 CHECK MA08-py PASS rank of the charge matrix = 2: 2 broken, 2 unbroken generators
 CHECK MA10-py PASS only the 12 pair is D3-neutral; rho_zeta = 1; with v11 = v12/10: 116/101
 CHECK MA11-py PASS Sum_f q_zeta Q_em = 0 over 14 fermion fields
+CHECK MA13a-py PASS old basis redundant (zeta = D/2 + 3 D3/2 on the fields, D - 2 zeta = -3 D3; rank 3); new basis zeta, D3, PQ, A3 on (Y1L, Y1R, Y2L, Y2R): det = -8, rank 4, so the four phases generate the whole torus of chiral phases U(1)^4, with a kernel of order 8 (angles/(2 pi/8): [(0, 0, 0, 0), (0, 0, 4, 4), (0, 4, 0, 4), (0, 4, 4, 0), (4, 0, 2, 6), (4, 0, 6, 2), (4, 4, 2, 2), (4, 4, 6, 6)]); it contains (PQ, A3) = (pi, pi)
+CHECK MA13b-py PASS condensate charges (zeta, D3, PQ, A3): Delta_LL [1, 0, 2, 0], Delta_RR [1, 0, -2, 0]; broken: zeta, PQ; unbroken: ['D3', 'A3'] (UNK = U(1)_A3, cust = U(1)_D3); with the Dirac mass also: ['D3'] (A3 is exact only at m = 0)
+CHECK MA13c-py PASS anomalies (LH Weyl fields): Tr zeta^3 = 0, Tr zeta = 0, Tr PQ zeta^2 = 10, Tr A3 zeta^2 = 6, Tr D3 zeta^2 = 0, Tr PQ = 4, Tr A3 = 0, Tr zeta PQ^2 = 0, Tr zeta A3^2 = 0, Tr zeta PQ A3 = 0; the combination 3 PQ - 5 A3 has no zeta^2 anomaly
+CHECK MA13d-py PASS particle-particle zeugon ladder strength -q_a q_b: (1,1) -4, (2,2) -1 (repulsive), (1,2) 2 (attractive); the contact term J_1.J_2 couples only (1,2): no same-species pair forms in the ladder, so U(1)_D3 stays unbroken and rho_zeta = 1
