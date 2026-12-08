@@ -1,6 +1,6 @@
 ---
 title: "The dark spinor, its symmetry group, its potential and the zeugon"
-subtitle: "Stage 2 of PROJECT axion_composite: the model, its symmetries, the pattern of their breaking, and the composite axion (revision 4, after the third independent audit)"
+subtitle: "Stage 2 of PROJECT axion_composite: the model, its symmetries, the pattern of their breaking, and the composite axion (revision 5, after the comparison with seven published papers)"
 date: "2026-12-08"
 ---
 
@@ -15,7 +15,8 @@ field of its own, the **zeugon**. We show, step by step, that
    model) [C:MA-ANOM];
 2. the exchange of the zeugon attracts two dark spinors of different species in the Lorentz-scalar pair channel
    [C:MA-SAMESP]; for the couplings of benchmark set A (Section 6.1) this attraction, together with the four-fermion
-   term, whose sign we *assume* to be the attractive one [A:AS-ATTR], gives the operator of such a pair, of spin zero,
+   term, whose form (one field of each species) and attractive sign we *assume* [A:AS-NOSAME] [A:AS-ATTR], gives the
+   operator of such a pair, of spin zero,
    a nonzero vacuum expectation value [C:CS-SETA] [C:CH-COMB]: the vacuum becomes a condensate of pairs (*Cooper
    pairs*);
 3. when such pairs condense in the vacuum, the symmetries break in a definite pattern: the Lorentz group
@@ -24,7 +25,12 @@ field of its own, the **zeugon**. We show, step by step, that
    light pseudoscalar remains: the **axion**, a composite Nambu-Goldstone boson [C:MA-AXPAR] [C:CS-AXMASS];
 4. the paired vacuum is stable against the competing *dynamical Dirac mass* of a single species, for the couplings
    used below (benchmark set A), but not for the two sets with the larger zeugon coupling $\lambda_\zeta=0.3$ that were
-   also computed (Section 6.2) [C:MC-STAB].
+   also computed (Section 6.2) [C:MC-STAB];
+5. the symmetry breaks once, and only once: one condensate both gives the zeugon its mass and produces the axion
+   [C:SP-ONEBREAK];
+   charge conjugation is an exact symmetry under which the zeugon is odd and the axion even, and the zeugon is the
+   lightest state that is odd, so it is stable [C:SP-CPARITY] [C:SP-ZSTABLE]; and the axion does not couple to the
+   gluons of the Standard Model: it is an axion-like particle of a dark Peccei-Quinn symmetry [C:SP-NOQCD].
 
 The reader is assumed to know the Dirac equation, the Lagrangian formulation of field theory and what a gauge symmetry
 is, at the level of a first course in quantum field theory. Every other notion is defined where it is first used and
@@ -58,8 +64,10 @@ nothing to do with electric or magnetic charges.
 
 **Species.** [Def] The model has two species of dark spinor, $\mho_1$ and $\mho_2$. They have the same Lorentz
 transformation and differ in their charges under the new gauge group (Section 4). Section 8 explains why one species
-is not enough. The mass parameter $m_\mho$ of the dark spinor in the Lagrangian may be zero; it is the same for the two
-species.
+is not enough. The mass parameter $m_\mho$ of the dark spinor in the Lagrangian may be zero; the model takes it to be
+the same for the two species, a choice that no symmetry of the model requires [A:AS-EQMASS]. With unequal masses $m_1$
+and $m_2$ the axion potential is proportional to the product $m_1m_2$, so the axion stays massless if either species is
+massless, and for small masses its mass tends to $2\sqrt{m_1m_2}$ (Section 7) [C:SP-MASSPROD].
 
 **Gravity.** The dark spinor couples to gravity through the spin connection of a curved space-time; that coupling is
 not needed for the flat-space analysis of this document and is NOT COMPUTED here.
@@ -186,12 +194,23 @@ where the quadratic part is the mass term written in the Dirac operator of $\mat
 cg [Def]. The mass term joins L and R; it is invariant under $\mathrm U(1)_\zeta$ and D3 but breaks PQ and A3
 explicitly [C:MA-BREAK2]; this explicit breaking gives the axion its mass (Section 7).
 
-**The sign of the quartic term is an assumption.** Integrating out a zeugon of large mass $M_h$ from one-zeugon exchange
-between the two species gives the term $+(2g_\zeta^2/M_h^2)\,J_1\!\cdot\!J_2$ in $\mathcal L$ with
-$J_i^\mu=\bar\mho_i\gamma^\mu\mho_i$ [Def]; the quartic term with $G_{\rm 4f}>0$ has the same sign, so it acts like
-the exchange of a heavy zeugon, which attracts in the scalar pair channel. That $G_{\rm 4f}$ has this sign is an
-assumption of the model [A:AS-ATTR]. [Def] Its dimensionless form is $\kappa_{\rm 4f}=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$,
-where $\Lambda_{\rm UV}$ is the momentum cutoff of the dark sector.
+**The form and the sign of the quartic term are assumptions.** [Def] Write $J_i^\mu=\bar\mho_i\gamma^\mu\mho_i$ for the
+current of species $i$. Integrating out a zeugon of large mass $M_h$ (the low-energy, or Fermi, limit of one-zeugon
+exchange) gives $-(g_\zeta^2/2M_h^2)\,J_\zeta\!\cdot\!J_\zeta$ with $J_\zeta=2J_1-J_2$, that is
+$+(2g_\zeta^2/M_h^2)\,J_1\!\cdot\!J_2-(2g_\zeta^2/M_h^2)\,J_1\!\cdot\!J_1-(g_\zeta^2/2M_h^2)\,J_2\!\cdot\!J_2$ in $\mathcal L$
+[C:SP-FERMI]. The quartic term with $G_{\rm 4f}>0$ has the sign of the first, inter-species term, so in the mixed pair
+channel it acts like the exchange of a heavy zeugon. The analogy stops there. The same exchange also contains terms
+with two fields of one species, and these attract the particle-antiparticle (Dirac-type) channel of $\mho_1$ twice as
+strongly as the pair channel [C:SP-CHANNELS]; for any set of massive neutral vectors the pair channel is never more
+attractive than the stronger Dirac-type channel [C:SP-VECBOUND]. The quartic term of $V_{\rm ds}$, which has no
+same-species part, is therefore not the low-energy limit of the exchange of massive vectors: that it contains only the
+product $J_1\!\cdot\!J_2$ is an assumption of the model [A:AS-NOSAME], and so is the sign $G_{\rm 4f}>0$ [A:AS-ATTR].
+Contact interactions of four fermions that condense above a critical coupling are the mechanism of the model of Nambu
+and Jona-Lasinio [R:LIT-NJL] (Y. Nambu and G. Jona-Lasinio, Physical Review 122, 345 (1961)) and of the composite
+Higgs boson of Bardeen, Hill and Lindner [R:LIT-BHL] (W. A. Bardeen, C. T. Hill and M. Lindner, Physical Review D 41,
+1647 (1990)), where they join a fermion and an antifermion; here the contact term joins two fermions of different
+species. [Def] Its dimensionless form is $\kappa_{\rm 4f}=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$, where
+$\Lambda_{\rm UV}$ is the momentum cutoff of the dark sector.
 
 **The potential in the language of pairs (Fierz rearrangement).** Rewriting the product of currents as a sum of
 products of pair operators (a Fierz rearrangement, which reorders the four Grassmann fields) gives, for every pair
@@ -368,7 +387,8 @@ boson invariant; on the fields of the model it therefore acts like the common el
 the factors of the unbroken group are glued together and changes none of the statements about which symmetries are
 broken. When $m_\mho\neq0$ the mass term breaks A3 explicitly, and only $\mathrm U(1)_{\rm D3}$ remains exact
 [C:MA-BREAK2]: UNK is an approximate symmetry, exact in the limit $m_\mho\to0$ provided that the effects of its
-anomaly (Section 7) are neglected, as this document assumes [A:AS-NOINST].
+anomaly (Section 7) are neglected, as this document assumes [A:AS-NOINST], and that no other explicit breaking is
+present (Section 7) [A:AS-PQQUAL].
 
 **The two phase modes.** Two generators are broken, so there are two phase modes. Write
 $\theta_\pm=\tfrac12(\theta_{\rm L}\pm\theta_{\rm R})$. The even combination $\theta_+$ is shifted by $\mathrm U(1)_\zeta$,
@@ -377,12 +397,36 @@ condensates have charges $(1,1)$ under $\zeta$, $(2,-2)$ under PQ and none under
 Because $\mathrm U(1)_\zeta$ is gauged, $\theta_+$ is absorbed by the zeugon (the Higgs mechanism): it becomes the
 longitudinal state of a massive spin-one particle. The odd combination remains a physical pseudoscalar: the axion.
 
+**The symmetry breaks once, and only once.** Every Lorentz-scalar bilinear of two dark spinor fields carries the PQ
+charge $+2$ or $-2$, and none carries a zeugon charge without a PQ charge [C:SP-SCALARPQ]. A parity-invariant condensate
+of any zeugon-charged Lorentz-scalar bilinear therefore breaks $\mathrm U(1)_\zeta$ and PQ together: one phase is eaten
+by the zeugon and one is a Nambu-Goldstone boson of PQ [C:SP-ONEBREAK]. In this model a single condensate, the
+spin-zero pair, gives the zeugon its mass by the Higgs mechanism and produces the axion: the symmetry breaks once, and
+the superfluid is the phase of this one breaking. A second condensate that carries no zeugon charge, such as a
+dynamical Dirac mass $\langle\bar\mho_1\mho_1\rangle$ of species 1, would be a second breaking: it would break A3 as
+well and leave only D3 [C:SP-UNBROKEN], and it would give the zeugon no mass. For the couplings of set A the paired
+vacuum is stable against small Dirac masses and lies far below the pure mass phase (Section 6.2) [C:MC-STAB]
+[C:MC-MASSPH], so within these computations no second breaking occurs; a phase with both condensates is NOT COMPUTED,
+as Section 6.2 states.
+
 **A remark on gauge invariance.** A gauge symmetry cannot be broken spontaneously in the strict sense (Elitzur's
 theorem): without a fixed gauge only gauge-invariant operators can have nonzero expectation values [R:LIT-ELITZUR]
 (S. Elitzur, Physical Review D 12, 3978 (1975)). The statements above are made
 in a fixed gauge (the unitary gauge, in which the condensate is real), and the physical content, the massive zeugon
 and the gap of the fermions, is gauge invariant. In this sense the paired phase of a gauged $\mathrm U(1)$ is a
 *Higgs phase*; we follow the common usage and also call it a superfluid.
+
+**The gauge-invariant order parameter and the number of vacua.** [Def] The product $\Delta_{\rm LL}\Delta_{\rm RR}^\dagger$
+carries the charges $(0,0,4,0)$ under $(\zeta,\mathrm{D3},\mathrm{PQ},\mathrm{A3})$ (worked example 2): it is gauge
+invariant. In the unitary gauge ($\theta_+=0$) the two condensates are $\Delta_{\rm LL}=v\,e^{i\theta_{\rm ax}}$ and
+$\Delta_{\rm RR}=v\,e^{-i\theta_{\rm ax}}$, with the common modulus $v$ and the axion phase $\theta_{\rm ax}=\theta_-$
+(Section 7), so the vacuum value of the order parameter is $v^2e^{2i\theta_{\rm ax}}$ [Def]. The zeugon gauge rotation
+by $\pi$ multiplies both condensates by $-1$ and so maps $\theta_{\rm ax}$ to $\theta_{\rm ax}+\pi$: the physical values
+of the axion phase are $0\le\theta_{\rm ax}<\pi$ [C:SP-PERIOD]. The lowest term of the bare masses in the vacuum energy that depends on the
+phases of the condensates and that the four U(1) allow is $m_1m_2\Delta_{\rm LL}\Delta_{\rm RR}^*$ and its conjugate, of
+period $\pi$ in $\theta_{\rm ax}$ [C:SP-MASSTERM], and
+the resulting potential, proportional to $1-\cos2\theta_{\rm ax}$, has one minimum on the physical range: the number of
+degenerate vacua, the *domain-wall number*, is $N_{\rm DW}=1$ [C:SP-NDW].
 
 ## 6.4 The zeugon and the custodial group
 
@@ -429,6 +473,22 @@ D3 is the reason we call it the *custodial* group: as long as it is unbroken, th
 mixed condensate, $\rho_\zeta=1$ [C:MA-CUST]. (In the Standard Model the custodial symmetry fixes the ratio of two
 gauge-boson masses; here there is only one gauge boson, and the word is used in the narrower sense just defined.)
 
+**Charge conjugation, and why the zeugon is stable.** [Def] *Charge conjugation* exchanges every particle with its
+antiparticle; on the dark spinor it is the map $\mho_i\to\mho_i^c=C\bar\mho_i^{\mathsf T}$ of Section 3, which in the
+chiral basis is $i\gamma^2\mho_i^*$, with $\mho_i^*$ the complex conjugate field. A state that it maps into itself is
+*even* or *odd* under it. Under charge conjugation the scalar and pseudoscalar densities and the axial currents of each
+species are even and the vector currents are odd, so the bare mass, the contact term $J_1\!\cdot\!J_2$ and the zeugon
+coupling $-g_\zeta q_i\mathcal Z_\mu J_i^\mu$ are invariant if the zeugon field is odd: charge conjugation is a symmetry
+of the Lagrangian [C:SP-CPARITY]. It maps $\Delta_{\rm LL}$ to $\Delta_{\rm RR}^\dagger$ and $\Delta_{\rm RR}$ to
+$\Delta_{\rm LL}^\dagger$, both multiplied by the same complex number of modulus one, so the paired vacuum is invariant
+under charge conjugation followed by a zeugon gauge rotation, the axion (the phase of $\Delta_{\rm LL}\Delta_{\rm RR}^\dagger$)
+is even and the eaten phase $\theta_+$ is odd [C:SP-CVAC]. A state made of any number of axions and amplitude modes
+(the oscillations of the modulus of the condensate) is therefore even, and the zeugon, which is odd, cannot decay into
+it [C:SP-ZSTABLE]. Its decay would need an odd particle lighter than itself. The other odd states are the relative
+amplitude mode $|\Delta_{\rm LL}|-|\Delta_{\rm RR}|$, which at $m_\mho=0$ has the mass of the amplitude mode [C:SP-LRDEC],
+and pairs of quasi-particles (the fermionic excitations of the condensed phase); in set A both are more than four
+times heavier than the zeugon, so the zeugon is stable [C:SP-ZSTABLE].
+
 # 7. The composite axion
 
 [Def] The axion field $a_{\rm ax}(x)$ is the parity-odd phase of the condensate, measured by the *axion phase*
@@ -443,7 +503,9 @@ coefficient $2Z_\Delta v^2$, so the decay constant of the axion equals that of t
 phase measures how much of the pseudoscalar pair the vacuum contains. The axion is a composite pseudoscalar Nambu-Goldstone
 boson: composite, because it is a phase of a bilinear of dark spinors and has no elementary field of its own;
 pseudoscalar, by its parity [C:MA-AXPAR]; Nambu-Goldstone, because a global symmetry (PQ) is broken spontaneously by
-the condensate.
+the condensate. The dark spinors carry no colour, so PQ has no anomaly with the gluons of quantum chromodynamics: the
+axion of this model does not couple to gluons and does not relax the strong CP angle of quantum chromodynamics; it is an
+*axion-like particle* of a dark Peccei-Quinn symmetry, not the axion of quantum chromodynamics [C:SP-NOQCD].
 
 **How four-fermion interactions trigger the spontaneous breaking of PQ.** The quartic potential is PQ invariant
 (Section 5). Together with zeugon exchange it produces, through the gap equation, a condensate
@@ -451,7 +513,8 @@ $\langle\Delta_{\rm LL}\rangle$ of PQ charge $+2$ [C:MA-BREAK2]; in set A the co
 is needed [C:CS-MEDIATE]. A vacuum with a nonzero condensate of nonzero charge is not invariant: the symmetry of the
 Lagrangian is not a symmetry of the vacuum. This is the spontaneous breaking. When $m_\mho=0$ the energy of the vacuum
 does not depend on $\theta_{\rm ax}$, and the axion is massless at that point [C:CS-AXMASS], provided that the effects of
-the anomaly of PQ (below) are neglected [A:AS-NOINST].
+the anomaly of PQ (below) are neglected [A:AS-NOINST] and that no other explicit breaking of PQ is present (below)
+[A:AS-PQQUAL].
 
 **How the axion gets its mass.** The mass term $m_\mho\bar\mho\mho$ joins L and R and breaks PQ explicitly; it makes the
 vacuum energy depend on $\theta_{\rm ax}$. For a pair amplitude that is a mixture of the scalar and the pseudoscalar
@@ -468,7 +531,10 @@ by $F_{\rm PS}^2$, the formula reads $m_{\rm ax}^2F_{\rm PS}^2=16\,m_\mho^2\Delt
 Had the decay constant of the massive quasi-particles, $4\Delta^2\mathcal I_2(\Delta^2+m_\mho^2)$, been used instead,
 the ratio would be exactly $2$ [Def]; the correction of order $m_\mho^2$ therefore depends on this choice, and only the
 limit $2$ is free of it. For the momentum-dependent CJT pair amplitude of set A the ratio at leading order in
-$m_\mho$ is $1.959$ instead of $2$ [C:CS-CJTAX].
+$m_\mho$ is $1.959$ instead of $2$ [C:CS-CJTAX]. If the two species had different bare masses $m_1$ and $m_2$, the
+spectrum of the quasi-particles would depend on $\theta_{\rm ax}$ only if both masses were nonzero, and for masses small
+compared with the pair amplitude the height of the axion potential would be proportional to $m_1m_2$, so that
+$m_{\rm ax}\to2\sqrt{m_1m_2}$ [C:SP-MASSPROD] [C:CS-AXMASS]; the model takes $m_1=m_2=m_\mho$ [A:AS-EQMASS].
 
 **Anomalies of the global groups.** [Def] The anomaly of a global group with the gauged $\mathrm U(1)_\zeta$ is the
 sum, over the left-handed Weyl fields $\mho_{1\rm L}$, $(\mho_{1\rm R})^c$, $\mho_{2\rm L}$, $(\mho_{2\rm R})^c$, of the
@@ -502,8 +568,15 @@ strength falls off faster than the inverse square of the distance, and the field
 $\partial_\mu\alpha/g_\zeta$ with $\alpha$ smooth on the whole sphere, because every map from a three-dimensional sphere
 into the circle $\mathrm U(1)$ can be deformed into a constant one; the flux then tends to nought as the radius grows.
 Gravitational instantons are not considered here; this document assumes that instanton and Pontryagin-density effects
-can be neglected, so that PQ and A3 are exact symmetries at $m_\mho=0$ [A:AS-NOINST]. The axion is the Nambu-Goldstone boson of
-PQ. Because the unbroken A3 leaves the condensates invariant [C:MA-BREAK2], the rotation that defines the axion is
+can be neglected [A:AS-NOINST]. The gauge symmetry also allows local operators that break PQ and A3 explicitly: a
+coupling $\bar\mho_{i\rm R}\sigma^{\mu\nu}\mho_{i\rm L}\mathcal Z_{\mu\nu}$ of the zeugon field strength, of mass dimension
+five, which has the charges of the mass term, and the operator $(\bar\mho_{1\rm R}\mho_{1\rm L})(\bar\mho_{2\rm R}\mho_{2\rm L})$
+plus its conjugate, of dimension six, whose two factors have the charges $(0,0,2,2)$ and $(0,0,2,-2)$, so that it
+changes PQ by four units and contains $\Delta_{\rm LL}\Delta_{\rm RR}^\dagger$ [Def]. With a coefficient $c_{\rm PQ}$ divided by the
+square of the reduced Planck mass, the latter would dominate an axion mass of $10^{-5}$ eV unless
+$|c_{\rm PQ}|<2.985\times10^{-47}$ [C:SP-QUALITY]. This document assumes that gravity and the completion of the model above the
+cutoff add no such operators, so that PQ and A3 are exact symmetries at $m_\mho=0$ [A:AS-PQQUAL]. The axion is the
+Nambu-Goldstone boson of PQ. Because the unbroken A3 leaves the condensates invariant [C:MA-BREAK2], the rotation that defines the axion is
 fixed only up to the addition of a multiple of A3; the combination $3\,\mathrm{PQ}-5\,\mathrm{A3}$, which acts on the
 condensates as $3\,\mathrm{PQ}$, has no anomaly with $\mathrm U(1)_\zeta$ [C:MA-ANOM2]. The coefficient of a term
 $a_{\rm ax}\mathcal Z_{\mu\nu}\tilde{\mathcal Z}^{\mu\nu}$ in an effective Lagrangian therefore depends on that choice, and
@@ -542,12 +615,14 @@ the one-loop statement only says that the assumption is stable at that order.
 |:--|:--|:--|
 | field content | two species of a four-component Grassmann Dirac field, zeugon charges $+2$, $-1$; no Standard Model charge | [Def] [A:AS-NOSM] |
 | symmetry group | $\mathrm{cg}\rtimes\mathrm{ncg}=\mathrm{SL}(2,\mathbb C)\ltimes(\mathrm{cg}\times\mathrm T_4)$, cg the torus of chiral phases generated by $\zeta$ (gauged), D3, PQ, A3 | [C:MA-GROUP2] |
-| potential | $V_{\rm ds}$: mass term plus current-current quartic term of assumed attractive sign | [Def] [A:AS-ATTR] |
+| potential | $V_{\rm ds}$: mass term (equal for the two species) plus the current-current quartic term $J_1\cdot J_2$ of assumed form and attractive sign; it is not the low-energy limit of vector exchange | [Def] [A:AS-EQMASS] [A:AS-NOSAME] [A:AS-ATTR] [C:SP-VECBOUND] |
 | attraction into $S=0$ | the spin-zero pair doublet leads the mixed-species pair channels; set A is stable against a dynamical mass | [C:CH-COMB] [C:MC-STAB] |
 | parity of the condensate | $0^+$, selected by the mass term | [C:CS-SELS] |
-| breaking pattern | $\to\mathrm{SL}(2,\mathbb C)\ltimes\big((\mathrm U(1)_{\rm A3}\times\mathrm U(1)_{\rm D3})/\mathbb Z_2\times\mathrm T_4\big)$; A3 exact only at $m_\mho=0$, if instanton effects are neglected | [C:MA-BREAK2] [C:MA-QUOT] [A:AS-NOINST] |
+| breaking pattern | $\to\mathrm{SL}(2,\mathbb C)\ltimes\big((\mathrm U(1)_{\rm A3}\times\mathrm U(1)_{\rm D3})/\mathbb Z_2\times\mathrm T_4\big)$; A3 exact only at $m_\mho=0$, if instanton effects and other explicit breaking are neglected | [C:MA-BREAK2] [C:MA-QUOT] [A:AS-NOINST] [A:AS-PQQUAL] |
+| number of breakings | one, and only one: the pair condensate gives the zeugon its mass and produces the axion; set A is stable against a second, zeugon-neutral condensate (a dynamical Dirac mass), and a phase with both condensates is NOT COMPUTED | [C:SP-ONEBREAK] [C:MC-STAB] [C:MC-MASSPH] |
+| charge conjugation | exact; zeugon odd, axion even; the zeugon is the lightest odd state and is stable | [C:SP-CPARITY] [C:SP-CVAC] [C:SP-ZSTABLE] |
 | zeugon | spin one, mass by the Higgs mechanism, $\rho_\zeta=1$ while D3 is unbroken | [C:CS-EFT] [C:MA-CUST] |
-| axion | parity-odd phase of the condensate, $f_{\rm ax}=F_{\rm PS}$, $m_{\rm ax}/m_\mho\to2$ for a constant pair amplitude | [C:CS-FAX] [C:CS-AXMASS] |
+| axion | parity-odd phase of the condensate, $f_{\rm ax}=F_{\rm PS}$, $m_{\rm ax}/m_\mho\to2$ for a constant pair amplitude ($2\sqrt{m_1m_2}$ for unequal masses); one vacuum, $N_{\rm DW}=1$; an axion-like particle with no coupling to gluons | [C:CS-FAX] [C:CS-AXMASS] [C:SP-MASSPROD] [C:SP-NDW] [C:SP-NOQCD] |
 | anomalies of PQ and A3 | $\mathrm{Tr}\,\mathrm{PQ}\,Q_\zeta^2=10$, $\mathrm{Tr}\,\mathrm{A3}\,Q_\zeta^2=6$, $\mathrm{Tr}\,\mathrm{PQ}=4$; their instanton effects are neglected; the coupling of the axion to $\mathcal Z\tilde{\mathcal Z}$ is NOT COMPUTED | [C:MA-ANOM2] [A:AS-NOINST] |
 | consistency | anomaly-free gauge group; one species is not enough; no zeugon-photon mixing at one loop | [C:MA-ANOM] [C:MA-SINGLE] [C:MA-DARK] |
 
@@ -659,6 +734,7 @@ The dark-matter and dark-energy interpretation of the axion and of the condensat
 | ${}^{\mathsf T}$, ${}^\dagger$, ${}^*$ | transpose, Hermitian conjugate, complex conjugate |
 | $1_2$, $1_4$ | unit matrices of size two and four |
 | $m_\mho$ | mass parameter (bare mass) of the dark spinor |
+| $m_1$, $m_2$ | bare masses of the two species, if they were different (Sections 2 and 7) |
 | $\mu$, $\nu$, $\rho$, $\sigma$ | space-time indices, $0,\dots,3$ |
 | $\eta_{\mu\nu}$ | metric $\mathrm{diag}(1,-1,-1,-1)$ |
 | $\epsilon^{\mu\nu\rho\sigma}$ | totally antisymmetric Levi-Civita symbol |
@@ -688,6 +764,7 @@ The dark-matter and dark-energy interpretation of the axion and of the condensat
 | $\Gamma$, $\Gamma_X$, $c_X$, $c_S$, $c_P$ | any of the sixteen Dirac matrices; Dirac matrix of channel $X$, its Fierz coefficient, scalar and pseudoscalar values |
 | $\Gamma_{\rm pair}$ | matrix of a pair operator $\mho_1^{\mathsf T}\Gamma_{\rm pair}\mho_2$ (Section 6.2) |
 | $M_h$ | mass of a heavy zeugon (Section 5) |
+| $J_\zeta^\mu$ | the current $2J_1^\mu-J_2^\mu$ to which the zeugon couples (Section 5) |
 | $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$, $\tilde{\mathcal Z}^{\mu\nu}$, $M_\zeta$ | zeugon field, field strength, dual field strength, mass |
 | $K^\mu_{\rm CS}$ | the current $2\epsilon^{\mu\nu\rho\sigma}\mathcal Z_\nu\partial_\rho\mathcal Z_\sigma$, whose divergence is $\mathcal Z_{\mu\nu}\tilde{\mathcal Z}^{\mu\nu}$ (Section 7) |
 | $F^{\rm em}_{\mu\nu}$, $\epsilon_{\rm mix}$ | photon field strength, kinetic-mixing parameter (the label mix distinguishes it from the Levi-Civita symbol) |
@@ -706,5 +783,7 @@ The dark-matter and dark-energy interpretation of the axion and of the condensat
 | $v_{11}$, $v_{22}$, $v_{12}$, $\rho_\zeta$ | same-species and mixed condensates, custodial ratio |
 | $a_{\rm ax}$, $\theta_{\rm ax}$, $f_{\rm ax}$, $m_{\rm ax}$ | axion field, axion phase, decay constant, mass |
 | $\theta$ | the shifted variable $\pi/2-\theta_{\rm ax}$ |
+| $N_{\rm DW}$ | domain-wall number: the number of degenerate vacua of the axion potential (Section 6.3) |
+| $c_{\rm PQ}$ | coefficient of an operator that breaks PQ explicitly, in units of the squared reduced Planck mass (Section 7) |
 | $F_{\rm PS}$ | decay constant from the formula of Pagels and Stokar (also written $F$) |
 | $\mathcal I_2$, $u$ | the logarithmic loop integral of Section 6.1; its argument, a squared mass |

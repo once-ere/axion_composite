@@ -274,3 +274,59 @@ The main changes:
 
 **Build.** `bash code/scripts/build_docs.sh docs/stage2_model.md`: gate 0 problems, 17 pages, one overfull line of
 1.2 points.
+
+# 10. Revision 5 (after the comparison with the seven papers of task item 9)
+
+**Why.** The author asked that the seven papers named in task item 9 be read before any further work, because the
+earlier work might contain errors that these papers expose. The papers were read in full; the paper of J. E. Kim
+(1985), which has no free text, was replaced by the paper that the author placed in the folder for it (input I36).
+Every possible error of Stages 2 to 5 was then listed against the papers, and each item was verified separately by a
+reviewer that saw the documents, the claims ledger and the paper, and was asked to refute the item. The order was:
+programs first, then their reports, then the sentences.
+
+**The confirmed items that concern this document, and the changes.**
+
+1. Section 5 said that the quartic term acts like the exchange of a heavy zeugon. The low-energy (Fermi) limit of
+   zeugon exchange also contains terms with two fields of one species, which attract the Dirac-type channel of
+   species 1 twice as strongly as the pair channel, and for any set of massive neutral vectors the pair channel is
+   never more attractive than the stronger Dirac-type channel. Section 5 now says so [SP-FERMI, SP-CHANNELS,
+   SP-VECBOUND], states the pure inter-species form of the quartic term as an assumption [AS-NOSAME], and cites the
+   models of Nambu and Jona-Lasinio and of Bardeen, Hill and Lindner [LIT-NJL, LIT-BHL].
+2. The equal bare mass of the two species was written as a fact; it is now an assumption [AS-EQMASS], and Sections
+   2 and 7 give the axion mass $2\sqrt{m_1m_2}$ for unequal masses [SP-MASSPROD].
+3. The quality of the Peccei-Quinn symmetry was not discussed. Section 7 names the operators of mass dimension five
+   and six that the gauge symmetry allows and that break PQ, gives the bound on the coefficient of the second at the
+   benchmark [SP-QUALITY], and states their absence as an assumption [AS-PQQUAL], also in Section 6.3 and in the
+   table of Section 9.
+4. Sections 1, 6.3 and 9 now state that the symmetry breaks once, and only once, as the author confirmed on
+   2026-12-08 in withdrawing, as an error, an earlier remark that it breaks twice. The reason in the model is that
+   every zeugon-charged Lorentz-scalar bilinear also carries PQ charge [SP-SCALARPQ, SP-ONEBREAK, SP-UNBROKEN]; a
+   second, zeugon-neutral condensate (a dynamical Dirac mass) would be a second breaking, and set A is stable against
+   it [MC-STAB, MC-MASSPH]; a phase with both condensates is NOT COMPUTED. It also gives the gauge-invariant order parameter
+   $\Delta_{\rm LL}\Delta_{\rm RR}^\dagger$, the physical range $0\le\theta_{\rm ax}<\pi$ and the domain-wall number one
+   [SP-PERIOD, SP-MASSTERM, SP-NDW].
+5. Section 6.4 adds charge conjugation: a symmetry of the Lagrangian under which the zeugon is odd and the axion even,
+   so the zeugon, the lightest odd state, is stable [SP-CPARITY, SP-CVAC, SP-LRDEC, SP-ZSTABLE]. The operation is
+   written in words, because the letter $C$ is the charge-conjugation matrix of Section 3; the checks use the map
+   $\psi\to-i\gamma^2\psi^*$, which differs from $\mho^c=C\bar\mho^{\mathsf T}=i\gamma^2\mho^*$ by a sign that cancels in
+   every product of two fields.
+6. Section 7 states that the axion has no coupling to gluons and is an axion-like particle of a dark Peccei-Quinn
+   symmetry, not the axion of quantum chromodynamics [SP-NOQCD].
+7. Section 1 lists the new results (item 5); Appendix B lists the new symbols $m_1$, $m_2$, $J_\zeta^\mu$, $N_{\rm DW}$
+   and $c_{\rm PQ}$ (the coefficient carries the label PQ because a bare $c$ is the channel label of the condensation
+   document).
+
+**Programs.** `code/python/papers_check.py` (Python, standard library only: exact rational and Gaussian-rational
+arithmetic, exact Grassmann algebra, Simpson quadrature) and `code/wolfram/papers_check.wl` (Wolfram Language:
+exact matrices, `CharacteristicPolynomial`, `NIntegrate` at 30 digits, `FindRoot`, `Solve`) check the statements
+that the comparison added, by different methods and with no shared code. Commands:
+`python3 code/python/papers_check.py` (writes `reports/papers_python.txt`, 30 of 30 checks PASS, 0.5 s) and
+`wolframscript -file code/wolfram/papers_check.wl` (writes `reports/papers_wolfram.txt`, 30 of 30 PASS, under one
+minute). Both were run last at 07:55 PST on 2026-12-08, after their final edit. The claims ledger received the
+computed claims SP-SCALARPQ, SP-ONEBREAK, SP-UNBROKEN, SP-PERIOD, SP-MASSTERM, SP-NDW, SP-QUALITY, SP-FERMI,
+SP-CHANNELS, SP-VECBOUND, SP-NOQCD, SP-CPARITY, SP-CVAC, SP-LRDEC, SP-ZSTABLE, SP-ZRELIC, SP-MASSPROD and SP-ACTXI, the
+cited claims LIT-NJL, LIT-BHL, LIT-CGP2023 and CI-ACTNEFF, and the assumptions AS-EQMASS, AS-PQQUAL, AS-NOKICK and
+AS-NOSAME.
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage2_model.md`: gate 0 problems, 19 pages, one overfull line of
+1.2 points (the same line as in revision 4).

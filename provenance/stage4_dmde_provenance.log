@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 04:30
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 08:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1136,22 +1136,27 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 4.99947pt on input line 138.
 
 ignored: Infinite glue shrinkage found in box being split [6] [7]
-(./stage4_dmde_provenance.aux)
+Underfull \hbox (badness 1472) in paragraph at lines 172--173
+\TU/DejaVuSerif.ttf(0)/m/n/10.95 Gaussian-rational arithmetic, exact Grassmann 
+algebra, Simpson quadrature) and \TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/
+ []
+
+[8] (./stage4_dmde_provenance.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage4_dmde_provenance.out' has not changed.
 
-(rerunfilecheck)             Checksum: 4D3DBCB4357C3B7AA517DA8EF1D26EE7;1166.
+(rerunfilecheck)             Checksum: 024A04E431B61B8C1E1244351F0FB50B;1601.
  ) 
 Here is how much of TeX's memory you used:
  16660 strings out of 468168
  306282 string characters out of 5432815
- 871732 words of memory out of 5000000
+ 873188 words of memory out of 5000000
  45169 multiletter control sequences out of 15000+600000
  636187 words of font info for 124 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,8n,107p,1258b,501s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,8n,107p,1553b,501s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage4_dmde_provenance.pdf (7 pages).
+Output written on stage4_dmde_provenance.pdf (8 pages).

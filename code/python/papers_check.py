@@ -48,6 +48,8 @@ Checks (one line each: CHECK <id>-py PASS|FAIL <text>):
          m_ax = 1e-5 eV it does not dominate the bare-mass contribution only if |c| < 3.0e-47.
   SP03c  the powers (Delta_LL Delta_RR^dagger)^j: the smallest j for which a coefficient of order one is harmless
          is j = 3 (dimension 18); j = 2 (dimension 12) needs |c| < 1e-17.
+  SP03d  the bound of SP03b at the four benchmark masses 2e-20, 1e-5, 1 and 100 eV of Stage 4 (cutoffs of axion
+         dark matter), and the first harmless power j at each.
   SP04a  the zeugon at low momentum (Fermi limit): -(g^2/2M^2) J.J with J = sum q_i J_i gives the coefficients
          +2 g^2/M^2 (J_1.J_2), -2 g^2/M^2 (J_1.J_1), -g^2/(2 M^2) (J_2.J_2).
   SP04b  exact gamma algebra: a vector coupling enters the scalar self-energy as gamma_mu X gamma_mu = 4 X
@@ -80,6 +82,25 @@ Checks (one line each: CHECK <id>-py PASS|FAIL <text>):
   SP06c  for any set of neutral massive vectors (2000 random rational sets of one to four vectors, exact), the
          contact strength of the mho_1 mho_2 pair never exceeds that of the stronger Dirac channel; equality only
          if every vector has q_1 = -q_2, when the pair is neutral.
+  SP07a  dark charge conjugation (exact Grassmann algebra with Gaussian-rational coefficients): C = -i gamma^2 acting
+         as psi -> C psi* maps the bilinears of each species as S -> +S, P -> +P, V -> -V, A -> +A, T -> -T; the
+         contact term J_1.J_2 is C-even; the Lagrangian is C-invariant with the zeugon C-odd.
+  SP07b  C maps Delta_LL to eta Delta_RR^dagger and Delta_RR to eta Delta_LL^dagger with the same eta: the vacuum is
+         C-invariant up to a zeugon gauge rotation, the order parameter Delta_LL Delta_RR^dagger (the axion) is
+         C-even and the eaten phase theta_+ is C-odd.
+  SP07c  exact: at m_mho = 0 the mean-field mass matrix of the quasi-particles splits into a left-handed and a
+         right-handed block, so the relative amplitude mode (C-odd) has the mass of the amplitude mode.
+  SP07d  no state of C-even axions and amplitude modes has the C-parity of the zeugon, and every other C-odd state
+         is heavier than the zeugon in set A: the zeugon is stable.
+  SP07e  a stable zeugon in the axion scenario: the equilibrium yield at the start x0 = M_zeta/T_d stays below the
+         observed density only for x0 >= 54.64 (T_d <= 2.81e11 GeV at m_ax = 1e-5 eV), after the same method
+         reproduces the quasi-particle threshold x0 = 56.711 of Stage 4.
+  SP08a  unequal bare masses (exact): the quasi-particle spectrum does not depend on the axion angle if m_1 = 0 or
+         m_2 = 0.
+  SP08b  the height of the axion potential is proportional to m_1 m_2 for small masses (four mass ratios), so
+         m_ax -> 2 sqrt(m_1 m_2).
+  SP09a  the bound on xi_h with the ACT DR6 values of N_eff (2.86 +/- 0.13; 2.89 +/- 0.11 with BBN data) by the rule
+         of Stage 4: xi_h <= 0.6240 and 0.6024, against 0.8691 with the Planck value.
 
 Writes reports/papers_python.txt.   Run: python3 code/python/papers_check.py
 """
@@ -398,6 +419,23 @@ check("SP03c", first_ok == 3 and bounds[1][2] < -16,
       "powers (Delta_LL Delta_RR^dag)^j, dimension 6j, coefficient c/M_Pl^(6j-4): log10 of the largest harmless |c| = "
       + ", ".join(f"j={j} (dim {d}): {lg:.2f}" for j, d, lg in bounds) + f"; first j with |c| = 1 allowed: {first_ok}")
 
+# SP03d: the same bound at the four benchmark masses of Stage 4, with the cutoffs Lambda_UV = F/F_PS of axion dark
+# matter (psi_i = 1) [C:DD-LAMRANGE]; and the first power j of (Delta_LL Delta_RR^dag)^j that is harmless with |c| = 1.
+BENCH = [(2e-29, 6.149e17), (1e-14, 1.857e14), (1e-9, 1.045e13), (1e-7, 3.303e12)]   # (m_ax in GeV, Lambda_UV in GeV)
+rows3d = []
+for m_b, lam_b in BENCH:
+    f_b, v_b = F_PS_A * lam_b, v_cut * lam_b ** 3
+    c_b = m_b ** 2 * f_b ** 2 * M_PL ** 2 / (8 * v_b ** 2)
+    lgj = lambda j: (2 * math.log10(m_b) + 2 * math.log10(f_b) + (6 * j - 4) * math.log10(M_PL)
+                     - math.log10(2 * (2 * j) ** 2) - 2 * j * math.log10(v_b))
+    j_ok = next(j for j in range(1, 200) if lgj(j) >= 0)
+    rows3d.append((m_b * 1e9, c_b, j_ok))
+ok3d = (abs(rows3d[1][1] / cmax - 1) < 2e-3 and rows3d[0][1] < 1e-89 and 1e-33 < rows3d[2][1] < 1e-31
+        and 1e-27 < rows3d[3][1] < 1e-25 and [r[2] for r in rows3d][1] == 3)
+check("SP03d", ok3d,
+      "largest harmless |c| of c Delta_LL Delta_RR^dag/M_Pl^2 at the four benchmarks (m_ax, psi_i = 1): "
+      + "; ".join(f"{m:g} eV: {c:.2e}, first harmless power j = {j} (dimension {6 * j})" for m, c, j in rows3d))
+
 # ----------------------------------------------------------------------------------------------------------------
 # SP04: the zeugon as a four-fermion force (the W/Z-analog question).
 # ----------------------------------------------------------------------------------------------------------------
@@ -637,6 +675,355 @@ check("SP06c", viol == 0,
       f"channel ({viol} violations of C_12^2 <= C_11 C_22 and C_12 <= max C_ii); in the {eq_cases} cases of equality "
       "every vector has q_1 = -q_2, so the pair is neutral and cannot give a vector its mass: a vector exchange "
       "attracts the particle-antiparticle channel at least as strongly as any charged particle-particle pair")
+
+# ----------------------------------------------------------------------------------------------------------------
+# SP07: dark charge conjugation C and the stability of the zeugon.
+# The Lagrangian of Stage 2, Section 5 (Dirac kinetic terms, the zeugon coupling g q_a Z_mu J_a^mu, the bare mass
+# m psibar psi and the contact term -G_4f J_1.J_2) is invariant under C if the zeugon is C-odd.  We check this with
+# an exact Grassmann algebra whose coefficients are Gaussian rationals.  Generators: psi_{a,n} (species a = 0, 1;
+# Dirac index n = 0..3 of the chiral basis, n = 0, 1 left-handed) has the label 4a+n; psi*_{a,n}, the component n of
+# psi_a^dagger, has the label 8+4a+n.  C acts as psi -> CM psi*, psi* -> CM^* psi with CM = -i gamma^2 (phase 1); it
+# is linear and keeps the order of a product.  Normal ordering is implied: the c-number anticommutators that a
+# reordering of operators would produce only shift the vacuum energy and are dropped.
+# ----------------------------------------------------------------------------------------------------------------
+def cmul(x, y):
+    """Product of two elements of the Grassmann algebra with Gaussian-rational coefficients."""
+    out = {}
+    for kx, cx in x.items():
+        for ky, cy in y.items():
+            if set(kx) & set(ky):
+                continue
+            lab = list(kx + ky)
+            sign = 1
+            for i in range(len(lab)):                  # bubble sort, counting transpositions
+                for j in range(len(lab) - 1 - i):
+                    if lab[j] > lab[j + 1]:
+                        lab[j], lab[j + 1] = lab[j + 1], lab[j]
+                        sign = -sign
+            key = tuple(lab)
+            out[key] = out.get(key, Z0) + G(sign) * cx * cy
+    return {k: v for k, v in out.items() if not v.iszero()}
+
+
+def cadd(x, y, s=ONE):
+    """x + s y."""
+    out = dict(x)
+    for k, v in y.items():
+        out[k] = out.get(k, Z0) + s * v
+    return {k: v for k, v in out.items() if not v.iszero()}
+
+
+def csc(x, s):
+    """s x for a Gaussian rational s."""
+    return {k: v * s for k, v in x.items() if not (v * s).iszero()}
+
+
+def ps(a, n): return {(4 * a + n,): ONE}           # psi_{a,n}
+def pst(a, n): return {(8 + 4 * a + n,): ONE}      # psi*_{a,n}
+
+
+def bil(a, b, gam):
+    """The bilinear psibar_a gam psi_b = sum_{m,n} psi*_{a,m} (gamma^0 gam)_{mn} psi_{b,n}."""
+    xm = mm(g0, gam)
+    tot = {}
+    for m_ in range(4):
+        for n_ in range(4):
+            if not xm[m_][n_].iszero():
+                tot = cadd(tot, csc(cmul(pst(a, m_), ps(b, n_)), xm[m_][n_]))
+    return tot
+
+
+def cdag(x):
+    """Hermitian conjugate: (c g_1 ... g_n)^dagger = c^* g_n^dagger ... g_1^dagger, with psi <-> psi*."""
+    tot = {}
+    for k, c in x.items():
+        term = {(): c.conj()}
+        for lab in reversed(k):
+            term = cmul(term, {((lab + 8) % 16,): ONE})
+        tot = cadd(tot, term)
+    return tot
+
+
+CM = sc(gM[1], -I1)                                      # -i gamma^2 (gM[1] is the Minkowski gamma^2)
+
+
+def cimg_gen(lab):
+    """The image under C of one generator."""
+    a, n = (lab % 8) // 4, lab % 4
+    out = {}
+    for m_ in range(4):
+        if not CM[n][m_].iszero():
+            out = cadd(out, csc(pst(a, m_), CM[n][m_]) if lab < 8 else csc(ps(a, m_), CM[n][m_].conj()))
+    return out
+
+
+def cimg(x):
+    """The image under C of an element (C is linear and keeps the order of a product)."""
+    tot = {}
+    for k, c in x.items():
+        term = {(): c}
+        for lab in k:
+            term = cmul(term, cimg_gen(lab))
+        tot = cadd(tot, term)
+    return tot
+
+
+gmink = [g0] + gM                                         # gamma^0 .. gamma^3 (Minkowski, chiral basis)
+conj_m = lambda A: [[x.conj() for x in r] for r in A]
+cm_ok = all(meq(mm(mm(CM, conj_m(gmu)), dg(CM)), sc(gmu, G(-1))) for gmu in gmink) and meq(mm(CM, dg(CM)), Id4)
+par = {}
+for a in (0, 1):
+    s_, p_ = bil(a, a, Id4), bil(a, a, sc(g5, I1))
+    v_ = [bil(a, a, gmu) for gmu in gmink]
+    ax_ = [bil(a, a, mm(gmu, g5)) for gmu in gmink]
+    t_ = [bil(a, a, sc(madd(mm(gmink[m_], gmink[n_]), sc(mm(gmink[n_], gmink[m_]), G(-1))), G(0, F(1, 2))))
+          for m_ in range(4) for n_ in range(m_ + 1, 4)]
+    par[a] = (cimg(s_) == s_, cimg(p_) == p_, all(cimg(x) == csc(x, G(-1)) for x in v_),
+              all(cimg(x) == x for x in ax_), all(cimg(x) == csc(x, G(-1)) for x in t_))
+ETA = [ONE, G(-1), G(-1), G(-1)]
+j1j2 = {}
+for mu in range(4):
+    j1j2 = cadd(j1j2, csc(cmul(bil(0, 0, gmink[mu]), bil(1, 1, gmink[mu])), ETA[mu]))
+contact_even = cimg(j1j2) == j1j2 and len(j1j2) > 0
+check("SP07a", cm_ok and all(all(t) for t in par.values()) and contact_even,
+      "exact Grassmann algebra: CM = -i gamma^2 obeys CM gamma^mu* CM^-1 = -gamma^mu and is unitary; under C the "
+      "bilinears of each species go to psibar psi -> +, psibar i gamma5 psi -> +, psibar gamma^mu psi -> -, "
+      "psibar gamma^mu gamma5 psi -> +, psibar sigma^{mu nu} psi -> - (all 2 x 15 components checked); the contact term "
+      f"J_1.J_2 is C-even ({contact_even}); the coupling g q_a Z_mu J_a^mu is C-invariant only if Z_mu -> -Z_mu: the "
+      "bare mass, the contact term and the gauge coupling respect C, the zeugon is C-odd, and the axial (PQ, A3) "
+      "currents and the pseudoscalar densities are C-even")
+
+DLL, DRR = {}, {}
+for i in range(2):
+    for j in range(2):
+        if EPS[i][j]:
+            DLL = cadd(DLL, csc(cmul(ps(0, i), ps(1, j)), G(EPS[i][j])))
+            DRR = cadd(DRR, csc(cmul(ps(0, 2 + i), ps(1, 2 + j)), G(EPS[i][j])))
+
+
+def ratio_to(x, y):
+    """The number r with x = r y, or None if x is not a multiple of y."""
+    if not y or set(x) != set(y):
+        return None
+    k0 = next(iter(y))
+    r = x[k0] / y[k0]
+    return r if all(x[k] == r * y[k] for k in y) else None
+
+
+eta1, eta2 = ratio_to(cimg(DLL), cdag(DRR)), ratio_to(cimg(DRR), cdag(DLL))
+order_par = cmul(DLL, cdag(DRR))                          # Delta_LL Delta_RR^dagger: charges (0, 0, 4, 0)
+theta_plus = cmul(DLL, DRR)                               # Delta_LL Delta_RR: zeta charge 2, PQ 0
+ok7b = (eta1 is not None and eta2 is not None and eta1 == eta2 and (eta1 * eta1.conj()) == ONE
+        and cimg(order_par) == order_par and ratio_to(cimg(theta_plus), cdag(theta_plus)) == eta1 * eta2)
+check("SP07b", ok7b,
+      f"exact: C maps Delta_LL to eta Delta_RR^dagger and Delta_RR to eta' Delta_LL^dagger with eta = eta' = "
+      f"{eta1.a}{'+' if eta1.b >= 0 else ''}{eta1.b}i; so C maps the vacuum (|Delta_LL| = |Delta_RR|) into a vacuum that "
+      "differs only by a zeugon gauge rotation, the gauge-invariant order parameter Delta_LL Delta_RR^dagger, whose phase "
+      "is twice the axion, is C-even (the axion is C-even), and Delta_LL Delta_RR goes to its conjugate times "
+      "eta eta' (the eaten phase theta_+ is C-odd, like the zeugon)")
+
+
+# SP07c: the masses of the quasi-particles at zero momentum.  Write all fields as left-handed Weyl spinors
+# chi = (mho_1L, mho_2L, (mho_1R)^c, (mho_2R)^c); the mean-field mass terms are (1/2) chi^T M chi + h.c. with the
+# complex symmetric matrix M below (the LL pair joins chi_1 chi_2, the RR pair chi_3 chi_4 through its conjugate,
+# the bare masses join chi_1 chi_3 and chi_2 chi_4); the masses are the singular values of M.
+def mfmat(dl, dr, m1, m2):
+    """The mean-field Majorana mass matrix."""
+    return [[Z0, dl, m1, Z0], [dl, Z0, Z0, m2], [m1, Z0, Z0, dr.conj()], [Z0, m2, dr.conj(), Z0]]
+
+
+def charpoly(A):
+    """Coefficients c_0..c_n of det(lambda - A), exact (Faddeev-LeVerrier)."""
+    n = len(A)
+    coef = [Z0] * (n + 1)
+    coef[n] = ONE
+    Mk = [[Z0] * n for _ in range(n)]
+    for k in range(1, n + 1):
+        Mk = madd(mm(A, Mk), sc(Id4, coef[n - k + 1])) if k > 1 else [r[:] for r in Id4]
+        AM = mm(A, Mk)
+        tr = sum((AM[i][i] for i in range(n)), Z0)
+        coef[n - k] = tr * G(F(-1, k))
+    return coef
+
+
+def polymul(p, q_):
+    out = [Z0] * (len(p) + len(q_) - 1)
+    for i, x in enumerate(p):
+        for j, y in enumerate(q_):
+            out[i + j] = out[i + j] + x * y
+    return out
+
+
+rng7 = random.Random(7)
+ok7c = True
+for _ in range(20):
+    dl = G(F(rng7.randint(-9, 9), rng7.randint(1, 5)), F(rng7.randint(-9, 9), rng7.randint(1, 5)))
+    dr = G(F(rng7.randint(-9, 9), rng7.randint(1, 5)), F(rng7.randint(-9, 9), rng7.randint(1, 5)))
+    M0 = mfmat(dl, dr, Z0, Z0)
+    nl, nr = dl * dl.conj(), dr * dr.conj()
+    want = polymul(polymul([-nl, ONE], [-nl, ONE]), polymul([-nr, ONE], [-nr, ONE]))
+    ok7c = ok7c and charpoly(mm(M0, dg(M0))) == want
+check("SP07c", ok7c,
+      "exact, 20 random complex pair amplitudes: at m_mho = 0 the characteristic polynomial of M M^dagger is "
+      "(lambda - |D_L|^2)^2 (lambda - |D_R|^2)^2, so the left- and right-handed pairs decouple; with the contact "
+      "weight |Delta_LL|^2 + |Delta_RR|^2 (no cross term) the mean-field potential is a sum of one function of |D_L| "
+      "and the same function of |D_R|, so the relative amplitude mode (|D_L| - |D_R|, C-odd and P-odd) has the "
+      "curvature, hence the mass, of the amplitude mode (|D_L| + |D_R|)")
+
+SIGMA0_A = 0.2328            # set A, CJT Sigma(0) in units of the cutoff [C:CS-SETA]
+msig = 2 * DELTA_HS_A        # amplitude mode m_sigma = 2 Delta under the assumption AS-DERIV
+c_odd_other = {"relative amplitude mode (m_sigma = 2 Delta_HS)": msig, "two quasi-particles, HS (2 Delta)": 2 * DELTA_HS_A,
+               "two quasi-particles, CJT (2 Sigma(0))": 2 * SIGMA0_A}
+lightest = min(c_odd_other.values())
+# C-parity of a state of n_a axions and n_s amplitude modes (all C-even): (+1)^(n_a + n_s); the zeugon has -1
+allowed = [(na, ns) for na in range(9) for ns in range(9) if na + ns >= 2 and (+1) ** (na + ns) == -1]
+check("SP07d", MZ_A < lightest and not allowed,
+      f"set A: no final state of up to 8 axions and amplitude modes (all C-even) has the C-parity -1 of the zeugon "
+      f"(allowed states found: {len(allowed)}); a C-allowed decay needs a C-odd daughter, and the C-odd states other "
+      f"than the zeugon are heavier: " + ", ".join(f"{k} {v:.4f}" for k, v in c_odd_other.items())
+      + f", against M_zeta = {MZ_A}; the zeugon is therefore stable (it is {lightest / MZ_A:.2f} times lighter than "
+      "the lightest other C-odd state)")
+
+
+# SP07e: a stable zeugon in the axion scenario.  A dark sector that starts in equilibrium at T_d = M_zeta/x0 with
+# xi_h = 1 (dark entropy g_d = 9 at the hot epoch, Standard Model 106.75) leaves, without annihilation, the
+# equilibrium yield of the zeugon at x0.  The method is first checked on the quasi-particles of Stage 4
+# (M = 4.324e13 GeV, 8 states, x0 = 56.711 gives Omega h^2 = 0.120 [C:DD-HEAVYQP]).
+def ekn(n, x):
+    """exp(x) K_n(x) = Int_0^inf exp(-x (cosh t - 1)) cosh(n t) dt, Simpson rule."""
+    tmax = math.acosh(1 + 80 / x)
+    nn = 4000
+    h = tmax / nn
+    s = 0.0
+    for k in range(nn + 1):
+        t = k * h
+        w = 1 if k in (0, nn) else (4 if k % 2 else 2)
+        s += w * math.exp(-x * (math.cosh(t) - 1)) * math.cosh(n * t)
+    return s * h / 3
+
+
+def gs_mb(x):
+    """Entropy degrees of freedom of one Maxwell-Boltzmann state of mass M at x = M/T: s/((2 pi^2/45) T^3)."""
+    return 45 / (4 * math.pi ** 4) * x * x * (x * ekn(1, x) + 4 * ekn(2, x)) * math.exp(-x)
+
+
+M_QP_AX, M_Z_AX = 4.324e13, 1.537e13      # GeV at m_ax = 1e-5 eV [C:DD-HEAVYQP] [C:DD-MRATIO]
+S0_OVER_RHOC = 2891.2 / 1.05375e-5        # s_0/(rho_crit/h^2) in 1/GeV (entropy today, critical density) [R:CI-PDG]
+
+
+def omega_start(x0, mass, gstates, x_of):
+    """Omega h^2 of a species left at its equilibrium yield at x0 = mass/T_d (no annihilation)."""
+    td = mass / x0
+    xq, xz = x_of(x0)
+    gds = 1 + 8 * gs_mb(xq) + 3 * gs_mb(xz) + gs_mb(2 * xq)     # axion + quasi-particles + zeugon + amplitude
+    t_sm = (gds * td ** 3 / 9.0) ** (1 / 3)                      # s_d/s_SM = 9/106.75 at the hot epoch, g_s = 106.75
+    s_sm = 2 * math.pi ** 2 / 45 * 106.75 * t_sm ** 3
+    n_eq = gstates / (2 * math.pi ** 2) * mass ** 2 * td * ekn(2, x0) * math.exp(-x0)
+    return mass * n_eq / s_sm * S0_OVER_RHOC
+
+
+RZ = MZ_A / SIGMA0_A                                              # M_zeta/M (CJT, set A)
+om_qp = omega_start(56.711, M_QP_AX, 8, lambda x0: (x0, RZ * x0))
+lo, hi = 20.0, 120.0
+for _ in range(80):
+    mid = 0.5 * (lo + hi)
+    if omega_start(mid, M_Z_AX, 3, lambda x0: (x0 / RZ, x0)) > 0.120:
+        lo = mid
+    else:
+        hi = mid
+x0z = 0.5 * (lo + hi)
+td_z = M_Z_AX / x0z
+om_z_at_qp = omega_start(M_Z_AX / (M_QP_AX / 56.711), M_Z_AX, 3, lambda x0: (x0 / RZ, x0))
+check("SP07e", abs(om_qp / 0.120 - 1) < 0.02 and 50 < x0z < 60 and om_z_at_qp > 1e10,
+      f"the method reproduces the quasi-particle threshold of Stage 4 (x0 = 56.711 gives Omega h^2 = {om_qp:.4f}); a "
+      f"stable zeugon (3 states, M_zeta = {M_Z_AX:.4g} GeV at m_ax = 1e-5 eV) left at its equilibrium yield gives "
+      f"Omega h^2 <= 0.120 only for x0 = M_zeta/T_d >= {x0z:.3f}, i.e. T_d <= {td_z:.4e} GeV = M/{M_QP_AX / td_z:.1f}; at "
+      f"the quasi-particle threshold T_d = M/56.711 = {M_QP_AX / 56.711:.4e} GeV the zeugons alone would give "
+      f"Omega h^2 = {om_z_at_qp:.3e}")
+
+# ----------------------------------------------------------------------------------------------------------------
+# SP08: unequal bare masses m_1, m_2 of the two species.  The quasi-particle spectrum (SP07c matrix) depends on the
+# axion angle only through the combination m_1 m_2 D_L D_R^*: exact, it does not depend on the angle when m_1 m_2 = 0.
+# Numerically, the height of the axion potential (fermion loop with a sharp four-momentum cutoff 1) is proportional
+# to m_1 m_2 for small masses, so with m_ax -> 2 m at equal masses [C:CS-AXMASS], m_ax -> 2 sqrt(m_1 m_2).
+# ----------------------------------------------------------------------------------------------------------------
+units = [G(F(3, 5), F(4, 5)), G(F(5, 13), F(12, 13)), G(F(-8, 17), F(15, 17)), G(F(7, 25), F(-24, 25))]
+dlt = G(F(1, 5))
+ok8a = True
+for m1, m2 in ((G(F(1, 50)), Z0), (Z0, G(F(1, 30))), (Z0, Z0)):
+    polys = [charpoly(mm(mfmat(dlt * u, dlt, m1, m2), dg(mfmat(dlt * u, dlt, m1, m2)))) for u in units]
+    ok8a = ok8a and all(p == polys[0] for p in polys)
+depends = len({tuple((c.a, c.b) for c in charpoly(mm(mfmat(dlt * u, dlt, G(F(1, 50)), G(F(1, 30))),
+                                                      dg(mfmat(dlt * u, dlt, G(F(1, 50)), G(F(1, 30))))))) for u in units}) > 1
+
+
+def det4(A):
+    """Determinant of a 4 x 4 complex matrix (floats), Gaussian elimination with partial pivoting."""
+    a = [r[:] for r in A]
+    d = 1 + 0j
+    for c in range(4):
+        p = max(range(c, 4), key=lambda r: abs(a[r][c]))
+        if abs(a[p][c]) == 0:
+            return 0j
+        if p != c:
+            a[c], a[p] = a[p], a[c]
+            d = -d
+        d *= a[c][c]
+        for r in range(c + 1, 4):
+            f = a[r][c] / a[c][c]
+            for k in range(c, 4):
+                a[r][k] -= f * a[c][k]
+    return d
+
+
+def vtheta(th, delta, m1, m2, nq=400):
+    """Theta-dependent fermion-loop energy -Int_0^1 dk2 k2 ln det(k2 + M M^dagger), up to a constant factor."""
+    dl, dr = delta * complex(math.cos(2 * th), math.sin(2 * th)), complex(delta, 0)
+    Mf = [[0, dl, m1, 0], [dl, 0, 0, m2], [m1, 0, 0, dr.conjugate()], [0, m2, dr.conjugate(), 0]]
+    MMd = [[sum(Mf[i][k] * Mf[j][k].conjugate() for k in range(4)) for j in range(4)] for i in range(4)]
+    tot = 0.0
+    for j in range(nq):                                   # Gauss-Legendre would do; midpoint is enough for ratios
+        k2 = (j + 0.5) / nq
+        A = [[MMd[i][jj] + (k2 if i == jj else 0) for jj in range(4)] for i in range(4)]
+        tot -= k2 * math.log(det4(A).real)
+    return tot / nq
+
+
+def height(delta, m1, m2):
+    """Half the peak-to-peak height B of V = A - B cos(2 theta - phi) from four angles."""
+    v = [vtheta(t, delta, m1, m2) for t in (0.0, math.pi / 4, math.pi / 2, 3 * math.pi / 4)]
+    return 0.5 * math.hypot(v[2] - v[0], v[3] - v[1])
+
+
+mref = 1e-3 * DELTA_HS_A
+b_ref = height(DELTA_HS_A, mref, mref)
+rat8 = {(a_, b_): height(DELTA_HS_A, a_ * mref, b_ * mref) / b_ref / (a_ * b_) for a_, b_ in ((1, 4), (4, 1), (2, 2), (1, 9))}
+b_zero = height(DELTA_HS_A, mref, 0.0)
+ok8b = all(abs(r - 1) < 2e-3 for r in rat8.values()) and b_zero < 1e-12 * b_ref
+check("SP08a", ok8a and depends,
+      "exact: the characteristic polynomial of M M^dagger is the same at four axion angles when m_1 = 0, when m_2 = 0 "
+      f"and when both vanish ({ok8a}), and depends on the angle when both are nonzero ({depends}): the axion potential "
+      "vanishes identically if either species is massless")
+check("SP08b", ok8b,
+      f"set A pair amplitude Delta_HS = {DELTA_HS_A}, masses of order 1e-3 Delta: the height of the axion potential "
+      "divided by m_1 m_2 (relative to equal masses) is "
+      + ", ".join(f"{r:.5f} at (m_1, m_2) = ({a_}, {b_}) m" for (a_, b_), r in rat8.items())
+      + f"; with m_2 = 0 it is {b_zero / b_ref:.1e} of the equal-mass value; so m_ax^2 is proportional to m_1 m_2 and, "
+      "with m_ax -> 2 m at equal masses [CS-AXMASS], m_ax -> 2 sqrt(m_1 m_2): equal masses are a choice, not a "
+      "requirement, and either mass alone gives no axion mass")
+
+# ----------------------------------------------------------------------------------------------------------------
+# SP09: the bound on the dark temperature ratio xi_h with the newer N_eff of the ACT DR6 analysis [R:CI-ACTNEFF],
+# by the rule of Stage 4 (Delta N_eff at most two standard deviations above the measured value, Standard Model value
+# 3.044, Delta N_eff = (4/7)(9 x 10.75/106.75)^(4/3) xi_h^4 for a dark sector with 9 degrees of freedom at the hot
+# epoch whose entropy ends in one light boson).
+# ----------------------------------------------------------------------------------------------------------------
+c9 = 4 / 7 * (9 * 10.75 / 106.75) ** (4 / 3)
+xi_of = lambda neff, err: ((neff + 2 * err - 3.044) / c9) ** 0.25
+xi_planck, xi_act, xi_actbbn = xi_of(2.99, 0.17), xi_of(2.86, 0.13), xi_of(2.89, 0.11)
+check("SP09a", abs(xi_planck - 0.8691) < 1e-4 and abs(xi_act - 0.6240) < 1e-4 and abs(xi_actbbn - 0.6024) < 1e-4,
+      f"Delta N_eff = {c9:.5f} xi_h^4; xi_h <= {xi_planck:.4f} (Planck 2.99 +/- 0.17), {xi_act:.4f} (ACT DR6 2.86 +/- 0.13), "
+      f"{xi_actbbn:.4f} (ACT DR6 with BBN, 2.89 +/- 0.11)")
 
 note(f"# SUMMARY: {npass} PASS, {nfail} FAIL; run time {time.time() - T0:.1f} s")
 os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)

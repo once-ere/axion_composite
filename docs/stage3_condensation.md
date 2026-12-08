@@ -1,6 +1,6 @@
 ---
 title: "Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham"
-subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 4, after the third independent audit)"
+subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 5, after the comparison with seven published papers)"
 date: "2026-12-08"
 ---
 
@@ -124,7 +124,13 @@ truncation omits the would-be Goldstone boson that accompanies a massive gauge b
 whose mass squared is $\xi M_\zeta^2$ and which couples to the fermions, and a wave-function factor of one is
 self-consistent in the rainbow truncation only in the Landau gauge. Agreement between the two gauges is therefore a
 test within the truncation, not a check of gauge invariance [A:AS-LADDER]. The results of the ladder depend on the
-gauge, which is why both gauges are used; the corrections beyond the ladder are NOT COMPUTED (Section 9).
+gauge, which is why both gauges are used; the corrections beyond the ladder are NOT COMPUTED (Section 9). Nothing
+in the model makes these corrections small: each loop of the gap equation sums the states of one pair of species, so
+there is no large number of internal states (such as a number of colours) whose inverse would suppress the loops that
+the truncation omits [Def]. The only measure of the uncertainty in this document is the spread of the results: in set
+A the pair amplitude is $0.2328$ (CJT, $\Sigma(0)$), $0.1992$ (HS) and $0.1869$ (KS) in the Feynman gauge
+[C:CS-SETA] and $0.1743$, $0.1506$ and $0.1417$ in the Landau gauge [C:MC-SETA-L], in units of the cutoff, so the
+methods differ by up to a quarter and the gauges by up to a third [Def].
 
 **How the gauge enters.** [Def] The Euclidean Dirac matrices are $\gamma_4=\gamma^0$ and $\gamma_j=i\gamma^j$
 ($j=1,2,3$); they obey $\{\gamma_\mu,\gamma_\nu\}=2\delta_{\mu\nu}$, and in Euclidean formulas the chirality matrix
@@ -168,7 +174,12 @@ $\frac{d\mathcal I}{dM^2}=-\mathcal I_2$, that is $\tilde I\,'=-\tilde I_2$. At 
 $\tilde I(0)=1$, so $\mathcal I(0)=1/(16\pi^2)$. In Section 4 the gap condition of the contact interaction alone is
 $G_{\rm 4f}\cdot4\mathcal I(\Delta^2)=1$; it has a solution $\Delta>0$ exactly when $G_{\rm 4f}$ exceeds
 $G_c=1/(4\mathcal I(0))=4\pi^2/\Lambda_{\rm UV}^2$, that is when $\kappa>1$ [C:CS-HSGC]. This is why $\kappa$ is
-defined with the factor $4\pi^2$: the contact interaction alone condenses for $\kappa>1$. Every benchmark set has
+defined with the factor $4\pi^2$: the contact interaction alone condenses for $\kappa>1$. This is the critical
+coupling of a contact interaction of the type of Nambu and Jona-Lasinio [R:LIT-NJL] (Y. Nambu and G. Jona-Lasinio,
+Physical Review 122, 345 (1961)), which above it gives a fermion a mass and produces a massless pseudoscalar bound
+state; the same mechanism near its critical coupling makes the Higgs boson a bound state of top quarks in the model of
+Bardeen, Hill and Lindner [R:LIT-BHL] (W. A. Bardeen, C. T. Hill and M. Lindner, Physical Review D 41, 1647 (1990)).
+In both the condensate joins a fermion and an antifermion; here it joins two fermions of different species [Def]. Every benchmark set has
 $\kappa<1$, so in each of them the contact interaction alone does not condense, in any of the three methods
 [C:CS-HSGC] [C:CS-CJTCRIT] [C:CS-NOZEUGON].
 
@@ -427,7 +438,9 @@ excitation.
    and for the momentum-dependent CJT pair amplitude of set A it is $1.959$ at leading order in $m_\mho$
    [C:CS-CJTAX]. When $m_\mho=0$
    the axion is an exact Nambu-Goldstone boson and has no mass at this order [C:CS-AXMASS], provided that the
-   instanton and Pontryagin-density effects of the anomaly of the PQ rotation are neglected [A:AS-NOINST].
+   instanton and Pontryagin-density effects of the anomaly of the PQ rotation are neglected [A:AS-NOINST] and that
+   no other explicit breaking of the PQ rotation, from gravity or from the completion of the model above the cutoff,
+   is present [A:AS-PQQUAL].
 3. **The zeugon.** It is a massive spin-one particle of mass $M_\zeta$ (Section 6.4). In set A its mass is below the
    pair amplitude in every method and gauge [C:CS-SETA] [C:MC-SETA-L]. Using the pair amplitude ($\Sigma(0)$ for CJT)
    as an estimate of the mass of a quasi-particle, the zeugon therefore cannot decay into two quasi-particles.
@@ -527,7 +540,7 @@ in set A [C:CS-CJTAX]. For a constant pair amplitude $J_\Sigma=\Delta^2\mathcal 
 formula reduces to $m_{\rm ax}=2m_\mho$, the limit of the constant-gap formula. Vertex corrections to the axion mass
 are NOT COMPUTED.
 
-![Axion potential $V_{\rm ax}(\theta)-V_{\rm ax}(\pi/2)$ for a constant pair amplitude $\Delta=0.2\Lambda_{\rm UV}$ and bare mass $m_\mho=0.02\Lambda_{\rm UV}$ [C:CS-AXMASS]. The minima at $\theta=\pi/2$ and $3\pi/2$ are the scalar pair of either sign; the maxima are the pseudoscalar pair [C:CS-AXMASS] [C:CS-SELS].](../figures/condensate/fig_axion_potential.pdf)
+![Axion potential $V_{\rm ax}(\theta)-V_{\rm ax}(\pi/2)$ for a constant pair amplitude $\Delta=0.2\Lambda_{\rm UV}$ and bare mass $m_\mho=0.02\Lambda_{\rm UV}$ [C:CS-AXMASS]. The minima at $\theta=\pi/2$ and $3\pi/2$ are the scalar pair of either sign; the maxima are the pseudoscalar pair [C:CS-AXMASS] [C:CS-SELS]. The two minima describe one vacuum: they are related by the zeugon gauge rotation by $\pi$, which multiplies both pair fields by $-1$ [C:SP-PERIOD].](../figures/condensate/fig_axion_potential.pdf)
 
 # 7. Which condensate forms: pair channels and the Dirac-mass channel
 
@@ -753,11 +766,12 @@ axion decay constant, the equality of KS and HS at a stationary point and the Pa
 pair amplitude [C:CS-ANGLE] [C:CS-EFT] [C:CS-FAX] [C:CS-KSHS] [C:CS-PS], in the Wolfram Language.
 
 **Assumptions.** The ladder truncation with a sharp cutoff, solved in the Feynman and the Landau gauge
-[A:AS-LADDER]; the attractive sign of the contact interaction [A:AS-ATTR]; the kinetic coefficient of the modulus of
+[A:AS-LADDER]; the form of the contact interaction, a product of the currents of the two species with no term of
+one species [A:AS-NOSAME], and its attractive sign [A:AS-ATTR]; the kinetic coefficient of the modulus of
 the pair field, used only for the amplitude mode [A:AS-DERIV]; that channels with $J\ge3$ bind more weakly
 [A:AS-JMAX]; the background used for the mass response of the constant-gap methods [A:AS-MASSBG]; that instanton and
-Pontryagin-density effects of the anomalies of the PQ rotation are left out, so that the axion is massless at
-$m_\mho=0$ [A:AS-NOINST]; and that the dark spinor couples to the Standard Model only through gravity [A:AS-NOSM].
+Pontryagin-density effects of the anomalies of the PQ rotation are left out [A:AS-NOINST] and that no other
+explicit breaking of the PQ rotation is present [A:AS-PQQUAL], so that the axion is massless at $m_\mho=0$; and that the dark spinor couples to the Standard Model only through gravity [A:AS-NOSM].
 
 **The limits of the ladder.** The ladder sets the wave-function factor of the fermion to one and uses the bare
 zeugon vertex. Both approximations make the results depend on the gauge, which this document shows directly: the
@@ -765,7 +779,10 @@ critical zeugon coupling of the scalar channel is $\tfrac14$ in the Feynman gaug
 [C:CH-LIMITS], and set R pairs in one gauge and not in the other [C:MC-SETR-L]. The ladder also omits the would-be Goldstone boson of the $R_\xi$ gauges, and a wave-function factor of one is
 self-consistent only in the Landau gauge [A:AS-LADDER]. A physical conclusion is therefore drawn here only when it
 holds in both gauges, which is a test within the truncation and not a proof of gauge invariance. Corrections beyond
-the ladder are NOT COMPUTED, and this document does not tell whether they would reduce the gauge dependence.
+the ladder are NOT COMPUTED, and this document does not tell whether they would reduce the gauge dependence. Each
+loop sums one pair of species, so no large number of internal states suppresses them [Def]; the spread of up to a
+quarter between the methods and up to a third between the gauges in set A (Section 2) [C:CS-SETA] [C:MC-SETA-L] is
+the only measure of their size here.
 
 **Not computed.** The pole mass of the CJT quasi-particle, the stability of the paired vacuum against pairs of one
 species and against the particle-antiparticle channels other than the Dirac mass, the KS point obtained by inserting

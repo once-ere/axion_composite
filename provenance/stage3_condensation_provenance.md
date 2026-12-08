@@ -325,3 +325,41 @@ The main changes:
 
 **Build.** `bash code/scripts/build_docs.sh docs/stage3_condensation.md`: gate 0 problems, 29 pages, seven overfull
 lines of at most 3.8 points (all in one table of numbers).
+
+# 10. Revision 5 (after the comparison with the seven papers of task item 9)
+
+**Why.** The author asked that the seven papers named in task item 9 be read before any further work, because the
+earlier work might contain errors that these papers expose. The papers were read in full; the paper of J. E. Kim
+(1985), which has no free text, was replaced by the paper that the author placed in the folder for it (input I36).
+Every possible error of Stages 2 to 5 was then listed against the papers, and each item was verified separately by a
+reviewer that saw the documents, the claims ledger and the paper, and was asked to refute the item. The order was:
+programs first, then their reports, then the sentences.
+
+**The confirmed items that concern this document, and the changes.**
+
+1. Worked example 1 derived the critical contact coupling without citing its origin; it now cites the models of
+   Nambu and Jona-Lasinio and of Bardeen, Hill and Lindner [LIT-NJL, LIT-BHL] and says that here the condensate joins
+   two fermions of different species.
+2. Sections 2 and 9 now say that nothing in the model makes the corrections beyond the ladder small, because every
+   loop sums one pair of species and there is no large number of internal states, and they give the spread of the
+   pair amplitude of set A between the methods (up to a quarter) and the gauges (up to a third) as the only measure
+   of the uncertainty [CS-SETA, MC-SETA-L].
+3. Sections 6.2 and 9 add the assumption that no explicit breaking of the PQ rotation other than the bare mass is
+   present [AS-PQQUAL], and Section 9 the assumption on the form of the contact term [AS-NOSAME].
+4. The caption of the figure of the axion potential says that its two minima describe one vacuum, related by the
+   zeugon gauge rotation by $\pi$ [SP-PERIOD].
+
+**Programs.** `code/python/papers_check.py` (Python, standard library only: exact rational and Gaussian-rational
+arithmetic, exact Grassmann algebra, Simpson quadrature) and `code/wolfram/papers_check.wl` (Wolfram Language:
+exact matrices, `CharacteristicPolynomial`, `NIntegrate` at 30 digits, `FindRoot`, `Solve`) check the statements
+that the comparison added, by different methods and with no shared code. Commands:
+`python3 code/python/papers_check.py` (writes `reports/papers_python.txt`, 30 of 30 checks PASS, 0.5 s) and
+`wolframscript -file code/wolfram/papers_check.wl` (writes `reports/papers_wolfram.txt`, 30 of 30 PASS, under one
+minute). Both were run last at 07:55 PST on 2026-12-08, after their final edit. The claims ledger received the
+computed claims SP-SCALARPQ, SP-ONEBREAK, SP-UNBROKEN, SP-PERIOD, SP-MASSTERM, SP-NDW, SP-QUALITY, SP-FERMI,
+SP-CHANNELS, SP-VECBOUND, SP-NOQCD, SP-CPARITY, SP-CVAC, SP-LRDEC, SP-ZSTABLE, SP-ZRELIC, SP-MASSPROD and SP-ACTXI, the
+cited claims LIT-NJL, LIT-BHL, LIT-CGP2023 and CI-ACTNEFF, and the assumptions AS-EQMASS, AS-PQQUAL, AS-NOKICK and
+AS-NOSAME.
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage3_condensation.md`: gate 0 problems, 29 pages, seven overfull
+lines of at most 3.8 points (all in the same table of numbers as in revision 4).

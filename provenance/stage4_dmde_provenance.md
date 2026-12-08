@@ -98,14 +98,17 @@ The order of revision 4 is recorded in Section 8.
   entropy relation, and the Boltzmann equation carries the factor $1+\tfrac13\,d\ln g_{\rm ds}/d\ln T_{\rm d}$.
 * **Thermal history of the axion scenario.** The stable quasi-particles of this scenario are so heavy that a thermal
   dark sector would overclose the universe; the scenario therefore assumes a dark sector that was never thermal above
-  $T_{\rm d}=M/57$ (assumption AS-NOTHERM), which excludes the post-inflation case. The column of the post-inflation
+  $T_{\rm d}=M/57$ (assumption AS-NOTHERM, revision 4), which excludes the post-inflation case. Revision 5 (Section 9)
+  tightens the assumption to $T_{\rm d}\le M_\zeta/54.6=M/154$, the bound that the stable zeugon sets. The column of the post-inflation
   decay constant in `data/dmde/misalignment_F_required.csv` is still written by the Rust program, as a record, but the
   document does not use it.
 
 # 6. Limits
 
 * The isocurvature constraint of the pre-inflation axion, a hilltop start of axion quintessence, the relic density of
-  the axion in the quasi-particle scenario, the decays and relic density of the zeugon, annihilation between the two
+  the axion in the quasi-particle scenario, the relic density of the stable zeugon (revision 5; its decays in
+  revision 4), kinetic misalignment, the dark radiation of the axion scenario, the quasi-particle mass at the bound of
+  the Atacama Cosmology Telescope (revision 5), annihilation between the two
   quasi-particle species and beyond the s-wave form, a resonant enhancement of the self-interaction, the pole mass of
   the momentum-dependent CJT amplitude, thermal corrections to the masses, gravitational production and any
   cancellation mechanism for the vacuum energy are NOT COMPUTED, and the document says so.
@@ -218,3 +221,56 @@ undefined. Revision 4 rewrites the document.
 | E5, E7, E8 | missing assumptions listed; "using $\Sigma(0)$ as an estimate"; $\chi^2$ an indicator only | none |
 
 **Build.** `bash code/scripts/build_docs.sh docs/stage4_dmde.md`: gate 0 problems, 19 pages.
+
+# 9. Revision 5 (after the comparison with the seven papers of task item 9)
+
+**Why.** The author asked that the seven papers named in task item 9 be read before any further work, because the
+earlier work might contain errors that these papers expose. The papers were read in full; the paper of J. E. Kim
+(1985), which has no free text, was replaced by the paper that the author placed in the folder for it (input I36).
+Every possible error of Stages 2 to 5 was then listed against the papers, and each item was verified separately by a
+reviewer that saw the documents, the claims ledger and the paper, and was asked to refute the item. The order was:
+programs first, then their reports, then the sentences.
+
+**The confirmed items that concern this document, and the changes.**
+
+1. The zeugon was left NOT COMPUTED as dark matter, and its decays into three or more axions were open. Charge
+   conjugation is a symmetry of the model under which the zeugon is odd and the axion and the amplitude mode even, and
+   every other odd state is heavier, so the zeugon is stable [SP-CPARITY, SP-CVAC, SP-LRDEC, SP-ZSTABLE]. Section 7
+   says so; Sections 1 and 8 list the zeugon as a stable dark-matter component whose relic density is NOT COMPUTED.
+2. A stable zeugon tightens the thermal bound of the axion scenario: zeugons that start at their equilibrium abundance
+   and do not annihilate leave at most the observed density only for $T_{\rm d}\le M_\zeta/54.64=2.813\times10^{11}$ GeV
+   $=M/153.7$, against $M/56.711$ for the quasi-particles [SP-ZRELIC]. Assumption AS-NOTHERM now reads $M/154$ in
+   Sections 1, 4 and 9, and assumption AS-ZEQ of the quasi-particle scenario now requires that the stable zeugons
+   annihilate.
+3. The quark-mass analogy of Section 4 was misleading: the axion mass here is about twice the bare mass whatever the
+   decay constant [CS-AXMASS], and the bare masses enter the potential first at second order [SP-MASSTERM]. The
+   analogy was replaced by these statements.
+4. Section 4 adds the quality of the Peccei-Quinn symmetry (bounds at the four benchmark masses [SP-QUALITY], the
+   assumption [AS-PQQUAL], the citation of the axion quality problem [LIT-CGP2023]), the domain-wall number one
+   [SP-PERIOD, SP-MASSTERM, SP-NDW], the start of the misalignment at rest as an assumption [AS-NOKICK] with kinetic
+   misalignment NOT COMPUTED, and the equal masses as an assumption with the result for unequal masses [AS-EQMASS,
+   SP-MASSPROD]. Section 1 states that the axion is an axion-like particle, not the axion of quantum chromodynamics
+   [SP-NOQCD].
+5. Section 6 adds the measurement of the Atacama Cosmology Telescope, $N_{\rm eff}=2.86\pm0.13$ [CI-ACTNEFF], which by
+   the rule of the document gives $\xi_h\le0.6240$ [SP-ACTXI] and excludes the computed solutions at $\xi_h=0.8691$ and
+   $0.7$; the quasi-particle mass at the new bound is NOT COMPUTED, because the Boltzmann solvers were not run again.
+   It also says that the assumed annihilation cross-section is an estimate, since the quasi-particles couple to the
+   axion with a strength of about $M/F$, $4.14$ in HS and $4.84$ in CJT [CS-SETA], larger than one.
+6. Section 9 lists the new assumptions AS-EQMASS, AS-PQQUAL, AS-NOKICK and AS-NOSAME and the new items NOT COMPUTED;
+   Appendix A defines charge conjugation, the domain-wall number, kinetic misalignment, an axion-like particle and the
+   axion quality problem; Appendix B lists $m_1$, $m_2$, $\Delta_{\rm LL}$, $\Delta_{\rm RR}$, $N_{\rm DW}$ and $c_{\rm PQ}$.
+   Charge conjugation is written in words, because $C$ is the adiabatic constant in this document.
+
+**Programs.** `code/python/papers_check.py` (Python, standard library only: exact rational and Gaussian-rational
+arithmetic, exact Grassmann algebra, Simpson quadrature) and `code/wolfram/papers_check.wl` (Wolfram Language:
+exact matrices, `CharacteristicPolynomial`, `NIntegrate` at 30 digits, `FindRoot`, `Solve`) check the statements
+that the comparison added, by different methods and with no shared code. Commands:
+`python3 code/python/papers_check.py` (writes `reports/papers_python.txt`, 30 of 30 checks PASS, 0.5 s) and
+`wolframscript -file code/wolfram/papers_check.wl` (writes `reports/papers_wolfram.txt`, 30 of 30 PASS, under one
+minute). Both were run last at 07:55 PST on 2026-12-08, after their final edit. The claims ledger received the
+computed claims SP-SCALARPQ, SP-ONEBREAK, SP-UNBROKEN, SP-PERIOD, SP-MASSTERM, SP-NDW, SP-QUALITY, SP-FERMI,
+SP-CHANNELS, SP-VECBOUND, SP-NOQCD, SP-CPARITY, SP-CVAC, SP-LRDEC, SP-ZSTABLE, SP-ZRELIC, SP-MASSPROD and SP-ACTXI, the
+cited claims LIT-NJL, LIT-BHL, LIT-CGP2023 and CI-ACTNEFF, and the assumptions AS-EQMASS, AS-PQQUAL, AS-NOKICK and
+AS-NOSAME.
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage4_dmde.md`: gate 0 problems, 22 pages, no overfull line.

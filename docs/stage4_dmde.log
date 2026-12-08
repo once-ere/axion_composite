@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 04:30
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 08:00
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1101,72 +1101,75 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
  [1
 
 ]
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
-(Font)              scaled to size 9.85492pt on input line 62.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
+(Font)              scaled to size 9.85492pt on input line 55.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
+(Font)              scaled to size 6.89844pt on input line 55.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
+(Font)              scaled to size 4.92746pt on input line 55.
  [2]
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 9.85492pt on input line 69.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 6.89844pt on input line 69.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 4.92746pt on input line 69.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
+(Font)              scaled to size 9.85492pt on input line 63.
+ [3]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 79.
+(Font)              scaled to size 8.99994pt on input line 80.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 82.
+(Font)              scaled to size 8.99994pt on input line 83.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 85.
+(Font)              scaled to size 8.99994pt on input line 86.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 6.29996pt on input line 85.
+(Font)              scaled to size 6.29996pt on input line 86.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 4.49997pt on input line 85.
+(Font)              scaled to size 4.49997pt on input line 86.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 85.
+(Font)              scaled to size 10.00107pt on input line 86.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 85.
+(Font)              scaled to size 7.00075pt on input line 86.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 85.
+(Font)              scaled to size 5.00053pt on input line 86.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 85.
+(Font)              scaled to size 9.99893pt on input line 86.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 85.
+(Font)              scaled to size 6.99925pt on input line 86.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 85.
- [3] [4]
+(Font)              scaled to size 4.99947pt on input line 86.
+ [4]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 9.85492pt on input line 108.
+(Font)              scaled to size 9.85492pt on input line 109.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 6.89844pt on input line 108.
+(Font)              scaled to size 6.89844pt on input line 109.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 4.92746pt on input line 108.
+(Font)              scaled to size 4.92746pt on input line 109.
  [5]
 File: ../figures/dmde/fig_vacuum_energy.pdf Graphic file (type pdf)
 <use ../figures/dmde/fig_vacuum_energy.pdf>
- [6] [7]
+ [6] [7] [8]
 File: ../figures/dmde/fig_misalignment.pdf Graphic file (type pdf)
 <use ../figures/dmde/fig_misalignment.pdf>
 File: ../figures/dmde/fig_heavy_qp.pdf Graphic file (type pdf)
 <use ../figures/dmde/fig_heavy_qp.pdf>
- [8] [9]
+ [9] [10]
 File: ../figures/dmde/fig_quintessence.pdf Graphic file (type pdf)
 <use ../figures/dmde/fig_quintessence.pdf>
- [10] [11] [12]
+ [11] [12] [13]
 File: ../figures/dmde/fig_freezeout.pdf Graphic file (type pdf)
 <use ../figures/dmde/fig_freezeout.pdf>
 File: ../figures/dmde/fig_delta_neff.pdf Graphic file (type pdf)
 <use ../figures/dmde/fig_delta_neff.pdf>
- [13]
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 262.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 6.29996pt on input line 262.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 4.49997pt on input line 262.
 
-ignored: Infinite glue shrinkage found in box being split
-[14] [15] [16] [17]
-ignored: Infinite glue shrinkage found in box being split [18] [19] (
-./stage4_dmde.aux)
+[14] [15]
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
+(Font)              scaled to size 8.99994pt on input line 269.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
+(Font)              scaled to size 6.29996pt on input line 269.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
+(Font)              scaled to size 4.49997pt on input line 269.
+
+ignored: Infinite glue shrinkage found in box being split [16] [17] [18] [19]
+ignored: Infinite gl
+ue shrinkage found in box being split [20]
+ignored: Infinite glue shrinkage found in box 
+being split [21] [22] (./stage4_dmde.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1177,10 +1180,10 @@ Package rerunfilecheck Info: File `stage4_dmde.out' has not changed.
 Here is how much of TeX's memory you used:
  16731 strings out of 468168
  308728 string characters out of 5432815
- 901187 words of memory out of 5000000
+ 908236 words of memory out of 5000000
  45228 multiletter control sequences out of 15000+600000
  636227 words of font info for 129 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,8n,107p,1719b,504s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,8n,107p,2344b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage4_dmde.pdf (19 pages).
+Output written on stage4_dmde.pdf (22 pages).

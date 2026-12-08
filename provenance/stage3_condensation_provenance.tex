@@ -7,6 +7,27 @@
 \setmainfont{DejaVuSerif.ttf}[Scale=0.90,BoldFont=DejaVuSerif-Bold.ttf,ItalicFont=DejaVuSerif-Italic.ttf,BoldItalicFont=DejaVuSerif-BoldItalic.ttf]
 \setmonofont{DejaVuSansMono.ttf}[Scale=0.78,BoldFont=DejaVuSansMono-Bold.ttf]
 \setmathfont{latinmodern-math.otf}
+% Verbatim blocks (reports quoted word for word) may contain characters that the monospaced font
+% DejaVu Sans Mono lacks: the mho sign, the semidirect-product signs and the mathematical
+% alphanumeric letters such as the script Z.  Inside a verbatim block (where md2tex.py sets
+% \XeTeXinterchartokenstate=1) each such character is printed in Latin Modern Math instead of being
+% dropped.  Outside verbatim blocks the mechanism is off.
+\newfontfamily\VerbFallback{latinmodern-math.otf}[Scale=0.80]
+\newXeTeXintercharclass\VerbFallbackClass
+\XeTeXcharclass"2127=\VerbFallbackClass
+\XeTeXcharclass"22C9=\VerbFallbackClass
+\XeTeXcharclass"22CA=\VerbFallbackClass
+\newcount\VerbFallbackCount
+\VerbFallbackCount="1D400
+\loop\XeTeXcharclass\VerbFallbackCount=\VerbFallbackClass
+  \advance\VerbFallbackCount by 1
+  \ifnum\VerbFallbackCount<"1D800 \repeat
+% (A combining mark after such a character stays in the monospaced font, which prints it in the
+% next cell, as that font does for every combining mark it cannot attach.)
+\XeTeXinterchartoks 0 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks 4095 \VerbFallbackClass = {\begingroup\VerbFallback}
+\XeTeXinterchartoks \VerbFallbackClass 0 = {\endgroup}
+\XeTeXinterchartoks \VerbFallbackClass 4095 = {\endgroup}
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{longtable,booktabs,array}
 \usepackage{graphicx}
@@ -196,5 +217,20 @@ The notes of the reviewer asked for the following:
 \item The figure labels were checked for the word gap: they use it only in the names \emph{gap condition} and \emph{constant gap} of the stated convention, so no figure was redrawn.
 \end{itemize}
 \textbf{Build.} \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh docs/\allowbreak{}stage3\_\allowbreak{}condensation.\allowbreak{}md}: gate 0 problems, 29 pages, seven overfull lines of at most 3.8 points (all in one table of numbers).
+
+\section{Revision 5 (after the comparison with the seven papers of task item 9)}
+\textbf{Why.} The author asked that the seven papers named in task item 9 be read before any further work, because the earlier work might contain errors that these papers expose. The papers were read in full; the paper of J. E. Kim (1985), which has no free text, was replaced by the paper that the author placed in the folder for it (input I36). Every possible error of Stages 2 to 5 was then listed against the papers, and each item was verified separately by a reviewer that saw the documents, the claims ledger and the paper, and was asked to refute the item. The order was: programs first, then their reports, then the sentences.
+
+\textbf{The confirmed items that concern this document, and the changes.}
+
+\begin{enumerate}
+\item Worked example 1 derived the critical contact coupling without citing its origin; it now cites the models of Nambu and Jona-Lasinio and of Bardeen, Hill and Lindner [LIT-NJL, LIT-BHL] and says that here the condensate joins two fermions of different species.
+\item Sections 2 and 9 now say that nothing in the model makes the corrections beyond the ladder small, because every loop sums one pair of species and there is no large number of internal states, and they give the spread of the pair amplitude of set A between the methods (up to a quarter) and the gauges (up to a third) as the only measure of the uncertainty [CS-SETA, MC-SETA-L].
+\item Sections 6.2 and 9 add the assumption that no explicit breaking of the PQ rotation other than the bare mass is present [AS-PQQUAL], and Section 9 the assumption on the form of the contact term [AS-NOSAME].
+\item The caption of the figure of the axion potential says that its two minima describe one vacuum, related by the zeugon gauge rotation by $\pi$ [SP-PERIOD].
+\end{enumerate}
+\textbf{Programs.} \texttt{code/\allowbreak{}python/\allowbreak{}papers\_\allowbreak{}check.\allowbreak{}py} (Python, standard library only: exact rational and Gaussian-rational arithmetic, exact Grassmann algebra, Simpson quadrature) and \texttt{code/\allowbreak{}wolfram/\allowbreak{}papers\_\allowbreak{}check.\allowbreak{}wl} (Wolfram Language: exact matrices, \texttt{CharacteristicPolynomial}, \texttt{NIntegrate} at 30 digits, \texttt{FindRoot}, \texttt{Solve}) check the statements that the comparison added, by different methods and with no shared code. Commands: \texttt{python3 code/\allowbreak{}python/\allowbreak{}papers\_\allowbreak{}check.\allowbreak{}py} (writes \texttt{reports/\allowbreak{}papers\_\allowbreak{}python.\allowbreak{}txt}, 30 of 30 checks PASS, 0.5 s) and \texttt{wolframscript -{}\allowbreak{}file code/\allowbreak{}wolfram/\allowbreak{}papers\_\allowbreak{}check.\allowbreak{}wl} (writes \texttt{reports/\allowbreak{}papers\_\allowbreak{}wolfram.\allowbreak{}txt}, 30 of 30 PASS, under one minute). Both were run last at 07:55 PST on 2026-12-08, after their final edit. The claims ledger received the computed claims SP-SCALARPQ, SP-ONEBREAK, SP-UNBROKEN, SP-PERIOD, SP-MASSTERM, SP-NDW, SP-QUALITY, SP-FERMI, SP-CHANNELS, SP-VECBOUND, SP-NOQCD, SP-CPARITY, SP-CVAC, SP-LRDEC, SP-ZSTABLE, SP-ZRELIC, SP-MASSPROD and SP-ACTXI, the cited claims LIT-NJL, LIT-BHL, LIT-CGP2023 and CI-ACTNEFF, and the assumptions AS-EQMASS, AS-PQQUAL, AS-NOKICK and AS-NOSAME.
+
+\textbf{Build.} \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh docs/\allowbreak{}stage3\_\allowbreak{}condensation.\allowbreak{}md}: gate 0 problems, 29 pages, seven overfull lines of at most 3.8 points (all in the same table of numbers as in revision 4).
 
 \end{document}

@@ -33,6 +33,7 @@
      SW03a  the condensate of set A, v = 2 Int d^4k/(2 Pi)^4 Delta/(k^2 + Delta^2), by NIntegrate
      SW03b  the bound on the coefficient c of Delta_LL Delta_RR^dag / M_Pl^2 at m_ax = 1e-5 eV
      SW03c  the bounds for (Delta_LL Delta_RR^dag)^j, j = 1 .. 4
+     SW03d  the same bound at the four benchmark masses 2e-20, 1e-5, 1, 100 eV, and the first harmless power j
      SW04a  the Fermi limit of one-zeugon exchange, Coefficient of the expanded -(g^2/2M^2)(q1 J1 + q2 J2)^2
      SW04b  Dirac-basis Euclidean gamma algebra: gamma_mu gamma_mu = 4, gamma_mu g5 gamma_mu g5 = -4
      SW04c  the zeugon force in the six spin-zero channels at set A (sign, contact strength, ladder coupling)
@@ -47,6 +48,17 @@
      SW06b  Eigensystem of T(1).T(2) for one doublet: -3/4 on the antisymmetric singlet, +1/4 on the symmetric triplet
      SW06c  symbolic Lagrange identity: C_11 C_22 - C_12^2 >= 0 for four neutral vectors, and
             Sqrt[C_11 C_22] <= Max[C_11, C_22]
+     SW07a  dark charge conjugation in the Dirac basis by the coefficient-matrix rule X -> -Transpose[U^dag.X.U]:
+            C-parities S +, P +, V -, A +, T -; the Lagrangian is C-invariant with the zeugon C-odd
+     SW07b  the pairs psi_1^T Cc P_L,R psi_2 are Lorentz scalars and C maps Delta_LL -> eta Delta_RR^dag,
+            Delta_RR -> eta Delta_LL^dag with one eta of modulus one: the axion is C-even, theta_+ C-odd
+     SW07c  CharacteristicPolynomial of the mean-field mass matrix at m_mho = 0: the L and R pairs decouple
+     SW07d  C-parities of states of axions and amplitude modes; the zeugon is the lightest C-odd state
+     SW07e  BesselK and FindRoot: the stable zeugon of the axion scenario needs x0 = M_zeta/T_d >= 54.64, after
+            the same method reproduces the quasi-particle start x0 = 56.711
+     SW08a  symbolic: the spectrum does not depend on the axion angle if m_1 = 0 or m_2 = 0
+     SW08b  NIntegrate at 30 digits: the height of the axion potential is proportional to m_1 m_2
+     SW09a  Solve: xi_h bounds for the Planck and ACT DR6 values of N_eff
 
    HOW TO RUN
        wolframscript -file code/wolfram/papers_check.wl
@@ -162,6 +174,17 @@ check["SW03c", firstOK == 3 && bnds[[2, 3]] < -16,
   "log10 of the largest harmless |c| for (Delta_LL Delta_RR^dag)^j: " <> StringRiffle[("j=" <> str[#[[1]]] <> " (dim " <> str[#[[2]]] <> "): " <> dec[#[[3]], 2]) & /@ bnds, ", "] <>
    "; first j with |c| = 1 allowed: " <> str[firstOK]];
 
+(* SW03d: the four benchmark masses (GeV) with their cutoffs Lambda_UV (GeV) of axion dark matter, psi_i = 1 *)
+bench = {{2*^-29, 6.149*^17}, {10^-14, 1.857*^14}, {10^-9, 1.045*^13}, {10^-7, 3.303*^12}};
+rows3d = Table[Module[{fb = N[fpsA] b[[2]], vb = vcut b[[2]]^3, cb, jj},
+    cb = b[[1]]^2 fb^2 mPl^2/(8 vb^2);
+    jj = SelectFirst[Range[200], Log10[b[[1]]^2 fb^2 mPl^(6 # - 4)/(2 (2 #)^2 vb^(2 #))] >= 0 &];
+    {b[[1]] 10^9, cb, jj}], {b, bench}];
+check["SW03d", Abs[rows3d[[2, 2]]/cMax - 1] < 2*^-3 && rows3d[[1, 2]] < 10^-89 && 10^-33 < rows3d[[3, 2]] < 10^-31 &&
+   10^-27 < rows3d[[4, 2]] < 10^-25 && rows3d[[2, 3]] == 3,
+  "largest harmless |c| at the four benchmarks {m_ax (eV), |c|, first harmless j}: " <>
+   StringRiffle[(sci[#[[1]], 2] <> " eV: " <> sci[#[[2]], 3] <> ", j = " <> str[#[[3]]]) & /@ rows3d, "; "]];
+
 (* ---------- SW04: the zeugon as a four-fermion force ---------- *)
 lag = Expand[-(gz^2/(2 Mz^2)) (q1 J1 + q2 J2)^2 /. {q1 -> 2, q2 -> -1}];
 c12 = Coefficient[lag, J1 J2] Mz^2/gz^2; c11 = Coefficient[lag, J1^2] Mz^2/gz^2; c22 = Coefficient[lag, J2^2] Mz^2/gz^2;
@@ -267,6 +290,100 @@ check["SW06c", lagr && amgm === True,
   "symbolic: C_11 C_22 - C_12^2 = Sum_{u<v} w_u w_v (q1_u q2_v - q1_v q2_u)^2 >= 0 for four vectors (Lagrange identity: " <>
    str[lagr] <> ") and Sqrt[C_11 C_22] <= Max[C_11, C_22] (" <> str[amgm] <>
    "): no set of neutral vectors attracts the mho_1 mho_2 pair more strongly than the stronger Dirac channel"];
+
+(* ---------- SW07: dark charge conjugation and the stability of the zeugon ----------
+   Method: the Dirac basis and the transformation rule of coefficient matrices (no Grassmann polynomials).
+   Charge conjugation acts as psi -> U psi*, psi* -> U* psi with U = Cc.Transpose[gamma^0], where Cc = I gamma^2 gamma^0
+   obeys Cc.Transpose[gamma^mu].Inverse[Cc] = -gamma^mu.  A bilinear psi*^T X psi (X = gamma^0 Gamma for psibar Gamma psi)
+   goes to -psi*^T Transpose[U^dagger.X.U] psi, because psi_c psi*_d = -psi*_d psi_c (normal ordering implied). *)
+gM0 = gD0; gMj = gDj;                                      (* Minkowski gamma^0, gamma^j of the Dirac basis *)
+gmink = Prepend[gMj, gM0];
+Cc = I gMj[[2]].gM0;
+ccOK = And @@ Table[Cc.Transpose[gmink[[mu]]].Inverse[Cc] == -gmink[[mu]], {mu, 4}] && Transpose[Cc] == -Cc;
+Uc = Cc.Transpose[gM0];
+imgX[x_] := -Transpose[ConjugateTranspose[Uc].x.Uc];
+etaOf[gam_] := Module[{x = gM0.gam, y, pos},
+   y = imgX[x]; pos = FirstPosition[x, e_ /; e =!= 0, Missing["none"], {2}, Heads -> False];
+   With[{r = Extract[y, pos]/Extract[x, pos]}, If[Simplify[y - r x] == 0 x, r, "none"]]];
+g5M = I gM0.gMj[[1]].gMj[[2]].gMj[[3]];
+sigM = Flatten[Table[(I/2) (gmink[[m]].gmink[[n]] - gmink[[n]].gmink[[m]]), {m, 4}, {n, m + 1, 4}], 1];
+etas = {etaOf[id4], etaOf[I g5M], etaOf /@ gmink, etaOf[#.g5M] & /@ gmink, etaOf /@ sigM};
+check["SW07a", ccOK && etas === {1, 1, {-1, -1, -1, -1}, {1, 1, 1, 1}, ConstantArray[-1, 6]},
+  "Dirac basis, coefficient-matrix rule X -> -Transpose[U^dag.X.U]: C-parities of S, P, V^mu, A^mu, T^{mu nu} = " <>
+   str[etas] <> "; so J_1.J_2 (product of two C-odd currents) and the mass term are C-even, the gauge coupling needs the zeugon C-odd, and the axial currents and pseudoscalar densities are C-even"];
+
+(* SW07b: pairs as antisymmetric coefficient matrices on the 8 components (species 1, then 2); the left-handed pair
+   psi_1^T Cc PL psi_2 and the right-handed pair with PR = (1 + g5)/2, PL = (1 - g5)/2 (g5 has eigenvalue -1 on the
+   left-handed components).  Lorentz invariance: Transpose[sigma].Cc + Cc.sigma = 0 for all six generators. *)
+PL = (id4 - g5M)/2; PR = (id4 + g5M)/2;
+lorOK = And @@ (Transpose[#].Cc + Cc.# == 0 id4 & /@ sigM) && And @@ (#.g5M == g5M.# & /@ sigM);
+z4 = ConstantArray[0, {4, 4}];
+antis[m_] := (m - Transpose[m])/2;
+pLL = antis[ArrayFlatten[{{z4, Cc.PL}, {z4, z4}}]]; pRR = antis[ArrayFlatten[{{z4, Cc.PR}, {z4, z4}}]];
+Ubig = ArrayFlatten[{{Uc, z4}, {z4, Uc}}];
+imgPair[p_] := antis[Transpose[Ubig].p.Ubig];             (* psi^T p psi -> psi*^T (U^T p U) psi* *)
+daggerPair[p_] := antis[-Conjugate[p]];                    (* (psi^T p psi)^dag = psi*^T (-Conjugate[p]) psi* *)
+ratioOf[x_, y_] := Module[{pos = FirstPosition[y, e_ /; e =!= 0, Missing["none"], {2}, Heads -> False], r},
+   r = Extract[x, pos]/Extract[y, pos]; If[Simplify[x - r y] == 0 x, r, "none"]];
+e1 = ratioOf[imgPair[pLL], daggerPair[pRR]]; e2 = ratioOf[imgPair[pRR], daggerPair[pLL]];
+check["SW07b", lorOK && pLL != 0 pLL && NumericQ[e1] && e1 == e2 && Abs[e1] == 1,
+  "Dirac basis: the pairs psi_1^T Cc P_L,R psi_2 are Lorentz scalars (" <> str[lorOK] <> "); C maps Delta_LL -> " <>
+   str[e1] <> " Delta_RR^dag and Delta_RR -> " <> str[e2] <> " Delta_LL^dag: equal factors of modulus one, so Delta_LL Delta_RR^dag (the axion) is C-even and the vacuum is C-invariant up to a zeugon gauge rotation"];
+
+(* SW07c, SW08a: the mean-field Majorana mass matrix of chi = (Y1L, Y2L, (Y1R)^c, (Y2R)^c), symbolically;
+   dl, dlc, dr, drc stand for D_L, D_L^*, D_R, D_R^* and are treated as independent symbols. *)
+mf[dl_, dr_, m1_, m2_] := {{0, dl, m1, 0}, {dl, 0, 0, m2}, {m1, 0, 0, Conjugate[dr]}, {0, m2, Conjugate[dr], 0}};
+mfs = {{0, dl, m1, 0}, {dl, 0, 0, m2}, {m1, 0, 0, drc}, {0, m2, drc, 0}};
+mfsDag = {{0, dlc, m1, 0}, {dlc, 0, 0, m2}, {m1, 0, 0, dr}, {0, m2, dr, 0}};
+cp0 = Factor[CharacteristicPolynomial[(mfs.mfsDag) /. {m1 -> 0, m2 -> 0}, lmb]];
+check["SW07c", Expand[cp0 - (lmb - dl dlc)^2 (lmb - dr drc)^2] === 0,
+  "symbolic: at m_mho = 0 CharacteristicPolynomial[M.M^dag] = " <> str[cp0] <>
+   ": the left- and right-handed pairs decouple, so the relative amplitude mode has the mass of the amplitude mode"];
+
+mzA7 = 8276/100000; sig0A = 2328/10000; dHS = 1992/10000;
+oddOthers = {2 dHS, 2 dHS, 2 sig0A};                        (* relative amplitude mode (2 Delta, AS-DERIV), 2 Delta, 2 Sigma(0) *)
+cProducts = Union[Flatten[Table[(+1)^(na + ns), {na, 0, 8}, {ns, 0, 8}]]];
+check["SW07d", cProducts === {1} && mzA7 < Min[oddOthers],
+  "C-parities of all states of up to 8 axions and amplitude modes: " <> str[cProducts] <>
+   " (never -1); M_zeta = " <> dec[mzA7, 5] <> " < " <> str[N[oddOthers]] <> " (relative amplitude mode, two quasi-particles HS, CJT): the zeugon is the lightest C-odd state and is stable"];
+
+(* SW07e: the zeugon of the axion scenario, with BesselK; the same method on the quasi-particles first *)
+gsMB[x_] := 45/(4 Pi^4) x^2 (x BesselK[1, x] + 4 BesselK[2, x]);
+omStart[x0_?NumericQ, mass_, gst_, xq_, xz_] := Module[{td = mass/x0, gds, tsm, ssm, neq},
+   gds = 1 + 8 gsMB[xq] + 3 gsMB[xz] + gsMB[2 xq];
+   tsm = (gds td^3/9)^(1/3); ssm = 2 Pi^2/45 106.75 tsm^3;
+   neq = gst/(2 Pi^2) mass^2 td BesselK[2, x0];
+   mass neq/ssm 2891.2/1.05375*^-5];
+mQP = 4.324*^13; mZ = 1.537*^13; rz = N[mzA7/sig0A];
+omQP = omStart[56.711, mQP, 8, 56.711, rz 56.711];
+x0zW = x /. FindRoot[Log[omStart[x, mZ, 3, x/rz, x]/0.120] == 0, {x, 50, 30, 90}];
+check["SW07e", Abs[omQP/0.120 - 1] < 0.02 && Abs[x0zW - 54.641] < 0.01,
+  "BesselK: the quasi-particle start x0 = 56.711 gives Omega h^2 = " <> dec[omQP, 4] <>
+   "; a stable zeugon (M_zeta = 1.537e13 GeV) needs x0 = M_zeta/T_d >= " <> dec[x0zW, 3] <> ", T_d <= " <>
+   sci[mZ/x0zW, 4] <> " GeV"];
+
+cpm = CharacteristicPolynomial[mfs.mfsDag, lmb];
+dth = D[cpm /. {dl -> d Exp[I th], dlc -> d Exp[-I th], dr -> d, drc -> d}, th];
+check["SW08a", Simplify[dth /. m1 -> 0] === 0 && Simplify[dth /. m2 -> 0] === 0 && Simplify[dth] =!= 0,
+  "symbolic: the derivative of CharacteristicPolynomial[M.M^dag] with respect to the axion angle vanishes identically for m_1 = 0 and for m_2 = 0 and not otherwise: either massless species leaves the axion massless"];
+
+vTh[th_?NumericQ, dd_, a1_, a2_] := Module[{mm = mf[dd Exp[2 I th], dd, a1, a2], m0 = mf[dd, dd, a1, a2]},
+   -NIntegrate[k2 Log[Re[Det[k2 IdentityMatrix[4] + mm.ConjugateTranspose[mm]]]/Re[Det[k2 IdentityMatrix[4] + m0.ConjugateTranspose[m0]]]],
+     {k2, 0, 1}, WorkingPrecision -> 30, PrecisionGoal -> 12]];
+hgt[dd_, a1_, a2_] := Module[{v = vTh[#, dd, a1, a2] & /@ {0, Pi/4, Pi/2, 3 Pi/4}}, Sqrt[(v[[3]] - v[[1]])^2 + (v[[4]] - v[[2]])^2]/2];
+dW = 1992/10000; mW = dW/1000;
+bRef = hgt[dW, mW, mW];
+rat = Table[hgt[dW, p[[1]] mW, p[[2]] mW]/bRef/(p[[1]] p[[2]]), {p, {{1, 4}, {4, 1}, {2, 2}, {1, 9}}}];
+check["SW08b", Max[Abs[rat - 1]] < 2*^-3 && hgt[dW, mW, 0] < 10^-20 bRef,
+  "NIntegrate (30 digits): height of the axion potential / (m_1 m_2), relative to equal masses: " <>
+   StringRiffle[dec[#, 5] & /@ rat, ", "] <> " at (m_1, m_2) = (1,4), (4,1), (2,2), (1,9) x 1e-3 Delta; zero for m_2 = 0: m_ax -> 2 sqrt(m_1 m_2)"];
+
+(* ---------- SW09a: xi_h with the ACT DR6 values of N_eff, by Solve on the quartic ---------- *)
+c9W = 4/7 (9 1075/10675)^(4/3);
+xiW[ne_, er_] := xx /. First[Solve[c9W xx^4 == ne + 2 er - 3044/1000 && xx > 0, xx, Reals]];
+xiVals = N[{xiW[299/100, 17/100], xiW[286/100, 13/100], xiW[289/100, 11/100]}];
+check["SW09a", Max[Abs[xiVals - {0.8691, 0.6240, 0.6024}]] < 1*^-4,
+  "Solve: xi_h <= " <> StringRiffle[dec[#, 4] & /@ xiVals, ", "] <> " for N_eff = 2.99 +/- 0.17 (Planck), 2.86 +/- 0.13 (ACT DR6), 2.89 +/- 0.11 (ACT DR6 with BBN)"];
 
 npass = Count[out, s_String /; StringContainsQ[s, " PASS "]];
 nfail = Count[out, s_String /; StringContainsQ[s, " FAIL "]];
