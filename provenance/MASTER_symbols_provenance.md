@@ -105,3 +105,27 @@ evaluated); it lists the assignments. Output cells and text cells are not read.
 `provenance/MASTER_symbols.md`, `.tex`, `.pdf`; this file `provenance/MASTER_symbols_provenance.md`, `.tex`, `.pdf`;
 `code/scripts/survey_inputs.py`; `code/wolfram/survey_notebook_definitions.wl`; `data/survey/inputs.csv`;
 `data/survey/glyph_counts.csv`.
+
+# 9. Revision 3 of the registry
+
+**Why.** Round 2 of the independent audit of the model and condensation documents found glyphs with two meanings
+inside one document, and two words (*gap*, *axion angle*) that the documents used differently. Revision 3 of the
+documents renamed these symbols. The registry was then brought into agreement with all three documents of Stages 2
+to 4.
+
+**How.** Every symbol of the three documents was listed from the documents themselves, by searching the mathematics
+of each document for each glyph. The list was compared with Sections 5.1 to 5.8 of the registry. Each difference was
+resolved in one of two ways. Where the registry name was better, the document was changed: the photon field strength
+became $F^{\rm em}_{\mu\nu}$ and the mixing angle $\varphi_{\rm mix}$. Otherwise the short form was recorded in
+Section 5.9 with its resolution. Section 5.9 now has a row for every short form and local symbol of the three
+documents. The collision table (Section 7), the glyph rule (Section 8) and the decisions (Section 9) were updated to
+match.
+
+**Figure labels.** The registry's rule that the cutoff is always $\Lambda_{\rm UV}$ was found broken in the figure
+labels, which wrote a bare $\Lambda$. The labels of every figure of Stages 3 and 4 were rewritten with the symbols of
+the documents, and the figures were made again. Commands:
+`wolframscript -file code/wolfram/condensate.wl`, `wolframscript -file code/wolfram/masschannel_figures.wl`,
+`wolframscript -file code/wolfram/dmde_figures.wl`.
+
+**Build.** `bash code/scripts/build_docs.sh provenance/MASTER_symbols.md`: gate 0 problems, 25 pages. There are
+thirty-eight overfull lines, all in the table of inputs of Section 3 and all under 3.3 points.

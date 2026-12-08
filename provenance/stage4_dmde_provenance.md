@@ -95,3 +95,32 @@ $2.6\times10^{-6}$ in Wolfram; the document states the common bound $3\times10^{
   (the vacuum energy cannot be the dark energy; the axion cannot be the dark energy; the amplitude mode cannot be the
   dark matter) rest on DD-VAC (three languages), DD-PLANCKF and DD-AMPW (two languages each).
 * The document has not yet been audited independently; the audit is recorded here when done.
+
+# 7. Revision within revision 3 of Stages 2 to 4
+
+**Why.** Round 2 of the independent audit covered the model and the condensation documents. Its findings on the
+names of the axion variables, on the anomalies of the Peccei-Quinn rotation, and on numbers without tags also apply
+to this document. This document was therefore revised with them. For this document it is the first revision.
+
+**Changes of the text.**
+
+* The axion potential is introduced through the axion phase $\theta_{\rm ax}$ (half the difference of the phases of
+  the left-handed and right-handed parts of the pair condensate). The shifted variable is
+  $\theta=\pi/2-\theta_{\rm ax}$ [C:CS-ANGLE], and $\psi=\theta-\pi/2=-\theta_{\rm ax}$. The symbol table gives one
+  row to each.
+* The bare mass is stated to be the only source of the axion potential: instanton and Pontryagin-density effects
+  through the anomalies of the PQ rotation are left out (new assumption AS-NOINST, also listed among the
+  assumptions).
+* "The potential is negligible at early times" was replaced by the physical reason: while the Hubble rate is much
+  larger than the axion mass, the friction of the expansion holds the field at its initial value.
+* Two sentences with numbers received their tags (DD-QUINT; CS-SETA and DD-QP for the decay constant at the cutoff
+  of $\xi=0.5$).
+* The bare $\Omega$ (relic density of one species) was added to the symbol table.
+* The figure labels now use the symbols of the document: $m_{\rm ax}$, $M_{\rm Pl}$, $H_0$, $T_{\rm d}$, $w_0$,
+  $w_a$, $\Delta N_{\rm eff}$, $\rho_{\rm DE}$ and the cutoff $\Lambda_{\rm UV}$. "Two standard deviations" is
+  written in words, as in the text. Command: `wolframscript -file code/wolfram/dmde_figures.wl`.
+
+No new computation was needed. The checks of this document were run again with the other programs of Stages 2 to 4,
+and all passed.
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage4_dmde.md`: gate 0 problems, 12 pages, no overfull line.

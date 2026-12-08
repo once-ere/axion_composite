@@ -135,3 +135,67 @@ convention $\mho\to e^{+ia\gamma^{\rm ch}}\mho$ is stated where it is used.
 
 **Build.** `bash code/scripts/build_docs.sh docs/stage2_model.md`: gate 0 problems, 12 pages, one overfull line of
 1.2 points.
+
+# 8. Revision 3 (after the second independent audit)
+
+**Why.** Round 2 of the independent audit (`audit/stage2_3_audit_round2.md`; reviewer restricted to this document,
+the condensation document and the claims ledger) did not accept revision 2 of this document. It reported three
+errors. The sentence about the anomaly traces linear in the zeugon charge with two global generators was false
+($\mathrm{Tr}\,Q_\zeta\,\mathrm{D3}\,\mathrm{PQ}=6$ and $\mathrm{Tr}\,Q_\zeta\,\mathrm{D3}\,\mathrm{A3}=2$). The ledger
+gave the PQ rotation of the pairing matrix with the sign opposite to the text. A clause about the contact term cited
+a ledger entry that does not contain it. The reviewer also found the following problems:
+
+* the words *gap* and *axion angle* meant other things than in the condensation document;
+* the anomalies of PQ and A3 had not been taken into account where the axion was called exactly massless;
+* pairs of one species had been excluded by a sign argument, not by a computation;
+* two sentences generalized from the computed couplings to all couplings;
+* symbols were missing from Appendix B.
+
+**New checks, run before the revised text was written** (program, then output, then sentence):
+
+* MA04 in Rust, Python and Wolfram (`code/rust/model_algebra/src/main.rs`, `code/python/model_algebra_check.py`,
+  `code/wolfram/model_algebra.wl`): the PQ rotation of the pairing matrix for both sign conventions of the rotation.
+  The text was right; the ledger entry MA-PQROT now states both conventions. Commands:
+  `cargo run --release --manifest-path code/rust/Cargo.toml -p model_algebra`,
+  `python3 code/python/model_algebra_check.py`, `wolframscript -file code/wolfram/model_algebra.wl` (each under two
+  seconds). Output: `reports/model_algebra_rust.txt`, `reports/model_algebra_python.txt`,
+  `reports/model_algebra_wolfram.txt`.
+* MA13e in the same three programs: every trace linear in the zeugon charge that contains D3, and the pure traces of
+  the unbroken groups A3 and D3. The ledger entry MA-ANOM2 now lists every trace and names MA13e among its checks.
+* CH09-rs, CHP5-py, CHP6-py and CHW6 (`code/rust/condensate/src/bin/channels.rs`, `code/python/channels_check.py`,
+  `code/wolfram/channels.wl`): pairs of one species, mixed particle-antiparticle channels and particle-antiparticle
+  channels of one species other than the Dirac mass, computed with the linearized ladder operators of the
+  condensation document (ledger entry CH-SAMESP). The computation showed that the sign argument of revision 2 was
+  incomplete: in some channels the Dirac structure reverses the sign of the zeugon kernel, so that the zeugon attracts
+  a pair of one species. The attraction is weak, and in set A no pair of one species forms. The provenance of the
+  condensation document describes the programs in detail.
+
+**Ledger.** New entries CH-SAMESP, AS-NOINST and LIT-ELITZUR. Corrected statements: MA-PQROT, MA-ANOM2 (with its
+checks), MA-SAMESP, MA-FIERZPA, MA-GROUP2 and MA-SINGLE.
+
+**Changes of the text.**
+
+* The anomaly paragraph gives every trace linear in $Q_\zeta$. PQ and A3 have $\mathcal Z\tilde{\mathcal Z}$
+  anomalies, and PQ also has a gravitational anomaly. The document now states, as the assumption AS-NOINST, that
+  instanton and Pontryagin-density effects are left out; this is what makes PQ and A3 exact symmetries at
+  $m_\mho=0$. The ζ-anomaly-free combination $3\,\mathrm{PQ}-5\,\mathrm{A3}$ is discussed.
+* Terminology. The document now follows the condensation document: the pair amplitude ($\Sigma(p)$, $\Delta$) is
+  distinct from the gap $\sqrt{\Delta^2+m_\mho^2}$. $\theta_{\rm ax}$ is the axion phase, and
+  $\theta=\pi/2-\theta_{\rm ax}$ is the shifted variable.
+* The paragraph on pairs of one species reports the computation CH-SAMESP, including the couplings at which such
+  pairs would form.
+* The statements about $\lambda_\zeta=0.3$ are limited to the computed sets R and Z, and the energy comparison with
+  the mass phase is said to be made in the CJT method only.
+* The clause on the contact term is tagged [Def] with its argument and cites MA-FIERZPA.
+* The remaining items:
+  * the placeholder names XXX and UNK are explained;
+  * the heavy-zeugon mass is $M_h$;
+  * the photon field strength is $F^{\rm em}_{\mu\nu}$;
+  * the spinor components are $n,n'$ and the species $i,j$;
+  * a phase with both a pair amplitude and a Dirac mass is NOT COMPUTED;
+  * Appendix B lists every symbol.
+
+The audit file records the resolution of every finding (its Section 3).
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage2_model.md`: gate 0 problems, 15 pages, one overfull line of
+1.2 points.

@@ -147,3 +147,86 @@ CS-SETZ, CS-HSAMP, CH-COMB and AS-LADDER now contain the numbers the document qu
 
 **Build.** `bash code/scripts/build_docs.sh docs/stage3_condensation.md`: gate 0 problems, 22 pages, eight overfull
 lines of at most 3.7 points.
+
+# 8. Revision 3 (after the second independent audit)
+
+**Why.** Round 2 of the independent audit (`audit/stage2_3_audit_round2.md`) accepted revision 2 of this document
+with revisions. The reviewer redid the derivations by hand and found no equation error. It required the following:
+
+* correct verbal signs of the CJT terms;
+* a statement of what the ladder omits in the $R_\xi$ gauges;
+* narrower wording of four negative claims and of the scope of the channel analysis;
+* definitions of the pair fields and of the PQ rotation;
+* new names for glyphs that had two meanings;
+* a complete symbol table;
+* a statement of the normalization $\rho_0^2=2v^2$;
+* honest statements about the languages, the gauges, set Z and the choice of set A.
+
+**New checks, run before the revised text was written** (program, then output, then sentence):
+
+* CS03 (Rust, Wolfram): the amplitude-mode check extended to the total coupling $K$ from 1.05 to 3, which includes
+  the value 1.149 of the HS vacuum of set A (ledger CS-HSAMP).
+* CS16b-rs and CP20-py (`code/rust/condensate/src/main.rs`, `code/python/condensate_check.py`): the second stationary
+  point of the KS potential, a maximum at $\Delta=0.74187\,\Lambda_{\rm UV}$ for every $K$ (new ledger entry
+  CS-KSMAX).
+* MC09b-rs and MP10-py (`code/rust/condensate/src/bin/masschannel.rs`, `code/python/masschannel_check.py`): the
+  excluded grid point $(\kappa,\lambda)=(0.8,0.10)$ in both gauges and all three methods (new ledger entry
+  MC-WINDOWX).
+* CS20-rs and CP21-py: the onset of pairing in $\kappa$ at $\lambda=0.15$ in the Feynman gauge, for the three
+  methods (new ledger entry CS-ONSET).
+* CH09-rs, CHP5-py, CHP6-py and CHW6 (`code/rust/condensate/src/bin/channels.rs`, `code/python/channels_check.py`,
+  `code/wolfram/channels.wl`): the channels outside the competition of mixed pairs. The three classes are pairs of
+  one species (operators $-2\lambda\mathcal A_c$ and $-\tfrac12\lambda\mathcal A_c$), mixed particle-antiparticle
+  channels ($-(\kappa\mathcal A^{\rm contact}_c+\lambda\mathcal A_c)$), and particle-antiparticle channels of one
+  species other than the Dirac mass ($2\lambda\mathcal A_c$, $\tfrac12\lambda\mathcal A_c$). The Rust program now
+  computes the lowest as well as the largest real eigenvalue of every operator, from one complete set of eigenvalues
+  (Hessenberg reduction and shifted QR). It writes `data/channels/same_species.csv` and
+  `data/channels/small_extremes.csv`, and a column of lowest eigenvalues in `data/channels/combined_sets.csv`.
+* The Python program has its own general eigenvalue solver: reduction to Hessenberg form and the shifted QR
+  algorithm, written from the description in Numerical Recipes (second edition, Sections 11.5 and 11.6). It compares
+  sixty extreme eigenvalues on a small grid with the Rust values to a relative $10^{-9}$. Eigenvalues smaller than
+  0.05 in size are compared only as small, because clusters of eigenvalues near zero are ill-conditioned.
+* Precomputing the Dirac traces once per angle node reduced the run time of the Python program from 317 s to 48 s,
+  with identical results. The Wolfram program reads the Rust tables and checks the same three conclusions on its own
+  grid.
+
+The three programs agree on the conclusions. The zeugon attracts a pair of one species in the channels J0-odd,
+J1-odd and J2s-odd (with their $\gamma_5$ partners) and in J2a-even, which the sign argument of revision 2 had
+missed. Such a pair forms only for $\lambda$ at least about 1 ($\mho_1\mho_1$) or 4 ($\mho_2\mho_2$). Set A is
+stable in all three classes (ledger CH-SAMESP). The numbers differ between the languages because each uses its own
+grid, and all of them lie far from the coupling 0.15 of set A. Commands:
+
+* `cargo run --release --manifest-path code/rust/Cargo.toml -p condensate --bin channels` (about 31 s);
+* `python3 code/python/channels_check.py` (about 48 s);
+* `wolframscript -file code/wolfram/channels.wl`.
+
+Outputs: `reports/channels_rust.txt`, `reports/channels_python.txt`, `reports/channels_wolfram.txt`.
+
+**The claims gate.** `code/scripts/claims_gate.py` had a fault. A display equation whose closing `$$` ended a line
+that began with other text left the gate in the state "inside a display", so the sentence checks were switched off
+for the rest of the document. The fault was corrected (a line with an odd number of `$$` now toggles the state). The
+sentences it uncovered were tagged or reworded before the build.
+
+**Ledger.** New entries CH-SAMESP, CS-KSMAX, CS-ONSET, MC-WINDOWX, AS-NOINST and LIT-ELITZUR. Statements made
+precise: CS-HSAMP, CS-KSBOUND, CS-NAIVEHS, CS-AXMASS, CS-SETZ, CS-LOOPS, CH-ZEUGON and CH-COMB (now "mixed-species
+pair channels"), and AS-LADDER (the omissions of the ladder).
+
+**Changes of the text.** Each finding of the audit is answered; the audit file lists them one by one (its Section 3).
+The main changes:
+
+* Section 2 defines the pair fields, the PQ rotation and the word superfluid, and says which results are given in the
+  Feynman gauge only.
+* Section 7.2 reports the computed channels outside the competition of mixed pairs.
+* Section 9 lists the results checked in one language only.
+* Symbols with two meanings were renamed: $\varepsilon_c$, $\varepsilon_m$, $\int_k$, $r_c$, $\tau_m$, $\delta_m$,
+  $\mathcal P$, $\mathcal W$, $\Omega_k$, $\omega_{pk}$, $\varphi_{\rm mix}$ and $y$.
+* Appendices A and B were rewritten.
+* The figure labels use the same symbols, with the cutoff written $\Lambda_{\rm UV}$.
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage3_condensation.md`: gate 0 problems, 27 pages, seven overfull
+lines of at most 3.8 points (all in one table of numbers).
+
+**The document converter.** This provenance contains a dollar sign inside a piece of code, which
+`code/scripts/md2tex.py` passed to LaTeX unescaped, so the first build of this file stopped with a LaTeX error. The
+converter now escapes a dollar sign inside code. The `.tex` files of the Stage 2, Stage 3 and Stage 4 documents and of
+the symbol registry were converted again with the corrected converter and are byte for byte the same as before.

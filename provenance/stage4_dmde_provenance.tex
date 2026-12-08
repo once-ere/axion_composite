@@ -67,4 +67,21 @@ While the document was written, every quoted number was compared with the report
 \item Four claims rest on one language only (DD-ZP1, DD-VACSM and DD-OVERSHOOT in Python; DD-ZEUGHEAVY in Rust); none of them is a negative claim. The negative claims (the vacuum energy cannot be the dark energy; the axion cannot be the dark energy; the amplitude mode cannot be the dark matter) rest on DD-VAC (three languages), DD-PLANCKF and DD-AMPW (two languages each).
 \item The document has not yet been audited independently; the audit is recorded here when done.
 \end{itemize}
+\section{Revision within revision 3 of Stages 2 to 4}
+\textbf{Why.} Round 2 of the independent audit covered the model and the condensation documents. Its findings on the names of the axion variables, on the anomalies of the Peccei-Quinn rotation, and on numbers without tags also apply to this document. This document was therefore revised with them. For this document it is the first revision.
+
+\textbf{Changes of the text.}
+
+\begin{itemize}
+\item The axion potential is introduced through the axion phase $\theta_{\rm ax}$ (half the difference of the phases of the left-handed and right-handed parts of the pair condensate). The shifted variable is $\theta=\pi/2-\theta_{\rm ax}$ [C:CS-ANGLE], and $\psi=\theta-\pi/2=-\theta_{\rm ax}$. The symbol table gives one row to each.
+\item The bare mass is stated to be the only source of the axion potential: instanton and Pontryagin-density effects through the anomalies of the PQ rotation are left out (new assumption AS-NOINST, also listed among the assumptions).
+\item ``The potential is negligible at early times'' was replaced by the physical reason: while the Hubble rate is much larger than the axion mass, the friction of the expansion holds the field at its initial value.
+\item Two sentences with numbers received their tags (DD-QUINT; CS-SETA and DD-QP for the decay constant at the cutoff of $\xi=0.5$).
+\item The bare $\Omega$ (relic density of one species) was added to the symbol table.
+\item The figure labels now use the symbols of the document: $m_{\rm ax}$, $M_{\rm Pl}$, $H_0$, $T_{\rm d}$, $w_0$, $w_a$, $\Delta N_{\rm eff}$, $\rho_{\rm DE}$ and the cutoff $\Lambda_{\rm UV}$. ``Two standard deviations'' is written in words, as in the text. Command: \texttt{wolframscript -{}\allowbreak{}file code/\allowbreak{}wolfram/\allowbreak{}dmde\_\allowbreak{}figures.\allowbreak{}wl}.
+\end{itemize}
+No new computation was needed. The checks of this document were run again with the other programs of Stages 2 to 4, and all passed.
+
+\textbf{Build.} \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh docs/\allowbreak{}stage4\_\allowbreak{}dmde.\allowbreak{}md}: gate 0 problems, 12 pages, no overfull line.
+
 \end{document}

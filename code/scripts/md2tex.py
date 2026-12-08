@@ -49,8 +49,10 @@ def esc(text: str) -> str:
 
 def esc_code(text: str) -> str:
     """Escape text that is printed in the typewriter font (\\texttt)."""
+    # a dollar sign in code is printed as it stands (it must not open mathematics)
+    t = esc(text).replace("$", "\\$")
     # allow a line break after '/', '_', '.' and '-' so that long paths do not stick out of the margin
-    t = esc(text).replace("-", "-{}\\allowbreak{}").replace("/", "/\\allowbreak{}")
+    t = t.replace("-", "-{}\\allowbreak{}").replace("/", "/\\allowbreak{}")
     return t.replace("\\_", "\\_\\allowbreak{}").replace(".", ".\\allowbreak{}")
 
 

@@ -1,5 +1,5 @@
 model_algebra.wl  (15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026))
-Mon 7 Dec 2026 20:01:35
+Mon 7 Dec 2026 21:27:09
 CHECK MA01 PASS Clifford relation {g^m,g^n} = 2 eta^mn and gch = diag(-1,-1,1,1)
 CHECK MA02 PASS Sing and C antisymmetric; S^T Sing S = Sing, S^T C S = C for 4 exact SL(2,C) elements
 CHECK MA03 PASS parity: g0^T Sing g0 = +Sing (scalar pair), g0^T C g0 = -C (pseudoscalar pair)

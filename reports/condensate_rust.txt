@@ -60,5 +60,5 @@ GRID set A: max rel. change vs 800 nodes: 200 nodes 2.82e-5, 400 nodes (producti
 GRID set R: max rel. change vs 800 nodes: 200 nodes 1.79e-3, 400 nodes (production) 6.80e-5
 GRID set Z: max rel. change vs 800 nodes: 200 nodes 1.10e-2, 400 nodes (production) 1.50e-3
 CHECK CS19-rs PASS  set A production values (400 nodes) differ from 800-node values by at most 1.6e-7 (relative); see the GRID lines for sets R and Z
-# elapsed 27.70 s
+# elapsed 27.71 s
 # SUMMARY 33 PASS, 0 FAIL

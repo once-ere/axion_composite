@@ -76,4 +76,4 @@ WINDOW-GAPS kappa = 0.95 lambda = 0.25 Landau : CJT Sigma(0) = 3.0737e-1, HS Del
 WINDOW kappa = 0.95 lambda = 0.25: min gap over methods and gauges = 2.5132e-1; max mass-channel mu = 0.4924; paired below mass phase: true -> VIABLE
 CHECK MC09-rs PASS  viable (kappa, lambda) on the scan kappa in {0.8, 0.9, 0.95}, lambda in {0.10, 0.15, 0.20, 0.25}: [(0.8, 0.15), (0.8, 0.2), (0.8, 0.25), (0.9, 0.1), (0.9, 0.15), (0.9, 0.2), (0.9, 0.25), (0.95, 0.1), (0.95, 0.15), (0.95, 0.2), (0.95, 0.25)]; set A = (0.9, 0.15) is viable
 CHECK MC09b-rs PASS  (kappa, lambda) = (0.8, 0.10) is excluded by the Landau gauge, in which none of the three methods has a gap; in the Feynman gauge all three condense, HS and KS only weakly: Feynman CJT 3.5038e-2, HS 1.7414e-3, KS 1.4833e-3; Landau CJT 0.0000e0, HS 0.0000e0, KS 0.0000e0
-# SUMMARY: 10 PASS, 0 FAIL; run time 67.9 s
+# SUMMARY: 10 PASS, 0 FAIL; run time 67.7 s

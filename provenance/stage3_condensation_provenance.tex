@@ -91,4 +91,55 @@ Two numbers of the first draft were corrected after comparison with the report b
 \end{itemize}
 \textbf{Build.} \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh docs/\allowbreak{}stage3\_\allowbreak{}condensation.\allowbreak{}md}: gate 0 problems, 22 pages, eight overfull lines of at most 3.7 points.
 
+\section{Revision 3 (after the second independent audit)}
+\textbf{Why.} Round 2 of the independent audit (\texttt{audit/\allowbreak{}stage2\_\allowbreak{}3\_\allowbreak{}audit\_\allowbreak{}round2.\allowbreak{}md}) accepted revision 2 of this document with revisions. The reviewer redid the derivations by hand and found no equation error. It required the following:
+
+\begin{itemize}
+\item correct verbal signs of the CJT terms;
+\item a statement of what the ladder omits in the $R_\xi$ gauges;
+\item narrower wording of four negative claims and of the scope of the channel analysis;
+\item definitions of the pair fields and of the PQ rotation;
+\item new names for glyphs that had two meanings;
+\item a complete symbol table;
+\item a statement of the normalization $\rho_0^2=2v^2$;
+\item honest statements about the languages, the gauges, set Z and the choice of set A.
+\end{itemize}
+\textbf{New checks, run before the revised text was written} (program, then output, then sentence):
+
+\begin{itemize}
+\item CS03 (Rust, Wolfram): the amplitude-mode check extended to the total coupling $K$ from 1.05 to 3, which includes the value 1.149 of the HS vacuum of set A (ledger CS-HSAMP).
+\item CS16b-rs and CP20-py (\texttt{code/\allowbreak{}rust/\allowbreak{}condensate/\allowbreak{}src/\allowbreak{}main.\allowbreak{}rs}, \texttt{code/\allowbreak{}python/\allowbreak{}condensate\_\allowbreak{}check.\allowbreak{}py}): the second stationary point of the KS potential, a maximum at $\Delta=0.74187\,\Lambda_{\rm UV}$ for every $K$ (new ledger entry CS-KSMAX).
+\item MC09b-rs and MP10-py (\texttt{code/\allowbreak{}rust/\allowbreak{}condensate/\allowbreak{}src/\allowbreak{}bin/\allowbreak{}masschannel.\allowbreak{}rs}, \texttt{code/\allowbreak{}python/\allowbreak{}masschannel\_\allowbreak{}check.\allowbreak{}py}): the excluded grid point $(\kappa,\lambda)=(0.8,0.10)$ in both gauges and all three methods (new ledger entry MC-WINDOWX).
+\item CS20-rs and CP21-py: the onset of pairing in $\kappa$ at $\lambda=0.15$ in the Feynman gauge, for the three methods (new ledger entry CS-ONSET).
+\item CH09-rs, CHP5-py, CHP6-py and CHW6 (\texttt{code/\allowbreak{}rust/\allowbreak{}condensate/\allowbreak{}src/\allowbreak{}bin/\allowbreak{}channels.\allowbreak{}rs}, \texttt{code/\allowbreak{}python/\allowbreak{}channels\_\allowbreak{}check.\allowbreak{}py}, \texttt{code/\allowbreak{}wolfram/\allowbreak{}channels.\allowbreak{}wl}): the channels outside the competition of mixed pairs. The three classes are pairs of one species (operators $-2\lambda\mathcal A_c$ and $-\tfrac12\lambda\mathcal A_c$), mixed particle-antiparticle channels ($-(\kappa\mathcal A^{\rm contact}_c+\lambda\mathcal A_c)$), and particle-antiparticle channels of one species other than the Dirac mass ($2\lambda\mathcal A_c$, $\tfrac12\lambda\mathcal A_c$). The Rust program now computes the lowest as well as the largest real eigenvalue of every operator, from one complete set of eigenvalues (Hessenberg reduction and shifted QR). It writes \texttt{data/\allowbreak{}channels/\allowbreak{}same\_\allowbreak{}species.\allowbreak{}csv} and \texttt{data/\allowbreak{}channels/\allowbreak{}small\_\allowbreak{}extremes.\allowbreak{}csv}, and a column of lowest eigenvalues in \texttt{data/\allowbreak{}channels/\allowbreak{}combined\_\allowbreak{}sets.\allowbreak{}csv}.
+\item The Python program has its own general eigenvalue solver: reduction to Hessenberg form and the shifted QR algorithm, written from the description in Numerical Recipes (second edition, Sections 11.5 and 11.6). It compares sixty extreme eigenvalues on a small grid with the Rust values to a relative $10^{-9}$. Eigenvalues smaller than 0.05 in size are compared only as small, because clusters of eigenvalues near zero are ill-conditioned.
+\item Precomputing the Dirac traces once per angle node reduced the run time of the Python program from 317 s to 48 s, with identical results. The Wolfram program reads the Rust tables and checks the same three conclusions on its own grid.
+\end{itemize}
+The three programs agree on the conclusions. The zeugon attracts a pair of one species in the channels J0-odd, J1-odd and J2s-odd (with their $\gamma_5$ partners) and in J2a-even, which the sign argument of revision 2 had missed. Such a pair forms only for $\lambda$ at least about 1 ($\mho_1\mho_1$) or 4 ($\mho_2\mho_2$). Set A is stable in all three classes (ledger CH-SAMESP). The numbers differ between the languages because each uses its own grid, and all of them lie far from the coupling 0.15 of set A. Commands:
+
+\begin{itemize}
+\item \texttt{cargo run -{}\allowbreak{}-{}\allowbreak{}release -{}\allowbreak{}-{}\allowbreak{}manifest-{}\allowbreak{}path code/\allowbreak{}rust/\allowbreak{}Cargo.\allowbreak{}toml -{}\allowbreak{}p condensate -{}\allowbreak{}-{}\allowbreak{}bin channels} (about 31 s);
+\item \texttt{python3 code/\allowbreak{}python/\allowbreak{}channels\_\allowbreak{}check.\allowbreak{}py} (about 48 s);
+\item \texttt{wolframscript -{}\allowbreak{}file code/\allowbreak{}wolfram/\allowbreak{}channels.\allowbreak{}wl}.
+\end{itemize}
+Outputs: \texttt{reports/\allowbreak{}channels\_\allowbreak{}rust.\allowbreak{}txt}, \texttt{reports/\allowbreak{}channels\_\allowbreak{}python.\allowbreak{}txt}, \texttt{reports/\allowbreak{}channels\_\allowbreak{}wolfram.\allowbreak{}txt}.
+
+\textbf{The claims gate.} \texttt{code/\allowbreak{}scripts/\allowbreak{}claims\_\allowbreak{}gate.\allowbreak{}py} had a fault. A display equation whose closing \texttt{\$\$} ended a line that began with other text left the gate in the state ``inside a display'', so the sentence checks were switched off for the rest of the document. The fault was corrected (a line with an odd number of \texttt{\$\$} now toggles the state). The sentences it uncovered were tagged or reworded before the build.
+
+\textbf{Ledger.} New entries CH-SAMESP, CS-KSMAX, CS-ONSET, MC-WINDOWX, AS-NOINST and LIT-ELITZUR. Statements made precise: CS-HSAMP, CS-KSBOUND, CS-NAIVEHS, CS-AXMASS, CS-SETZ, CS-LOOPS, CH-ZEUGON and CH-COMB (now ``mixed-species pair channels''), and AS-LADDER (the omissions of the ladder).
+
+\textbf{Changes of the text.} Each finding of the audit is answered; the audit file lists them one by one (its Section 3). The main changes:
+
+\begin{itemize}
+\item Section 2 defines the pair fields, the PQ rotation and the word superfluid, and says which results are given in the Feynman gauge only.
+\item Section 7.2 reports the computed channels outside the competition of mixed pairs.
+\item Section 9 lists the results checked in one language only.
+\item Symbols with two meanings were renamed: $\varepsilon_c$, $\varepsilon_m$, $\int_k$, $r_c$, $\tau_m$, $\delta_m$, $\mathcal P$, $\mathcal W$, $\Omega_k$, $\omega_{pk}$, $\varphi_{\rm mix}$ and $y$.
+\item Appendices A and B were rewritten.
+\item The figure labels use the same symbols, with the cutoff written $\Lambda_{\rm UV}$.
+\end{itemize}
+\textbf{Build.} \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh docs/\allowbreak{}stage3\_\allowbreak{}condensation.\allowbreak{}md}: gate 0 problems, 27 pages, seven overfull lines of at most 3.8 points (all in one table of numbers).
+
+\textbf{The document converter.} This provenance contains a dollar sign inside a piece of code, which \texttt{code/\allowbreak{}scripts/\allowbreak{}md2tex.\allowbreak{}py} passed to LaTeX unescaped, so the first build of this file stopped with a LaTeX error. The converter now escapes a dollar sign inside code. The \texttt{.\allowbreak{}tex} files of the Stage 2, Stage 3 and Stage 4 documents and of the symbol registry were converted again with the corrected converter and are byte for byte the same as before.
+
 \end{document}
