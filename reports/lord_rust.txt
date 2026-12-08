@@ -1,0 +1,64 @@
+# lord (Rust): checks of Section 4 of E. A. Lord (1971), of the Section 1 relations used, and of the
+# association of Lord's SL(2,C) with the unit bi-quaternions of the project.  Jets of total degree 4 at x = 0.
+CHECK LD1.02-rs PASS sigmabar^mu = -eps sigma^(mu T) eps = (1, -sigma): residual 0.0e0
+CHECK LD1.03-rs PASS (1/2)(sigma^mu sigmabar^nu + sigma^nu sigmabar^mu) = eta^(mu nu): residual 0.0e0
+CHECK LD1.05-rs PASS [sigma^(mu nu), sigma^(rho sigma)] = 2(eta^(nu sigma) sigma^(rho mu) - eta^(mu sigma) sigma^(rho nu) + eta^(mu rho) sigma^(sigma nu) - eta^(nu rho) sigma^(sigma mu)): residual 0.0e0
+CHECK LD1.07-rs PASS sigma_(mu nu) is self-dual with the dual (1.6) fbar_(mu nu) = (1/2) i eps_(mu nu rho sigma) f^(rho sigma), eps_0123 = 1: residual 0.0e0 (anti-self-dual residual 2.00)
+CHECK LD1.10-rs PASS (1/2)(gamma^mu gamma^nu + gamma^nu gamma^mu) = eta^(mu nu): residual 0.0e0
+CHECK LD1.11-rs PASS gamma^mu gamma^5 + gamma^5 gamma^mu = 0 and (gamma^5)^2 = 1: residuals 0.0e0, 0.0e0
+CHECK LD1.13-rs PASS gamma^5 = -i gamma^0 gamma^1 gamma^2 gamma^3 = -(1/24) i eps_(mu nu rho sigma) gamma^mu gamma^nu gamma^rho gamma^sigma = diag(1,1,-1,-1): residual 0.0e0
+CHECK LD1.14-rs PASS C gamma^mu C^-1 = -gamma^(mu T) with C = diag(eps, -eps): residual 0.0e0
+CHECK LD1.15-rs PASS gamma^(mu nu) = diag(sigma^(mu nu), -sigma^(mu nu dag)): residual 0.0e0
+CHECK LD1.17-rs PASS gamma_5 gamma_(mu nu) = gamma_(mu nu) gamma_5 = (1/2) i eps_(mu nu rho sigma) gamma^(rho sigma): residuals 0.0e0, 0.0e0
+CHECK LD1.23-rs PASS eps S = (S^T)^-1 eps for a unimodular S: residual 2.2e-16
+CHECK LD1.08-rs PASS L = 1 + (1/4) lambda_(mu nu) sigma^(mu nu) solves Lambda_nu^mu L sigma^nu L^dag = sigma^mu to first order: residual 0.0e0 (with -1/4: 3.33)
+CHECK LD4.01-rs PASS S(x) is unimodular (all Taylor coefficients of det S - 1): 1.2e-16
+CHECK LD4.04-rs PASS under (4.2) sigma^a -> S sigma^a S^dag, the sigmabar^a of (4.3) go to (S^dag)^-1 sigmabar^a S^-1 (4.4): residual 3.4e-16
+CHECK LD4.05-rs PASS the gamma^a(x) of (4.5) go to S gamma^a S^-1 with S = diag(S, (S^dag)^-1) of (4.1): residual 3.4e-16
+CHECK LD4.05b-rs PASS frame fields sigma^a = S sigma^a S^dag: {gamma^a, gamma^b} = 2 eta^(ab) (residual 5.6e-16); arbitrary Hermitian fields: {gamma^a, gamma^b} = 2 N(sigma^a, sigma^b) with N the polarized determinant (residual 4.4e-16), which differs from eta^(ab) (by 0.57): the constant eta used in (4.24) requires frame fields
+CHECK LD4.06-rs PASS d_a(AB) = (d_a A) B + A d_a B and d_a C = 0 for constant C: residual 2.5e-16
+CHECK LD4.07-rs PASS [d_a, d_b] = X_ab^c d_c with X_ab^c = (d_a H_b^mu - d_b H_a^mu)(H^-1)_mu^c: residual 2.5e-16
+CHECK LD4.07a-rs PASS Jacobi identity d_(a X_bc)^f + X_(bc^e X_a)e^f = 0 (cyclic sums): residual 2.4e-16
+CHECK LD4.08-rs PASS sigma^a(x) = Lambda^a_b L(x) sigma^b(x) L^dag(x) with constant Lambda (a Lorentz matrix, residual 6.7e-16) and L(x) = S(x) L0 S(x)^-1: residual 2.4e-15
+CHECK LD4.09-rs PASS generators: L(x) = 1 + (1/4) lambda_ab sigma^ab(x) with sigma^ab(x) = (1/2)(sigma^a sigmabar^b - sigma^b sigmabar^a)(x) solves (4.8) to first order: residual 5.6e-16 (with -1/4: 3.82)
+CHECK LD4.12a-rs PASS gamma^a = Lambda^a_b L gamma^b L^-1 with L(x) of (4.10): residual 2.2e-15
+CHECK LD4.12b-rs PASS (4.11) is not invariant under (4.12): gamma^a d'_a (L psi) - L gamma^a d_a psi = L gamma^b L^-1 (d_b L) psi (residual 6.8e-16), whose size at x = 0 is 1.076 (not zero)
+CHECK LD4.13-rs PASS D_a psi = d_a psi - Gamma_a psi and D_a psibar = d_a psibar + psibar Gamma_a give D_a(psibar psi) = d_a(psibar psi): residual 2.8e-16
+CHECK LD4.14-rs PASS D_a psi is covariant iff Gamma_a -> (Lambda^-1)_a^b [L Gamma_b L^-1 + (d_b L) L^-1] (residual 7.0e-16); the printed + L d_a L^-1, read as L (d_a L^-1), fails (residual 0.687; with (Lambda^-1)_a^b on it 1.066); (d_a L) L^-1 without (Lambda^-1) also fails (0.383)
+CHECK LD4.15-rs PASS with Gamma_a = (1/2) g a_abc gamma^bc (4.15): tr(gamma_bc Gamma_a) = -4 g a_abc, so a_abc = -(1/(4g)) tr(gamma_bc Gamma_a): residual 1.6e-15
+CHECK LD4.16-rs PASS a_abc -> (Lambda^-1)_a^e (Lambda^-1)_b^f (Lambda^-1)_c^g a_efg - (1/(4g)) tr[gamma_bc (d'_a L) L^-1] (residual 1.0e-15); the printed form fails (2.663); with only two factors Lambda^-1 (1.564) or with the coefficient 1/g (2.695) it also fails
+CHECK LD4.18-rs PASS (4.17) for lower and (4.18) for upper indices give D_a(v_b w^b) = d_a(v_b w^b): residual 1.1e-16
+CHECK LD4.19-rs PASS d_a gamma_b - [Gamma_a, gamma_b] lies in the span of the gamma_e, so D_a gamma_b = 0 fixes C_ba^e = (1/4) tr[(d_a gamma_b - [Gamma_a, gamma_b]) gamma^e]: residual 4.8e-16
+CHECK LD4.20-rs PASS from (4.15) as printed and (4.19): C_ba^e = 2 g a_ab^e + (1/4) tr[(d_a gamma_b) gamma^e] (residual 7.8e-16); with Gamma_a = (1/4) g a_abc gamma^bc instead: C_ba^e = g a_ab^e + (1/4) tr[(d_a gamma_b) gamma^e] (residual 5.0e-16); the printed g a_ab^e + (1/2) tr[(d_a gamma_b) gamma^e] fails (1.310)
+CHECK LD4.23-rs PASS (4.21) = tensor part of (4.23) + 2c (Lambda^-1)_a^f tr[gamma_b^e (d_f L) L^-1], c = 1/2 the coefficient of the trace in (4.20) (residual 4.4e-15); the printed second term + (1/2) tr[gamma_b^e L d_a L^-1] fails (2.784)
+CHECK LD4.23b-rs PASS C_ba^e defined by (4.19) is a tensor under (4.12): C' = (Lambda^-1)_b^f (Lambda^-1)_a^g Lambda^e_h C_fg^h, residual 3.8e-15
+CHECK LD4.24-rs PASS C_bae = -C_eab (residual 6.8e-16); (d_a gamma_b) gamma_e + gamma_b d_a gamma_e has zero trace (2.6e-15) but is not the zero matrix for b != e (0.841): the argument after (4.24) holds under the trace
+CHECK LD4.25-rs PASS for any M_a^f: M_a^f eps_fbcd + M_b^f eps_afcd + M_c^f eps_abfd + M_d^f eps_abcf = M_f^f eps_abcd (residual 0.0e0); for M_a^f = C_ae^f of (4.19) the sum and C_fe^f vanish (4.7e-16), so D_e eps_abcd = 0 (by (4.17) the four terms carry a minus sign, which does not change the conclusion)
+CHECK LD4.26-rs PASS C gamma^a(x) C^-1 = -gamma^a(x)^T (0.0e0); S C^-1 S^T = C^-1 for the gauge group (1.1e-16); Gamma_a C^-1 + C^-1 Gamma_a^T = 0 (1.2e-16); D_a (gamma_bc C^-1) = 0 (1.4e-15): D_a commutes with the spinor-tensor maps (2.1), (2.7)
+CHECK LD4.30-rs PASS gamma^5 -> S gamma^5 S^-1 = gamma^5 for S = diag(S, (S^dag)^-1): residual 1.1e-16
+CHECK LD4.31-rs PASS D_a psi -> S D_a psi iff Gamma_a -> S Gamma_a S^-1 + (d_a S) S^-1 (residual 3.3e-16); the printed + S d_a S^-1, read as S (d_a S^-1), fails (0.657)
+CHECK LD4.32-rs PASS a_abc -> a_abc - (1/(4g)) tr[gamma'_bc (d_a S) S^-1] with gamma' = S gamma S^-1 (residual 5.5e-16); the printed a_abc - (1/g) tr[gamma_bc S d_a S^-1] fails with the old gamma (1.860) and with the new gamma (1.235)
+CHECK LD4.32b-rs PASS the C_ba^e of (4.19) are invariant under the gauge group (4.30), (4.31): residual 6.9e-16
+CHECK LD4.36-rs PASS with g^(mu nu) = h_a^mu h^(a nu) (4.34): eta_ab = h_a^mu h_b mu (4.36): residual 4.4e-16
+CHECK LD4.37-rs PASS with (4.37) read as D_a h_b^rho = d_a h_b^rho - C_ba^rho + Gamma_ba^rho = 0 and (4.38) read as D_a v^rho = d_a v^rho + Gamma_(mu a)^rho v^mu: (4.38) agrees with (4.18) on v^rho = h_e^rho v^e (residual 4.4e-16) and D_mu g_(rho sigma) = 0 (residual 1.8e-15); the printed d_a h_a^rho, taken literally, gives a connection that is not metric-compatible (0.896)
+CHECK LD4.39-rs PASS [d_mu, d_nu] = Y_(mu nu)^rho d_rho with Y = X_(mu nu)^rho + (d_mu h_nu^a - d_nu h_mu^a) h_a^rho: residual 6.8e-16
+CHECK LD4.41-rs PASS under (4.40) with an invertible G (det G = 1.325 at x = 0, not 1): Y' = (G^-1)^a_mu (G^-1)^b_nu G^rho_c Y_ab^c - (G^-1)^a_mu (G^-1)^l_nu (d_a G^rho_l - d_l G^rho_a) (residual 2.2e-15; here the bracket is 0.424, not zero): Y is a tensor exactly when (4.41) holds
+CHECK LD4.42-rs PASS Gamma_(mu nu)^rho -> (G^-1)^beta_nu [(G^-1)^alpha_mu Gamma_(alpha beta)^gamma G^rho_gamma + G^rho_alpha d_beta (G^-1)^alpha_mu] for a change of coordinates with det G = 2.837 at x = 0 (not 1): residual 5.6e-16; the upper index of the first factor is the summed beta
+CHECK LD4.44-rs PASS T_(mu nu)^rho = Gamma_(mu nu)^rho - Gamma_(nu mu)^rho is a tensor under the same change: residual 3.3e-16
+CHECK LD4.43-rs PASS (1/2)(Gamma_(mu nu)^rho + Gamma_(nu mu)^rho) = {rho mu nu} + (1/2) g^(rho sigma)(T_(nu sigma mu) + T_(mu sigma nu)) (residual 1.6e-15); it differs from the Christoffel symbol {rho mu nu} alone (1.115), so the middle member of the printed (4.43) is correct only without torsion
+CHECK LD4.45-rs PASS [D_mu, D_nu] v_rho = R_(mu nu rho)^sigma v_sigma + T_(mu nu)^sigma D_sigma v_rho with R of (4.46): residual 2.5e-16
+CHECK LD4.47-rs PASS [D_mu, D_nu] psi = F_(mu nu) psi + T_(mu nu)^sigma D_sigma psi with F_(mu nu) = d_nu Gamma_mu - d_mu Gamma_nu + [Gamma_mu, Gamma_nu] (the right side of (4.48)): residual 2.6e-16
+CHECK LD4.48-rs PASS F_(mu nu) = (1/4) R_(mu nu alpha beta) gamma^(alpha beta) (residual 1.1e-15); the printed factor 1/2 in (4.47), (4.48) fails (1.334)
+CHECK LD4.49-rs PASS Jacobi identity [D_mu,[D_rho,D_sigma]] + cyclic = 0 on a covector (an identity of the signed sum of index orders of D D D v): residual 1.1e-16
+CHECK LD4.50a-rs PASS general connection: D_(lambda R_(mu nu))rho^sigma = -T_(lambda mu)^alpha R_(nu) alpha rho^sigma (cyclic sums; the index alpha on T is missing in the print): residual 3.1e-16
+CHECK LD4.51a-rs PASS general connection: R_(lambda mu nu)^sigma = +D_(lambda T_(mu nu))^sigma + T_(lambda mu)^alpha T_(nu) alpha^sigma (cyclic sums; residual 1.7e-16); the printed signs (both minus) fail (1.417)
+CHECK LD4.50b-rs PASS connection (4.37): D_(lambda R_(mu nu))rho^sigma = -T_(lambda mu)^alpha R_(nu) alpha rho^sigma (cyclic sums; the index alpha on T is missing in the print): residual 8.9e-16
+CHECK LD4.51b-rs PASS connection (4.37): R_(lambda mu nu)^sigma = +D_(lambda T_(mu nu))^sigma + T_(lambda mu)^alpha T_(nu) alpha^sigma (cyclic sums; residual 1.8e-15); the printed signs (both minus) fail (5.420)
+CHECK LA01-rs PASS g -> S = M_LL(gtilde) maps the unit bi-quaternions homomorphically into SL(2,C) (20 random pairs; M_LL is multiplicative and det S = 1): residual 3.1e-15
+CHECK LA02-rs PASS Lord's 4x4 matrix diag(S, (S^dag)^-1) with S = M_LL(gtilde) equals the project's spinor matrix S_LL(g) = diag(M_LL(gtilde), M_LL(g)): residual 5.0e-15
+CHECK LA03-rs PASS Lord's sigma^mu are the matrices M_LL(f_mu) of the canonical frame (f_0 = e_0, f_j = i e_j), and sigma^mu -> S sigma^mu S^dag is the frame turning f_mu -> gtilde f_mu gtilde^dag: residual 1.8e-15
+CHECK LA04-rs PASS Lord's gamma^mu of (1.9) are the gamma^mu_LL of the project; gamma^5 = -gamma^ch_LL = -diag(-1,-1,1,1); Lord's C = diag(eps, -eps) = C_LL = i gamma^2_LL gamma^0_LL; eps = E_LL = i sigma_2: residual 0.0e0
+CHECK LA05-rs PASS the spinor charges of the super-loop, psi'(b) = E_LL^-1 M_LL(b)^T, change under b -> b gbar by M_LL(g) = (S^dag)^-1: they transform as Lord's chi (lower components): residual 9.1e-15
+CHECK LA06-rs PASS Lord's Lorentz matrix of (1.8) for L = M_LL(gtilde), with entry [mu][nu] = Lambda_nu^mu, is the project's L_LL(g) acting on M31: residual 3.2e-14
+CHECK LA07-rs PASS generators: for a pure bi-quaternion u, M_LL(utilde) = (1/4) lambda_(mu nu) sigma^(mu nu) with lambda_(rho nu) = eta_(rho rho) dL_LL/dt (g = 1 + t u): residual 2.2e-16
+# SUMMARY 61 PASS, 0 FAIL; run time 0.1 s

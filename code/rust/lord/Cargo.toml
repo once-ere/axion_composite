@@ -1,0 +1,8 @@
+[package]
+name = "lord"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Program checks of Section 4 of E. A. Lord (1971) and of its association with the SL(2,C) of the project (Stage 5 of PROJECT axion_composite)"
+
+[dependencies]
