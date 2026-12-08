@@ -1,0 +1,9 @@
+model_algebra_check.py (Python, exact Gaussian rationals)
+CHECK MA03-py PASS g0^T Sing g0 = +Sing, g0^T C g0 = -C (exact)
+CHECK MA05-py PASS Fierz particle-particle (exact): c_S = 1+0i, c_P = 1+0i, S-P cross terms 0+0i, 0+0i
+CHECK MA05b-py PASS Fierz particle-antiparticle (exact): k_SS = -1+0i, k(gch,gch) = 1+0i
+CHECK MA06-py PASS Tr Q^3 = 0, Tr Q = 0; Tr PQ Q^2 = 10, Tr PQ = 4
+CHECK MA07-py PASS the condensate charge qL - qR equals the gravitational anomaly Tr Q; no solution on the grid (k/7)^2, |k| <= 40
+CHECK MA08-py PASS rank of the charge matrix = 2: 2 broken, 2 unbroken generators
+CHECK MA10-py PASS only the 12 pair is D3-neutral; rho_zeta = 1; with v11 = v12/10: 116/101
+CHECK MA11-py PASS Sum_f q_zeta Q_em = 0 over 14 fermion fields

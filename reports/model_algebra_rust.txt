@@ -1,0 +1,10 @@
+model_algebra (Rust)
+CHECK MA01-rs PASS Clifford relation (max error 0.0e0) and gch = diag(-1,-1,1,1)
+CHECK MA02-rs PASS S^T Sing S = Sing and S^T C S = C for 200 random SL(2,C) elements (max error 4.6e-16); both antisymmetric
+CHECK MA03-rs PASS g0^T Sing g0 = +Sing, g0^T C g0 = -C
+CHECK MA04-rs PASS U^T Sing U = cos 2a Sing - i sin 2a C at 50 angles (max error 2.2e-16)
+CHECK MA05-rs PASS Fierz particle-particle: c_S = 1.000000000000, c_P = 1.000000000000, |S-P cross| = 0.0e0
+CHECK MA05b-rs PASS Fierz particle-antiparticle: k_SS = -1.000000000000, k(gch,gch) = 1.000000000000
+CHECK MA06-rs PASS Tr Q^3 = 0, Tr Q = 0; global PQ: Tr PQ Q^2 = 10, Tr PQ = 4
+CHECK MA07-rs PASS no (qL, qR) on the grid {k/6 : |k| <= 60}^2 meets all three requirements (solutions found: 0)
+CHECK MA11-rs PASS Sum_f q_zeta(f) Q_em(f) = 0

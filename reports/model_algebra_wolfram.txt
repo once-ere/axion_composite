@@ -1,0 +1,15 @@
+model_algebra.wl  (15.0.1 for Mac OS X ARM (64-bit) (July 2, 2026))
+Mon 7 Dec 2026 16:59:28
+CHECK MA01 PASS Clifford relation {g^m,g^n} = 2 eta^mn and gch = diag(-1,-1,1,1)
+CHECK MA02 PASS Sing and C antisymmetric; S^T Sing S = Sing, S^T C S = C for 4 exact SL(2,C) elements
+CHECK MA03 PASS parity: g0^T Sing g0 = +Sing (scalar pair), g0^T C g0 = -C (pseudoscalar pair)
+CHECK MA04 PASS PQ rotation: U^T Sing U = cos(2a) Sing - i sin(2a) C
+CHECK MA05 PASS Fierz: coefficient of Delta_S^+ Delta_S = coefficient of Delta_P^+ Delta_P = 1, no S-P cross term; one-zeugon exchange attracts in the spin-0 channel iff q1 q2 < 0
+  nonzero Fierz coefficients {Y, X, c[Y,X]} (1:C, 2:Sing, 3-6:C g^mu, 7-10:C g^mu gch, 11-16:C sigma^mn): {{1, 1, 1}, {2, 2, 1}, {3, 3, -1/2}, {4, 4, 1/2}, {5, 5, 1/2}, {6, 6, 1/2}, {7, 7, -1/2}, {8, 8, 1/2}, {9, 9, 1/2}, {10, 10, 1/2}}
+CHECK MA05b PASS particle-antiparticle Fierz: k_SS = -1, k(gch,gch) = 1 (i.e. -[(psibar psi)^2 - (psibar gch psi)^2]): vector exchange attracts particle and antiparticle; sign rules validated
+CHECK MA06 PASS U(1)_zeta anomaly-free: Tr Q^3 = 0, Tr Q = 0, Tr Q PQ^2 = 0; global PQ anomalies: Tr PQ Q^2 = 10, Tr PQ (gravity) = 4
+CHECK MA07 PASS one Dirac field, one U(1): anomaly freedom + attraction (qL qR > 0) + charged condensate (qL != qR) has no solution
+CHECK MA08 PASS rank of the charge matrix = 2 (two U(1) broken), unbroken combinations {{0, 0, 1, 0}, {-2, 1, 0, 0}} in the basis {zeta, D, D3, PQ} (D3 and D - 2 zeta)
+CHECK MA09 PASS parity-odd axion direction theta_L - theta_R (shifted by PQ only); parity-even eaten direction theta_L + theta_R (shifted by zeta)
+CHECK MA10 PASS U(1)_D3 allows only the Y1Y2 condensate (zeta charge 1): rho_zeta = 1; with a same-species admixture v11 = v12/10: rho_zeta = 116/101
+CHECK MA11 PASS Sum_f q_zeta(f) Q_em(f) = 0: no zeugon-photon mixing at one loop

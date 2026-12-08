@@ -1,0 +1,8 @@
+[package]
+name = "model_algebra"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Floating-point checks of the algebra of the dark-spinor model (Stage 2 of PROJECT axion_composite)"
+
+[dependencies]

@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""model_algebra_check.py -- PROJECT axion_composite, Stage 2: an independent check, in Python with
+exact Gaussian-rational arithmetic (standard library only: fractions.Fraction), of the algebra of the
+dark-spinor model.  It does not share any code with the Rust program (code/rust/model_algebra) or the
+Wolfram Language program (code/wolfram/model_algebra.wl).
+
+Checks (one line each: CHECK <id> PASS|FAIL <text>):
+    MA03-py   parity of the scalar pair (Sing) and of the pseudoscalar pair (C)
+    MA05-py   Fierz coefficients of the particle-particle channels, exactly: c_S = c_P = 1, no S-P cross term
+    MA05b-py  Fierz coefficients of the particle-antiparticle channels, exactly: k_SS = -1, k(gch,gch) = +1
+    MA06-py   anomaly sums for the zeta charges q1 = +2, q2 = -1
+    MA07-py   the single-Dirac-field statement, by exact algebra: anomaly freedom forces qR = qL
+    MA08-py   rank of the charge matrix of the condensates (two U(1) broken, two unbroken)
+    MA10-py   custodial selection rule and rho_zeta
+    MA11-py   zeugon-photon mixing sum over all fermions of three generations
+
+Run:   python3 code/python/model_algebra_check.py
+Report: reports/model_algebra_python.txt
+"""
+from fractions import Fraction as F
+import os
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+
+class G:
+    """A Gaussian rational a + i b with a, b Fractions."""
+    __slots__ = ("a", "b")
+
+    def __init__(self, a=0, b=0):
+        self.a, self.b = F(a), F(b)
+
+    def __add__(s, o): return G(s.a + o.a, s.b + o.b)
+    def __sub__(s, o): return G(s.a - o.a, s.b - o.b)
+    def __mul__(s, o): return G(s.a * o.a - s.b * o.b, s.a * o.b + s.b * o.a)
+    def __neg__(s): return G(-s.a, -s.b)
+    def conj(s): return G(s.a, -s.b)
+    def iszero(s): return s.a == 0 and s.b == 0
+    def inv(s):
+        d = s.a * s.a + s.b * s.b
+        return G(s.a / d, -s.b / d)
+    def __eq__(s, o): return s.a == o.a and s.b == o.b
+    def __repr__(s): return f"{s.a}+{s.b}i"
+
+
+Z, O, I = G(0), G(1), G(0, 1)
+
+
+def mm(A, B):
+    n = len(A)
+    return [[sum((A[i][k] * B[k][j] for k in range(n)), G()) for j in range(n)] for i in range(n)]
+
+
+def tp(A): return [list(r) for r in zip(*A)]
+def dg(A): return [[x.conj() for x in r] for r in tp(A)]
+def sc(A, z): return [[x * z for x in r] for r in A]
+def ad(A, B): return [[x + y for x, y in zip(r, s)] for r, s in zip(A, B)]
+def eq(A, B): return all(x == y for r, s in zip(A, B) for x, y in zip(r, s))
+
+
+def block(a, b, c, d):
+    return [a[0] + b[0], a[1] + b[1], c[0] + d[0], c[1] + d[1]]
+
+
+s0 = [[O, Z], [Z, O]]; s1 = [[Z, O], [O, Z]]; s2 = [[Z, -I], [I, Z]]; s3 = [[O, Z], [Z, -O]]
+z2 = [[Z, Z], [Z, Z]]
+neg = lambda m: [[-x for x in r] for r in m]
+sig = [s0, s1, s2, s3]; sigb = [s0, neg(s1), neg(s2), neg(s3)]
+g = [block(z2, sig[m], sigb[m], z2) for m in range(4)]
+eta = [1, -1, -1, -1]
+gch = sc(mm(mm(g[0], g[1]), mm(g[2], g[3])), I)
+Cm = sc(mm(g[2], g[0]), I)
+Sing = mm(Cm, gch)
+Id = [[O if i == j else Z for j in range(4)] for i in range(4)]
+
+lines = []
+
+
+def check(cid, ok, text):
+    lines.append(f"CHECK {cid} {'PASS' if ok else 'FAIL'} {text}")
+    print(lines[-1])
+
+
+check("MA03-py", eq(mm(mm(tp(g[0]), Sing), g[0]), Sing) and eq(mm(mm(tp(g[0]), Cm), g[0]), sc(Cm, -O)),
+      "g0^T Sing g0 = +Sing, g0^T C g0 = -C (exact)")
+
+# ---- Fierz: build the 256 x 256 exact system and solve it by Gauss-Jordan elimination ----
+gam = [Id, gch] + g + [mm(g[m], gch) for m in range(4)]
+for m in range(4):
+    for n in range(m + 1, 4):
+        gam.append(sc(ad(mm(g[m], g[n]), sc(mm(g[n], g[m]), -O)), G(0, F(1, 2))))
+Q = [mm(Cm, x) for x in gam]
+P = [mm(mm(g[0], dg(q)), tp(g[0])) for q in Q]
+
+
+def T(a, b, c, d):
+    return sum((g[m][a][b] * g[m][c][d] * G(eta[m]) for m in range(4)), G())
+
+
+def solve(rows, rhs):
+    """Exact Gauss-Jordan elimination; rows is a list of lists of G; returns the solution or None."""
+    n = len(rhs)
+    A = [r[:] + [v] for r, v in zip(rows, rhs)]
+    for col in range(n):
+        piv = next((r for r in range(col, n) if not A[r][col].iszero()), None)
+        if piv is None:
+            return None
+        A[col], A[piv] = A[piv], A[col]
+        inv = A[col][col].inv()
+        A[col] = [x * inv for x in A[col]]
+        nz = [k for k in range(col, n + 1) if not A[col][k].iszero()]
+        for r in range(n):
+            if r != col and not A[r][col].iszero():
+                f = A[r][col]
+                for k in nz:
+                    A[r][k] = A[r][k] - f * A[col][k]
+    return [A[r][n] for r in range(n)]
+
+
+idx = [(a, b, c, d) for a in range(4) for b in range(4) for c in range(4) for d in range(4)]
+rows = [[P[y][c][a] * Q[x][b][d] for y in range(16) for x in range(16)] for (a, b, c, d) in idx]
+sol = solve(rows, [T(*t) for t in idx])
+cP, cS = sol[0], sol[17]
+check("MA05-py", sol is not None and cS == O and cP == O and sol[1].iszero() and sol[16].iszero(),
+      f"Fierz particle-particle (exact): c_S = {cS}, c_P = {cP}, S-P cross terms {sol[1]}, {sol[16]}")
+
+rows2 = [[-(gam[x][a][d] * gam[y][c][b]) for x in range(16) for y in range(16)] for (a, b, c, d) in idx]
+sol2 = solve(rows2, [T(*t) for t in idx])
+check("MA05b-py", sol2 is not None and sol2[0] == G(-1) and sol2[17] == O,
+      f"Fierz particle-antiparticle (exact): k_SS = {sol2[0]}, k(gch,gch) = {sol2[17]}")
+
+# ---- anomalies ----
+q1, q2 = 2, -1
+weyl_z = [q1, -q1, q2, -q2]       # Y1L, (Y1R)^c, Y2L, (Y2R)^c
+weyl_pq = [1, 1, 1, 1]
+a3 = sum(z ** 3 for z in weyl_z); a1 = sum(weyl_z)
+apq = sum(p * z * z for p, z in zip(weyl_pq, weyl_z)); agr = sum(weyl_pq)
+check("MA06-py", a3 == 0 and a1 == 0, f"Tr Q^3 = {a3}, Tr Q = {a1}; Tr PQ Q^2 = {apq}, Tr PQ = {agr}")
+
+# ---- MA07 by exact algebra: LH Weyl charges (qL, -qR); the condensate psibar_R psi_L has the charge
+#      qL - qR, which is the same number as the gravitational anomaly Tr Q = qL + (-qR).  Anomaly freedom
+#      therefore makes the condensate neutral.  Checked as an identity on a dense set of exact rationals. ----
+ok7 = True
+for i in range(-40, 41):
+    for j in range(-40, 41):
+        qL, qR = F(i, 7), F(j, 7)
+        trQ = qL + (-qR)
+        cond_charge = qL - qR
+        if cond_charge != trQ:
+            ok7 = False
+        if trQ == 0 and qL ** 3 + (-qR) ** 3 == 0 and qL * qR > 0 and cond_charge != 0:
+            ok7 = False
+check("MA07-py", ok7, "the condensate charge qL - qR equals the gravitational anomaly Tr Q; no solution on the grid (k/7)^2, |k| <= 40")
+
+# ---- MA08: rank of the charge matrix (exact, 4 generators x 2 phases) ----
+ch = [[q1 + q2, q1 + q2], [2, 2], [0, 0], [2, -2]]   # rows: zeta, D, D3, PQ ; columns: Delta_LL, Delta_RR
+
+
+def rank(M):
+    M = [[F(x) for x in r] for r in M]
+    rk, col = 0, 0
+    nr, nc = len(M), len(M[0])
+    while rk < nr and col < nc:
+        piv = next((r for r in range(rk, nr) if M[r][col] != 0), None)
+        if piv is None:
+            col += 1
+            continue
+        M[rk], M[piv] = M[piv], M[rk]
+        for r in range(nr):
+            if r != rk and M[r][col] != 0:
+                f = M[r][col] / M[rk][col]
+                M[r] = [x - f * y for x, y in zip(M[r], M[rk])]
+        rk += 1
+        col += 1
+    return rk
+
+
+rk = rank(ch)
+check("MA08-py", rk == 2 and 4 - rk == 2, f"rank of the charge matrix = {rk}: 2 broken, {4 - rk} unbroken generators")
+
+# ---- MA10 ----
+d3 = {"11": 2, "22": -2, "12": 0}; zc = {"11": 2 * q1, "22": 2 * q2, "12": q1 + q2}
+allowed = [k for k in d3 if d3[k] == 0]
+rho = lambda v12, v11, v22: F(zc["12"] ** 2 * v12 ** 2 + zc["11"] ** 2 * v11 ** 2 + zc["22"] ** 2 * v22 ** 2,
+                              (q1 + q2) ** 2 * (v12 ** 2 + v11 ** 2 + v22 ** 2))
+check("MA10-py", allowed == ["12"] and rho(1, 0, 0) == 1 and rho(10, 1, 0) == F(116, 101),
+      f"only the 12 pair is D3-neutral; rho_zeta = {rho(1, 0, 0)}; with v11 = v12/10: {rho(10, 1, 0)}")
+
+# ---- MA11: list every fermion with (q_zeta, Q_em) and sum the products ----
+fermions = [(q1, F(0)), (q2, F(0))] + [(0, qe) for qe in [F(2, 3), F(-1, 3), F(-1), F(0)] * 3]
+mix = sum(F(qz) * qe for qz, qe in fermions)
+check("MA11-py", mix == 0, f"Sum_f q_zeta Q_em = {mix} over {len(fermions)} fermion fields")
+
+with open(os.path.join(ROOT, "reports", "model_algebra_python.txt"), "w") as f:
+    f.write("model_algebra_check.py (Python, exact Gaussian rationals)\n" + "\n".join(lines) + "\n")

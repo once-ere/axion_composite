@@ -1,0 +1,14 @@
+# Cargo workspace of the Rust programs of PROJECT axion_composite.
+# Build everything:   cargo build --release --manifest-path code/rust/Cargo.toml
+# Run one program:    cargo run --release --manifest-path code/rust/Cargo.toml -p <name>
+[workspace]
+resolver = "2"
+members = ["model_algebra"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "BSD-3-Clause"
+
+[profile.release]
+opt-level = 3
