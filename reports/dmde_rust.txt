@@ -78,8 +78,7 @@ DM2 xi = T_dark/T = 0.7: Omega h^2 = 0.120 for quasi-particle mass M = 1.1457e4 
 DM2 xi = T_dark/T = 0.5: Omega h^2 = 0.120 for quasi-particle mass M = 1.3794e4 GeV
 DM2 xi = T_dark/T = 0.3: Omega h^2 = 0.120 for quasi-particle mass M = 1.8283e4 GeV
 CHECK DM05 PASS  Boltzmann solver calibration: a Majorana fermion of 100 GeV with sigma v = 2.2e-26 cm^3/s gives Omega h^2 = 0.1138 (expected about 0.12)
-CHECK DM06 PASS  xi = 1: M = 9.4047e3 GeV, Lambda_UV = M/Delta_HS = 4.7202e4 GeV, M_zeta = 3.9091e3 GeV; Born sigma_T/M at 1000 km/s = 2.455e-14 cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = 1.134); far above the Pauli bound 0.13 keV
 CHECK DM07 PASS  dark radiation: a light axion that inherits the dark entropy gives Delta N_eff = 1.263 xi^4; Planck (N_eff = 2.99 +- 0.17, two sigma) allows Delta N_eff <= 0.286, so xi <= 0.690: a dark sector as hot as the Standard Model (xi = 1) is excluded unless the axion is heavier than about 1 eV
-DM2 at the largest scanned xi allowed by N_eff (xi = 0.5): M = 1.3794e4 GeV
+CHECK DM06 PASS  xi = 0.5 (largest scanned value allowed by N_eff, DM07): M = 1.3794e4 GeV, Lambda_UV = M/Delta_HS = 6.9232e4 GeV, M_zeta = 5.7335e3 GeV; Born sigma_T/M at 1000 km/s = 7.780e-15 cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = 1.134); far above the Pauli bound 0.13 keV
 CHECK AMP1 PASS  amplitude mode (HS, set A): m_sigma = 0.3985, F = 0.0481, Gamma(sigma -> a a) = m_sigma^3/(32 pi F^2) = 0.2717, Gamma/m_sigma = 0.682: a broad resonance that decays at once, not a dark-matter particle
 # SUMMARY 15 PASS, 0 FAIL

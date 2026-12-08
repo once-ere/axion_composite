@@ -517,16 +517,6 @@ fn main() {
     let om_w = 100.0 * yw * s0() / rho_crit_per_h2();
     rep.check("DM05", om_w > 0.10 && om_w < 0.13,
         format!("Boltzmann solver calibration: a Majorana fermion of 100 GeV with sigma v = 2.2e-26 cm^3/s gives Omega h^2 = {:.4} (expected about 0.12)", om_w));
-    let (_, m1) = msol[0];
-    let lam_uv = m1 / c.hs_delta;
-    let mz = c.hs_mz * lam_uv;
-    // Born transfer cross-section (Feng, Kaplinghat, Yu 2010) at v = 1000 km/s
-    let v = 1000.0 / 2.99792458e5;
-    let rr = m1 * v / mz;
-    let sigt = 8.0 * PI * alpha_eff * alpha_eff / (m1 * m1 * v.powi(4)) * ((1.0 + rr * rr).ln() - rr * rr / (1.0 + rr * rr));
-    let som = sigt / m1 * HBARC * HBARC / GEV_IN_G;
-    rep.check("DM06", som < SIDM_MAX_CM2_G && m1 * 1e6 > PAULI_MIN_KEV,
-        format!("xi = 1: M = {:.4e} GeV, Lambda_UV = M/Delta_HS = {:.4e} GeV, M_zeta = {:.4e} GeV; Born sigma_T/M at 1000 km/s = {:.3e} cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = {:.3}); far above the Pauli bound 0.13 keV", m1, lam_uv, mz, som, alpha_eff * m1 / mz));
     // N_eff from the axion as dark radiation
     let gd_high: f64 = 7.0 / 8.0 * 16.0 + 3.0 + 1.0; // 8 Weyl-pair dof x2 (particle+hole) of fermions, massive zeugon, axion
     let (_, gs_hi) = gstar(1e4);
@@ -543,9 +533,17 @@ fn main() {
     csv(&format!("{}/data/dmde/delta_neff.csv", r), "xi,Delta_Neff", &nrows);
     rep.check("DM07", xi_max < 1.0 && dneff(1.0) > dmax,
         format!("dark radiation: a light axion that inherits the dark entropy gives Delta N_eff = {:.3} xi^4; Planck (N_eff = 2.99 +- 0.17, two sigma) allows Delta N_eff <= {:.3}, so xi <= {:.3}: a dark sector as hot as the Standard Model (xi = 1) is excluded unless the axion is heavier than about 1 eV", dneff(1.0), dmax, xi_max));
-    let (_, mxi) = msol.iter().cloned().fold((0.0, 0.0), |acc, (x, m)| if x <= xi_max && x > acc.0 { (x, m) } else { acc });
-    rep.note(format!("DM2 at the largest scanned xi allowed by N_eff (xi = {:.1}): M = {:.4e} GeV", msol.iter().filter(|(x, _)| *x <= xi_max).map(|(x, _)| *x).fold(0.0, f64::max), mxi));
-
+    // DM06 is evaluated at the hottest scanned dark sector that N_eff allows (check DM07 above)
+    let (xi_sel, m1) = msol.iter().cloned().filter(|(x, _)| *x <= xi_max).fold((0.0, 0.0), |acc, (x, m)| if x > acc.0 { (x, m) } else { acc });
+    let lam_uv = m1 / c.hs_delta;
+    let mz = c.hs_mz * lam_uv;
+    // Born transfer cross-section (Feng, Kaplinghat, Yu 2010) at v = 1000 km/s
+    let v = 1000.0 / 2.99792458e5;
+    let rr = m1 * v / mz;
+    let sigt = 8.0 * PI * alpha_eff * alpha_eff / (m1 * m1 * v.powi(4)) * ((1.0 + rr * rr).ln() - rr * rr / (1.0 + rr * rr));
+    let som = sigt / m1 * HBARC * HBARC / GEV_IN_G;
+    rep.check("DM06", som < SIDM_MAX_CM2_G && m1 * 1e6 > PAULI_MIN_KEV,
+        format!("xi = {:.1} (largest scanned value allowed by N_eff, DM07): M = {:.4e} GeV, Lambda_UV = M/Delta_HS = {:.4e} GeV, M_zeta = {:.4e} GeV; Born sigma_T/M at 1000 km/s = {:.3e} cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = {:.3}); far above the Pauli bound 0.13 keV", xi_sel, m1, lam_uv, mz, som, alpha_eff * m1 / mz));
     // ============================================================ AMP: amplitude mode width
     let gam = c.hs_msig.powi(3) / (32.0 * PI * c.hs_f * c.hs_f);
     rep.check("AMP1", gam / c.hs_msig > 0.3,
