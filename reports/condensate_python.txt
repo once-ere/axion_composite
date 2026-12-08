@@ -1,0 +1,24 @@
+# condensate_check.py (Python 3, standard library) -- independent check of Stage 3
+CHECK CP01-py PASS  closed forms of I, I_2 and the HS loop agree with Simpson quadrature (max rel. error 1.8e-14)
+CHECK CP02-py PASS  HS critical coupling G_c = 4 pi^2
+CHECK CP04-py PASS  linearized CJT critical line (power iteration + bisection) matches (1+sqrt(1-4 lambda))^2/4 at lambda = 0, 0.08, 0.16, 0.22 (max |dev| 2.1e-03)
+CHECK CP05-py PASS  Int_0^1 Int_0^1 dx dy / max(x, y) = Int_0^1 (1 - ln x) dx = 2 (exact), hence kappa_c = 1 - 2 lambda for constant gaps
+CHECK CP06-py PASS  naive local HS gap function (2/(Delta^2 I2til)) Itil exceeds 2 on [1e-6, 10] (min 2.013311); no root of the local gap equation
+CHECK CP07a-py PASS  gamma^ch = diag(-1,-1,1,1) (exact)
+CHECK CP07b-py PASS  BdG (exact): S channel K = C g^ch gives H^2 = (p^2 + Delta^2 + m^2) 1, i.e. every quasi-particle mass is sqrt(Delta^2 + m^2)
+CHECK CP07c-py PASS  BdG (exact): P channel K = C: (H^2 - p^2 - (Delta-m)^2)(H^2 - p^2 - (Delta+m)^2) = 0 with Tr H^2 = 8(e1 + e2): masses |Delta - m| (x4) and Delta + m (x4)
+CHECK CP07d-py PASS  BdG (exact): K = cos(phi) C g^ch + i sin(phi) C (cos = 4/5): masses^2 = Delta^2 + m^2 -/+ 2 Delta m sin(phi)
+CHECK CP07e-py PASS  zero-point energy lower in the S channel (-3.794733 < -3.582800)
+CHECK CP17-py PASS  vacuum energy minimal at theta = pi/2; m_a/m = 2 sqrt(I_2(Delta^2+m^2)/I_2(Delta^2)) -> 2 (rel. dev. 1.3e-09)
+CHECK CP08-py PASS  control kappa = 0.9, lambda = 0 (no zeugon): no condensate in CJT (0.0e+00), HS (0.0e+00), KS (0.0e+00)
+set A (kappa=0.9, lambda=0.15): CJT Sigma(0)=2.328753e-01 M=8.277299e-02 V=-5.837958e-05 newton_ok=True; HS Delta=1.993020e-01 M=8.283076e-02 V=-5.550591e-05; KS Delta=1.869845e-01 M=7.968711e-02 V=-5.666822e-05
+CHECK CP19A-py PASS  set A: Python (Newton CJT, bisection-secant self-consistency) and Rust (Picard CJT, regula falsi) on the same 120-node grid agree on Sigma_CJT(0), Delta_HS, Delta_KS and the three zeugon masses (max rel. dev. 1.0e-08)
+set R (kappa=0.45, lambda=0.3): CJT Sigma(0)=1.263022e-01 M=6.453436e-02 V=-3.871496e-06 newton_ok=True; HS Delta=5.352373e-02 M=4.570395e-02 V=-5.570387e-07; KS Delta=4.577695e-02 M=4.032064e-02 V=-8.164835e-07
+CHECK CP19R-py PASS  set R: Python (Newton CJT, bisection-secant self-consistency) and Rust (Picard CJT, regula falsi) on the same 120-node grid agree on Sigma_CJT(0), Delta_HS, Delta_KS and the three zeugon masses (max rel. dev. 1.1e-07)
+set Z (kappa=0.0, lambda=0.3): CJT Sigma(0)=3.713594e-03 M=2.002081e-03 V=-2.966624e-12 newton_ok=True; HS Delta=0.000000e+00 M=0.000000e+00 V=0.000000e+00; KS Delta=0.000000e+00 M=0.000000e+00 V=0.000000e+00
+CHECK CP19Z-py PASS  set Z: Python (Newton CJT, bisection-secant self-consistency) and Rust (Picard CJT, regula falsi) on the same 120-node grid agree on Sigma_CJT(0), Delta_HS, Delta_KS and the three zeugon masses (max rel. dev. 2.8e-12)
+CHECK CP14-py PASS  set A: superfluid in CJT, HS and KS, absent without the zeugon (CP08): the zeugon mediates the pairing
+CHECK CP09-py PASS  recursion end point (kappa = 0.45, lambda = 0.3): all three methods superfluid with gap >= 0.01 Lambda
+CHECK CP18-py PASS  set Z (pure zeugon): CJT condenses (Sigma(0) = 3.7136e-03); HS and KS do not
+CHECK CP09b-py PASS  recursion step kappa = 0.40, lambda = 0.3: HS and KS gaps 6.68e-03, 5.74e-03 < 0.01 Lambda (not yet admitted)
+# SUMMARY 19 PASS, 0 FAIL

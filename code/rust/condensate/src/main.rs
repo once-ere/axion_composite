@@ -841,6 +841,38 @@ fn main() {
     csv(&format!("{}/gap_vs_kappa_lambda015.csv", ddir), "kappa,Sigma0_CJT,Delta_HS,Delta_KS", &rows_on);
     rep.note("# wrote gap_vs_kappa_lambda015.csv (gap versus contact coupling at lambda = 0.15)".into());
 
+    // ---------------- CS19: grid convergence and the cross-check grid of the Python program
+    //   the benchmark sets are recomputed on t-grids [-40, 0] with 25x8, 50x8 (production) and 100x8 nodes, and on the
+    //   Python program's grid 20x6; the 20x6 values are written for the Python comparison (same discrete problem).
+    let bench = [("A", 0.9, 0.15), ("R", 0.45, 0.30), ("Z", 0.0, 0.30)];
+    let mut conv_rows = Vec::new();
+    let mut maxrel_a: f64 = 0.0;
+    let mut cross_rows = Vec::new();
+    for (bi, &(_, kap, lam)) in bench.iter().enumerate() {
+        let mut vals: Vec<[f64; 4]> = Vec::new();
+        for &(np, nq) in &[(25usize, 8usize), (50, 8), (100, 8), (20, 6)] {
+            let gg = LogGrid::new(-40.0, np, nq);
+            let a = cjt_solve(&gg, kap, lam, true, if kap == 0.0 { 0.01 } else { 0.5 });
+            let b = hs_solve(&gg, kap, lam, 0.5);
+            let c = ks_solve(&gg, kap, lam, 0.5);
+            vals.push([a.sig0, a.m2z.sqrt(), b.delta, c.delta]);
+            conv_rows.push(vec![bi as f64, kap, lam, (np * nq) as f64, a.sig0, a.m2z.sqrt(), b.delta, b.m2z.sqrt(), c.delta, c.m2z.sqrt()]);
+            if np == 20 {
+                cross_rows.push(vec![kap, lam, a.sig0, a.m2z.sqrt(), b.delta, b.m2z.sqrt(), c.delta, c.m2z.sqrt()]);
+            }
+        }
+        let rel = |x: f64, y: f64| if y != 0.0 { ((x - y) / y).abs() } else { x.abs() };
+        let d1: f64 = (0..4).map(|q| rel(vals[1][q], vals[2][q])).fold(0.0, f64::max);
+        let d0: f64 = (0..4).map(|q| rel(vals[0][q], vals[2][q])).fold(0.0, f64::max);
+        rep.note(format!("GRID set {}: max rel. change vs 800 nodes: 200 nodes {:.2e}, 400 nodes (production) {:.2e}", bench[bi].0, d0, d1));
+        if bi == 0 {
+            maxrel_a = d1;
+        }
+    }
+    csv(&format!("{}/grid_convergence.csv", ddir), "set_index,kappa,lambda,nodes,CJT_Sigma0,CJT_Mzeta,HS_Delta,HS_Mzeta,KS_Delta,KS_Mzeta", &conv_rows);
+    csv(&format!("{}/crosscheck_grid20x6.csv", ddir), "kappa,lambda,CJT_Sigma0,CJT_Mzeta,HS_Delta,HS_Mzeta,KS_Delta,KS_Mzeta", &cross_rows);
+    rep.check("CS19-rs", maxrel_a < 1e-3, format!("set A production values (400 nodes) differ from 800-node values by at most {:.1e} (relative); see the GRID lines for sets R and Z", maxrel_a));
+
     rep.note(format!("# elapsed {:.2} s", t_start.elapsed().as_secs_f64()));
     rep.note(format!("# SUMMARY {} PASS, {} FAIL", rep.npass, rep.nfail));
     let mut out = rep.lines.join("\n");
