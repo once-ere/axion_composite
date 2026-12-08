@@ -75,22 +75,27 @@
               three Rust tables (pairs, pairs with the s-channel alone, conversion); the tables of W(q) used for the
               Boltzmann equations against direct values between their nodes; the Wolfram tables of M^2 <sigma v>(x)
               against all 1441 rows of the Rust tables.
-     ZR05-wl  quasi-particle relic Omega_q h^2 = 0.120 at the benchmark mass (IDA, both scenarios of ZR06/ZR07).
-     ZR06-wl  zeugon relic WITHOUT the conversion at the benchmark xi_h = 0.5, M = 9.32244e3 GeV, against Rust.
-     ZR07-wl  zeugon relic WITH the conversion at the benchmark, against Rust; the trajectories ln Y_q(x), ln Y_z(x)
-              against the Rust trajectories.
+     ZR05-wl  quasi-particle relic Omega_q h^2 = 0.120 at the five Rust masses (xi_h = 1, 0.8691, 0.7, 0.5, 0.3), with
+              and without the conversion, against Rust.
+     ZR06-wl  zeugon relic WITHOUT the conversion at the five masses (benchmark xi_h = 0.5, M = 9.32244e3 GeV), against
+              Rust.
+     ZR07-wl  zeugon relic WITH the conversion at the five masses, against Rust; the trajectories ln Y_q(x), ln Y_z(x)
+              at the benchmark against the Rust trajectories.
      ZR08-wl  the conversion factors at which the zeugons make 100, 10 and 1 per cent of the observed density (Rust)
               give these fractions here.
      ZR09-wl  two-component dark matter: at the five Rust masses (with and without the conversion) quasi-particles and
               zeugons together give Omega h^2 = 0.120; IDA bookkeeping.
      ZR10-wl  widths of the amplitude mode from covariant polarization sums in closed form; numbers in units of the
-              cutoff against Rust.
+              cutoff against Rust; the unitarity bound 4 pi/(k^2 M) on the self-scattering of the quasi-particles at
+              1000 km/s.
      ZR11-wl  Sommerfeld factors at zero velocity from the zero-energy radial equation (IDA) against Rust; the
               weak-coupling coefficient 1 + 2 ln 2.
+     ZR12-wl  the couplings g, alpha_zeta, y and y^2/(4 pi) of the vacuum against the values printed by Rust.
    CITED INPUTS: the asymptotic series of K_n (Abramowitz & Stegun, Handbook of Mathematical Functions, 1964, 9.7.2);
      Dirac matrices in the chiral representation (Peskin & Schroeder, An Introduction to Quantum Field Theory, 1995,
      Section 3.2); thermal average (Gondolo & Gelmini, Nucl. Phys. B 360 (1991) 145); reduced Planck mass
-     2.435e18 GeV, s0 = 2891.2 cm^-3, rho_c/h^2 = 1.05375e-5 GeV cm^-3, hbar c = 1.97326980e-14 GeV cm; the
+     2.435e18 GeV, s0 = 2891.2 cm^-3, rho_c/h^2 = 1.05375e-5 GeV cm^-3, hbar c = 1.97326980e-14 GeV cm,
+     1 GeV = 1.78266192e-24 g, c = 299792.458 km/s; the
      Standard-Model g and g_s as cited plateaus joined by tanh steps (the model of the Stage 4 freeze-out).
    INPUTS FROM THE PROJECT: data/condensate/summary.csv (HS vacuum of set A); reports/zrelic_rust.txt and the tables
      data/zrelic/*.csv of the Rust program (compared here).
@@ -522,28 +527,36 @@ rNC = rdCSV["relic_noconv.csv"]; rCV = rdCSV["relic_conv.csv"]; rTR = rdCSV["tra
 r2C = rdCSV["two_component.csv"];
 bIdx = First[Flatten[Position[rCV[[All, 1]], _?(Abs[# - 0.5] < 1*^-9 &)]]];
 mB = rCV[[bIdx, 2]]; xiB = 0.5;
-resNC = relic[mB, xiB, 0.]; resCV = relic[mB, xiB, 1.];
-lap["benchmark relics"];
+(* the five quasi-particle masses of the Rust tables (xi_h = 1, 0.8691, 0.7, 0.5, 0.3), without and with the
+   conversion; the benchmark is the row xi_h = 0.5 *)
+resAllNC = Table[relic[rNC[[i, 2]], rNC[[i, 1]], 0.], {i, Length[rNC]}];
+resAllCV = Table[relic[rCV[[i, 2]], rCV[[i, 1]], 1.], {i, Length[rCV]}];
+resNC = resAllNC[[bIdx]]; resCV = resAllCV[[bIdx]];
+oqNC = #["Oq"] & /@ resAllNC; oqCV = #["Oq"] & /@ resAllCV; ozNC = #["Oz"] & /@ resAllNC; ozCV = #["Oz"] & /@ resAllCV;
+lap["relics at the five Rust masses"];
 
 (* ZR05-wl: the quasi-particles *)
-check["ZR05-wl", Abs[resNC["Oq"]/0.12 - 1] < 1*^-4 && Abs[resCV["Oq"]/resNC["Oq"] - 1] < 1*^-7 &&
-   Abs[resNC["Oq"]/rNC[[bIdx, 3]] - 1] < 2*^-5,
-  "quasi-particle relic at the benchmark xi_h = 0.5, M = " <> fe[mB] <> " GeV (IDA, four species, two amplitude modes in " <>
-   "the dark entropy): Omega_q h^2 = " <> fe[resNC["Oq"], 8] <> " (Rust " <> fe[rNC[[bIdx, 3]], 8] <> "), unchanged by the " <>
-   "conversion to " <> fe[Abs[resCV["Oq"]/resNC["Oq"] - 1], 2]];
+devQ = Max[Abs[oqNC/rNC[[All, 3]] - 1], Abs[oqCV/rCV[[All, 3]] - 1]]; devQC = Max[Abs[oqCV/oqNC - 1]];
+check["ZR05-wl", Max[Abs[oqNC/0.12 - 1]] < 1*^-4 && devQ < 2*^-5 && devQC < 1*^-7,
+  "quasi-particle relic (IDA, four species, two amplitude modes in the dark entropy) at the Rust masses M = " <>
+   fl[rNC[[All, 2]], 6] <> " GeV for xi_h = " <> fl[rNC[[All, 1]], 4] <> ": Omega_q h^2 = " <> fl[oqNC, 8] <>
+   " (Rust " <> fl[rNC[[All, 3]], 8] <> "; largest relative difference " <> fe[devQ, 2] <> "); unchanged by the " <>
+   "conversion to " <> fe[devQC, 2]];
 (* ZR06-wl, ZR07-wl: the zeugons *)
-devNC = Abs[resNC["Oz"]/rNC[[bIdx, 6]] - 1]; devCV = Abs[resCV["Oz"]/rCV[[bIdx, 4]] - 1];
+devNC = Max[Abs[ozNC/rNC[[All, 6]] - 1]]; devCV = Max[Abs[ozCV/rCV[[All, 4]] - 1]];
 check["ZR06-wl", devNC < 1*^-4,
-  "zeugon relic WITHOUT the conversion at the benchmark (temperature-dependent <sigma v> of zeta zeta -> a a with the " <>
-   "width of sigma, IDA in N = ln a): Omega_z h^2 = " <> fe[resNC["Oz"], 8] <> " against Rust " <> fe[rNC[[bIdx, 6]], 8] <>
-   " (relative difference " <> fe[devNC, 2] <> ")"];
+  "zeugon relic WITHOUT the conversion (temperature-dependent <sigma v> of zeta zeta -> a a with the width of sigma, " <>
+   "IDA in N = ln a) at the same masses and xi_h: Omega_z h^2 = " <> fl[ozNC, 8] <> " against Rust " <>
+   fl[rNC[[All, 6]], 8] <> " (largest relative difference " <> fe[devNC, 2] <> "); at the benchmark xi_h = 0.5, " <>
+   "M = " <> fe[mB] <> " GeV, " <> fe[ozNC[[bIdx]]/0.12, 4] <> " times the observed density 0.120"];
 trX = {10., 30., 60., 100., 300., 1000., 1.*^4};
 trIdx = First[Ordering[Abs[Log[rTR[[All, 1]]] - Log[#]], 1]] & /@ trX;
 trDev = Max[Flatten[Table[Module[{xr = rTR[[i, 1]], sc = stateAtX[resCV, rTR[[i, 1]]], sn0 = stateAtX[resNC, rTR[[i, 1]]]},
       {Abs[sc[[2]] - rTR[[i, 2]]], Abs[sc[[3]] - rTR[[i, 4]]], Abs[sn0[[3]] - rTR[[i, 6]]]}], {i, trIdx}]]];
 check["ZR07-wl", devCV < 1*^-4 && trDev < 1*^-4,
-  "zeugon relic WITH the conversion zeta Psi -> Psi a at the benchmark: Omega_z h^2 = " <> fe[resCV["Oz"], 8] <>
-   " against Rust " <> fe[rCV[[bIdx, 4]], 8] <> " (relative difference " <> fe[devCV, 2] <> "); ln Y_q and ln Y_z (with " <>
+  "zeugon relic WITH the conversion zeta Psi -> Psi a on the relic quasi-particles, at the same masses and xi_h: " <>
+   "Omega_z h^2 = " <> fl[ozCV, 8] <> " against Rust " <> fl[rCV[[All, 4]], 8] <> " (largest relative difference " <>
+   fe[devCV, 2] <> "); at the benchmark " <> fe[ozCV[[bIdx]]/0.12, 4] <> " times the observed density; ln Y_q and ln Y_z (with " <>
    "and without the conversion) at x = " <> fl[rTR[[trIdx, 1]], 4] <> " agree with the Rust trajectories within " <>
    fe[trDev, 2] <> " (absolute)"];
 lap["ZR05-ZR07"];
@@ -584,11 +597,18 @@ wNum = {gamAAs, gamZZs} /. {msy -> msL, mzy -> mzL, fy -> fL};
 rGam = {grab["Gamma(sigma -> a a) = " ~~ x : nstr :> x],
    grab["Gamma(sigma -> a a) = " ~~ nstr ~~ ", Gamma(sigma -> zeta zeta) = " ~~ x : nstr :> x], grab["Gamma/m_sigma = " ~~ x : nstr :> x]};
 wVals = {wNum[[1]], wNum[[2]], Total[wNum]/msL};
-check["ZR10-wl", okW && okWa && Max[Abs[wVals/rGam - 1]] < 5*^-4,
+(* unitarity: one partial wave limits the cross-section of two quasi-particles at relative velocity v to
+   4 pi/k^2, with k = (M/2)(v/c) the momentum of each in the centre-of-mass frame; per unit mass in cm^2/g with
+   (hbar c)^2 and 1 GeV = 1.78266192e-24 g *)
+gramPerGeV = 1.78266192*^-24; cKms = 299792.458;
+kU = mB/2 1000./cKms; sigU = 4 Pi/(kU^2 mB) hbarc^2/gramPerGeV;
+rKU = grab["(k = " ~~ x : nstr ~~ " GeV" :> x]; rSigU = grab["4 pi/(k^2 M) = " ~~ x : nstr ~~ " cm^2/g" :> x];
+check["ZR10-wl", okW && okWa && Max[Abs[wVals/rGam - 1]] < 5*^-4 && Abs[kU/rKU - 1] < 5*^-5 && Abs[sigU/rSigU - 1] < 5*^-4,
   "widths of the amplitude mode from the covariant polarization sum in closed form: Gamma(sigma -> zeta zeta) = " <>
    "(m^3/(32 pi F^2)) sqrt(1 - 4r)(1 - 4r + 12r^2) and Gamma(sigma -> a a) = m^3/(32 pi F^2): " <> tf[okW && okWa] <>
    "; in units of the cutoff " <> fl[wNum, 5] <> " and Gamma/m_sigma = " <> fe[wVals[[3]], 5] <> " (Rust " <>
-   fl[rGam, 4] <> ")"];
+   fl[rGam, 4] <> "); unitarity at 1000 km/s for the benchmark M = " <> fe[mB] <> " GeV: k = " <> fe[kU, 6] <>
+   " GeV and sigma/M <= 4 pi/(k^2 M) = " <> fe[sigU, 5] <> " cm^2/g (Rust " <> fe[rKU, 5] <> " GeV, " <> fe[rSigU, 4] <> " cm^2/g)"];
 
 (* ================================================================== ZR11-wl  Sommerfeld factors with IDA *)
 somm[kap_] := Module[{ph, r, r0 = 1.*^-6, sol},
@@ -606,7 +626,18 @@ check["ZR11-wl", Max[Abs[{sZZ, sZQ}/rS - 1]] < 1*^-5 && Abs[c2 - (1 + 2 Log[2])]
    "pairs kappa = " <> fe[kapZZ, 5] <> ", S = " <> fe[sZZ, 7] <> "; zeugon on quasi-particle kappa = " <> fe[kapZQ, 5] <>
    ", S = " <> fe[sZQ, 7] <> " (Rust " <> fl[rS, 6] <> "); weak coupling (S - 1 - 2 kappa)/kappa^2 extrapolated to " <>
    "kappa = 0: " <> fe[c2, 6] <> " against 1 + 2 ln 2 = " <> fe[1 + 2 Log[2], 7]];
-lap["ZR10-ZR11"];
+(* ================================================================== ZR12-wl  couplings of the vacuum *)
+(* a value agrees with a printed decimal string when it rounds to it *)
+decOK[val_, str_String] := Abs[val - toNum[str]] <= 0.5 10.^-StringLength[Last[StringSplit[str, "."]]] (1 + 1*^-9);
+grabS[pat_] := First[StringCases[repText, pat]];
+cpl = {gZ, gZ^2/(4 Pi), yY, yY^2/(4 Pi)};
+cplS = {grabS["g = M_zeta/F = " ~~ x : nstr :> x], grabS["(alpha_zeta = " ~~ x : nstr :> x],
+   grabS["y = M/F = " ~~ x : nstr :> x], grabS["(y^2/(4 pi) = " ~~ x : nstr :> x]};
+check["ZR12-wl", And @@ MapThread[decOK, {cpl, cplS}],
+  "couplings of the HS vacuum of set A: g = M_z/F = " <> fe[gZ, 7] <> ", alpha_zeta = g^2/(4 pi) = " <> fe[cpl[[2]], 6] <>
+   ", y = M/F = " <> fe[yY, 7] <> ", y^2/(4 pi) = " <> fe[cpl[[4]], 5] <> " (larger than one: strong coupling), " <>
+   "g y/(4 pi) = " <> fe[gZ yY/(4 Pi), 5] <> "; each rounds to the value printed by Rust (" <> StringRiffle[cplS, ", "] <> ")"];
+lap["ZR10-ZR12"];
 
 (* ================================================================== figure: yields at the benchmark *)
 oi = {RGBColor[0, 114/255, 178/255], RGBColor[213/255, 94/255, 0], RGBColor[0, 158/255, 115/255],
