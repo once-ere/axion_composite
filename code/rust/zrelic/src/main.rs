@@ -86,15 +86,28 @@
 //!   ZR11  Sommerfeld factors at zero relative velocity from the radial Schroedinger equation (CVODE) for the Yukawa
 //!         potentials of sigma exchange between two zeugons and between a zeugon and a quasi-particle; the
 //!         weak-coupling expansion S = 1 + 2 kappa + (1 + 2 ln 2) kappa^2, kappa = 2 mu alpha/m_sigma, is reproduced.
+//!   ZR12  what the two-component solution (ZR09, with the conversion) implies: the cutoff Lambda_UV = M/Delta; the
+//!         vacuum energy of the dark sector, c_vac Lambda_UV^4 with c_vac = (n_B - n_F)/(16 pi^2) + V_min(CJT) (n_B = 2,
+//!         n_F = 8), against the observed rho_DE = (1 - Omega_m - Omega_r) rho_crit (rho_DE and the overshoot at the
+//!         quasi-particle-only cutoff of the benchmark must equal, digit for digit, the values printed by the
+//!         dark-energy program of Stage 4); the largest xi_h allowed by the ACT DR6 values of N_eff (same rule as
+//!         xi_max) and the two-component and quasi-particle-only masses there; at the benchmark xi_h = 0.5 the zeugon
+//!         mass, the decay constant and the unitarity bound on the self-interaction at 1000 km/s; the zero-velocity
+//!         Sommerfeld factors of ZR11 applied to both rates (an estimate of their effect on the mass).
 //!
-//! CITED INPUTS: reduced Planck mass 2.435e18 GeV; rho_crit/h^2 = 1.05375e-5 GeV cm^-3; s0 = 2891.2 cm^-3 (Review of
-//!   Particle Physics, PDG 2024, Astrophysical constants); Omega_c h^2 = 0.120 (Planck 2018 VI, A&A 641 A6); plateau
+//! CITED INPUTS: reduced Planck mass 2.435e18 GeV; rho_crit/h^2 = 1.05375e-5 GeV cm^-3; s0 = 2891.2 cm^-3;
+//!   T0 = 2.7255 K (Review of Particle Physics, PDG 2024, Astrophysical constants); Omega_c h^2 = 0.120, h = 0.674,
+//!   Omega_m = 0.315 (Planck 2018 VI, A&A 641 A6); k_B = 8.617333262e-5 eV/K (exact in the SI); Standard Model
+//!   N_eff = 3.044 (Bennett et al., JCAP 04 (2021) 073); N_eff = 2.86 +- 0.13, and 2.89 +- 0.11 with BBN data
+//!   (Calabrese et al., ACT DR6 extended models, arXiv:2503.14454); plateau
 //!   values of the effective numbers of relativistic degrees of freedom of the Standard Model (Kolb & Turner, The
 //!   Early Universe, 1990); thermal average of sigma v (Gondolo & Gelmini, Nucl. Phys. B 360 (1991) 145; Edsjo &
 //!   Gondolo, Phys. Rev. D 56 (1997) 1879); Sommerfeld factor as the squared wave function at the origin of the
 //!   zero-energy scattering state and the unitarity bound sigma <= 4 pi/k^2 of one partial wave (standard quantum
 //!   mechanics).
-//! INPUTS FROM THE PROJECT: data/condensate/summary.csv (the HS vacuum of set A, in units of the cutoff).
+//! INPUTS FROM THE PROJECT: data/condensate/summary.csv (the HS vacuum of set A and the CJT condensation energy
+//!   V_min, in units of the cutoff); reports/dmde_rust.txt (the dark-energy density and the overshoot printed by the
+//!   dark-energy program, compared in ZR12).
 //! OUTPUT: reports/zrelic_rust.txt, data/zrelic/*.csv
 //! RUN:    cargo run --release --manifest-path code/rust/Cargo.toml -p zrelic
 #![allow(non_snake_case)]
@@ -126,6 +139,13 @@ const G_SM_NUDEC: f64 = 10.75;
 const NEFF_SM: f64 = 3.044;
 const NEFF_OBS: f64 = 2.99;
 const NEFF_ERR: f64 = 0.17;
+/// N_eff of the ACT DR6 analysis of extended models: alone, and combined with BBN data (value, error).
+const NEFF_ACT: [(f64, f64); 2] = [(2.86, 0.13), (2.89, 0.11)];
+/// The observed dark-energy density: h, Omega_m, T0 (K) and k_B (GeV/K).
+const H_LITTLE: f64 = 0.674;
+const OMEGA_M: f64 = 0.315;
+const T0_K: f64 = 2.7255;
+const KB: f64 = 8.617333262e-14;
 /// End of every freeze-out integration, x = M/T_d.
 const X_END: f64 = 1e5;
 /// Start of every freeze-out integration (the masses of the condensed phase are taken at zero temperature below M/3).
@@ -135,9 +155,13 @@ const X_START: f64 = 3.0;
 /// entropy ends in the light axion), which gives xi_max = 0.8691405; 0.7; 0.5; 0.3.  The exact xi_max is used, as in
 /// Stage 4 (the rounded 0.8691 changes M by 3e-5).
 fn xi_list() -> [f64; 5] {
+    [1.0, xi_bound(NEFF_OBS, NEFF_ERR), 0.7, 0.5, 0.3]
+}
+/// The largest xi_h for which Delta N_eff = (4/7) (9 x 10.75/106.75)^(4/3) xi_h^4 stays two standard deviations above
+/// a measured N_eff (value neff, error err), the Standard Model value 3.044 being subtracted.
+fn xi_bound(neff: f64, err: f64) -> f64 {
     let c9 = 4.0 / 7.0 * (G_DARK_HOT * G_SM_NUDEC / G_SM_HOT).powf(4.0 / 3.0);
-    let xi_max = ((NEFF_OBS + 2.0 * NEFF_ERR - NEFF_SM) / c9).powf(0.25);
-    [1.0, xi_max, 0.7, 0.5, 0.3]
+    ((neff + 2.0 * err - NEFF_SM) / c9).powf(0.25)
 }
 /// Masses (GeV) that give Omega h^2 = 0.120 for the quasi-particles alone with one amplitude mode in the dark entropy
 /// (quasi-particle scenario of Stage 4) at the five values of xi_list(); recomputed here (ZR05).
@@ -967,11 +991,22 @@ fn params(m: f64, xi: f64, spec: &DarkSpec, fc: f64, zmode: f64, svz: f64) -> Ve
     p[P_SVZ] = svz;
     p
 }
+/// The parameter vector with the full temperature-dependent rates, the factor fc on the conversion rate and the factor
+/// fz on the annihilation rate of zeugon pairs.
+fn params_fz(m: f64, xi: f64, spec: &DarkSpec, fc: f64, fz: f64) -> Vec<f64> {
+    let mut p = params(m, xi, spec, fc, 0.0, 0.0);
+    p[P_FZ] = fz;
+    p
+}
 /// The mass M (GeV) at which target(Omega_q, Omega_z) = 0.120 for xi_h and the conversion factor fc: root in ln M on
 /// [m_ref/10, 3 m_ref] by the Illinois method (the left side grows with M).
 fn m_for<Ft: Fn(f64, f64) -> f64>(xi: f64, m_ref: f64, spec: &DarkSpec, fc: f64, target: &Ft) -> Result<f64, String> {
+    m_for_fz(xi, m_ref, spec, fc, 1.0, target)
+}
+/// As m_for, with the factor fz on the annihilation rate of zeugon pairs.
+fn m_for_fz<Ft: Fn(f64, f64) -> f64>(xi: f64, m_ref: f64, spec: &DarkSpec, fc: f64, fz: f64, target: &Ft) -> Result<f64, String> {
     let g = |lm: f64| {
-        let (oq, oz, _) = omegas(&params(lm.exp(), xi, spec, fc, 0.0, 0.0));
+        let (oq, oz, _) = omegas(&params_fz(lm.exp(), xi, spec, fc, fz));
         (target(oq, oz) / OMEGA_C_H2).ln()
     };
     let (lm, _) = root_illinois(g, (0.1 * m_ref).ln(), (3.0 * m_ref).ln(), 1e-11, 1e-9)?;
@@ -1082,6 +1117,14 @@ fn read_hs() -> (f64, f64, f64, f64) {
     let row: Vec<f64> = lines.next().expect("row").split(',').map(|x| x.trim().parse().expect("number")).collect();
     let g = |name: &str| row[hdr.iter().position(|h| *h == name).expect(name)];
     (g("HS_Delta"), g("HS_F"), g("HS_Mzeta"), g("HS_msigma"))
+}
+/// One column of the first row (set A) of data/condensate/summary.csv.
+fn read_col(name: &str) -> f64 {
+    let txt = fs::read_to_string(format!("{}/data/condensate/summary.csv", root())).expect("summary.csv");
+    let mut lines = txt.lines();
+    let hdr: Vec<&str> = lines.next().expect("header").split(',').collect();
+    let row: Vec<&str> = lines.next().expect("row").split(',').collect();
+    row[hdr.iter().position(|h| *h == name).expect(name)].trim().parse().expect("number")
 }
 /// Comma-separated list of numbers with prec digits (scientific notation when sci).
 fn fmt_list(v: &[f64], prec: usize, sci: bool) -> String {
@@ -1477,6 +1520,89 @@ fn main() {
         format!("Sommerfeld factors at zero relative velocity from the zero-energy radial equation (CVODE): weak coupling (S - 1 - 2 kappa)/kappa^2 extrapolated to kappa = 0 is {:.6} against 1 + 2 ln 2 = {:.6}; zeugon pairs (alpha = {:.4}, kappa = {:.5}): S = {:.5} (Born 1 + 2 kappa = {:.5}); zeugon on quasi-particle (alpha = {:.4}, kappa = {:.5}): S = {:.5} (Born {:.5})",
             c2_0, c2_exact, a_zz, k_zz, s_zz, 1.0 + 2.0 * k_zz, a_zp, k_zp, s_zp, 1.0 + 2.0 * k_zp));
     lap("ZR10-ZR11");
+
+    // ============================================================ ZR12 what the two-component solution implies
+    // (a) The cutoff Lambda_UV = M/Delta and the vacuum energy of the dark sector.  rho_DE = (1 - Omega_m - Omega_r)
+    //     rho_crit, with Omega_r of the photons and of N_eff = 3.044 relativistic neutrinos at T0; the vacuum energy is
+    //     c_vac Lambda_UV^4 with c_vac = (n_B - n_F)/(16 pi^2) + V_min: the zero-point energy of n_B = 2 bosonic (the
+    //     massless zeugon before the breaking) and n_F = 8 fermionic (two Dirac dark spinors) degrees of freedom with a
+    //     three-momentum cutoff, plus the condensation energy V_min of set A (CJT, units of the cutoff); c_vac < 0.
+    let rhoc = rho_crit_per_h2() * H_LITTLE * H_LITTLE;
+    let t0 = T0_K * KB;
+    let rho_g = PI * PI / 15.0 * t0.powi(4);
+    let om_r = rho_g * (1.0 + 7.0 / 8.0 * (4.0f64 / 11.0).powf(4.0 / 3.0) * NEFF_SM) / rhoc;
+    let rho_de_ev4 = (1.0 - OMEGA_M - om_r) * rhoc * 1e36; // GeV^4 -> eV^4
+    let c_vac = (2.0 - 8.0) / (16.0 * PI * PI) + read_col("CJT_Vmin");
+    let over = |lam_gev: f64| c_vac.abs() * (lam_gev * 1e9).powi(4) / rho_de_ev4;
+    let lam_c: Vec<f64> = m_c.iter().map(|m| m / delta).collect();
+    let ov_c: Vec<f64> = lam_c.iter().map(|&l| over(l)).collect();
+    // The dark-energy program prints rho_DE (4 digits after the point, check DE01) and the overshoot at the
+    // quasi-particle-only cutoff M/Delta of the benchmark (3 digits, check DE06); both must be reproduced digit for digit.
+    let dmde = fs::read_to_string(format!("{}/reports/dmde_rust.txt", r)).expect("reports/dmde_rust.txt");
+    let line_of = |id: &str| dmde.lines().find(|l| l.starts_with(id)).unwrap_or("").to_string();
+    let de01 = line_of("CHECK DE01");
+    let de06 = line_of("CHECK DE06");
+    let rho_printed = de01.split("M_Pl^2 = ").nth(1).and_then(|t| t.split(' ').next()).unwrap_or("").to_string();
+    let ov_printed = de06.split(" at xi_h = 0.5,").next().filter(|_| de06.contains(" at xi_h = 0.5,"))
+        .and_then(|t| t.rsplit(' ').next()).unwrap_or("").to_string();
+    let lam_qb = M_DMDE[3] / delta;
+    let (rho_str, ov_str) = (format!("{:.4e}", rho_de_ev4), format!("{:.3e}", over(lam_qb)));
+    // (b) The largest xi_h allowed by the ACT DR6 values of N_eff, and the masses there; (d) the zero-velocity
+    //     Sommerfeld factors of ZR11 on both rates at the benchmark.  Each job: (xi_h, factor on the conversion, factor
+    //     on the pair annihilation, 1 = quasi-particles and zeugons together give 0.120, 0 = quasi-particles alone).
+    let xi_act: Vec<f64> = NEFF_ACT.iter().map(|&(n, e)| xi_bound(n, e)).collect();
+    let jobs12: Vec<(f64, f64, f64, usize)> = vec![
+        (xi_act[0], 1.0, 1.0, 1),
+        (xi_act[1], 1.0, 1.0, 1),
+        (xi_act[0], 1.0, 1.0, 0),
+        (xi_act[1], 1.0, 1.0, 0),
+        (0.5, s_zp, s_zz, 1),
+    ];
+    let m12: Vec<f64> = par_map(&jobs12, |&(xi, fc, fz, both)| {
+        let res = if both == 1 {
+            m_for_fz(xi, M_DMDE[3], &spec, fc, fz, &|oq: f64, oz: f64| oq + oz)
+        } else {
+            m_for_fz(xi, M_DMDE[3], &spec, fc, fz, &|oq: f64, _oz: f64| oq)
+        };
+        res.unwrap_or(f64::NAN)
+    });
+    let k12: Vec<usize> = (0..jobs12.len()).collect();
+    let om12: Vec<(f64, f64)> = par_map(&k12, |&k| {
+        let (xi, fc, fz, _) = jobs12[k];
+        if !m12[k].is_finite() {
+            return (f64::NAN, f64::NAN);
+        }
+        let (oq, oz, _) = omegas(&params_fz(m12[k], xi, &spec, fc, fz));
+        (oq, oz)
+    });
+    let fin12 = m12.iter().all(|m| m.is_finite()) && om12.iter().all(|(a, b)| a.is_finite() && b.is_finite());
+    let err12 = k12.iter().map(|&k| {
+        let tot = if jobs12[k].3 == 1 { om12[k].0 + om12[k].1 } else { om12[k].0 };
+        (tot / OMEGA_C_H2 - 1.0).abs()
+    }).fold(0.0, f64::max);
+    let fz12: Vec<f64> = om12.iter().map(|(a, b)| b / (a + b)).collect();
+    // (c) The benchmark xi_h = 0.5 of the two-component solution: zeugon mass, decay constant, and one partial wave
+    //     at 1000 km/s (k = M v/2): sigma/M <= 4 pi/(k^2 M).
+    let mb2 = m_c[3];
+    let v12 = 1000.0 / C_KM_S;
+    let kb2 = 0.5 * mb2 * v12;
+    let sig_b2 = 4.0 * PI / (kb2 * kb2) * HBARC * HBARC / (mb2 * GEV_IN_G);
+    let rows12: Vec<Vec<f64>> = (0..5)
+        .map(|i| vec![(i + 1) as f64, 1.0, xis[i], 1.0, 1.0, m_c[i], om2[2 * i + 1].0, om2[2 * i + 1].1, lam_c[i], ov_c[i]])
+        .chain(k12.iter().map(|&k| {
+            let (xi, fc, fz, both) = jobs12[k];
+            vec![(k + 6) as f64, both as f64, xi, fc, fz, m12[k], om12[k].0, om12[k].1, m12[k] / delta, over(m12[k] / delta)]
+        }))
+        .collect();
+    csv(&format!("{}/data/zrelic/two_component_extra.csv", r), "case,both,xi_h,f_conv,f_pair,M_GeV,Omega_qp,Omega_z,LambdaUV_GeV,overshoot", &rows12);
+    // masses grow as xi_h falls: M(0.7) < M(xi_ACT,BBN-free) < M(xi_ACT with BBN) < M(0.5)
+    let order_ok = m_c[2] < m12[0] && m12[0] < m12[1] && m12[1] < m_c[3] && mq[2] < m12[2] && m12[2] < m12[3] && m12[3] < mq[3];
+    rep.check("ZR12", fin12 && err12 < 1e-6 && order_ok && rho_str == rho_printed && ov_str == ov_printed && c_vac < 0.0,
+        format!("two-component dark matter with the conversion: Lambda_UV = M/Delta = {} GeV at xi_h = 1, {:.7}, 0.7, 0.5, 0.3; the vacuum energy {:.4e} Lambda_UV^4 of the dark sector is negative and exceeds rho_DE = {} eV^4 in size by {} (rho_DE and the overshoot {} at the quasi-particle-only cutoff {:.4e} GeV of the benchmark equal the values printed by the dark-energy program: {}, {}); ACT DR6: xi_h <= {:.4} (N_eff = 2.86 +- 0.13) and {:.4} (2.89 +- 0.11 with BBN data), where quasi-particles and zeugons together give 0.120 (to {:.1e}) at M = {:.5e} and {:.5e} GeV (zeugon fraction {:.4}, {:.4}; Lambda_UV = {:.4e}, {:.4e} GeV; overshoot {:.3e}, {:.3e}) and the quasi-particles alone at M = {:.5e} and {:.5e} GeV; benchmark xi_h = 0.5: M = {:.5e} GeV, M_zeta = {:.4e} GeV, F = {:.4e} GeV, one partial wave at 1000 km/s (k = {:.4} GeV) allows sigma/M <= {:.4e} cm^2/g; with the zero-velocity Sommerfeld factors on both rates (S = {:.5} on the conversion, {:.5} on the pairs) the benchmark mass is {:.5e} GeV ({:.4} of the tree-level value, zeugon fraction {:.4})",
+            fmt_list(&lam_c, 5, true), xis[1], c_vac, rho_str, fmt_list(&ov_c, 3, true), ov_str, lam_qb, rho_printed, ov_printed,
+            xi_act[0], xi_act[1], err12, m12[0], m12[1], fz12[0], fz12[1], m12[0] / delta, m12[1] / delta, over(m12[0] / delta), over(m12[1] / delta),
+            m12[2], m12[3], mb2, pr.mz * mb2, pr.f * mb2, kb2, sig_b2, s_zp, s_zz, m12[4], m12[4] / mb2, fz12[4]));
+    lap("ZR12");
 
     rep.note(format!("# freeze-out integrations: {} in all, {} needed a relative tolerance looser than 1e-10", N_SOLVE.load(std::sync::atomic::Ordering::Relaxed), N_LOOSE.load(std::sync::atomic::Ordering::Relaxed)));
     rep.note(format!("# SUMMARY {} PASS, {} FAIL", rep.npass, rep.nfail));

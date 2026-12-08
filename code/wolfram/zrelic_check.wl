@@ -91,14 +91,23 @@
      ZR11-wl  Sommerfeld factors at zero velocity from the zero-energy radial equation (IDA) against Rust; the
               weak-coupling coefficient 1 + 2 ln 2.
      ZR12-wl  the couplings g, alpha_zeta, y and y^2/(4 pi) of the vacuum against the values printed by Rust.
+     ZR13-wl  what the two-component solution implies, recomputed here: the cutoffs Lambda_UV = M/Delta; the observed
+              dark-energy density and the overshoot |c_vac| Lambda_UV^4/rho_DE of the vacuum energy of the dark sector;
+              the bounds on xi_h from the ACT DR6 values of N_eff (Solve on the quartic) and, with IDA, the relic at the
+              Rust masses there (two-component and quasi-particles alone); the zeugon mass, the decay constant and the
+              unitarity bound at the two-component benchmark; with IDA, the relic at the Rust mass obtained with the
+              zero-velocity Sommerfeld factors on both rates (factors compared with ZR11-wl).
    CITED INPUTS: the asymptotic series of K_n (Abramowitz & Stegun, Handbook of Mathematical Functions, 1964, 9.7.2);
      Dirac matrices in the chiral representation (Peskin & Schroeder, An Introduction to Quantum Field Theory, 1995,
      Section 3.2); thermal average (Gondolo & Gelmini, Nucl. Phys. B 360 (1991) 145); reduced Planck mass
      2.435e18 GeV, s0 = 2891.2 cm^-3, rho_c/h^2 = 1.05375e-5 GeV cm^-3, hbar c = 1.97326980e-14 GeV cm,
-     1 GeV = 1.78266192e-24 g, c = 299792.458 km/s; the
+     1 GeV = 1.78266192e-24 g, c = 299792.458 km/s, T0 = 2.7255 K (Review of Particle Physics, PDG 2024,
+     Astrophysical constants); h = 0.674, Omega_m = 0.315 (Planck 2018 VI, A&A 641 A6); k_B = 8.617333262e-5 eV/K
+     (exact in the SI); Standard Model N_eff = 3.044 (Bennett et al., JCAP 04 (2021) 073); N_eff = 2.86 +- 0.13, and
+     2.89 +- 0.11 with BBN data (Calabrese et al., ACT DR6 extended models, arXiv:2503.14454); the
      Standard-Model g and g_s as cited plateaus joined by tanh steps (the model of the Stage 4 freeze-out).
-   INPUTS FROM THE PROJECT: data/condensate/summary.csv (HS vacuum of set A); reports/zrelic_rust.txt and the tables
-     data/zrelic/*.csv of the Rust program (compared here).
+   INPUTS FROM THE PROJECT: data/condensate/summary.csv (HS vacuum and CJT condensation energy of set A);
+     reports/zrelic_rust.txt and the tables data/zrelic/*.csv of the Rust program (compared here).
    OUTPUT: reports/zrelic_wolfram.txt; figures/dmde/fig_zeugon_yields.pdf.
    RUN:  wolframscript -file code/wolfram/zrelic_check.wl   (from any folder)                                       *)
 
@@ -487,8 +496,9 @@ idaSolve[eqs_, vars_, {nv_, a_, b_}] := Module[{sol = $Failed, k = 0, goals = {{
    If[sol === $Failed, $Failed, sol[[1]]]];
 lnYeq[gq_, mass_, ltdv_, ltv_] := Log[gq/(2 Pi^2)] + 2 Log[mass] + ltdv + Log[BesselK[2, mass Exp[-ltdv]]] -
    Log[2 Pi^2/45 gsL[ltv] Exp[3 ltv]];
-(* one coupled integration for the quasi-particle mass m (GeV), xi_h and the factor fc on the conversion rate *)
-relic[m_?NumericQ, xi_?NumericQ, fc_?NumericQ] := Module[
+(* one coupled integration for the quasi-particle mass m (GeV), xi_h, the factor fc on the conversion rate and the
+   factor fz on the annihilation rate of zeugon pairs (1 unless given) *)
+relic[m_?NumericQ, xi_?NumericQ, fc_?NumericQ, fz_: 1.] := Module[
    {lnM = Log[m], x0 = 3., gdsI, gdrI, wq, wz, lt, ltd, n, sE, hE, wqE, wzE, rq, rz, rc, cons, vars, lt0, ltd0, lnC1,
     lnC2, nOf, n1, n2, sol1, sol2, st1, l, ic},
    {gdsI, gdrI} = specZ;
@@ -499,7 +509,7 @@ relic[m_?NumericQ, xi_?NumericQ, fc_?NumericQ] := Module[
    sE = 2 Pi^2/45 gsL[lt[n]] Exp[3 lt[n]];
    hE = Sqrt[Pi^2/90 (gL[lt[n]] Exp[4 lt[n]] + gdrI[lnM - ltd[n]] Exp[4 ltd[n]])]/MPl;
    wqE = lnYeq[2, m, ltd[n], lt[n]]; wzE = lnYeq[3, mZ m, ltd[n], lt[n]];
-   rq = sE svQ[m]/hE; rz = sE svZZu[lnM - ltd[n]]/(m^2 hE); rc = fc sE svCVu[lnM - ltd[n]]/(m^2 hE);
+   rq = sE svQ[m]/hE; rz = fz sE svZZu[lnM - ltd[n]]/(m^2 hE); rc = fc sE svCVu[lnM - ltd[n]]/(m^2 hE);
    cons = {Log[gsL[lt[n]]] + 3 lt[n] == lnC1 - 3 n, Log[gdsI[lnM - ltd[n]]] + 3 ltd[n] == lnC2 - 3 n};
    vars = {wq, wz, lt, ltd};
    nOf[xx_] := (lnC2 - Log[gdsI[Log[xx]]] - 3 (lnM - Log[xx]))/3;
@@ -638,6 +648,77 @@ check["ZR12-wl", And @@ MapThread[decOK, {cpl, cplS}],
    ", y = M/F = " <> fe[yY, 7] <> ", y^2/(4 pi) = " <> fe[cpl[[4]], 5] <> " (larger than one: strong coupling), " <>
    "g y/(4 pi) = " <> fe[gZ yY/(4 Pi), 5] <> "; each rounds to the value printed by Rust (" <> StringRiffle[cplS, ", "] <> ")"];
 lap["ZR10-ZR12"];
+
+(* ================================================================== ZR13-wl  what the two-component solution implies *)
+(* the observed dark-energy density rho_DE = (1 - Omega_m - Omega_r) rho_crit, with Omega_r of the photons and of
+   N_eff = 3.044 relativistic neutrinos at T0; the vacuum energy of the dark sector is c_vac Lambda_UV^4 with
+   c_vac = (n_B - n_F)/(16 pi^2) + V_min: the zero-point energy of n_B = 2 bosonic (the massless zeugon before the
+   breaking) and n_F = 8 fermionic (two Dirac dark spinors) degrees of freedom with a three-momentum cutoff, plus the
+   condensation energy V_min of set A (CJT, units of the cutoff) *)
+hLit = 0.674; omM = 0.315; t0 = 2.7255 8.617333262*^-14;
+rhoC = rhocPerH2 hLit^2;
+omR = Pi^2/15 t0^4 (1 + 7/8 (4/11)^(4/3) 3.044)/rhoC;
+rhoDE = (1 - omM - omR) rhoC 10.^36;      (* GeV^4 -> eV^4 *)
+cVac = (2 - 8)/(16 Pi^2) + col["CJT_Vmin"];
+overF[lam_] := Abs[cVac] (lam 10.^9)^4/rhoDE;
+(* the largest xi_h for which Delta N_eff = (4/7)(9 x 10.75/106.75)^(4/3) xi_h^4 stays two standard deviations above
+   a measured N_eff = n +- e (Standard Model 3.044 subtracted), by Solve on the quartic *)
+c9 = 4/7 (9 10.75/106.75)^(4/3);
+xiOf[nn_, ee_] := xx /. First[Solve[c9 xx^4 == nn + 2 ee - 3.044 && xx > 0, xx, Reals]];
+xiAct = {xiOf[2.86, 0.13], xiOf[2.89, 0.11]};
+(* the Rust table: case, both (1: quasi-particles and zeugons together give 0.120; 0: quasi-particles alone), xi_h,
+   factor on the conversion, factor on the pair annihilation, M (GeV), Omega_q h^2, Omega_z h^2, Lambda_UV (GeV),
+   overshoot; cases 1-5 are the two-component masses of ZR09 with the conversion, 6-7 two-component at the ACT bounds,
+   8-9 quasi-particles alone there, 10 the benchmark with the Sommerfeld factors *)
+r2X = rdCSV["two_component_extra.csv"];
+lamW = r2X[[All, 6]]/delta; ovW = overF[lamW];
+devLam = Max[Abs[lamW/r2X[[All, 9]] - 1]]; devOv = Max[Abs[ovW/r2X[[All, 10]] - 1]];
+devXi = Max[Abs[r2X[[6 ;; 9, 3]] - Join[xiAct, xiAct]]];
+devSf = Max[Abs[r2X[[10, {4, 5}]]/{sZQ, sZZ} - 1]];
+(* IDA at the Rust masses of cases 6-10 *)
+res13 = Table[Module[{rw = r2X[[i]], rs}, rs = relic[rw[[6]], rw[[3]], rw[[4]], rw[[5]]];
+     {If[rw[[2]] == 1, rs["Oq"] + rs["Oz"], rs["Oq"]], rs["Oz"]/(rs["Oq"] + rs["Oz"])}], {i, 6, 10}];
+dev13 = Max[Abs[res13[[All, 1]]/0.12 - 1]];
+(* the two-component benchmark xi_h = 0.5: zeugon mass, decay constant, one partial wave at 1000 km/s *)
+mB2 = r2C[[First[Flatten[Position[r2C[[All, 1]], _?(Abs[# - 0.5] < 1*^-9 &)]]], 6]];
+kU2 = mB2/2 1000./cKms; sigU2 = 4 Pi/(kU2^2 mB2) hbarc^2/gramPerGeV;
+(* a value agrees with a printed number in the form 1.234e5 when it rounds to it *)
+sciOK[val_, str_String] := Module[{p = StringSplit[str, "e"]},
+   Abs[val - toNum[str]] <= 0.5 10.^(toNum[p[[2]]] - StringLength[Last[StringSplit[p[[1]], "."]]]) (1 + 1*^-9)];
+z12 = First[Select[StringSplit[repText, "\n"], StringStartsQ[#, "CHECK ZR12-rs"] &]];
+g12[pat_] := First[StringCases[z12, pat]];
+p12 = <|
+   "lam" -> StringSplit[g12["Lambda_UV = M/Delta = " ~~ x : Shortest[__] ~~ " GeV at xi_h" :> x], ", "],
+   "rho" -> g12["rho_DE = " ~~ x : nstr ~~ " eV^4" :> x],
+   "ov" -> StringSplit[g12["in size by " ~~ x : Shortest[__] ~~ " (rho_DE" :> x], ", "],
+   "xi" -> {g12["xi_h <= " ~~ x : nstr ~~ " (N_eff = 2.86" :> x], g12["and " ~~ x : nstr ~~ " (2.89" :> x]},
+   "mz" -> g12["M_zeta = " ~~ x : nstr ~~ " GeV, F" :> x], "fd" -> g12["GeV, F = " ~~ x : nstr ~~ " GeV, one" :> x],
+   "k" -> g12["(k = " ~~ x : nstr ~~ " GeV)" :> x], "sig" -> g12["sigma/M <= " ~~ x : nstr ~~ " cm^2/g" :> x],
+   "fr" -> {g12["(zeugon fraction " ~~ x : nstr ~~ ", " :> x], g12["(zeugon fraction " ~~ nstr ~~ ", " ~~ x : nstr ~~ ";" :> x],
+     g12["of the tree-level value, zeugon fraction " ~~ x : nstr ~~ ")" :> x]},
+   "rat" -> g12["GeV (" ~~ x : nstr ~~ " of the tree-level value" :> x]|>;
+okPrint = And[
+   And @@ MapThread[sciOK, {lamW[[1 ;; 5]], p12["lam"]}], sciOK[rhoDE, p12["rho"]],
+   And @@ MapThread[sciOK, {ovW[[1 ;; 5]], p12["ov"]}], And @@ MapThread[decOK, {xiAct, p12["xi"]}],
+   sciOK[mZ mB2, p12["mz"]], sciOK[fF mB2, p12["fd"]], decOK[kU2, p12["k"]], sciOK[sigU2, p12["sig"]],
+   decOK[r2X[[10, 6]]/mB2, p12["rat"]],
+   (* the zeugon fractions come from two different integrations (IDA here, CVODE in Rust): agreement to 1e-6
+      beyond the printed 4 digits *)
+   And @@ MapThread[Abs[#1 - toNum[#2]] <= 0.5*^-4 + 1*^-6 &, {res13[[{1, 2, 5}, 2]], p12["fr"]}]];
+check["ZR13-wl", devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && devSf < 1*^-5 && dev13 < 2*^-4 && okPrint && nFail == 0 && cVac < 0,
+  "two-component dark matter with the conversion: Lambda_UV = M/Delta = " <> fl[lamW[[1 ;; 5]], 6] <> " GeV; rho_DE = " <>
+   fe[rhoDE, 5] <> " eV^4; the vacuum energy " <> fe[cVac, 5] <> " Lambda_UV^4 exceeds it in size by " <> fl[ovW[[1 ;; 5]], 4] <>
+   "; ACT DR6 (Solve on the quartic): xi_h <= " <> fl[xiAct, 6] <> "; with IDA at the Rust masses there, quasi-particles " <>
+   "and zeugons together give " <> fl[res13[[1 ;; 2, 1]], 8] <> " (M = " <> fl[r2X[[6 ;; 7, 6]], 6] <> " GeV, zeugon fraction " <>
+   fl[res13[[1 ;; 2, 2]], 5] <> "; Lambda_UV = " <> fl[lamW[[6 ;; 7]], 5] <> " GeV, overshoot " <> fl[ovW[[6 ;; 7]], 4] <>
+   ") and the quasi-particles alone " <> fl[res13[[3 ;; 4, 1]], 8] <> " (M = " <> fl[r2X[[8 ;; 9, 6]], 6] <> " GeV); benchmark M = " <>
+   fe[mB2, 6] <> " GeV: M_zeta = " <> fe[mZ mB2, 6] <> " GeV, F = " <> fe[fF mB2, 6] <> " GeV, k = " <> fe[kU2, 6] <>
+   " GeV at 1000 km/s, sigma/M <= " <> fe[sigU2, 6] <> " cm^2/g; with the Sommerfeld factors of ZR11-wl on both rates (" <>
+   fl[{sZQ, sZZ}, 7] <> "; Rust used " <> fl[r2X[[10, {4, 5}]], 7] <> ") the relic at the Rust mass " <> fe[r2X[[10, 6]], 6] <>
+   " GeV is " <> fe[res13[[5, 1]], 8] <> " (zeugon fraction " <> fe[res13[[5, 2]], 5] <> "); largest relative differences " <>
+   "from the Rust table: Lambda_UV " <> fe[devLam, 2] <> ", overshoot " <> fe[devOv, 2] <> ", xi_h " <> fe[devXi, 2] <>
+   " (absolute); from 0.120: " <> fe[dev13, 2] <> "; every number printed by Rust in ZR12-rs is reproduced: " <> tf[okPrint]];
+lap["ZR13"];
 
 (* ================================================================== figure: yields at the benchmark *)
 oi = {RGBColor[0, 114/255, 178/255], RGBColor[213/255, 94/255, 0], RGBColor[0, 158/255, 115/255],
