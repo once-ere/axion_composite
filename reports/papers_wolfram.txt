@@ -23,4 +23,7 @@ CHECK SW04e PASS the one gauged generator diag(2, -1) commutes with itself: the 
 CHECK SW05a PASS Dirac-basis traces: zeta^3 = 0, zeta-gravity-gravity = 0: the gauged U(1)_zeta is anomaly free
 CHECK SW05b PASS QCD anomaly coefficients of zeta, D3, PQ, A3 for colour-singlet dark spinors: {0, 0, 0, 0} (Dynkin index of the singlet 0, of the triplet 1/2; triplets would give 2 for PQ): no axion-gluon coupling
 CHECK SW05c PASS anomaly coefficients with two zeugons (zeta, D3, PQ, A3): {0, 0, 10, 6}; with two gravitons: {0, 0, 4, 0}
-# SUMMARY: 18 PASS, 0 FAIL
+CHECK SW06a PASS antisymmetric coefficient matrices of the Grassmann quadratics: psi_1^T E psi_2 == psi_2^T E psi_1 (True), so the isospin-singlet spin-zero pair of one doublet vanishes and the pair is a triplet
+CHECK SW06b PASS Eigensystem of T(1).T(2) for one SU(2) doublet: {-3/4, 1/4, 1/4, 1/4}; the eigenvalue -3/4 belongs to the antisymmetric singlet, +1/4 to the symmetric triplet: W/Z-type exchange repels the spin-zero pair (a triplet)
+CHECK SW06c PASS symbolic: C_11 C_22 - C_12^2 = Sum_{u<v} w_u w_v (q1_u q2_v - q1_v q2_u)^2 >= 0 for four vectors (Lagrange identity: True) and Sqrt[C_11 C_22] <= Max[C_11, C_22] (True): no set of neutral vectors attracts the mho_1 mho_2 pair more strongly than the stronger Dirac channel
+# SUMMARY: 21 PASS, 0 FAIL

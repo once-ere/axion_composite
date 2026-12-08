@@ -42,6 +42,11 @@
      SW05b  the QCD anomaly coefficients of the four U(1) vanish for colour-singlet dark spinors (the
             Dynkin index of the singlet is 0; for contrast a triplet gives 1/2 and PQ would get 2)
      SW05c  the anomaly coefficients with two zeugons (0, 0, 10, 6) and with two gravitons (0, 0, 4, 0)
+     SW06a  Grassmann quadratics as antisymmetric coefficient matrices: psi_1^T E psi_2 == psi_2^T E psi_1, so
+            the spin-zero pair of one SU(2) doublet is a triplet (its singlet part vanishes)
+     SW06b  Eigensystem of T(1).T(2) for one doublet: -3/4 on the antisymmetric singlet, +1/4 on the symmetric triplet
+     SW06c  symbolic Lagrange identity: C_11 C_22 - C_12^2 >= 0 for four neutral vectors, and
+            Sqrt[C_11 C_22] <= Max[C_11, C_22]
 
    HOW TO RUN
        wolframscript -file code/wolfram/papers_check.wl
@@ -230,6 +235,38 @@ check["SW05b", acc === {0, 0, 0, 0} && tSing == 0 && tTrip == 1/2 && accTrip == 
    "; triplets would give " <> str[accTrip] <> " for PQ): no axion-gluon coupling"];
 check["SW05c", azz === {0, 0, 10, 6} && agr === {0, 0, 4, 0},
   "anomaly coefficients with two zeugons (zeta, D3, PQ, A3): " <> str[azz] <> "; with two gravitons: " <> str[agr]];
+
+(* ---------- SW06: which spin-zero channels a vector exchange can make attractive ----------
+   SW06a: a quadratic element of a Grassmann algebra is an antisymmetric matrix of coefficients on its generators.
+   Generators psi_(a,i), a = species 1, 2, i = spinor index 1, 2, numbered 2(a-1) + i.  The pair
+   psi_a^T E psi_b = Sum E_ij psi_(a,i) psi_(b,j) has the coefficient matrix whose antisymmetric part represents it. *)
+epsE = {{0, 1}, {-1, 0}};
+idx[a_, i_] := 2 (a - 1) + i;
+pairMat[a_, b_] := Module[{m = ConstantArray[0, {4, 4}]},
+   Do[m[[idx[a, i], idx[b, j]]] += epsE[[i, j]], {i, 2}, {j, 2}];
+   (m - Transpose[m])/2];                                   (* psi_x psi_y = -psi_y psi_x *)
+p12 = pairMat[1, 2]; p21 = pairMat[2, 1];
+check["SW06a", p12 == p21 && (p12 - p21) == ConstantArray[0, {4, 4}] && pairMat[1, 1] != ConstantArray[0, {4, 4}],
+  "antisymmetric coefficient matrices of the Grassmann quadratics: psi_1^T E psi_2 == psi_2^T E psi_1 (" <>
+   str[p12 == p21] <> "), so the isospin-singlet spin-zero pair of one doublet vanishes and the pair is a triplet"];
+
+(* SW06b: eigen-decomposition of T(1).T(2) = Sum (sigma_A/2) x (sigma_A/2) *)
+ttMat = Sum[KroneckerProduct[sp[[A]]/2, sp[[A]]/2], {A, 3}];
+{evals, evecs} = Eigensystem[ttMat];
+singVec = evecs[[First[Flatten[Position[evals, -3/4]]]]];
+check["SW06b", Sort[evals] === {-3/4, 1/4, 1/4, 1/4} && singVec[[2]] == -singVec[[3]] && singVec[[1]] == 0 && singVec[[4]] == 0,
+  "Eigensystem of T(1).T(2) for one SU(2) doublet: " <> str[Sort[evals]] <>
+   "; the eigenvalue -3/4 belongs to the antisymmetric singlet, +1/4 to the symmetric triplet: W/Z-type exchange repels the spin-zero pair (a triplet)"];
+
+(* SW06c: Lagrange's identity proves C_12^2 <= C_11 C_22 for any number of vectors (here 4, symbolically) *)
+wv = Array[w, 4]; av = Array[qa, 4]; bv = Array[qb, 4];
+lagr = Simplify[(wv.(av^2)) (wv.(bv^2)) - (wv.(av bv))^2 -
+     Sum[w[u] w[v] (qa[u] qb[v] - qa[v] qb[u])^2, {u, 4}, {v, u + 1, 4}]] === 0;
+amgm = Resolve[ForAll[{x, y}, x >= 0 && y >= 0, Sqrt[x y] <= Max[x, y]], Reals];
+check["SW06c", lagr && amgm === True,
+  "symbolic: C_11 C_22 - C_12^2 = Sum_{u<v} w_u w_v (q1_u q2_v - q1_v q2_u)^2 >= 0 for four vectors (Lagrange identity: " <>
+   str[lagr] <> ") and Sqrt[C_11 C_22] <= Max[C_11, C_22] (" <> str[amgm] <>
+   "): no set of neutral vectors attracts the mho_1 mho_2 pair more strongly than the stronger Dirac channel"];
 
 npass = Count[out, s_String /; StringContainsQ[s, " PASS "]];
 nfail = Count[out, s_String /; StringContainsQ[s, " FAIL "]];

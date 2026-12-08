@@ -72,6 +72,14 @@ Checks (one line each: CHECK <id>-py PASS|FAIL <text>):
          colour triplets.
   SP05c  the anomaly coefficients with two zeugons are 0, 0, 10, 6 for zeta, D3, PQ, A3, and with two gravitons
          0, 0, 4, 0.
+  SP06a  exact Grassmann algebra: the Lorentz-scalar pair psi_a^T E psi_b of two species of left-handed Weyl spinor
+         is symmetric in the species labels, so its antisymmetric (isospin-singlet) part vanishes identically: the
+         spin-zero pair of one doublet of a gauged SU(2) is an isospin triplet.
+  SP06b  exact: T(1).T(2) for one SU(2) doublet is +1/4 on the symmetric (triplet) and -3/4 on the antisymmetric
+         (singlet) states, so the exchange of W/Z-type vectors repels the spin-zero pair of one doublet.
+  SP06c  for any set of neutral massive vectors (2000 random rational sets of one to four vectors, exact), the
+         contact strength of the mho_1 mho_2 pair never exceeds that of the stronger Dirac channel; equality only
+         if every vector has q_1 = -q_2, when the pair is neutral.
 
 Writes reports/papers_python.txt.   Run: python3 code/python/papers_check.py
 """
@@ -520,6 +528,115 @@ check("SP05c", a_zz == [0, 0, 10, 6] and a_gr == [0, 0, 4, 0],
       "anomaly coefficients with two zeugons (zeta, D3, PQ, A3): "
       f"{[str(x) for x in a_zz]}; with two gravitons: {[str(x) for x in a_gr]}: the PQ rotation multiplies "
       "Z Ztilde and R Rtilde, the A3 rotation multiplies Z Ztilde only, D3 neither")
+
+# ----------------------------------------------------------------------------------------------------------------
+# SP06: which spin-zero channels a vector exchange can make attractive (the W/Z-analog question, second part).
+# ----------------------------------------------------------------------------------------------------------------
+# SP06a: exact Grassmann algebra.  Generators psi[a][i] (species a = 0, 1; spinor index i = 0, 1) anticommute.
+# An element is a dict {sorted tuple of generator labels: Fraction}; the product sorts the labels and records the
+# sign of the permutation; a repeated label gives zero.
+def gmul(x, y):
+    """Product of two elements of the Grassmann algebra."""
+    out = {}
+    for kx, cx in x.items():
+        for ky, cy in y.items():
+            if set(kx) & set(ky):
+                continue
+            lab = list(kx + ky)
+            sign = 1
+            for i in range(len(lab)):                  # bubble sort, counting transpositions
+                for j in range(len(lab) - 1 - i):
+                    if lab[j] > lab[j + 1]:
+                        lab[j], lab[j + 1] = lab[j + 1], lab[j]
+                        sign = -sign
+            key = tuple(lab)
+            out[key] = out.get(key, F(0)) + sign * cx * cy
+    return {k: v for k, v in out.items() if v != 0}
+
+
+def gadd(x, y, s=1):
+    """x + s y in the Grassmann algebra."""
+    out = dict(x)
+    for k, v in y.items():
+        out[k] = out.get(k, F(0)) + s * v
+    return {k: v for k, v in out.items() if v != 0}
+
+
+def gen(a, i):
+    """The generator psi_{a, i} (species a, spinor index i)."""
+    return {(2 * a + i,): F(1)}
+
+
+EPS = [[0, 1], [-1, 0]]                                  # E = i sigma_2, antisymmetric
+
+
+def pair(a, b):
+    """The Lorentz-scalar pair psi_a^T E psi_b of two left-handed Weyl spinors."""
+    tot = {}
+    for i in range(2):
+        for j in range(2):
+            if EPS[i][j]:
+                tot = gadd(tot, {k: EPS[i][j] * v for k, v in gmul(gen(a, i), gen(b, j)).items()})
+    return tot
+
+
+S01, S10, S00, S11 = pair(0, 1), pair(1, 0), pair(0, 0), pair(1, 1)
+singlet = gadd(S01, S10, -1)                              # eps^{ab} S_ab = S_01 - S_10
+check("SP06a", S01 == S10 and not singlet and S00 and S11,
+      "exact Grassmann algebra: the Lorentz-scalar pair psi_a^T E psi_b of two species is symmetric in the species "
+      f"labels (S_12 = S_21: {S01 == S10}); the antisymmetric (isospin-singlet) combination vanishes identically "
+      f"({'0' if not singlet else singlet}); the same-species pairs are nonzero: so for one doublet of a gauged SU(2) "
+      "the spin-zero pair is an isospin triplet")
+
+# SP06b: SU(2) exchange between two members of one doublet: T(1).T(2) = sum_A (sigma_A/2) x (sigma_A/2) on C^2 x C^2,
+# exactly; eigenvalue on the symmetric (triplet) and antisymmetric (singlet) states.
+def kron(A, B):
+    """Kronecker product of two square matrices of Gaussian rationals."""
+    n, m = len(A), len(B)
+    return [[A[i // m][j // m] * B[i % m][j % m] for j in range(n * m)] for i in range(n * m)]
+
+
+PAULI3 = [PAULI[1], PAULI[2], PAULI[3]]
+TT = [[Z0] * 4 for _ in range(4)]
+for s in PAULI3:
+    TT = madd(TT, kron(sc(s, HALF), sc(s, HALF)))
+sym = [[ONE], [Z0], [Z0], [Z0]]                                  # |11>, symmetric
+sym2 = [[Z0], [ONE], [ONE], [Z0]]                                # |12> + |21>, symmetric
+anti = [[Z0], [ONE], [-ONE], [Z0]]                               # |12> - |21>, antisymmetric
+ev_t = mm(TT, sym)[0][0]
+ok_t = meq(mm(TT, sym2), sc(sym2, G(F(1, 4))))
+ev_s = mm(TT, anti)[1][0]
+ok_s = meq(mm(TT, anti), sc(anti, G(F(-3, 4))))
+check("SP06b", ev_t == G(F(1, 4)) and ok_t and ev_s == G(F(-3, 4)) and ok_s,
+      f"exact: T(1).T(2) of one SU(2) doublet is {ev_t.a} on the symmetric (triplet) states and {ev_s.a} on the "
+      "antisymmetric (singlet) state; a vector exchange attracts a pair only where the product of the charges is "
+      "negative (SP04c), so W/Z-type exchange repels the spin-zero pair of one doublet, which is a triplet (SP06a); an "
+      "extra U(1) gives both members of a doublet the same charge q and adds q^2 > 0, again repulsive")
+
+# SP06c: for any set of neutral massive vectors v with couplings g_v and charges (q_1v, q_2v), the contact strengths
+# are C_12 = -sum g_v^2 q_1v q_2v / M_v^2 (pair mho_1 mho_2) and C_ii = sum g_v^2 q_iv^2 / M_v^2 (Dirac mho_ibar
+# mho_i); Cauchy-Schwarz gives |C_12| <= sqrt(C_11 C_22) <= max(C_11, C_22).  Exact check on 2000 random rational
+# sets of one to four vectors; equality only when q_1 = -q_2 for every vector (then the pair carries no charge).
+import random
+rng = random.Random(20261208)
+worst, eq_cases, viol = F(0), 0, 0
+for trial in range(2000):
+    nv = 1 + trial % 4
+    vecs = [(F(rng.randint(1, 9), rng.randint(1, 9)), F(rng.randint(-6, 6)), F(rng.randint(-6, 6))) for _ in range(nv)]
+    c12 = -sum(w * a * b for w, a, b in vecs)
+    c11 = sum(w * a * a for w, a, b in vecs)
+    c22 = sum(w * b * b for w, a, b in vecs)
+    if c12 * c12 > c11 * c22 or (c12 > 0 and c12 > max(c11, c22)):
+        viol += 1
+    if c12 > 0 and c12 == max(c11, c22) and c11 > 0:
+        eq_cases += 1
+        if not all(a == -b for w, a, b in vecs):
+            viol += 1
+check("SP06c", viol == 0,
+      f"exact, 2000 random sets of one to four neutral vectors: the pair coupling never exceeds the stronger Dirac "
+      f"channel ({viol} violations of C_12^2 <= C_11 C_22 and C_12 <= max C_ii); in the {eq_cases} cases of equality "
+      "every vector has q_1 = -q_2, so the pair is neutral and cannot give a vector its mass: a vector exchange "
+      "attracts the particle-antiparticle channel at least as strongly as any charged particle-particle pair")
 
 note(f"# SUMMARY: {npass} PASS, {nfail} FAIL; run time {time.time() - T0:.1f} s")
 os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
