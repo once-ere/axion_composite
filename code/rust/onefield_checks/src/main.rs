@@ -3,6 +3,7 @@
 //!   TO01-TO03  torsion in the pair channels (code/python/onefield_torsion.py)
 //!   IS01-IS03  isocurvature bound on the Hubble rate during inflation (code/python/onefield_iso.py); C/C' by a
 //!              five-point derivative of C(theta) from an adaptive Dormand-Prince 5(4) integration
+//!   RG01-RG03  graviton-exchange production of the heavy quasi-particles (code/python/onefield_gravprod.py)
 //!   ZD01-ZD05  zeugon decay into three axions (code/python/onefield_zdecay.py); the width in the zeugon rest frame with
 //!              three explicit polarization vectors, integrated over the axion energies by the midpoint rule
 //!
@@ -125,6 +126,217 @@ fn width(r: &Row, sel: &[usize], n: usize) -> f64 {
     }
     let integral = tot * (m / 2.0) / n as f64 / n as f64;
     integral / (64.0 * PI.powi(3) * m) / 3.0 / 6.0
+}
+
+
+// ---------------------------------------------------------------- graviton-exchange production (GP in Python)
+type T4 = [[[[f64; 4]; 4]; 4]; 4];
+type T2 = [[f64; 4]; 4];
+const ETA: [f64; 4] = [1.0, -1.0, -1.0, -1.0];
+
+fn mdot(a: &[f64; 4], b: &[f64; 4]) -> f64 {
+    (0..4).map(|i| ETA[i] * a[i] * b[i]).sum()
+}
+fn ed(m: usize, n: usize) -> f64 {
+    if m == n { ETA[m] } else { 0.0 }
+}
+fn zero4() -> T4 {
+    [[[[0.0; 4]; 4]; 4]; 4]
+}
+/// sum over spins of T^{mn} T^{ab*} for a Dirac pair (all indices up)
+fn ferm(p1: &[f64; 4], p2: &[f64; 4], m2: f64) -> T4 {
+    let q: Vec<f64> = (0..4).map(|i| p1[i] - p2[i]).collect();
+    let d = mdot(p1, p2);
+    let mut w = [[0.0; 4]; 4];
+    for m in 0..4 {
+        for a in 0..4 {
+            w[m][a] = 4.0 * (p1[m] * p2[a] + p1[a] * p2[m] - ed(m, a) * (d + m2));
+        }
+    }
+    let mut t = zero4();
+    for m in 0..4 {
+        for n in 0..4 {
+            for a in 0..4 {
+                for b in 0..4 {
+                    t[m][n][a][b] = (q[n] * q[b] * w[m][a] + q[n] * q[a] * w[m][b] + q[m] * q[b] * w[n][a]
+                        + q[m] * q[a] * w[n][b])
+                        / 16.0;
+                }
+            }
+        }
+    }
+    t
+}
+fn ttilde2(t: &T2) -> T2 {
+    let tr: f64 = (0..4).map(|m| ETA[m] * t[m][m]).sum();
+    let mut r = *t;
+    for m in 0..4 {
+        r[m][m] -= 0.5 * ETA[m] * tr;
+    }
+    r
+}
+fn ttilde4(t: &T4) -> T4 {
+    let mut r = *t;
+    for a in 0..4 {
+        for b in 0..4 {
+            let tr: f64 = (0..4).map(|k| ETA[k] * t[k][k][a][b]).sum();
+            for m in 0..4 {
+                r[m][m][a][b] -= 0.5 * ETA[m] * tr;
+            }
+        }
+    }
+    let mut s = r;
+    for m in 0..4 {
+        for n in 0..4 {
+            let tr: f64 = (0..4).map(|k| ETA[k] * r[m][n][k][k]).sum();
+            for a in 0..4 {
+                s[m][n][a][a] -= 0.5 * ETA[a] * tr;
+            }
+        }
+    }
+    s
+}
+fn add_outer(acc: &mut T4, t: &T2, c: f64) {
+    for m in 0..4 {
+        for n in 0..4 {
+            for a in 0..4 {
+                for b in 0..4 {
+                    acc[m][n][a][b] += c * t[m][n] * t[a][b];
+                }
+            }
+        }
+    }
+}
+fn initial(e: f64) -> T4 {
+    let k1 = [e, 0.0, 0.0, e];
+    let k2 = [e, 0.0, 0.0, -e];
+    let mut acc = zero4();
+    let mut ts = [[0.0; 4]; 4];
+    for m in 0..4 {
+        for n in 0..4 {
+            ts[m][n] = k1[m] * k2[n] + k2[m] * k1[n] - ed(m, n) * mdot(&k1, &k2);
+        }
+    }
+    add_outer(&mut acc, &ttilde2(&ts), 4.0 * 0.5);
+    let tf = ttilde4(&ferm(&k1, &k2, 0.0));
+    for m in 0..4 {
+        for n in 0..4 {
+            for a in 0..4 {
+                for b in 0..4 {
+                    acc[m][n][a][b] += 22.5 * tf[m][n][a][b];
+                }
+            }
+        }
+    }
+    let pols = [[0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0]];
+    for e1 in pols.iter() {
+        for e2 in pols.iter() {
+            let mut f1 = [[0.0; 4]; 4];
+            let mut f2 = [[0.0; 4]; 4];
+            for m in 0..4 {
+                for n in 0..4 {
+                    f1[m][n] = k1[m] * e1[n] - k1[n] * e1[m];
+                    f2[m][n] = k2[m] * e2[n] - k2[n] * e2[m];
+                }
+            }
+            let ff: f64 = (0..4).flat_map(|m| (0..4).map(move |a| (m, a))).map(|(m, a)| f1[m][a] * f2[m][a] * ETA[m] * ETA[a]).sum();
+            let mut t = [[0.0; 4]; 4];
+            for m in 0..4 {
+                for n in 0..4 {
+                    t[m][n] = (0..4).map(|a| (f1[m][a] * f2[n][a] + f2[m][a] * f1[n][a]) * ETA[a]).sum::<f64>() - 0.5 * ed(m, n) * ff;
+                }
+            }
+            add_outer(&mut acc, &ttilde2(&t), 12.0 * 0.5);
+        }
+    }
+    acc
+}
+fn contract(a: &T4, b: &T4) -> f64 {
+    let mut s = 0.0;
+    for m in 0..4 {
+        for n in 0..4 {
+            for x in 0..4 {
+                for y in 0..4 {
+                    s += a[m][n][x][y] * b[m][n][x][y] * ETA[m] * ETA[n] * ETA[x] * ETA[y];
+                }
+            }
+        }
+    }
+    s
+}
+/// sigma(s) for a Dirac final pair in units mass^2/Mbar^4, x = s/mass^2 (mass m2 = 1 or 0 with s = x)
+fn sigma_hat(x: f64, m2: f64) -> f64 {
+    // 8-point Gauss-Legendre in cos(theta), as in the Python program
+    const GL: [(f64, f64); 8] = [
+        (-0.9602898564975363, 0.1012285362903763),
+        (-0.7966664774136267, 0.2223810344533745),
+        (-0.5255324099163290, 0.3137066458778873),
+        (-0.1834346424956498, 0.3626837833783620),
+        (0.1834346424956498, 0.3626837833783620),
+        (0.5255324099163290, 0.3137066458778873),
+        (0.7966664774136267, 0.2223810344533745),
+        (0.9602898564975363, 0.1012285362903763),
+    ];
+    let e = x.sqrt() / 2.0;
+    let i0 = initial(e);
+    let beta = (1.0 - 4.0 * m2 / x).sqrt();
+    let pf = e * beta;
+    let mut tot = 0.0;
+    for &(c, w) in GL.iter() {
+        let sn = (1.0 - c * c).sqrt();
+        tot += w * contract(&i0, &ferm(&[e, pf * sn, 0.0, pf * c], &[e, -pf * sn, 0.0, -pf * c], m2));
+    }
+    tot / (x * x) / (2.0 * x) * beta / (32.0 * PI * PI) * 2.0 * PI
+}
+fn bessel_k1(z: f64) -> f64 {
+    if z > 700.0 {
+        return 0.0;
+    }
+    let umax = (1.0 + 745.0 / z).acosh();
+    let n = ((umax / 0.01) as usize).max(100);
+    let h = umax / n as f64;
+    let mut s = 0.5 * (-z).exp();
+    for i in 1..=n {
+        let u = i as f64 * h;
+        s += (-z * u.cosh()).exp() * u.cosh() * if i == n { 0.5 } else { 1.0 };
+    }
+    s * h
+}
+/// gamma for a Dirac final pair, units M^8/Mbar^4, at t = T/M; sigma tabulated on y = sqrt(s)/M
+struct Rate {
+    ys: Vec<f64>,
+    gs: Vec<f64>,
+}
+impl Rate {
+    fn new() -> Rate {
+        let n = 300;
+        let ys: Vec<f64> = (0..=n).map(|k| 2.0 + 400.0 * (k as f64 / n as f64).powi(3)).collect();
+        let gs: Vec<f64> = ys.iter().map(|&y| if y <= 2.0 { 0.0 } else { sigma_hat(y * y, 1.0) }).collect();
+        Rate { ys, gs }
+    }
+    fn sig(&self, y: f64) -> f64 {
+        if y <= 2.0 {
+            return 0.0;
+        }
+        let k = match self.ys.iter().position(|&v| v > y) {
+            Some(k) => k,
+            None => return *self.gs.last().unwrap_or(&0.0),
+        };
+        let (a, b) = (self.ys[k - 1], self.ys[k]);
+        self.gs[k - 1] + (self.gs[k] - self.gs[k - 1]) * (y - a) / (b - a)
+    }
+    fn gamma(&self, t: f64) -> f64 {
+        let ymax = 2.0 + (80.0 * t).min(400.0);
+        let n = 800;
+        let h = (ymax - 2.0) / n as f64;
+        let mut s = 0.0;
+        for i in 0..=n {
+            let y = 2.0 + i as f64 * h;
+            let w = if i == 0 || i == n { 1.0 } else if i % 2 == 1 { 4.0 } else { 2.0 };
+            s += w * 2.0 * y.powi(4) * bessel_k1(y / t) * self.sig(y);
+        }
+        t / (32.0 * PI.powi(4)) * s * h / 3.0
+    }
 }
 
 fn main() {
@@ -260,8 +472,63 @@ fn main() {
         format!("smallest width {:.4e} Lambda_UV: {}", gmin, t5.join("; ")),
     );
 
+
+    // ------------------------------------------------ graviton-exchange production
+    let py = fs::read_to_string(root.join("reports/onefield_gravprod_python.txt")).expect("GP report");
+    let gp01 = py.lines().find(|l| l.starts_with("CHECK GP01")).expect("GP01");
+    let pyv: Vec<f64> = gp01.rsplit("100: ").next().unwrap_or("").split(", ").filter_map(|x| x.trim().parse().ok()).collect();
+    let rv: Vec<f64> = [5.0, 10.0, 100.0].iter().map(|&x| sigma_hat(x, 1.0)).collect();
+    let rel = (0..3).map(|i| (rv[i] / pyv[i + 1] - 1.0).abs()).fold(0.0f64, f64::max);
+    check("RG01", pyv.len() == 4 && rel < 1e-5, format!("sigma/(M^2/Mbar^4) at s/M^2 = 5, 10, 100: {:.6e}, {:.6e}, {:.6e}; largest relative difference from Python {:.1e} (Python prints six digits)", rv[0], rv[1], rv[2], rel));
+    let a0 = sigma_hat(1.0, 0.0);
+    let rate = Rate::new();
+    let b10 = rate.gamma(10.0) / 1e8; // Majorana: 2 gamma_Maj = gamma_Dirac
+    check("RG02", (b10 / (24.0 * a0 / PI.powi(4)) - 1.0).abs() < 0.02, format!("massless Dirac pair sigma = {:.6} s/Mbar^4, 24 a/pi^4 = {:.6}; Majorana rate 2 gamma at T = 10 M = {:.6} T^8/Mbar^4", a0, 24.0 * a0 / PI.powi(4), b10));
+    // yield J(t) = int 2 gamma_Maj/(H T s) dT = int gamma_Dirac/(C t^5) dln t, cumulative in ln t
+    let gstar = 106.75;
+    let ch = (PI * PI * gstar / 90.0).sqrt() * (2.0 * PI * PI / 45.0) * gstar;
+    let (l0, l1, nt) = ((0.02f64).ln(), (50.0f64).ln(), 600usize);
+    let lts: Vec<f64> = (0..=nt).map(|i| l0 + (l1 - l0) * i as f64 / nt as f64).collect();
+    let ft: Vec<f64> = lts.iter().map(|&lt| rate.gamma(lt.exp()) / (ch * (5.0 * lt).exp())).collect();
+    let mut jc = vec![0.0];
+    for i in 0..nt {
+        let v = jc[i] + 0.5 * (ft[i] + ft[i + 1]) * (lts[i + 1] - lts[i]);
+        jc.push(v);
+    }
+    let jf = |t: f64| -> f64 {
+        let lt = t.ln();
+        if lt <= l0 {
+            return 0.0;
+        }
+        if lt >= l1 {
+            return jc[nt];
+        }
+        let k = ((lt - l0) / (l1 - l0) * nt as f64) as usize;
+        let w = (lt - lts[k]) / (lts[k + 1] - lts[k]);
+        if jc[k] > 0.0 { (jc[k].ln() + w * (jc[k + 1].ln() - jc[k].ln())).exp() } else { jc[k] + w * (jc[k + 1] - jc[k]) }
+    };
+    let jt: Vec<String> = [0.5, 1.0, 2.0].iter().map(|&t| format!("{:.4e} at {}", jf(t), t)).collect();
+    let mpl = 2.435e18;
+    let s0rho = 2891.2 / 1.05375e-5;
+    let (fa_l, dlc, drc) = (0.017616, 0.180901, 0.277806);
+    let omega = |trh: f64, lam: f64| -> f64 { [dlc, drc].iter().map(|d| { let m = d * lam; m * (m / mpl).powi(3) * jf(trh / m) * s0rho }).sum() };
+    let mut parts = Vec::new();
+    let mut ok5 = true;
+    for (i, fa) in fas.iter().enumerate() {
+        let lam = fa / fa_l;
+        let tmax = (90.0 / (PI * PI * gstar)).powf(0.25) * (mpl * his[i]).sqrt();
+        let (mut a, mut b) = ((0.03 * dlc * lam).ln(), (3.0 * dlc * lam).ln());
+        for _ in 0..40 {
+            let mid = 0.5 * (a + b);
+            if omega(mid.exp(), lam) > 0.0012 { b = mid } else { a = mid }
+        }
+        let om = omega(tmax, lam);
+        ok5 &= om < 0.12;
+        parts.push(format!("m_a = {:e} eV: T_max = {:.3e} GeV, Omega h^2 = {:.3e}, Omega h^2 <= 0.0012 needs T_rh <= {:.3e} GeV", mas[i], tmax, om, a.exp()));
+    }
+    check("RG03", ok5, format!("J = {}; {}", jt.join(", "), parts.join("; ")));
     let npass = out.iter().filter(|l| l.split_whitespace().nth(2) == Some("PASS")).count();
-    let report = format!("One-field checks TO, IS, ZD, Rust\n{}\n{}/{} checks PASS\n", out.join("\n"), npass, out.len());
+    let report = format!("One-field checks TO, IS, ZD, RG, Rust\n{}\n{}/{} checks PASS\n", out.join("\n"), npass, out.len());
     fs::write(root.join("reports/onefield_checks_rust.txt"), report).expect("write report");
     println!("{}/{}", npass, out.len());
 }

@@ -912,3 +912,8 @@ $\beta_{1/2}=11351\pi^3/10368000$ [R:CI-GRAVRATE] was taken from web-search text
 Boltzmann rate is 1.47 times below it; GP05 shows that scaling to it moves the temperature limits by at most 8 per cent
 [C:OF-GRAVPROD]. Commands: `python3 code/python/onefield_gravprod.py` (4 s) and
 `wolframscript -file code/wolfram/onefield_gravprod.wl`.
+
+**Rust version of the graviton-exchange production (2026-12-09).** [Def] The same crate `code/rust/onefield_checks` now
+also runs RG01 to RG03: the cross-section agrees with Python to the six printed digits, the high-temperature rate to 0.13
+per cent of $24a/\pi^4$, and the density and temperature limits to four digits [C:OF-GRAVPROD]. Report
+`reports/onefield_checks_rust.txt`, 14/14 PASS, run time about one second.
