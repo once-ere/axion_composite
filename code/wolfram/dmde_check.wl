@@ -31,6 +31,12 @@
            g_drho at x = 3, 10, 30 agree with the Rust quadrature to 1e-8 and d g_ds/d ln T_d to 1e-6; the spline
            used in WD06-WD10 reproduces the series to 1e-7.
      WD12  every IDA solve of WD06-WD10 reaches x = 1e5; the number that needed looser error goals is reported.
+     (round 4)
+     WD14  when an axion of 27.39 H0 or 42.15 H0 (the masses that dark energy needs with a cutoff below the Planck mass)
+           starts to oscillate in flat LambdaCDM: H = m_a, 3H = m_a and the first passage of a small field through its
+           minimum (IDA), and the number of passages by today, agree with the Rust check DE11 (2e-4 relative).
+     WD15  the CPL fits of the solution of WD05 on the ranges a >= 1/2, 1/3, 1/4 agree with the Rust check DE12 (the
+           numbers of points exactly, w0 and wa to 2e-3).
    INPUTS: data/condensate/summary.csv (Stage 3, set A), reports/dmde_rust.txt (Rust values to compare with).
    RUN:  wolframscript -file code/wolfram/dmde_check.wl  (from the top folder)                                   *)
 
@@ -130,6 +136,58 @@ rustWH = First[StringCases[repText, "DE2 f = 0.5, m_a/H0 = 5:" ~~ Shortest[___] 
 check["WD13", NumericQ[wTodayH] && Abs[wTodayH - rustWH] < 2*^-3 && wTodayH > -0.23,
   "quintessence F = 0.5 M_Pl, m_a = 5 H0 (lowest w today among the Rust solutions with m_a >= 4 H0): psi_i = " <>
    fe[psiH] <> ", w(today) = " <> fe[wTodayH] <> " (Rust " <> fe[rustWH] <> ") > -0.23"];
+
+(* ---- WD14 (round 4, finding A3): when an axion of the masses that a sub-Planckian cutoff needs for dark energy
+   starts to oscillate.  The masses are computed here: m_a/H0 = sqrt(6 Omega_DE)/F, with F the largest decay constant
+   of a constant pair amplitude, max over Delta of Delta sqrt(I2til(Delta^2))/(2 pi), and with F of set A (CJT).  In
+   flat LambdaCDM (Omega_DE = 1 - Omega_m - Omega_r) FindRoot gives the redshifts at which H = m_a and 3H = m_a; the
+   field of small amplitude, phi'' + (3 + d ln H/dN) phi' + (m_a/H)^2 phi = 0 in N = ln a, released at rest at
+   a = 1e-4, is integrated with IDA, and its zeros are bracketed on a grid of 20000 steps and refined with FindRoot. *)
+OmDE = 1 - Om - OmR;
+i2t[d2_] := Log[1 + 1/d2] - 1/(1 + d2);
+fpairW[d_?NumericQ] := d Sqrt[i2t[d^2]]/(2 Pi);
+fmaxW = First[FindMaximum[fpairW[d], {d, 0.68}, WorkingPrecision -> 30]];
+needW = Sqrt[6 OmDE];
+h2L[n_] := OmR Exp[-4 n] + Om Exp[-3 n] + OmDE;
+dlnhL[n_] := -(4 OmR Exp[-4 n] + 3 Om Exp[-3 n])/(2 h2L[n]);
+zOf[target_] := Exp[lz /. FindRoot[Log[h2L[-lz]] == 2 Log[target], {lz, 1, 4}]];  (* machine precision, default goals: the cited inputs are machine numbers *)
+oscW[mu_] := Module[{ph, nn, sol, n0 = Log[10.^-4], grid, br, zs},
+   sol = NDSolve[{ph''[nn] == -(3 + dlnhL[nn]) ph'[nn] - mu^2/h2L[nn] ph[nn], ph[n0] == 1, ph'[n0] == 0}, ph,
+      {nn, n0, 0}, Method -> {"IDA"}, AccuracyGoal -> 12, PrecisionGoal -> 10, MaxSteps -> 10^7][[1]];
+   grid = Table[{n, ph[n] /. sol}, {n, n0, 0, -n0/20000}];
+   br = Select[Partition[grid, 2, 1], #[[1, 2]] #[[2, 2]] < 0 &];
+   zs = Table[nn /. FindRoot[(ph[nn] /. sol) == 0, {nn, b[[1, 1]], b[[2, 1]]}], {b, br}];
+   {Exp[-First[zs]], Length[zs]}];
+massesW = {needW/fmaxW, needW/col["CJT_F"]};
+oscRes = Table[Join[{m, zOf[m], zOf[m/3]}, oscW[m]], {m, massesW}];
+rustOsc = First[StringCases[repText, "CHECK DE11 PASS" ~~ Shortest[___] ~~ "H = m_a at 1 + z = " ~~ a : nstr ~~
+     " and 3H = m_a at 1 + z = " ~~ b : nstr ~~ "; an axion" ~~ Shortest[___] ~~ "minimum at 1 + z = " ~~ c : nstr ~~
+     " and passes it " ~~ d : DigitCharacter .. ~~ " times by today; for m_a = " ~~ nstr ~~ " H0: " ~~ e : nstr ~~ ", " ~~
+     f : nstr ~~ ", " ~~ g : nstr ~~ ", " ~~ k : DigitCharacter .. ~~ " times" :>
+     {{num[a], num[b], num[c], ToExpression[d]}, {num[e], num[f], num[g], ToExpression[k]}}]];
+check["WD14", Max[Abs[oscRes[[All, 2 ;; 4]]/rustOsc[[All, 1 ;; 3]] - 1]] < 2*^-4 && oscRes[[All, 5]] == rustOsc[[All, 4]],
+  "m_a = " <> fe[massesW[[1]]] <> " H0 and " <> fe[massesW[[2]]] <> " H0 (sqrt(6 Omega_DE)/F with F = " <> fe[fmaxW] <>
+   " and the set A value): H = m_a at 1 + z = " <> fe[oscRes[[1, 2]]] <> ", " <> fe[oscRes[[2, 2]]] <> "; 3H = m_a at " <>
+   fe[oscRes[[1, 3]]] <> ", " <> fe[oscRes[[2, 3]]] <> "; first passage through the minimum at " <> fe[oscRes[[1, 4]]] <>
+   ", " <> fe[oscRes[[2, 4]]] <> "; passages by today " <> ToString[oscRes[[1, 5]]] <> ", " <> ToString[oscRes[[2, 5]]] <>
+   " (Rust " <> StringRiffle[fe /@ Flatten[rustOsc[[All, 1 ;; 3]]], ", "] <> "; " <> ToString[rustOsc[[1, 4]]] <> ", " <>
+   ToString[rustOsc[[2, 4]]] <> ")"];
+
+(* ---- WD15 (round 4, finding D2): the CPL fits of the solution F = 2 M_Pl, m_a = 2 H0 of WD05 on the three ranges
+   a >= 1/2, 1/3, 1/4 of the Rust check DE12, with the same points (the integration grid of 400 points equally spaced
+   in ln a from a = 1e-6) and unweighted least squares (LinearModelFit). *)
+fitW[amin_] := Module[{pts = Select[Exp[Log[10.^-6] (1 - Range[400]/400)], # >= amin &]},
+   {Length[pts], LinearModelFit[Table[{1 - a, wq[Log[a]]}, {a, pts}], xx, xx]["BestFitParameters"]}];
+fitsW = fitW /@ {1/2, 1/3, 1/4};
+rustFits = First[StringCases[repText, "CHECK DE12 PASS" ~~ Shortest[___] ~~ "a_min = 1/2: " ~~ n1 : DigitCharacter .. ~~
+     " points" ~~ Shortest[___] ~~ "(production): " ~~ n2 : DigitCharacter .. ~~ " points" ~~ Shortest[___] ~~
+     "a_min = 1/4: " ~~ n3 : DigitCharacter .. ~~ " points" ~~ Shortest[___] ~~ "the fits give (w0, wa) = (" ~~ a1 : nstr ~~
+     ", " ~~ b1 : nstr ~~ "), (" ~~ a2 : nstr ~~ ", " ~~ b2 : nstr ~~ "), (" ~~ a3 : nstr ~~ ", " ~~ b3 : nstr ~~ ")" :>
+     {ToExpression /@ {n1, n2, n3}, {{num[a1], num[b1]}, {num[a2], num[b2]}, {num[a3], num[b3]}}}]];
+check["WD15", fitsW[[All, 1]] == rustFits[[1]] && Max[Abs[fitsW[[All, 2]] - rustFits[[2]]]] < 2*^-3,
+  "quintessence F = 2 M_Pl, m_a = 2 H0: CPL fits on a >= 1/2, 1/3, 1/4 (" <> StringRiffle[ToString /@ fitsW[[All, 1]], ", "] <>
+   " points): (w0, wa) = " <> StringRiffle[("(" <> fe[#[[1]]] <> ", " <> fe[#[[2]]] <> ")") & /@ fitsW[[All, 2]], ", "] <>
+   " (Rust " <> StringRiffle[("(" <> fe[#[[1]]] <> ", " <> fe[#[[2]]] <> ")") & /@ rustFits[[2]], ", "] <> ")"];
 
 (* ---- WD06 - WD11 (revision 4): freeze-out of the quasi-particles as a differential-algebraic system ----
    Independent variable N = ln a.  Unknowns: w = ln Y (Y = n/s per species, s the Standard-Model entropy density),
