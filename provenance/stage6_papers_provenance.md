@@ -604,3 +604,12 @@ the earlier masses was changed on 2026-12-08, between 18:25 and 18:35 PST.
 * Section 10: the row of the two-component result gives the zeugon fraction and cites ZR-FULL.
 
 No statement about the seven papers changed.
+
+# Revision for the one-field model (2026-12-09)
+
+[Def] A Section 0 was added: the model of Stage 2, revision 9 in one paragraph, and five points of the comparison redone
+for it (the charged condensate; the coupling of naive dimensional analysis from the numbers of claim OF-SF; the Landau
+pole at $e^{24}\Lambda_{\rm UV}$ from $b=10/3$ and $\alpha_\zeta=\pi/40$; the quality of $\mathrm U(1)_{\rm V}$, protected by the gauge
+symmetry up to dimension 9 and still insufficient by the numbers of claim OF-DMDE; one breaking). The arithmetic of points
+2 to 4 is shown in the text. Sections 2, 5, 6 and 7 describe the withdrawn two-field model and were left as written;
+Section 0 says so.
