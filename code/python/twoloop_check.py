@@ -47,10 +47,15 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/twoloop_python.txt):
         E1, V_N2 and the paired energy, against the Rust file data/twoloop/energies.csv (tolerances 1e-4 for
         amplitudes and factors, 1e-3 for energies, fixed before the run)
   TP04  the same for set A in the Landau gauge
-  TP05  Dirac-mass phase of mho_1 for lambda = 0.3 in the Feynman gauge: CJT m(0) and V against Rust, and with the
-        wave-function factors the mass disappears (m(0) = 0), as in Rust
+  TP05  Dirac-mass phase of mho_1 (massless zeugon) for lambda = 0.15 and 0.3 in both gauges: CJT and two-loop m(0)
+        and V against Rust; the mass is absent exactly where Rust finds none
   TP06  the order of the vacua of set A in both gauges: the paired vacuum lies below the normal one with the full
         two-loop functional (paired energy < 0)
+  TP07  sets R (kappa 0.45, lambda 0.3) and Z (kappa 0, lambda 0.3), Feynman gauge: the CJT pair amplitude agrees with
+        Rust, and with the wave-function factors the pairing disappears in both programs
+  TP08  set R, Landau gauge: amplitudes and energies against Rust; the paired vacuum lies above the normal one; the
+        CJT values of the refined rule differ from those of the plain rule of the condensation document by more than
+        one per cent
 RUN: python3 code/python/twoloop_check.py   (about one minute; uses the cores of the machine for the kernels)
 """
 import math
@@ -322,22 +327,32 @@ def main():
     check("TP02-py", e02 < 1e-10, "Gamma_Z(M): quadrature against n[ln(1+M^2) - M^2 + M^4 ln(1+1/M^2)]/(64 pi^2): "
           "max relative deviation %.1e" % e02)
 
-    kappa, lam = 0.9, 0.15
-    l1, l2 = 2.0 * lam, 0.5 * lam
-    results = {}
+    docbg = [[float(v) for v in ln.split(",")] for ln in
+             open(os.path.join(ROOT, "data", "masschannel", "backgrounds.csv")).read().splitlines()[1:]]
+    rel = lambda a, b: abs(a - b) / abs(b)
+    sets = {0: "A", 1: "R", 2: "Z"}
+    out = {}
     with Pool(min(os.cpu_count() or 1, 16)) as pool:
-        tk = time.time()
-        k0f = kernels(pool, 0.0, False)
-        note("# massless Feynman kernels: %.1f s" % (time.time() - tk))
-        for gi, (gname, landau, gf, npol) in enumerate((("Feynman", False, 1.0, 4.0), ("Landau", True, 0.75, 3.0))):
-            r = rust[gi]
+        k0 = {}
+        for landau in (False, True):
+            tk = time.time()
+            k0[landau] = kernels(pool, 0.0, landau)
+            note("# massless %s kernels: %.1f s" % ("Landau" if landau else "Feynman", time.time() - tk))
+        # the paired cases A, R, Z in both gauges (Z Landau has no CJT pair: M = 0, skipped as in Rust)
+        for ri, r in enumerate(rust):
+            if r[5] == 0.0:
+                continue
+            landau = r[1] != 1.0
+            gname = "Landau" if landau else "Feynman"
+            gf, npol = (0.75, 3.0) if landau else (1.0, 4.0)
+            kappa, lam = r[2], r[3]
+            l1, l2 = 2.0 * lam, 0.5 * lam
             m2 = r[4] ** 2
             tk = time.time()
             dk, tr = kernels(pool, m2, landau)
-            note("# %s kernels at M^2 = %.6e: %.1f s" % (gname, m2, time.time() - tk))
             lg = gf * lam
             ones = [1.0] * N
-            # CJT (lambda_a = 0), from a constant amplitude
+            # CJT (lambda_a = 0) with the refined rule, from a constant amplitude
             xc, itc, okc = solve_paired(dk, tr, kappa, lg, 0.0, 0.0, ([r[5]] * N, ones, ones))
             sig_c = sigma0(*xc, kappa, lg, m2)
             v_c = v_paired(*xc) / (16.0 * PI2)
@@ -347,14 +362,9 @@ def main():
             sig_p = sigma0(*xp, kappa, lg, m2)
             e1 = (v_paired(*xp) - v_normal(xn[1], xn[2])) / (16.0 * PI2)
             # the normal vacuum at D_0 (massless zeugon) and HF1
-            if landau:
-                a10, a20 = ones, ones  # t_L = 0 for a massless zeugon: A = 1
-                tr0 = [[0.0] * N for _ in range(N)]
-                ok0 = True
-            else:
-                tr0 = k0f[1]
-                x0s, _, ok0 = solve_paired(k0f[0], tr0, 0.0, 0.0, l1, l2, ([0.0] * N, ones, ones))
-                a10, a20 = x0s[1], x0s[2]
+            tr0 = k0[landau][1]
+            x0s, _, ok0 = solve_paired(k0[landau][0], tr0, 0.0, 0.0, l1, l2, ([0.0] * N, ones, ones))
+            a10, a20 = x0s[1], x0s[2]
             vn0 = v_normal(a10, a20)
             v10 = [1.0 / (K2[i] * a10[i]) for i in range(N)]
             v20 = [1.0 / (K2[i] * a20[i]) for i in range(N)]
@@ -363,37 +373,81 @@ def main():
             hf1 = 0.5 * sum(WK[i] * (l1 * v10[i] * d1[i] + l2 * v20[i] * d2[i]) for i in range(N))
             vn2 = (v_normal(xn[1], xn[2]) - vn0 - hf1) / (16.0 * PI2)
             gz = gamma_z_quad(m2, npol)
-            vpair = e1 + vn2 + gz
+            paired = sig_p > 1e-8
+            vpair = e1 + vn2 + gz if paired else 0.0
             conv = okc and okp and okn and ok0
-            note("CASE set A %-7s: CJT Sigma(0) = %.7e (Rust %.7e), V = %.6e (Rust %.6e) | two-loop Sigma(0) = %.7e "
-                 "(Rust %.7e), A1 = %.6f, A2 = %.6f at p^2 = %.1e (Rust p -> 0: %.6f, %.6f) | E1 = %.6e (Rust %.6e), "
-                 "V_N2 = %.4e (Rust %.4e), Gamma_Z = %.4e, paired energy %.6e (Rust %.6e) | Picard %d/%d/%d iterations"
-                 % (gname, sig_c, r[5], v_c, r[6], sig_p, r[7], xp[1][0], xp[2][0], K2[0], r[8], r[9], e1, r[12],
-                    vn2, r[13], gz, vpair, r[15], itc, itp, itn))
-            rel = lambda a, b: abs(a - b) / abs(b)
-            amp = max(rel(sig_c, r[5]), rel(sig_p, r[7]), rel(xp[1][0], r[8]), rel(xp[2][0], r[9]))
-            en = max(rel(v_c, r[6]), rel(e1, r[12]), rel(vn2, r[13]), rel(vpair, r[15]))
-            check("TP0%d-py" % (3 + gi), conv and amp < 1e-4 and en < 1e-3,
-                  "set A, %s gauge, against Rust: every Picard iteration converged (%s); amplitudes and wave-function "
-                  "factors agree to %.1e (criterion 1e-4), energies (CJT V, E1, V_N2, paired energy) to %.1e "
-                  "(criterion 1e-3)" % (gname, conv, amp, en))
-            results[gname] = vpair
-        # TP05 the Dirac-mass phase, lambda = 0.3, Feynman, massless zeugon
-        r = rust[2]
-        lm = 0.3
-        m0c, vc, itc, okc = solve_mass(k0f[0], k0f[1], 2.0 * lm, 0.0, 0.0)
-        m02, v2l, it2, ok2 = solve_mass(k0f[0], k0f[1], 2.0 * lm, 2.0 * lm, 0.5 * lm)
-        has2 = m02 > 1e-9
-        note("MASS PHASE lambda = 0.3 Feynman: CJT m(0) = %.7e (Rust %.7e), V = %.6e (Rust %.6e) | two-loop m(0) = %.3e "
-             "(Rust %.3e) | Picard %d/%d iterations" % (m0c, r[20], vc / (16.0 * PI2), r[21], m02, r[22], itc, it2))
-        check("TP05-py", okc and ok2 and abs(m0c / r[20] - 1.0) < 1e-4 and abs(vc / (16.0 * PI2) / r[21] - 1.0) < 1e-3
-              and not has2 and r[22] == 0.0,
-              "Dirac-mass phase of mho_1, lambda = 0.3, Feynman gauge, massless zeugon: the CJT mass m(0) and energy "
-              "agree with Rust (%.1e, %.1e); with the wave-function factors the mass disappears in both programs"
-              % (abs(m0c / r[20] - 1.0), abs(vc / (16.0 * PI2) / r[21] - 1.0)))
-    check("TP06-py", results["Feynman"] < 0.0 and results["Landau"] < 0.0,
+            doc = [b for b in docbg if b[0] == r[0] and b[1] == r[1]][0]
+            tag = "%s %s" % (sets[int(r[0])], gname)
+            note("CASE set %-9s: CJT (refined) Sigma(0) = %.7e (Rust %.7e; document rule %.7e), V = %.6e (Rust %.6e; "
+                 "document rule %.6e) | two-loop Sigma(0) = %.4e (Rust %.4e), A1 = %.6f, A2 = %.6f at p^2 = %.1e (Rust "
+                 "p -> 0: %.6f, %.6f) | E1 = %.6e (Rust %.6e), V_N2 = %.4e (Rust %.4e), Gamma_Z = %.4e, paired energy "
+                 "%.6e (Rust %.6e) | Picard %d/%d/%d iterations, %.1f s"
+                 % (tag, sig_c, r[5], doc[4], v_c, r[6], doc[6], sig_p, r[7], xp[1][0], xp[2][0], K2[0], r[8], r[9],
+                    e1, r[12], vn2, r[13], gz, vpair, r[15], itc, itp, itn, time.time() - tk))
+            out[tag] = dict(conv=conv, sig_c=sig_c, v_c=v_c, sig_p=sig_p, a1=xp[1][0], a2=xp[2][0], e1=e1, vn2=vn2,
+                            vpair=vpair, paired=paired, r=r, doc=doc)
+        # the Dirac-mass phase of mho_1 with a massless zeugon, lambda = 0.15 and 0.3, both gauges
+        mass = {}
+        for ri in range(4):
+            r = rust[ri]
+            landau = r[1] != 1.0
+            lm = r[3]
+            gf = 0.75 if landau else 1.0
+            dk0, tr0 = k0[landau]
+            m0c, vc, itc, okc = solve_mass(dk0, tr0, 2.0 * lm * gf, 0.0, 0.0)
+            m02, v2, it2, ok2 = solve_mass(dk0, tr0, 2.0 * lm * gf, 2.0 * lm, 0.5 * lm)
+            # the reference: the normal vacuum at D_0 with the wave-function factors
+            x0s, _, ok0 = solve_paired(dk0, tr0, 0.0, 0.0, 2.0 * lm, 0.5 * lm, ([0.0] * N, [1.0] * N, [1.0] * N))
+            vn0 = v_normal(x0s[1], x0s[2])
+            hc, h2 = m0c > 1e-9, m02 > 1e-9
+            vcj = vc / (16.0 * PI2) if hc else 0.0
+            v2l = (v2 - vn0) / (16.0 * PI2) if h2 else 0.0
+            tag = "lambda %.2f %s" % (lm, "Landau" if landau else "Feynman")
+            note("MASS PHASE %s: CJT m(0) = %.7e (Rust %.7e), V = %.6e (Rust %.6e) | two-loop m(0) = %.4e (Rust %.4e), "
+                 "V = %.6e (Rust %.6e) | Picard %d/%d iterations" % (tag, m0c if hc else 0.0, r[20], vcj, r[21],
+                                                                     m02 if h2 else 0.0, r[22], v2l, r[23], itc, it2))
+            mass[tag] = dict(ok=okc and ok2 and ok0, hc=hc, h2=h2, m0c=m0c, vcj=vcj, m02=m02, v2l=v2l, r=r)
+
+    def agree(o):
+        r = o["r"]
+        return max(rel(o["sig_c"], r[5]), rel(o["sig_p"], r[7]), rel(o["a1"], r[8]), rel(o["a2"], r[9])), \
+            max(rel(o["v_c"], r[6]), rel(o["e1"], r[12]), rel(o["vn2"], r[13]), rel(o["vpair"], r[15]))
+    for k, (tag, gname) in enumerate((("A Feynman", "Feynman"), ("A Landau", "Landau"))):
+        o = out[tag]
+        amp, en = agree(o)
+        check("TP0%d-py" % (3 + k), o["conv"] and o["paired"] and amp < 1e-4 and en < 1e-3,
+              "set A, %s gauge, against Rust: every Picard iteration converged (%s); amplitudes and wave-function "
+              "factors agree to %.1e (criterion 1e-4), energies (CJT V, E1, V_N2, paired energy) to %.1e "
+              "(criterion 1e-3)" % (gname, o["conv"], amp, en))
+    ok5, txt5 = True, []
+    for tag, m in mass.items():
+        r = m["r"]
+        cj = (rel(m["m0c"], r[20]) < 1e-4 and rel(m["vcj"], r[21]) < 1e-3) if r[20] > 0 else not m["hc"]
+        tl = (rel(m["m02"], r[22]) < 1e-4 and rel(m["v2l"], r[23]) < 1e-3) if r[22] > 0 else not m["h2"]
+        ok5 &= m["ok"] and cj and tl
+        txt5.append("%s: CJT %s, two-loop %s" % (tag, "m(0) %.5f" % m["m0c"] if m["hc"] else "no mass",
+                                                  "m(0) %.5f" % m["m02"] if m["h2"] else "no mass"))
+    check("TP05-py", ok5, "Dirac-mass phase of mho_1 with a massless zeugon: CJT and two-loop masses (to 1e-4) and "
+          "energies (to 1e-3) agree with Rust, and a mass is absent exactly where Rust finds none: " + "; ".join(txt5))
+    check("TP06-py", out["A Feynman"]["vpair"] < 0.0 and out["A Landau"]["vpair"] < 0.0,
           "set A: the paired vacuum lies below the normal one with the full two-loop functional in both gauges "
-          "(paired energy Feynman %.4e, Landau %.4e)" % (results["Feynman"], results["Landau"]))
+          "(paired energy Feynman %.4e, Landau %.4e)" % (out["A Feynman"]["vpair"], out["A Landau"]["vpair"]))
+    ok7 = all(out[t]["conv"] and not out[t]["paired"] and out[t]["r"][7] < 1e-10 and rel(out[t]["sig_c"], out[t]["r"][5]) < 1e-4
+              for t in ("R Feynman", "Z Feynman"))
+    check("TP07-py", ok7, "sets R and Z, Feynman gauge: the CJT pair amplitude (refined rule) agrees with Rust "
+          "(%.1e, %.1e), and with the wave-function factors the pairing disappears in both programs (two-loop "
+          "Sigma(0): Python %.1e and %.1e, Rust %.1e and %.1e)"
+          % (rel(out["R Feynman"]["sig_c"], out["R Feynman"]["r"][5]), rel(out["Z Feynman"]["sig_c"], out["Z Feynman"]["r"][5]),
+             out["R Feynman"]["sig_p"], out["Z Feynman"]["sig_p"], out["R Feynman"]["r"][7], out["Z Feynman"]["r"][7]))
+    o = out["R Landau"]
+    amp, en = agree(o)
+    dsig, dv = rel(o["sig_c"], o["doc"][4]), rel(o["v_c"], o["doc"][6])
+    check("TP08-py", o["conv"] and o["paired"] and amp < 1e-4 and en < 1e-3 and o["vpair"] > 0.0 and dsig > 1e-2,
+          "set R, Landau gauge: amplitudes agree with Rust to %.1e and energies to %.1e; the paired vacuum lies ABOVE "
+          "the normal one with the full two-loop functional (paired energy %.4e); and the CJT values of the refined rule "
+          "differ from those of the plain rule of the condensation document by %.1e (Sigma(0)) and %.1e (V): the plain "
+          "rule does not resolve the narrow peak of width M of the kernel for this small zeugon mass"
+          % (amp, en, o["vpair"], dsig, dv))
     note("# SUMMARY %d PASS, %d FAIL; runtime %.1f s" % (npass, nfail, time.time() - t_start))
     with open(os.path.join(ROOT, "reports", "twoloop_python.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
