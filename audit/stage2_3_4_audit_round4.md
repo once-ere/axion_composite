@@ -547,8 +547,11 @@ Once A1 is resolved and these changes are made, I expect S4 to be acceptable.
 Revision 6 of the dark-matter document `docs/stage4_dmde.md` (S4) answers findings A1, A2, A4, B1, B2 and C1; revision 5
 of the three documents had answered the first part of A1. New checks were run before the text that uses them was
 written: the checks ZR01 to ZR13 of the programs of the zeugon relic, in Rust (with CVODE), in the Wolfram Language
-(with IDA) and in Python, whose results are the ledger entries with names that begin with ZR. The other findings are not
-yet resolved; they are listed after the table and are the next work of the project.
+(with IDA) and in Python, whose results are the ledger entries with names that begin with ZR. Revision 7 of S4 answers
+findings A3, B3 (for S4), B6, B7, C2, C5, D1, D2, D4 and E2. Its new checks were also run before the text: the window of
+couplings recomputed in Python (MP11-py), the onset of oscillation (DE11 in Rust, WD14 in the Wolfram Language), the
+range of the CPL fit (DE12, WD15) and the whole quintessence scan repeated in the Wolfram Language (WD16). The other
+findings are not yet resolved; they are listed after the table and are the next work of the project.
 
 | item | resolution |
 |:--|:--|
@@ -558,12 +561,17 @@ yet resolved; they are listed after the table and are the next work of the proje
 | A4 | Revision 6, S4 Section 6, new paragraph "A bound from unitarity": at 1000 km/s the s-wave allows at most $6.2611\times10^{-9}$ cm$^2$/g for two quasi-particles at the two-component benchmark ($1.218\times10^{-9}$ cm$^2$/g at the mass of the quasi-particles alone, the reviewer's case), and $3.4876\times10^{-7}$ and $4.3683\times10^{-8}$ cm$^2$/g per unit zeugon mass for two zeugons and for a zeugon on a quasi-particle, with $k_{\rm cm}/M_\zeta$ between $1.67\times10^{-3}$ and $4.0\times10^{-3}$ [C:ZR-UNIT]. The paragraph states why the s-wave dominates for an interaction of short range; the exchange of the massless axion between two quasi-particles has an infinite range, and its contribution beyond the s-wave is NOT COMPUTED. The sentence on a resonant enhancement is gone. |
 | B1 | Revision 6, S4 Section 9: the axion mass of the momentum-dependent CJT amplitude is stated as checked in Rust and in Python, and it is no longer counted among the results checked in one language only [C:CS-CJTAX]. |
 | B2 | Revision 6, S4 Section 9: the condensation energy $V_{\rm min}$ of set A and the total coupling $K$ of HS, which the ledger entry CS-SETA records as checked in Rust only, are added to that list, which now counts six results [C:CS-SETA]. |
+| A3 | Revision 7, S4 result 3 and Section 5: in flat $\Lambda$CDM with radiation an axion of mass $27.39\,H_0$ ($42.15\,H_0$) has $H=m_{\rm ax}$ at $1+z=13.33$ ($17.77$) and $3H=m_{\rm ax}$ at $6.40$ ($8.54$); released at rest it first passes the minimum at $1+z=4.73$ ($6.32$) and passes it 8 (12) times before today [C:DD-OSC]. The reviewer's $13.4$ assumed matter alone. |
+| B3 (S4) | Revision 7, S4 Section 9: the window of couplings around set A is computed in Rust and recomputed in Python, and all eleven viable points agree [C:MC-WINDOW]; the list of results checked in one language now has five entries. |
+| B6 | Revision 7, S4 Section 2: the axion mass $1.959\,m_\mho$ in the table carries the tag CS-CJTAX [C:CS-CJTAX]. |
+| B7 | Revision 7, S4 Section 3: the cited claim now states that the data agree with a spatially flat universe [R:CI-PLANCK], and the positivity follows, $\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}=0.68491>0$ [C:DD-RHODE]. |
+| C2 | Revision 7: S4 adopts the sign of S2, $a_{\rm ax}=f_{\rm ax}\theta_{\rm ax}$, so $\psi=\theta_{\rm ax}=\pi/2-\theta$. Its Section 7 was brought to the same sign, which also removed a second inconsistency: the eaten phase was defined as $F$ times the common phase of the pair fields but entered the formulas with the opposite sign. The factor of the Ward identity is $+i$ per longitudinal zeugon for the zeugon field of S4 and $-i$ in the programs, whose zeugon field is its negative [C:ZR-EQUIV]. No rate changes. |
+| C5 | Revision 7, S4 Section 2 and Appendix A: the pair carries the zeugon charge, a gauge symmetry cannot be broken spontaneously in the strict sense [R:LIT-ELITZUR], and the paired phase is strictly a Higgs phase, called a superfluid by common usage. |
+| D1 | Revision 7, S4 Section 2, new paragraph "How the condensate is computed", and Appendix A: the self-energy, the gap equation, Euclidean momenta, the CJT, HS and KS methods, the momentum-dependent kernel, the projection onto a constant pair amplitude and the projected coupling $K$, the constant-gap vacua, the ladder truncation [A:AS-LADDER], the Feynman and Landau gauges, the dynamical Dirac mass and the O(4) spin. |
+| D2 | Revision 7, S4 Section 5: unweighted least squares on the 32 of 400 output points with $a\ge1/3$; the upper error of $w_a$ when the fitted $w_a$ lies above $-0.86$. The smallest indicator is $3.00$, $4.04$ and $4.59$ for the ranges $a\ge1/2$, $1/3$ and $1/4$ ($3.14$, $4.95$ and $6.24$ for $F\le M_{\rm Pl}$), and its position moves with the range, as the reviewer found [C:DD-CPLFIT]. |
+| D4 | Revision 7, S4 Section 2: the common phase of the two pair fields is absorbed by the zeugon, and half their difference is the axion phase, which $m_\mho$ makes light. |
+| E2 | Revision 7, S4 result 3, Section 5 and Section 8: the bound $27.39\,H_0$ holds for a constant pair amplitude, and $42.15\,H_0$ for set A [C:DD-FMAX]; Section 5 gives the Pagels-Stokar formula [R:LIT-PAGELS] and lists the bound for every momentum-dependent amplitude under NOT COMPUTED. |
 | C1 | Revision 6, S4 Section 2, paragraph "Which method is used where": the axion scenario takes $F$ and $M_\zeta$ from CJT; the scenario of quasi-particles and zeugons (Sections 6 and 7) takes every quantity from the HS vacuum of set A, with $M_\zeta/F=1.720721$ and $M/F=4.139804$ [C:ZR-COUPL], so that its decay constant is $F=M/4.1398$ [C:ZR-BENCH]. |
 
-**Not yet resolved.** In S4: A3 (the redshift at which a heavy axion starts to oscillate), B3 (the window of couplings
-checked in one language, lines 91-94 of the audited text), B6 (the tag of the axion mass in the table of Section 2), B7
-(the positivity of $\rho_{\rm DE}$), C2 (the sign of the axion field), C5 (the Higgs-phase caveat for "superfluid"), D1
-(terms of Section 2 used without a definition), D2 (the specification of the CPL fit), D4 (the phase of the pair field
-called a massless field) and E2 (the condition "for a constant pair amplitude" on the bound $27.4\,H_0$ in result 3 and
-in Section 8). In S2: B3, B8, C3, C4, D5, D6 and E1. In S3: B3, B4, B5, C3, C4 and D3. Revisions 5 and 5.1 may have
+**Not yet resolved.** In S2: B3, B8, C3, C4, D5, D6 and E1. In S3: B3, B4, B5, C3, C4 and D3. Revisions 5 and 5.1 may have
 answered some of these in part; each will be checked against the current text, answered, and recorded here.

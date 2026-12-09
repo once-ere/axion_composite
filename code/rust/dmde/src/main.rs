@@ -8,7 +8,7 @@
 //!   DE1  vacuum energy budget: zero-point energy of the dark sector at the cutoff plus the computed condensation
 //!        energy, compared with the observed density of dark energy (sign and size).
 //!   AX   shape of the axion potential: for m_mho << Delta the computed V(theta) equals (m_a^2 F^2/4)(1 - cos 2 psi),
-//!        psi = theta - pi/2.
+//!        psi = pi/2 - theta = theta_ax.
 //!   DM1  axion dark matter by misalignment: CVODE solution of psi'' + 3 H psi' + (m_a^2/2) sin 2 psi = 0 in the
 //!        radiation era, the adiabatic invariant, the relic density and the decay constant F that gives
 //!        Omega h^2 = 0.120, as a function of the axion mass; validated against the exact (Bessel) solution of the
@@ -59,6 +59,18 @@
 //!
 //! INPUTS FROM THE PROJECT: data/condensate/summary.csv (the condensation results of Stage 3).
 //! OUTPUT: reports/dmde_rust.txt, data/dmde/*.csv
+//! NAMES (program -> symbols of the dark-matter document; one sign of the axion phase everywhere):
+//!   th           -> theta = pi/2 - theta_ax, the shifted variable on which the quasi-particle masses depend;
+//!   psi, psi_i   -> psi = theta_ax = pi/2 - theta, the axion phase measured from the vacuum, and its initial value;
+//!   phi (DE2)    -> the axion field a_ax = F psi in units of the reduced Planck mass; phi (DE11) the same field
+//!                   near the minimum of its potential, in arbitrary units;
+//!   d, m         -> the pair amplitude Delta and the bare mass m_mho, in units of the cutoff Lambda_UV;
+//!   ma, m_a      -> the axion mass m_ax;  F, f -> the decay constant F and the ratio F/M_Pl;  mu -> m_ax/H0;
+//!   n            -> N = ln a, with a the scale factor;  om, or -> Omega_m, Omega_r;
+//!   i2til(x)     -> 16 pi^2 I_2(x), with I_2 the cutoff integral of Section 5 of the document;
+//!   loop4(x)     -> 4 Int_{k_E <= 1} d^4k_E/(2 pi)^4 ln(1 + x/k_E^2), the one-loop vacuum energy of a field of four
+//!                   components and squared mass x (cutoff units), up to a constant;
+//!   v_theta      -> the vacuum energy V(theta) of the quasi-particles at fixed Delta.
 //! RUN:    cargo run --release --manifest-path code/rust/Cargo.toml -p dmde
 #![allow(non_snake_case)]
 
@@ -619,7 +631,7 @@ fn main() {
         let mut dev: f64 = 0.0;
         for k in 0..=200 {
             let psi = -0.5 * PI + PI * k as f64 / 200.0;
-            let exact = v_theta(d, m, 0.5 * PI + psi) - vmin;
+            let exact = v_theta(d, m, 0.5 * PI - psi) - vmin; // theta = pi/2 - psi
             let model = ma2 * f2 / 4.0 * (1.0 - (2.0 * psi).cos());
             dev = dev.max((exact - model).abs() / (ma2 * f2 / 2.0));
             if mr == 1e-2 {
@@ -633,7 +645,7 @@ fn main() {
     }
     csv(&format!("{}/data/dmde/axion_shape.csv", r), "psi,V_exact_over_height,V_model_over_height", &rows);
     rep.check("AX01", maxdev < 1e-3,
-        format!("for m_mho/Delta <= 0.01 the computed axion potential equals (m_a^2 F^2/4)(1 - cos 2 psi), psi = theta - pi/2, to {:.2e} of its height m_a^2 F^2/2", maxdev));
+        format!("for m_mho/Delta <= 0.01 the computed axion potential equals (m_a^2 F^2/4)(1 - cos 2 psi), psi = pi/2 - theta, to {:.2e} of its height m_a^2 F^2/2", maxdev));
 
     // ============================================================ DM1: misalignment
     let small = 1e-3;

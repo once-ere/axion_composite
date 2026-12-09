@@ -365,3 +365,30 @@ writes in another form (for example $\mho_1$ where the table writes $\mho_1,\mho
 document, the provenance of the comparison document and the task record: gate 0 problems for each. The registry has
 38 pages and 42 overfull lines of at most 3.3 points; their widths are the same as in the build of 10:32, so the 35
 new rows added none. This provenance: 10 pages, no overfull line.
+
+# 17. Revision 7 of the dark-matter document: one sign of the axion phase
+
+**Why.** Finding C2 of the fourth independent audit: the model document writes $a_{\rm ax}=f_{\rm ax}\theta_{\rm ax}$,
+the dark-matter document wrote $a_{\rm ax}=F\psi$ with $\psi=-\theta_{\rm ax}$. The registry recorded the difference
+(the row of $\psi$ in Section 5.9), but two signs of one symbol break the rule of one meaning, even when no result
+depends on the sign.
+
+**Changes of the registry** (2026-12-08, between 16:20 and 16:35 PST).
+
+1. Section 5.9, row of $\psi$, $\psi_i$: now $\theta_{\rm ax}=\tfrac\pi2-\theta$, the convention of Section 5.5, with a
+   note of the sign used before revision 7.
+2. Section 5.9, row of $G_{\rm eat}$: "half the sum of their phases" is added to the definition, and the row says that
+   revision 7 made every formula agree with it (the formulas of Section 7 of the dark-matter document had used the
+   opposite sign).
+3. Section 5.8, rows of the program names: `Z`, `a`, `G` of the relic programs are now $-\mathcal Z_\mu$, $a_{\rm ax}$,
+   $G_{\rm eat}$, with the factor $-i$ of the Ward identity in the programs and $+i$ in the document; `theta_+` is
+   $G_{\rm eat}/F$. Two new rows name the variables of the dark-matter programs: `psi`, `psi_i`, `ps`, `psi0` for
+   $\psi$ and $\psi_i$, and `phi`, `ph` for the axion field of the quintessence and oscillation parts. This answers the
+   open item of Section 16 of this provenance: the three dark-matter programs now have blocks NAMES.
+4. Section 9 records the decision.
+
+The claims ledger changed in the same way: the statement of ZR-EQUIV says that its factor $-i$ is in the conventions of
+the programs.
+
+**Gate.** `python3 code/scripts/claims_gate.py provenance/MASTER_symbols.md`: 0 problems (229 ledger entries, 585
+checks PASS).

@@ -537,3 +537,108 @@ listed one by one.
 audit/stage2_3_4_audit_round4.md audit/stage6_audit_round1.md` built the four changed documents; the gate passed each
 with 0 problems (227 ledger entries, 578 checks PASS). This document has 31 pages. The revision was committed and pushed
 as commit 713271a.
+
+# 12. Revision 7: the remaining findings of the fourth audit
+
+**Why.** After revision 6, ten findings of the fourth independent audit about this document were still open. A3: the
+phrase "starts to oscillate at a redshift of a few" understated the redshift. B3: the window of couplings around set A
+was checked in one language. B6: the axion mass in the table of Section 2 carried the tag of another claim. B7: the
+positivity of the dark-energy density was tagged with a cited claim that did not state it. C2: the document wrote the
+axion field with the opposite sign of the model document. C5: the word *superfluid* lacked the caveat that the paired
+phase of a gauge theory is, strictly, a Higgs phase. D1: Section 2 used terms that it never defined (the CJT, HS and
+KS methods, the Feynman and Landau gauges, the dynamical Dirac mass, the O(4) spin, the constant-gap vacua, the
+momentum-dependent kernel, the gap equation, the ladder truncation and the projected coupling $K$). D2: the fit of
+the CPL parameters was not specified. D4: the phase of the pair field was called a massless field. E2: the bound
+$m_{\rm ax}\ge27.4\,H_0$ was stated without its condition, a constant pair amplitude. The work of this section was done
+on 2026-12-08, after the commit of the registry of revision 6 at 15:46 PST; its checks were committed at 16:04, 16:06
+and 16:12 PST and its ledger rows at 16:15 PST.
+
+**The checks came first (rule E6).** Every number that the new text states was computed before the text was written.
+
+* DE11 (Rust, `code/rust/dmde/src/main.rs`) and WD14 (Wolfram Language with IDA, `code/wolfram/dmde_check.wl`): the
+  redshifts at which $H=m_{\rm ax}$ and $3H=m_{\rm ax}$ in flat $\Lambda$CDM with radiation, and the first passage
+  through the minimum of a field released at rest at $a=10^{-4}$, for the two masses $27.39\,H_0$ and $42.15\,H_0$.
+  The two languages agree to the printed digits ($13.334$, $6.399$, $4.734$, eight passages; $17.767$, $8.541$,
+  $6.319$, twelve passages).
+* DE12 (Rust) and WD15 (Wolfram Language): the specification of the fit of the CPL parameters and its dependence on
+  the range of the fit, with the three ranges $a\ge1/2$, $1/3$ and $1/4$ (21, 32 and 41 of the 400 output points).
+* WD16 (Wolfram Language): the whole quintessence scan of 49 points repeated, with the same 34 points that admit a
+  solution as in Rust, and the smallest diagonal $\chi^2$ of each fit range at the same points as in Rust. Before
+  WD16 the minima of the indicator had been computed in Rust only, so the statement of Section 9 that every result of
+  this document except those listed there was checked in at least two languages had been false for them.
+* MP11 (Python, `code/python/masschannel_check.py`) recomputes the window of couplings of the claim MC-WINDOW, which is
+  now checked in Rust and in Python; it answers finding B3 for this document.
+
+Commands: `cargo run --release --manifest-path code/rust/Cargo.toml -p dmde` (31 checks PASS, run time 10.7 seconds,
+last run at 16:26 PST); `wolframscript -file code/wolfram/dmde_check.wl` (16 checks PASS, last run at 16:12 PST; its
+run time was not recorded); `python3 code/python/dmde_check.py` (19 checks PASS, 0.1 seconds, last run at 16:26 PST).
+
+**The ledger.** Two new rows, DD-OSC (DE11, WD14) and DD-CPLFIT (DE12, WD15, WD16). DD-QUINT names WD16 as well.
+MC-WINDOW and CH-CLOSURE name their Python checks. The statement of the cited claim CI-PLANCK now includes what the
+abstract of the Planck 2018 paper on the cosmological parameters states: the data are consistent with the spatially
+flat six-parameter base $\Lambda$CDM model. The statement of ZR-EQUIV now says that its factor $-i$ is in the
+conventions of the programs, whose zeugon field is the negative of that of this document.
+
+**The text, finding by finding.**
+
+* A3: result 3 and Section 5 give the computed redshifts of release, $1+z=13.3$ and $17.8$, with the Hubble rate of
+  flat $\Lambda$CDM written out, the first passage through the minimum, and the number of passages before today. The
+  reviewer's value $13.4$ came from a universe of matter alone; with radiation and the cosmological constant the
+  program gives $13.33$. Section 5 explains why the first passage comes later than $H=m_{\rm ax}$, with the solution
+  $\sin(m_{\rm ax}t)/(m_{\rm ax}t)$ of the matter era.
+* B3: Section 9 now counts five results checked in one language and states that the window of couplings was computed
+  in Rust and recomputed in Python.
+* B6: the axion mass in the table of Section 2 carries the tag CS-CJTAX.
+* B7: Section 3 derives the positivity, $\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}=0.68491>0$ in a flat universe,
+  and the flatness is now part of the cited claim CI-PLANCK.
+* C2: the document adopts the sign of the model document, $a_{\rm ax}=f_{\rm ax}\theta_{\rm ax}$, so that
+  $\psi=\theta_{\rm ax}=\pi/2-\theta$; see the decision below.
+* C5: Section 2 states that the pair carries the zeugon charge, that a gauge symmetry cannot be broken spontaneously
+  in the strict sense (Elitzur's theorem, the cited claim LIT-ELITZUR), and that the paired phase is therefore,
+  strictly, a Higgs phase, called a superfluid by common usage; Appendix A defines the Higgs phase.
+* D1: a new paragraph of Section 2, *How the condensate is computed*, defines the self-energy, the gap equation, the
+  Euclidean momenta, the three methods, the projection of the zeugon onto a constant pair amplitude and the projected
+  coupling $K$, the constant-gap vacua, the ladder truncation, the Feynman and Landau gauges, the dynamical Dirac mass
+  and the O(4) spin; Appendix A has an entry for each, and Appendix B rows for $\ell$ and $\delta_{\mu\nu}$. The name
+  *total coupling* of $K$ became *projected coupling* everywhere in the document.
+* D2: Section 5 specifies the fit (unweighted least squares on the 32 output points with $a\ge1/3$, and the rule for
+  the asymmetric error of $w_a$) and reports the smallest indicator for the three ranges, with the fitted parameters at
+  one point; the caption of the figure names the range.
+* D4: Section 2 now says that the common phase of the two pair fields is absorbed by the zeugon and that half their
+  difference is the axion phase, which the bare mass makes light.
+* E2: result 3, Section 5 and the table of Section 8 state the condition. Section 5 gives the formula of Pagels and
+  Stokar for a momentum-dependent pair amplitude, written, as in the condensation document, for a fermion without an
+  internal index, and explains why the maximization over a constant amplitude does not bound it; the bound that holds
+  for every pair amplitude is listed under NOT COMPUTED.
+
+**Decisions.**
+
+1. *One sign of the axion phase (C2).* The document could have kept its own sign and stated the difference, as
+   revision 6 did; the rule of one meaning for each symbol forbids that. While the formulas of Section 7 were brought
+   to the new sign, a second inconsistency was found: Section 7 defined the eaten phase $G_{\rm eat}$ as $F$ times the
+   common phase of the two pair fields, but its formulas used minus that. Both are now consistent:
+   $\Phi_{\rm L}\propto e^{+ia_{\rm ax}/F}$, $\Phi_{\rm R}\propto e^{-ia_{\rm ax}/F}$, both times $e^{iG_{\rm eat}/F}$
+   outside the unitary gauge; the couplings are $+(2M_\zeta/F)s_{\rm rel}\mathcal Z_\mu\partial^\mu a_{\rm ax}$ and
+   $-iy_{\rm qp}a_{\rm ax}\bar\Psi_{\rm qp}\gamma^{\rm ch}\Psi_{\rm qp}$, the mass term has the exponent
+   $i(G_{\rm eat}+a_{\rm ax})\gamma^{\rm ch}/F$, and the Ward identity has the factor $+i$ per longitudinal zeugon. No
+   rate changes: each rate contains the couplings of the axion and of the eaten phase in pairs.
+2. *The programs.* The relic programs (`zrelic`, `zrelic_check.py`, `zrelic_check.wl`) were not changed except in
+   their blocks NAMES: with the new sign, their axion `a` and their eaten phase `G` are the fields of the document, and
+   only their zeugon field `Z` is the negative of the document's. The dark-matter programs wrote the shifted variable
+   as $\theta=\pi/2+\psi$; the Rust program and the Python check now write $\theta=\pi/2-\psi$, and both were run
+   again. Their checks give the same results; in the table `data/dmde/axion_shape.csv`, which the check AX01 writes,
+   two entries changed in the eleventh significant digit, at $\psi=\pm1.4608$, where the values computed at $\psi$ and
+   at $-\psi$ exchanged places. Each of the three dark-matter programs received a block NAMES. The Wolfram check
+   `dmde_check.wl` received only that comment and was not run again.
+3. *Computed redshifts rather than "of order ten" (A3).* The text states the numbers that the two programs compute,
+   with the cosmology written out, rather than the wording that the reviewer proposed.
+4. *No estimate of the general bound (E2).* The largest decay constant of a momentum-dependent pair amplitude was not
+   computed, so the document gives no number for it and lists it under NOT COMPUTED.
+5. *The production fit range stays $a\ge1/3$ (D2).* The figure and the claim DD-QUINT keep it, and the dependence on
+   the range is reported instead of a new choice.
+
+**Limits.** The indicator of closeness to the DESI values ignores the correlation of $w_0$ and $w_a$, as before; the
+fit is unweighted. Whether a hilltop start could give the evolution that DESI reports is NOT COMPUTED.
+
+**Build.** `bash code/scripts/build_docs.sh docs/stage4_dmde.md` built the document; the gate passed it with 0 problems
+(229 ledger entries, 585 checks PASS), and it has 33 pages with no overfull line.

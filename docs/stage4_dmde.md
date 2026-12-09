@@ -1,6 +1,6 @@
 ---
 title: "Dark matter and dark energy from the superfluid of dark spinors"
-subtitle: "Stage 4 of PROJECT axion_composite (revision 6, which computes the relic density of the stable zeugon): which particles of the condensed dark sector can be the dark matter, whether anything in it can be the dark energy, and what the condensation energy and the zero-point energy say about the cosmological constant"
+subtitle: "Stage 4 of PROJECT axion_composite (revision 7, which answers the remaining findings of the fourth audit; revision 6 computed the relic density of the stable zeugon): which particles of the condensed dark sector can be the dark matter, whether anything in it can be the dark energy, and what the condensation energy and the zero-point energy say about the cosmological constant"
 date: "2026-12-08"
 ---
 
@@ -56,10 +56,13 @@ The results are these.
    [A:AS-ZPCUT], the vacuum energy of the dark sector has the wrong sign (Section 3) [C:DD-VAC]. The axion acts as
    dark energy on the scanned range only if its decay constant is at least half the reduced Planck mass, which puts
    the cutoff of the dark sector above the Planck mass [C:DD-QUINT] [C:DD-PLANCKF]. With a cutoff below the Planck
-   mass [A:AS-SUBPL], dark energy would need an axion heavier than $27.4$ times the present Hubble rate
-   [C:DD-FMAX], far above the scanned masses, where every solution with a mass of at least four times the Hubble rate
-   already has an equation of state above $-0.23$ today [C:DD-QUINT]; a start exponentially close to the top of the
-   potential is NOT COMPUTED (Section 5).
+   mass [A:AS-SUBPL], dark energy would need an axion heavier than $27.4$ times the present Hubble rate for any
+   pair amplitude that does not depend on momentum, and $42.2$ times with the momentum-dependent pair amplitude of the
+   benchmark couplings of Section 2 [C:DD-FMAX], far above the scanned masses, where every solution with a mass of at
+   least four times the Hubble rate already has an equation of state above $-0.23$ today [C:DD-QUINT]. Such an axion is
+   released when the expansion rate falls to its mass, at $1+z=13.3$ and $17.8$ for the two masses, and oscillates as
+   matter long before today [C:DD-OSC]. A bound that holds for every momentum-dependent pair amplitude, and a start
+   exponentially close to the top of the potential, are NOT COMPUTED (Section 5).
 4. **The cosmological constant.** The condensation energy plus the zero-point energy is negative [A:AS-ZPCUT], and
    at the cutoffs that the computed dark-matter scenarios require it exceeds the observed dark-energy density in
    size by a factor between $2\times10^{62}$ and $2\times10^{116}$ (benchmarks $8.2\times10^{62}$ and
@@ -102,14 +105,61 @@ $\lambda=2\alpha_\zeta/\pi$, $\alpha_\zeta=g_\zeta^2/(4\pi)$ [Def]. The contact 
 spin-zero pair channel, $G_{\rm 4f}>0$ [A:AS-ATTR].
 
 **Pairing and the superfluid.** [Def] The attraction binds the dark spinors into a condensate of spin-zero pairs
-$\langle\mho_1\mho_2\rangle\neq0$, a state that flows without friction like superfluid helium (a *superfluid*). Its
-*pair amplitude* is the strength of the condensate as it appears in the fermion propagator: a function $\Sigma(k_E)$ of
-the Euclidean four-momentum $k_E$ in the method of Cornwall, Jackiw and Tomboulis (CJT), whose value at zero momentum is $\Sigma(0)$, and a
-constant $\Delta$ in the methods of the Hubbard-Stratonovich field (HS) and of the Kohn-Sham construction (KS). The
-word *gap* is kept here for the energy needed to create one excitation, which for a constant pair amplitude at
-$m_\mho=0$ equals $\Delta$ [Def]; in the names "gap equation" and "constant-gap method" the word means the pair
-amplitude. The phase of the pair field is a massless field whose kinetic term defines the *decay constant* $F$:
-the Lagrangian of the phase $\phi$ is $\tfrac12F^2(\partial\phi)^2$ [Def].
+$\langle\mho_1\mho_2\rangle\neq0$, a state that flows without friction like superfluid helium (a *superfluid*). The
+pair carries the zeugon charge $q_1+q_2=1$, and a gauge symmetry cannot be broken spontaneously in the strict sense:
+without a fixed gauge only gauge-invariant operators can have nonzero expectation values (Elitzur's theorem)
+[R:LIT-ELITZUR] (S. Elitzur, Physical Review D 12, 3978 (1975)). [Def] A nonzero pair condensate is therefore a
+statement made in a fixed gauge, and the paired phase is, strictly, a *Higgs phase*, the phase of a gauge theory with a
+charged condensate and a massive gauge boson; its gauge-invariant content, the massive zeugon and the gap of the
+fermions, is the same in every gauge. Following common usage we call it a superfluid. Its *pair amplitude* is the
+strength of the condensate as it appears in the fermion propagator: a function $\Sigma(k_E)$ of the Euclidean
+four-momentum $k_E$ (defined below) in the CJT method, whose value at zero momentum is $\Sigma(0)$, and a constant
+$\Delta$ in the HS and KS methods [Def]. The word *gap* is kept here for the energy needed to create one excitation,
+which for a constant pair amplitude at $m_\mho=0$ equals $\Delta$ [Def]; in the names "gap equation" and
+"constant-gap method" the word means the pair amplitude. [Def] The left- and right-handed pair fields (Section 4) have
+two phases. Their common phase is absorbed by the zeugon, which becomes massive (the Higgs mechanism), and half their
+difference is the axion phase, which would be a massless Nambu-Goldstone field if the bare mass $m_\mho$ were zero
+and which $m_\mho$ makes light (Section 4). The kinetic term of such a phase $\phi$ defines the *decay constant* $F$:
+its Lagrangian is $\tfrac12F^2(\partial\phi)^2$ [Def].
+
+**How the condensate is computed.** [Def] The *self-energy* of the dark spinor is the part of its inverse propagator
+that the interaction adds to the free one; its pairing part, which joins a dark spinor to the charge conjugate of its
+partner, is the pair amplitude. A *gap equation* is the condition that the self-energy equal the loop diagram built
+from the propagator that contains it. The loop integrals are evaluated after the energy variable has been rotated to
+the imaginary axis; the four-momenta are then *Euclidean*, their square $k_E^2$ is the sum of the squares of their four
+components and is not negative, and they are cut off at $k_E\le\Lambda_{\rm UV}$. Three methods solve the problem
+[Def]:
+
+* **CJT** (Cornwall, Jackiw and Tomboulis): the effective potential as a functional of the full fermion propagator;
+  it is stationary when the momentum-dependent pair amplitude $\Sigma(k_E)$ obeys the gap equation, whose
+  *momentum-dependent kernel* is the contact coupling plus the zeugon coupling times the zeugon propagator at the
+  momentum transferred between the two fermion lines.
+* **HS** (Hubbard and Stratonovich): an auxiliary boson field $\Delta$ for the pair turns the four-fermion term into a
+  term with two fermion fields; integrating out the fermions gives a potential for a constant $\Delta$. The zeugon
+  enters through its *projection* onto a constant pair amplitude: its propagator averaged over the directions and the
+  sizes of the two loop momenta, with the weight that a constant pair amplitude gives them in the gap equation. The
+  contact coupling $\kappa$ plus $\lambda$ times this average, in the Feynman gauge (defined below), is the *projected
+  coupling* $K$.
+* **KS** (Kohn and Sham): the CJT potential evaluated on the propagator of free quasi-particles with a constant pair
+  amplitude $\Delta$, minimized over $\Delta$.
+
+[Def] The vacua of the HS and KS methods, whose pair amplitude does not depend on momentum, are the *constant-gap
+vacua*. All three methods use the *ladder* (rainbow) truncation, in which the self-energy is the one-loop diagram with
+the full propagator and the bare interaction, the exchange of one zeugon or one contact interaction, and the
+wave-function factor, the coefficient of the term of the inverse propagator that contains the Dirac matrices, is kept
+at one [A:AS-LADDER]. [Def] The zeugon propagator depends on a choice of gauge, and the programs use two: the *Feynman
+gauge*, in which its Euclidean form is $\delta_{\mu\nu}/(\ell^2+M_\zeta^2)$ for a momentum transfer $\ell$, with
+$\delta_{\mu\nu}$ the Kronecker delta and $M_\zeta$ the zeugon mass, and the *Landau gauge*, in which it is
+$(\delta_{\mu\nu}-\ell_\mu\ell_\nu/\ell^2)/(\ell^2+M_\zeta^2)$, without the component along $\ell$. Physical
+results do not depend on the gauge, but a truncated calculation can, so a conclusion is drawn only when it holds in both
+gauges [A:AS-LADDER]. [Def] The same attraction could instead bind a dark spinor to its own antiparticle and produce a
+*dynamical Dirac mass*, a condensate $\langle\bar\mho_j\mho_j\rangle$ of one species that gives it a mass the
+Lagrangian does not contain. The paired vacuum is *stable against a dynamical Dirac mass* when the largest eigenvalue
+of the gap equation of such a mass, linearized in the mass and computed in the paired vacuum, is below one, so that a
+small mass does not grow. [Def] After the rotation to Euclidean momenta the Lorentz group becomes the rotation group
+$O(4)$ of four-dimensional Euclidean space, and the *O(4) spin* of a pair channel is the rank of the irreducible $O(4)$
+tensor, built from Dirac matrices and the direction of the momentum, by which its pair amplitude transforms; the
+spin-zero pair has O(4) spin zero.
 
 **The benchmark set A.** The point $(\kappa,\lambda)=(0.9,0.15)$, set A, is an interior point, chosen by convention,
 of a window of couplings: on the grid $\kappa\in\{0.8,0.9,0.95\}$, $\lambda\in\{0.10,0.15,0.20,0.25\}$ eleven of the
@@ -117,8 +167,9 @@ twelve points have a superfluid in all three methods, in the Feynman and the Lan
 against a dynamical Dirac mass [C:MC-WINDOW] [C:MC-SETA-L] [C:MC-STAB]. The stability holds for the contact
 interaction of the model, the product of the currents of the two species, which has no operator of two fields of one
 species [A:AS-NOSAME]. The stability analysis assumes that pair
-channels of spin three or more bind more weakly than those of spin up to two [A:AS-JMAX], and computes the stability of
-the constant-gap vacua with the momentum-dependent zeugon kernel in their own background [A:AS-MASSBG]. All the gap
+channels of O(4) spin three or more bind more weakly than those of O(4) spin up to two [A:AS-JMAX], and computes the
+stability of the constant-gap vacua with the momentum-dependent kernel, in their own background and with their own
+zeugon mass [A:AS-MASSBG]. All the gap
 equations are solved in the ladder truncation, which keeps the exchange of single zeugons and the contact interaction
 [A:AS-LADDER].
 
@@ -130,7 +181,7 @@ equations are solved in the ladder truncation, which keeps the exchange of singl
 | decay constant $F$ of the pair phase | $0.04809$ |
 | zeugon mass $M_\zeta$ | $0.08276$ |
 | condensation energy $V_{\rm min}$ (energy density) | $-5.833\times10^{-5}$ |
-| axion mass $m_{\rm ax}$ | $1.959\,m_\mho$ |
+| axion mass $m_{\rm ax}$ | $1.959\,m_\mho$ [C:CS-CJTAX] |
 
 [Def] The condensation energy is the value of the CJT energy functional at its stationary point. That functional keeps
 the logarithm of the fermion determinant and the *pairing* part of the contact interaction and of the exchange of one
@@ -141,8 +192,7 @@ which would make its propagator a variable to be determined together with that o
 parts is NOT COMPUTED, so $V_{\rm min}$ carries an uncertainty that is not measured [C:CS-CJTSTAT].
 
 The HS method gives $\Delta=0.1992$, $F=0.04813$, $M_\zeta=0.08282$ and an amplitude mode of mass $m_\sigma=2\Delta$
-when its total coupling $K$ (the contact coupling plus the zeugon exchange projected onto a constant pair amplitude) is
-held at its value at the solution [C:CS-SETA] [C:CS-HSAMP]. Physical units enter only through $\Lambda_{\rm UV}$, which
+when its projected coupling $K$ is held at its value at the solution [C:CS-SETA] [C:CS-HSAMP]. Physical units enter only through $\Lambda_{\rm UV}$, which
 this document fixes, in each scenario, by the requirement that the scenario give the observed dark-matter density [Def].
 
 **Which method is used where.** [Def] The axion scenario (Section 4) takes the decay constant and the zeugon mass from
@@ -178,9 +228,12 @@ alone by $14$ per cent (Section 6) [C:DD-QPCJT].
 
 # 3. The vacuum energy and the cosmological constant
 
-**The observed dark-energy density.** [Def] In a flat universe the critical density is $\rho_{\rm crit}=3H_0^2M_{\rm Pl}^2$,
-with $H_0$ the Hubble constant and $M_{\rm Pl}=(8\pi G_{\rm N})^{-1/2}$ the reduced Planck mass, and the dark-energy
-density is $\rho_{\rm DE}=\Omega_{\rm DE}\,\rho_{\rm crit}$ with $\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}$. The
+**The observed dark-energy density.** [Def] The *critical density* $\rho_{\rm crit}=3H_0^2M_{\rm Pl}^2$, with $H_0$
+the Hubble constant and $M_{\rm Pl}=(8\pi G_{\rm N})^{-1/2}$ the reduced Planck mass, is the total energy density of a
+spatially flat universe, and the data of the Planck satellite agree with a flat universe [R:CI-PLANCK]. [Def] The
+dark-energy density is then $\rho_{\rm DE}=\Omega_{\rm DE}\,\rho_{\rm crit}$ with
+$\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}$, where $\Omega_{\rm m}$ and $\Omega_{\rm r}$ are the fractions of matter and
+radiation. The
 cited values are $M_{\rm Pl}=2.435\times10^{18}$ GeV, $H_0=2.1332\times10^{-42}\,h$ GeV and the photon temperature
 $T_0=2.7255$ K [R:CI-PDG], and $h=0.674$ and $\Omega_{\rm m}=0.315$ [R:CI-PLANCK]. The neutrinos of the Standard
 Model count as $N_{\rm eff}=3.044$ species [R:CI-NEFFSM] (J. J. Bennett et al., Journal of Cosmology and
@@ -210,7 +263,7 @@ $$\rho_{\rm vac}=-3.8054\times10^{-2}\,\Lambda_{\rm UV}^4<0$$
 [C:DD-VAC]. The condensation is a small correction, $|V_{\rm min}|/|\rho_{\rm zp}|=1.535\times10^{-3}$, about one
 part in $651$, and both terms are negative [C:DD-VAC]. The condensation term is a value of the CJT functional,
 whose omitted parts (Section 2) are NOT COMPUTED; the sign of the total is that of the zero-point term unless those
-parts exceed the condensation energy about $651$ times over [C:DD-VAC] [C:CS-CJTSTAT]. The observed $\rho_{\rm DE}$ is positive [R:CI-PLANCK]. [Def] A
+parts exceed the condensation energy about $651$ times over [C:DD-VAC] [C:CS-CJTSTAT]. The observed $\rho_{\rm DE}$ is positive, because $\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}=0.68491>0$ in a flat universe [Def] [R:CI-PLANCK] [C:DD-RHODE]. [Def] A
 vacuum energy has pressure $p=-\rho$, and the second Friedmann equation $\ddot a/a=-(\rho+3p)/(6M_{\rm Pl}^2)$ gives
 $\ddot a/a=\rho/(3M_{\rm Pl}^2)$; a negative vacuum energy therefore decelerates the expansion and, if it dominated,
 would make the universe recollapse (it is the vacuum energy of anti-de Sitter space, the space-time of constant
@@ -245,12 +298,13 @@ for it is computed here [Def].
 # 4. The axion as dark matter
 
 **The axion potential.** [Def] The pair condensate has a left-handed and a right-handed part, and the *axion phase*
-$\theta_{\rm ax}$ is half the difference of their phases. The vacuum energy depends on it through the *shifted
+$\theta_{\rm ax}$ is half the difference of their phases, that of the left-handed part minus that of the
+right-handed part. The vacuum energy depends on it through the *shifted
 variable* $\theta=\pi/2-\theta_{\rm ax}$, which enters the quasi-particle masses $\sqrt{\Delta^2+m_\mho^2\mp2\Delta
 m_\mho\cos\theta}$ [C:CS-ANGLE]; the vacuum is at $\theta_{\rm ax}=0$, that is $\theta=\pi/2$ [C:CS-AXMASS]. [Def]
-Write the axion field as $a_{\rm ax}=F\psi$, where $\psi=\theta-\pi/2=-\theta_{\rm ax}$ measures the axion phase from
-the vacuum. This sign is opposite to the convention $a_{\rm ax}=f_{\rm ax}\theta_{\rm ax}$ also in use for the
-axion; nothing below depends on it, because the potential is even in $\psi$ [Def]. The bare mass $m_\mho$, taken to be the
+Write the axion field as $a_{\rm ax}=F\psi$, where $\psi=\theta_{\rm ax}=\pi/2-\theta$ is the axion phase measured
+from the vacuum, written $\psi$ when it changes with time; thus $a_{\rm ax}=f_{\rm ax}\theta_{\rm ax}$ with the
+decay constant $f_{\rm ax}=F$ of the axion [Def]. The bare mass $m_\mho$, taken to be the
 same for the two species [A:AS-EQMASS], is taken to be the only source of the axion potential [A:AS-NOINST]
 [A:AS-PQQUAL]; with different masses $m_{\mho1}$ and $m_{\mho2}$ of the two species the axion mass would tend to
 $2\sqrt{m_{\mho1}m_{\mho2}}$ [C:SP-MASSPROD]. [Def] Two other sources are left out by this assumption:
@@ -425,8 +479,17 @@ solution is $0.5\,M_{\rm Pl}$, the lower edge of the scan, and every solution wi
 equation of state above $-0.23$ today [C:DD-QUINT]. As an indicator of closeness to the DESI values the programs fit
 the CPL form to each solution and use the diagonal $\chi^2$: the squared difference between the fitted $w_0$ and the
 DESI value, divided by the square of the DESI error, plus the same for $w_a$ [Def]. It ignores the strong correlation
-of $w_0$ and $w_a$ in the DESI result and is therefore not a measure of agreement [Def]. Its smallest value is $4.04$ ($F=1.5\,M_{\rm Pl}$, $m_{\rm ax}=2H_0$) on the whole scan and
-$4.95$ for $F\le M_{\rm Pl}$ [C:DD-QUINT].
+of $w_0$ and $w_a$ in the DESI result and is therefore not a measure of agreement [Def]. The fit is an unweighted
+least-squares fit of $w_0+w_a(1-a)$ to the values of $w$ at the output points of the integration, $400$ points equally
+spaced in $\ln a$ from $a=10^{-6}$ to $a=1$, of which the $32$ with $a\ge1/3$ are used; for the asymmetric error of
+$w_a$ the upper error $0.23$ is used when the fitted $w_a$ lies above $-0.86$, and the lower error $0.20$ otherwise
+[C:DD-CPLFIT]. The smallest value of the indicator is $4.04$ ($F=1.5\,M_{\rm Pl}$, $m_{\rm ax}=2H_0$) on the whole scan
+and $4.95$ for $F\le M_{\rm Pl}$ [C:DD-QUINT] [C:DD-CPLFIT]. It depends on the range of the fit: with the $21$ points
+of $a\ge1/2$ its smallest value is $3.00$ at the same point, and $3.14$ for $F\le M_{\rm Pl}$; with the $41$ points of
+$a\ge1/4$ it is $4.59$ at $F=5\,M_{\rm Pl}$, $m_{\rm ax}=1.5H_0$, and $6.24$ for $F\le M_{\rm Pl}$ [C:DD-CPLFIT]. At
+$F=2\,M_{\rm Pl}$, $m_{\rm ax}=2H_0$ the three ranges give $(w_0,w_a)=(-0.619,-0.643)$, $(-0.639,-0.552)$ and
+$(-0.654,-0.495)$ [C:DD-CPLFIT]. Both the size of the indicator and the point where it is smallest therefore depend on
+a choice made in the analysis, and they are not properties of the model alone [Def].
 
 **Worked example 3 (why this fails in the model).** In the condensed phase the decay constant is not free:
 $F=0.04809\,\Lambda_{\rm UV}$ [C:CS-SETA]. A decay constant of $0.5\,M_{\rm Pl}$ needs $\Lambda_{\rm UV}\ge10.40\,M_{\rm Pl}$,
@@ -437,14 +500,37 @@ amplitude $\Delta$ (in units of the cutoff) the decay constant is $F^2=4\Delta^2
 $$\mathcal I_2(\Delta^2)=\int_{k_E\le1}\frac{d^4k_E}{(2\pi)^4}\frac{1}{(k_E^2+\Delta^2)^2}=\frac{1}{16\pi^2}\Big[\ln\Big(1+\frac1{\Delta^2}\Big)-\frac{1}{1+\Delta^2}\Big],$$
 [Def] and $F/\Lambda_{\rm UV}$ is largest, $0.07401$, at $\Delta=0.680$ [C:DD-FMAX]. With $\Lambda_{\rm UV}\le M_{\rm Pl}$
 [A:AS-SUBPL] the condition above then needs $m_{\rm ax}\ge27.39\,H_0$ for any constant pair amplitude, and
-$m_{\rm ax}\ge42.15\,H_0$ with the decay constant of set A [C:DD-FMAX]. Such an axion starts to oscillate at a redshift
-of a few and behaves as matter today, unless it starts exponentially close to the top of its potential (a *hilltop
+$m_{\rm ax}\ge42.15\,H_0$ with the decay constant of set A, whose pair amplitude depends on momentum [C:DD-FMAX].
+[Def] The first bound holds only for a pair amplitude that does not depend on momentum. For a pair amplitude
+$\Sigma(k_E)$ that does, the decay constant is given by the formula of Pagels and Stokar, written for a fermion without
+an internal (colour) index, whose states would multiply the right side by their number,
+$$F^2=\frac{1}{4\pi^2}\int_0^{\Lambda_{\rm UV}^2}dk_E^2\,k_E^2\,\frac{\Sigma^2-\tfrac12k_E^2\,\Sigma\,d\Sigma/dk_E^2}{\big(k_E^2+\Sigma^2\big)^2}$$
+[R:LIT-PAGELS] (H. Pagels and S. Stokar, Physical Review D 20, 2947 (1979)), which reduces to
+$F^2=4\Delta^2\mathcal I_2(\Delta^2)$ for a constant amplitude $\Sigma=\Delta$ [C:CS-PS]. Its second term is positive when
+$\Sigma$ decreases with momentum, and the maximization over a constant $\Delta$ that gives $0.07401\,\Lambda_{\rm UV}$
+does not cover such amplitudes [Def] [C:DD-FMAX]. The largest decay constant of a momentum-dependent amplitude, and with it a lower bound on
+$m_{\rm ax}$ that holds for every pair amplitude, is NOT COMPUTED.
+
+**When such an axion starts to oscillate.** [Def] In a flat universe of radiation, matter and a cosmological constant,
+with $\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}$, the Hubble rate at redshift $z$ is
+$H=H_0\big[\Omega_{\rm r}(1+z)^4+\Omega_{\rm m}(1+z)^3+\Omega_{\rm DE}\big]^{1/2}$, and the friction term
+$3H\dot a_{\rm ax}$ of the equation of motion holds the axion in place until $H$ has fallen to about its mass. For
+$m_{\rm ax}=27.39\,H_0$, $H=m_{\rm ax}$ at $1+z=13.33$ and $3H=m_{\rm ax}$ at $1+z=6.40$; for $m_{\rm ax}=42.15\,H_0$
+the two redshifts are $1+z=17.77$ and $8.54$ [C:DD-OSC]. A field of small amplitude released at rest at $a=10^{-4}$
+first passes through the minimum of its potential at $1+z=4.73$ for the lighter and $6.32$ for the heavier mass, and it
+passes the minimum $8$ and $12$ times before today [C:DD-OSC]. [Def] The first passage comes later than $H=m_{\rm ax}$
+because a field released at rest needs a quarter of an oscillation to reach the minimum. When matter dominates,
+$H=2/(3t)$, and the equation $\ddot a_{\rm ax}+3H\dot a_{\rm ax}+m_{\rm ax}^2a_{\rm ax}=0$ has the solution
+$a_{\rm ax}\propto\sin(m_{\rm ax}t)/(m_{\rm ax}t)$ that starts at rest; its first zero is at $m_{\rm ax}t=\pi$, where
+$H=2m_{\rm ax}/(3\pi)=0.212\,m_{\rm ax}$ [Def]. A field that oscillates about the minimum of a parabolic potential
+has an equation of state that averages to zero over an oscillation, the equation of state of matter [Def]. Such an
+axion therefore behaves as matter today, unless it starts exponentially close to the top of its potential (a *hilltop
 start*), where it stays frozen for a time of order $\ln(1/\delta\psi)/m_{\rm ax}$, with $\delta\psi$ the initial
 distance from the top [Def]. A hilltop start would probably give $w$ close to $-1$ rather than the evolution that
 DESI reports, but it is NOT COMPUTED. **On the computed range the axion of this model cannot be the dark energy**
-[C:DD-PLANCKF] [C:DD-QUINT] [C:DD-FMAX].
+[C:DD-PLANCKF] [C:DD-QUINT] [C:DD-FMAX] [C:DD-OSC].
 
-![Left: equation of state $w(a)$ of three axion-quintessence solutions. Right: CPL parameters $(w_0,w_a)$ of all solutions on the scan, for decay constants below and above the reduced Planck mass, with the DESI DR2 combination and its two-standard-deviation ellipse drawn with diagonal errors only [C:DD-QUINT] [R:CI-DESI].](../figures/dmde/fig_quintessence.pdf)
+![Left: equation of state $w(a)$ of three axion-quintessence solutions. Right: CPL parameters $(w_0,w_a)$ of all solutions on the scan (fit range $a\ge1/3$), for decay constants below and above the reduced Planck mass, with the DESI DR2 combination and its two-standard-deviation ellipse drawn with diagonal errors only [C:DD-QUINT] [C:DD-CPLFIT] [R:CI-DESI].](../figures/dmde/fig_quintessence.pdf)
 
 # 6. The fermionic quasi-particles as dark matter
 
@@ -626,8 +712,8 @@ $\Delta_{\rm RR}$ of Section 4 both carry the zeugon charge $q_1+q_2=1$, the sum
 [Def] Normalized so that their kinetic terms are those of canonical complex fields, and written in the *unitary gauge*,
 the choice of the zeugon gauge that sets the common phase of the two fields, the phase that the zeugon absorbs, to zero,
 they are
-$$\Phi_{\rm L}=\tfrac12\big(F+s_{\rm amp}+s_{\rm rel}\big)\,e^{-ia_{\rm ax}/F},\qquad\Phi_{\rm R}=\tfrac12\big(F+s_{\rm amp}-s_{\rm rel}\big)\,e^{+ia_{\rm ax}/F},$$
-[Def] where $a_{\rm ax}=F\psi$ is the axion field of Section 4, so that $\psi$ is minus half the difference of the
+$$\Phi_{\rm L}=\tfrac12\big(F+s_{\rm amp}+s_{\rm rel}\big)\,e^{+ia_{\rm ax}/F},\qquad\Phi_{\rm R}=\tfrac12\big(F+s_{\rm amp}-s_{\rm rel}\big)\,e^{-ia_{\rm ax}/F},$$
+[Def] where $a_{\rm ax}=F\psi$ is the axion field of Section 4, so that $\psi=\theta_{\rm ax}$ is half the difference of the
 phases of $\Phi_{\rm L}$ and $\Phi_{\rm R}$, as there, and the two *amplitude modes* $s_{\rm amp}$ and $s_{\rm rel}$ are
 the sum and the difference of the oscillations of the two moduli, normalized so that their kinetic terms are
 $\tfrac12(\partial s_{\rm amp})^2$ and $\tfrac12(\partial s_{\rm rel})^2$. Charge conjugation (defined below) exchanges
@@ -635,10 +721,10 @@ the two pair fields, up to complex conjugation and a common phase, so $s_{\rm am
 odd [C:SP-CVAC] [C:SP-LRDEC]. If the moduli and the phases share one kinetic coefficient [A:AS-DERIV], the kinetic terms
 $|D_\mu\Phi_{\rm L}|^2+|D_\mu\Phi_{\rm R}|^2$, with $D_\mu=\partial_\mu+ig_\zeta\mathcal Z_\mu$ for charge one, give, up
 to terms with four fields,
-$$\begin{aligned}&\tfrac12(\partial s_{\rm amp})^2+\tfrac12(\partial s_{\rm rel})^2+\tfrac12(\partial a_{\rm ax})^2+\tfrac12M_\zeta^2\mathcal Z_\mu\mathcal Z^\mu\\&\quad+\frac{s_{\rm amp}}{F}\,\partial_\mu a_{\rm ax}\partial^\mu a_{\rm ax}+\frac{M_\zeta^2}{F}\,s_{\rm amp}\mathcal Z_\mu\mathcal Z^\mu-\frac{2M_\zeta}{F}\,s_{\rm rel}\mathcal Z_\mu\partial^\mu a_{\rm ax},\qquad M_\zeta=g_\zeta F,\end{aligned}$$
+$$\begin{aligned}&\tfrac12(\partial s_{\rm amp})^2+\tfrac12(\partial s_{\rm rel})^2+\tfrac12(\partial a_{\rm ax})^2+\tfrac12M_\zeta^2\mathcal Z_\mu\mathcal Z^\mu\\&\quad+\frac{s_{\rm amp}}{F}\,\partial_\mu a_{\rm ax}\partial^\mu a_{\rm ax}+\frac{M_\zeta^2}{F}\,s_{\rm amp}\mathcal Z_\mu\mathcal Z^\mu+\frac{2M_\zeta}{F}\,s_{\rm rel}\mathcal Z_\mu\partial^\mu a_{\rm ax},\qquad M_\zeta=g_\zeta F,\end{aligned}$$
 [C:ZR-LAG] [A:AS-DERIV]. [Def] The last term comes from the difference of the two moduli: $|D_\mu\Phi_{\rm L}|^2$
-contains $|\Phi_{\rm L}|^2(g_\zeta\mathcal Z_\mu-\partial_\mu a_{\rm ax}/F)^2$ and $|D_\mu\Phi_{\rm R}|^2$ the same with
-$+\partial_\mu a_{\rm ax}/F$, so the products $\mathcal Z_\mu\partial^\mu a_{\rm ax}$ cancel in the vacuum, where the
+contains $|\Phi_{\rm L}|^2(g_\zeta\mathcal Z_\mu+\partial_\mu a_{\rm ax}/F)^2$ and $|D_\mu\Phi_{\rm R}|^2$ the same with
+$-\partial_\mu a_{\rm ax}/F$, so the products $\mathcal Z_\mu\partial^\mu a_{\rm ax}$ cancel in the vacuum, where the
 two moduli are equal, and survive in proportion to $|\Phi_{\rm L}|^2-|\Phi_{\rm R}|^2=(F+s_{\rm amp})s_{\rm rel}$. The
 quadratic part is that of a free axion and of a free zeugon of mass $M_\zeta$ [C:ZR-LAG]. The potential of the pair
 fields gives the amplitude modes their masses: in HS $s_{\rm amp}$ has the mass $m_\sigma=2\Delta$ [C:CS-HSAMP], and
@@ -692,19 +778,20 @@ complex conjugates of those of $\mho_{2\rm L}$, with $\sigma_2$ the second Pauli
 charges $2$ and $1$, the charge matrix $\tfrac32-\tfrac12\gamma^{\rm ch}$ [C:ZR-LAG]. [Def] The mass of $\Psi_{\rm qp}$
 is proportional to the modulus of $\Phi_{\rm L}$, and the phase of the mass follows that of $\Phi_{\rm L}$, so the mass
 term is
-$$-M\Big(1+\frac{s_{\rm amp}+s_{\rm rel}}{F}\Big)\bar\Psi_{\rm qp}\,e^{-ia_{\rm ax}\gamma^{\rm ch}/F}\,\Psi_{\rm qp}$$
+$$-M\Big(1+\frac{s_{\rm amp}+s_{\rm rel}}{F}\Big)\bar\Psi_{\rm qp}\,e^{ia_{\rm ax}\gamma^{\rm ch}/F}\,\Psi_{\rm qp}$$
 [C:ZR-LAG] [A:AS-DERIV]. The kinetic term with its covariant derivative and the first order of the mass term give the
 couplings
-$$-g_\zeta\,\bar\Psi_{\rm qp}\gamma^\mu\big(\tfrac32-\tfrac12\gamma^{\rm ch}\big)\Psi_{\rm qp}\,\mathcal Z_\mu+iy_{\rm qp}\,a_{\rm ax}\,\bar\Psi_{\rm qp}\gamma^{\rm ch}\Psi_{\rm qp}-y_{\rm qp}\big(s_{\rm amp}+s_{\rm rel}\big)\bar\Psi_{\rm qp}\Psi_{\rm qp},\qquad y_{\rm qp}=\frac MF$$
+$$-g_\zeta\,\bar\Psi_{\rm qp}\gamma^\mu\big(\tfrac32-\tfrac12\gamma^{\rm ch}\big)\Psi_{\rm qp}\,\mathcal Z_\mu-iy_{\rm qp}\,a_{\rm ax}\,\bar\Psi_{\rm qp}\gamma^{\rm ch}\Psi_{\rm qp}-y_{\rm qp}\big(s_{\rm amp}+s_{\rm rel}\big)\bar\Psi_{\rm qp}\Psi_{\rm qp},\qquad y_{\rm qp}=\frac MF$$
 [C:ZR-LAG]. In HS $g_\zeta=M_\zeta/F=1.720721$, $\alpha_\zeta=g_\zeta^2/(4\pi)=0.235619$ and $y_{\rm qp}=4.139804$, so
 $y_{\rm qp}^2/(4\pi)=1.3638$ is larger than one: the Yukawa couplings of the quasi-particles are strong [C:ZR-COUPL].
-[Def] Outside the unitary gauge the exponent of the mass term is $-i(G_{\rm eat}+a_{\rm ax})\gamma^{\rm ch}/F$, with
-$G_{\rm eat}$ the *eaten phase*, the common phase that the zeugon absorbs, times $F$; the mass term is invariant under
+[Def] Outside the unitary gauge both pair fields carry the further factor $e^{iG_{\rm eat}/F}$, with $G_{\rm eat}$ the
+*eaten phase*, $F$ times their common phase (half the sum of their phases), which the zeugon absorbs, and the exponent of
+the mass term is $i(G_{\rm eat}+a_{\rm ax})\gamma^{\rm ch}/F$; the mass term is invariant under
 the zeugon gauge rotations exactly when $G_{\rm eat}$ shifts by $F$ times the angle of the rotation, and its second
 order gives the contact coupling $(y_{\rm qp}/F)\,G_{\rm eat}\,a_{\rm ax}\bar\Psi_{\rm qp}\Psi_{\rm qp}$ [C:ZR-LAG].
 [Def] The quasi-particles of the right-handed pair are described in the same way by the field whose upper components are
 made of the complex conjugate of $\mho_{1\rm R}$ and whose lower components are $\mho_{2\rm R}$. Its charges are
-opposite, and since its upper components are conjugated, the phase $+a_{\rm ax}/F$ of $\Phi_{\rm R}$ enters its mass
+opposite, and since its upper components are conjugated, the phase $-a_{\rm ax}/F$ of $\Phi_{\rm R}$ enters its mass
 term with the opposite sign: the mass term is the one above with $s_{\rm amp}-s_{\rm rel}$ in place of
 $s_{\rm amp}+s_{\rm rel}$ and the same exponent [Def]. Its couplings are therefore those above after the substitution
 $\mathcal Z_\mu\to-\mathcal Z_\mu$, $s_{\rm rel}\to-s_{\rm rel}$, under which the Lagrangian of the bosons above is
@@ -731,13 +818,13 @@ u-channels and of $s_{\rm rel}$ in the t-channel; at threshold $\sigma_{\rm conv
 times the value for zeugon pairs, the same on a quasi-particle and on its antiparticle [C:ZR-CONVTHR].
 
 **Checks of the amplitudes.** [Def] The *Ward identity* of the gauge symmetry states that replacing the polarization
-vector of a zeugon by its four-momentum divided by $M_\zeta$ gives $-i$ times the amplitude in which the eaten phase
+vector of a zeugon by its four-momentum divided by $M_\zeta$ gives $i$ times the amplitude in which the eaten phase
 replaces the zeugon; the *Goldstone-boson equivalence theorem* states that at energies far above $M_\zeta$ a zeugon of
 *longitudinal polarization*, along its momentum, scatters as the eaten phase does. For the conversion the Ward identity
 holds between on-shell spinors to $2.5\times10^{-13}$ in double precision and to $9.5\times10^{-47}$ at fifty digits,
 and only with the contact coupling [C:ZR-EQUIV] [C:ZR-LAG]. The equivalence theorem holds to $1.6\times10^{-8}$ for the
 annihilation at $\sqrt{\hat s}=2\times10^4M_\zeta$ and to $3.7\times10^{-8}$ for the conversion at
-$\sqrt{\hat s}=3000\,M$, with the factor $-i$ for each longitudinal zeugon [C:ZR-EQUIV].
+$\sqrt{\hat s}=3000\,M$, with the factor $i$ for each longitudinal zeugon [C:ZR-EQUIV].
 
 **The width of $s_{\rm amp}$ and the limit of the effective theory.** [Def] Near $\hat s=m_\sigma^2$ the propagator of
 $s_{\rm amp}$ needs its width, and the programs use
@@ -837,7 +924,7 @@ annihilation of the quasi-particles, which the assumed s-wave form does not give
 | candidate | dark matter | dark energy | tag |
 |:--|:--|:--|:--|
 | vacuum energy (zero-point + condensation) | no (not matter) | no, with a cutoff count: wrong sign, size wrong by $10^{62}$ to $10^{116}$ | C:DD-VAC, C:DD-LAMRANGE, A:AS-ZPCUT |
-| axion (an axion-like particle, not the axion of quantum chromodynamics) | yes, by misalignment before inflation from rest, $2\times10^{-20}\le m_{\rm ax}\le100$ eV, $\psi_i=1$ (any $\psi_i>0.0147$ at the Lyman-alpha bound), dark sector never thermal above $M/154$, explicit Peccei-Quinn breaking below $3\times10^{-47}$ at $10^{-5}$ eV; isocurvature and kinetic misalignment NOT COMPUTED | no on the computed range: needs $\Lambda_{\rm UV}>10\,M_{\rm Pl}$ on the scan, or $m_{\rm ax}\ge27\,H_0$ with $\Lambda_{\rm UV}\le M_{\rm Pl}$; hilltop start NOT COMPUTED | C:DD-MISF, C:DD-PSIMIN, C:DD-HEAVYQP, C:SP-ZRELIC, C:SP-QUALITY, C:SP-NOQCD, C:DD-PLANCKF, C:DD-FMAX, A:AS-NOKICK, A:AS-PQQUAL |
+| axion (an axion-like particle, not the axion of quantum chromodynamics) | yes, by misalignment before inflation from rest, $2\times10^{-20}\le m_{\rm ax}\le100$ eV, $\psi_i=1$ (any $\psi_i>0.0147$ at the Lyman-alpha bound), dark sector never thermal above $M/154$, explicit Peccei-Quinn breaking below $3\times10^{-47}$ at $10^{-5}$ eV; isocurvature and kinetic misalignment NOT COMPUTED | no on the computed range: needs $\Lambda_{\rm UV}>10\,M_{\rm Pl}$ on the scan, or, with $\Lambda_{\rm UV}\le M_{\rm Pl}$, $m_{\rm ax}\ge27\,H_0$ for a constant pair amplitude ($42\,H_0$ for set A), an axion that oscillates as matter from $1+z\approx13$ on; a bound for every momentum-dependent pair amplitude and a hilltop start NOT COMPUTED | C:DD-MISF, C:DD-PSIMIN, C:DD-HEAVYQP, C:SP-ZRELIC, C:SP-QUALITY, C:SP-NOQCD, C:DD-PLANCKF, C:DD-FMAX, C:DD-OSC, A:AS-NOKICK, A:AS-PQQUAL |
 | fermionic quasi-particle | alone: no at tree level, the stable zeugons add $\Omega_\zeta h^2=0.22$ to $0.24$; together with the zeugons: yes, thermal relics with quasi-particles of $3.9$ to $7.2$ TeV for $\xi_h\le0.8691$ (Planck; $4.7$ to $7.2$ TeV for $\xi_h\le0.6240$, Atacama Cosmology Telescope), zeugons about two thirds of the density, at tree level, if the axion is relativistic and the axion relic is small | no (not a vacuum energy) | C:ZR-QPONLY, C:ZR-TWOCOMP, C:ZR-ACT, C:DD-NEFF, C:SP-ACTXI, A:AS-TREE, A:AS-SVFORM, A:AS-AXREL |
 | amplitude modes | no: $s_{\rm amp}$ is a broad resonance, of width $1.21$ times its mass; $s_{\rm rel}$ decays into a zeugon and an axion | no | C:ZR-WIDTHS, C:DD-AMPW, C:ZR-LAG |
 | zeugon | stable (the lightest state odd under charge conjugation), so a dark-matter component: about two thirds of the dark matter in the scenario of quasi-particles and zeugons; as the only dark matter NOT COMPUTED | no (massive particle) | C:CS-SETA, C:SP-CPARITY, C:SP-ZSTABLE, C:ZR-TWOCOMP |
@@ -880,16 +967,17 @@ mass, or a hilltop start, are NOT COMPUTED.
   taken at tree level in the effective theory of the condensed phase [A:AS-TREE]; and the axion is relativistic at the
   release of the microwave background [A:AS-AXREL].
 
-**Results checked in one language only.** Six results of the condensed phase used here were checked in one language only
-[Def]: the effective field equations of the pair field and the Higgs mass of the zeugon, the decay constant of the axion
-and the dependence of the quasi-particle masses on the axion phase (Wolfram Language) [C:CS-EFT] [C:CS-FAX]
-[C:CS-ANGLE]; the condensation energy $V_{\rm min}$ of set A and the total coupling $K$ of HS (Rust), while the other
-entries of the table of Section 2 were reproduced in Python [C:CS-SETA]; and the window of couplings around set A (Rust)
-[C:MC-WINDOW]. The axion mass of the momentum-dependent CJT amplitude was checked in Rust and in Python [C:CS-CJTAX].
+**Results checked in one language only.** Five results of the condensed phase used here were checked in one language
+only [Def]: the effective field equations of the pair field and the Higgs mass of the zeugon, the decay constant of the
+axion and the dependence of the quasi-particle masses on the axion phase (Wolfram Language) [C:CS-EFT] [C:CS-FAX]
+[C:CS-ANGLE]; and the condensation energy $V_{\rm min}$ of set A and the projected coupling $K$ of HS (Rust), while the
+other entries of the table of Section 2 were reproduced in Python [C:CS-SETA]. The window of couplings around set A was
+computed in Rust and recomputed in Python [C:MC-WINDOW], and the axion mass of the momentum-dependent CJT amplitude was
+checked in Rust and in Python [C:CS-CJTAX].
 Every result computed in this document itself was checked in at least two languages [Def].
 
 **Not computed.** The isocurvature constraint of the pre-inflation axion; kinetic misalignment; a hilltop start of axion
-quintessence; the relic density of the axion in the scenario of quasi-particles and zeugons; the dark radiation of the
+quintessence; a lower bound on the mass of axion quintessence that holds for every momentum-dependent pair amplitude; the relic density of the axion in the scenario of quasi-particles and zeugons; the dark radiation of the
 axion scenario; the annihilation of the zeugons in the axion scenario; the rates of the zeugons beyond tree level, and
 the Sommerfeld factors at nonzero velocity; the zeugons made by annihilations of quasi-particles after the zeugons have
 left equilibrium; whether the zeugon alone can be the dark matter; the width of the amplitude mode $s_{\rm rel}$;
@@ -922,28 +1010,45 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 * **Centre-of-momentum frame**: the frame in which two colliding particles have opposite momenta.
 * **Charge conjugation**: the map that exchanges every particle with its antiparticle; a state that it maps into
   itself is even or odd under it.
+* **CJT, HS and KS methods**: the effective potential of Cornwall, Jackiw and Tomboulis, a functional of the full
+  propagator that is stationary when the momentum-dependent pair amplitude obeys the gap equation; the auxiliary field
+  of Hubbard and Stratonovich, which gives a potential for a constant pair amplitude; and the construction of Kohn and
+  Sham, the CJT potential evaluated on the propagator of free quasi-particles with a constant pair amplitude.
+* **Constant-gap vacua**: the paired vacua of the HS and KS methods, whose pair amplitude does not depend on momentum.
 * **CPL parametrization**: $w(a)=w_0+w_a(1-a)$ of the equation of state of dark energy.
 * **Critical density**: $3H^2M_{\rm Pl}^2$, the energy density of a flat universe.
 * **Dark radiation**: relativistic particles of the dark sector that add to the radiation density.
-* **Decay constant $F$**: the coefficient of the kinetic term $\tfrac12F^2(\partial\phi)^2$ of the phase $\phi$ of the
-  pair field.
+* **Decay constant $F$**: the coefficient of the kinetic term $\tfrac12F^2(\partial\phi)^2$ of a phase $\phi$ of the
+  pair fields; the axion phase and the eaten phase have the same decay constant.
 * **Diagonal $\chi^2$**: the sum of the squared deviations of $w_0$ and $w_a$ from the DESI values in units of their
   errors, ignoring their correlation; used here as an indicator only.
 * **Domain-wall number $N_{\rm DW}$**: the number of degenerate minima of the axion potential among the physical values
   of the axion phase.
-* **Eaten phase $G_{\rm eat}$**: the common phase of the left- and the right-handed pair fields, times $F$, which the
-  zeugon absorbs when it becomes massive.
+* **Dynamical Dirac mass**: a condensate $\langle\bar\mho_j\mho_j\rangle$ of a dark spinor and its own antiparticle,
+  which would give the dark spinor a mass absent from the Lagrangian; the paired vacuum is stable against it when the
+  largest eigenvalue of the linearized gap equation of such a mass is below one.
+* **Eaten phase $G_{\rm eat}$**: the common phase of the left- and the right-handed pair fields (half the sum of their
+  phases), times $F$, which the zeugon absorbs when it becomes massive.
 * **Effective number of neutrino species $N_{\rm eff}$**: the radiation density beyond photons, in units of one
   neutrino species.
 * **Effective theory of the condensed phase**: the Lagrangian of the quasi-particles, the axion, the zeugon and the two
   amplitude modes with the couplings that the pair fields give them, meant for collisions with a total energy below $2M$
   in their centre-of-momentum frame.
+* **Euclidean momentum $k_E$**: a four-momentum after the energy variable has been rotated to the imaginary axis; its
+  square is the sum of the squares of its four components and is not negative.
+* **Feynman and Landau gauges**: the two gauges of the zeugon propagator used by the programs, with the Euclidean
+  propagators $\delta_{\mu\nu}/(\ell^2+M_\zeta^2)$ and $(\delta_{\mu\nu}-\ell_\mu\ell_\nu/\ell^2)/(\ell^2+M_\zeta^2)$ for a
+  momentum transfer $\ell$.
 * **Fermion determinant**: the determinant of the inverse fermion propagator, which the integral over the fermion
   fields produces; its logarithm enters the energy functional of the CJT method.
 * **Freeze-out**: the end of the annihilation of a species when its rate falls below the expansion rate.
 * **Gap**: the energy needed to create one excitation; for a constant pair amplitude at $m_\mho=0$ it equals $\Delta$.
+* **Gap equation**: the condition that the self-energy equal the loop diagram built from the propagator that contains
+  it; it determines the pair amplitude.
 * **Goldstone-boson equivalence theorem**: at energies far above its mass a massive spin-one particle of longitudinal
   polarization scatters as the phase that it has absorbed does.
+* **Higgs phase**: the phase of a gauge theory with a charged condensate (in a fixed gauge) and a massive gauge boson;
+  the paired phase of the dark sector is, strictly, a Higgs phase, called a superfluid by common usage.
 * **Hilltop start**: an initial value of the axion field exponentially close to the maximum of its potential.
 * **Hot epoch**: the early time at which $\xi_h$ is defined, with the dark sector uncondensed ($g_{\rm d}=9$) and the
   Standard Model at $g_{*s}=106.75$ [R:CI-GSTAR].
@@ -953,6 +1058,8 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 * **Isocurvature perturbation**: a fluctuation of the composition of the universe at fixed total density, produced
   here by fluctuations of the axion field during inflation.
 * **Kinetic misalignment**: misalignment with an initial velocity of the axion field.
+* **Ladder (rainbow) truncation**: the approximation in which the self-energy is the one-loop diagram with the full
+  propagator and the bare interaction, and the wave-function factor is one.
 * **Longitudinal polarization**: the polarization of a massive spin-one particle along its momentum.
 * **Lyman-alpha forest**: the absorption lines of intergalactic neutral hydrogen in the spectra of distant quasars.
 * **Majorana fermion**: a fermion that is its own antiparticle.
@@ -961,10 +1068,14 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
   outgoing particle.
 * **Misalignment**: the production of a cold condensate of a light scalar from an initial field value away from the
   minimum of its potential.
+* **Momentum-dependent kernel**: the kernel of the CJT gap equation: the contact coupling plus the zeugon coupling times
+  the zeugon propagator at the momentum transferred between the two fermion lines.
 * **Nambu-Goldstone boson**: the massless spin-zero particle that appears for each generator of a continuous symmetry
   broken by the ground state.
 * **Normal and pairing components**: the components of the fermion propagator in the paired vacuum that do not, and
   that do, change the number of particles (a pairing component changes it by two).
+* **O(4) spin**: the rank of the irreducible tensor of the rotation group $O(4)$ of four-dimensional Euclidean space,
+  built from Dirac matrices and the direction of the momentum, by which the pair amplitude of a channel transforms.
 * **Pair amplitude**: the strength of the pair condensate in the fermion propagator, $\Sigma(k_E)$ in CJT and $\Delta$
   in HS and KS.
 * **Partial wave**: a state of definite orbital angular momentum of the relative motion of two particles.
@@ -973,18 +1084,23 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 * **Pontryagin density**: $\mathcal Z_{\mu\nu}\tilde{\mathcal Z}^{\mu\nu}$ for a gauge field, and its analogue built
   from the Riemann curvature for gravity; a total derivative whose integral counts the winding of the field.
 * **Post-inflation and pre-inflation cases**: the axion field takes its value after or before the end of inflation.
+* **Projected coupling $K$**: the coupling of the HS method, the contact coupling plus the zeugon coupling times the
+  average of the zeugon propagator over the loop momenta with the weight that a constant pair amplitude gives them.
 * **Quintessence**: dark energy made of a slowly rolling scalar field.
 * **Reduced Planck mass**: $M_{\rm Pl}=(8\pi G_{\rm N})^{-1/2}$.
 * **Relic density**: the present energy density of a species, as a fraction $\Omega$ of the critical density.
 * **s-wave**: annihilation or scattering in the state of orbital angular momentum zero.
 * **Sackur-Tetrode entropy**: the entropy $n\big[\tfrac52+\ln\big(g\,(mT_{\rm d}/2\pi)^{3/2}/n\big)\big]$ per unit
   volume of a non-relativistic gas of $g$ internal states, mass $m$ and number density $n$.
+* **Self-energy**: the part of the inverse propagator of a field that the interaction adds to the free one; its pairing
+  part is the pair amplitude.
 * **Sommerfeld factor**: the factor by which an attraction between two slow particles enhances a reaction that needs
   them at the same point: the squared wave function of their relative motion at zero separation, with the attraction,
   divided by its value without it.
 * **Strings and domain walls**: line-like and sheet-like defects of the phase field that form when the symmetry
   breaks after inflation.
-* **Superfluid**: a condensate of pairs that flows without friction.
+* **Superfluid**: a condensate of pairs that flows without friction; in a gauge theory, such as this model, strictly a
+  Higgs phase.
 * **Thermal average**: the average of a cross-section times the relative velocity over the Maxwell-Boltzmann
   distributions of the colliding particles at the temperature of the dark sector.
 * **Transfer cross-section**: the scattering cross-section weighted with $1-\cos$ of the scattering angle.
@@ -1013,14 +1129,14 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 | $q_1,q_2$ ($q_j$) | zeugon charges, $2$ and $-1$ |
 | $g_\zeta$, $\alpha_\zeta$, $\alpha_{\rm eff}$ | zeugon coupling, $\alpha_\zeta=g_\zeta^2/(4\pi)$, $\alpha_{\rm eff}=2\alpha_\zeta$ |
 | $G_{\rm 4f}$, $\kappa$, $\lambda$ | contact coupling, $\kappa=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$, $\lambda=2\alpha_\zeta/\pi$ |
-| $K$ | total coupling of the HS method |
+| $K$ | projected coupling of the HS method (Section 2) |
 | $\Lambda_{\rm UV}$ | cutoff of the dark sector |
 | $m_\mho$ | bare mass of the dark spinor |
 | $m_{\mho1}$, $m_{\mho2}$ | bare masses of the two species, if they were different (Section 4) |
 | $\Sigma(k_E)$, $\Sigma(0)$ | pair amplitude of CJT and its value at zero momentum |
 | $\Delta$ | pair amplitude of HS (constant) |
 | $\mathcal I_2$ | loop integral $\int d^4k_E/(2\pi)^4\,(k_E^2+\Delta^2)^{-2}$ up to the cutoff |
-| $\phi$ | phase of the pair field |
+| $\phi$ | a phase of the pair fields, in the definition of the decay constant |
 | $\Delta_{\rm LL}$, $\Delta_{\rm RR}$ | left- and right-handed pair fields (Section 4) |
 | $N_{\rm DW}$ | domain-wall number |
 | $c_{\rm PQ}$ | coefficient of an operator that breaks the Peccei-Quinn symmetry, in units of $M_{\rm Pl}^{-2}$ (Section 4) |
@@ -1029,10 +1145,10 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 | $M_\zeta$ | zeugon mass |
 | $V_{\rm min}$ | condensation energy density (the value of the CJT functional at its stationary point) |
 | $M$ | quasi-particle mass |
-| $m_{\rm ax}$, $a_{\rm ax}$ | axion mass and axion field, $a_{\rm ax}=F\psi$ |
-| $\theta_{\rm ax}$ | axion phase: half the difference of the phases of the left-handed and the right-handed parts of the pair condensate |
+| $m_{\rm ax}$, $a_{\rm ax}$ | axion mass and axion field, $a_{\rm ax}=F\psi=f_{\rm ax}\theta_{\rm ax}$ |
+| $\theta_{\rm ax}$ | axion phase: half the difference of the phases of the left-handed and the right-handed parts of the pair condensate, the left-handed minus the right-handed |
 | $\theta$ | shifted variable $\theta=\pi/2-\theta_{\rm ax}$ |
-| $\psi$, $\psi_i$ | $\psi=\theta-\pi/2=-\theta_{\rm ax}$, the axion phase measured from the vacuum; its initial value |
+| $\psi$, $\psi_i$ | $\psi=\theta_{\rm ax}=\pi/2-\theta$, the axion phase measured from the vacuum, as a function of time; its initial value |
 | $V(\psi)$ | vacuum energy as a function of $\psi$ (the axion potential) |
 | $\delta\psi$ | initial distance of $\psi$ from the top of the potential (hilltop start) |
 | $s_{\rm amp}$, $m_\sigma$, $\Gamma_\sigma$ | the amplitude mode that is even under charge conjugation (Section 7), its mass and its total width; $\Gamma_\sigma(\sqrt{\hat s})$ is the total width for a mass $\sqrt{\hat s}$ (the label $\sigma$ names the mode) |
@@ -1040,8 +1156,8 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 | $s_{\rm rel}$, $m_{\rm rel}$ | the amplitude mode that is odd under charge conjugation (Section 7) and its mass |
 | $k_1$, $k_2$ | four-momenta of the two axions in the decay of $s_{\rm amp}$ and in the annihilation of two zeugons |
 | $k_{\rm cm}$ | momentum of each of two colliding particles in their centre-of-momentum frame |
-| $\Phi_{\rm L}$, $\Phi_{\rm R}$ | left- and right-handed pair fields with canonical normalization, in the unitary gauge (Section 7) |
-| $G_{\rm eat}$ | eaten phase: the common phase of the pair fields, times $F$, which the zeugon absorbs |
+| $\Phi_{\rm L}$, $\Phi_{\rm R}$ | left- and right-handed pair fields with canonical normalization (Section 7), in the unitary gauge unless $G_{\rm eat}$ is written |
+| $G_{\rm eat}$ | eaten phase: the common phase of the pair fields (half the sum of their phases), times $F$, which the zeugon absorbs |
 | $\zeta$ | a zeugon, in the names of reactions |
 | $\Psi_{\rm qp}$, $\bar\Psi_{\rm qp}$ | four-component field of the quasi-particles of the left-handed pair and its Dirac adjoint; in the names of reactions, a quasi-particle of either pair |
 | $\mho_{j\rm L}$, $\mho_{j\rm R}$ | left- and right-handed parts $\tfrac12(1\mp\gamma^{\rm ch})\mho_j$ of the dark spinor of species $j$ |
@@ -1066,6 +1182,8 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 | $\Omega$; $\Omega_{\rm m}$, $\Omega_{\rm r}$, $\Omega_{\rm DE}$, $\Omega_c$ | relic density of one species as a fraction of the critical density; density fractions of matter, radiation, dark energy, cold dark matter |
 | $n_B$, $n_F$ | numbers of bosonic and fermionic degrees of freedom |
 | $\omega_{\mathbf k}$, $\mathbf k$, $k$, $k_E$ | mode frequency, three-momentum, its magnitude, Euclidean four-momentum |
+| $\ell$ | Euclidean momentum transferred by the zeugon between the two fermion lines (Section 2) |
+| $\delta_{\mu\nu}$ | Kronecker delta, the metric of four-dimensional Euclidean space (Section 2) |
 | $E$, $m$ | energy $\sqrt{k^2+m^2}$ and mass of a particle of a generic species in the free-gas formulas and in the limit of the thermal average (Section 7) |
 | $g_\rho$, $g_s$ | energy and entropy counts of one degree of freedom of a free gas |
 | $m_t$, $m_W$, $m_Z$, $m_H$ | masses of the top quark, the $W$ and $Z$ bosons and the Higgs boson |

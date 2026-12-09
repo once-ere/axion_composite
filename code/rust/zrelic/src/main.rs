@@ -53,19 +53,21 @@
 //!   momenta at the same s and angle.
 //!
 //! NAMES (program -> symbols of the dark-matter document, Section 7).  The program writes the covariant derivative
-//!   D = d - i g Z and the document D = d + i g_zeta Z (the same operator), so the program's Z, a and G are the
-//!   NEGATIVES of the document's fields, and every coupling with an odd total number of them has the opposite sign
-//!   in the document; Phi_L and Phi_R are the same fields in both.
+//!   D = d - i g Z and the document D = d + i g_zeta Z (the same operator), so the program's Z is the NEGATIVE of the
+//!   document's zeugon field, and every coupling with an odd number of zeugon fields has the opposite sign in the
+//!   document; Phi_L, Phi_R, the axion a and the eaten phase G are the same fields in both.  For the same reason the
+//!   Ward identity, which replaces the polarization vector of a zeugon by its four-momentum divided by M_z, gives the
+//!   factor -i per longitudinal zeugon here and +i for the zeugon field of the document (both give -1 for two).
 //!   Masses and couplings: M -> M, the quasi-particle mass (= Delta of HS; in the condensation programs M is the
 //!   zeugon mass); M_z -> M_zeta; m_s, m_sigma -> m_sigma; m_c, m_chi -> m_rel; g -> g_zeta; y -> y_qp; F -> F;
 //!   v -> F/sqrt2.
-//!   Fields: Z -> -Z_mu (the zeugon); a -> -a_ax (the axion); G -> -G_eat (the eaten phase); sigma -> s_amp and
+//!   Fields: Z -> -Z_mu (the zeugon); a -> a_ax (the axion); G -> G_eat (the eaten phase); sigma -> s_amp and
 //!   chi -> s_rel (the amplitude modes); s_L, s_R -> sqrt2 times the changes of the moduli of Phi_L, Phi_R;
 //!   Psi, Psibar -> Psi_qp, Psibar_qp; mho1_L, mho2_L -> mho_1L, mho_2L; gamma5 -> gamma^ch;
 //!   Q = QV - QA gamma5 -> 3/2 - (1/2) gamma^ch; Gamma in the conversion amplitude -> the Dirac matrix between the
 //!   spinors (not a width).
 //!   Phases: theta -> 2 theta_ax (twice the axion phase; not the shifted variable theta of the axion-potential
-//!   programs); theta_+ -> -G_eat/F, the common phase of the pair fields (not the angle theta_+ of the comparison
+//!   programs); theta_+ -> G_eat/F, the common phase of the pair fields (not the angle theta_+ of the comparison
 //!   document, which is the sum of the two phases).
 //!   Kinematics: s, t, u in the amplitudes, in W(s) and in Pi(s) -> the Mandelstam variables s-hat, t-hat, u-hat;
 //!   e, e1, e2 -> the polarization vectors epsilon_1, epsilon_2; k at 1000 km/s -> k_cm; r in ZR10 and in the

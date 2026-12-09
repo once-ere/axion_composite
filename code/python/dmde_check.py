@@ -49,6 +49,10 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/dmde_python.txt)
 CITED INPUTS added in revision 4: z_* = 1089.9 (Planck 2018 VI, Table 2); m_t = 172.60, m_W = 80.3625, m_Z = 91.1879,
 m_H = 125.13 GeV (Particle Data Group, pdgLive, 2026 release); the fit 1e27 <sigma v> Omega h^2 = 2.0 + 0.3 log10(1e27
 <sigma v>) of Steigman, Dasgupta and Beacom, Phys. Rev. D 86, 023506 (2012), Eq. (25).
+NAMES (program -> symbols of the dark-matter document): th -> theta = pi/2 - theta_ax, the shifted variable;
+ps -> psi = theta_ax = pi/2 - theta, the axion phase measured from the vacuum; d, m -> Delta and m_mho in units of the
+cutoff; ma2, f2 -> m_ax^2 and F^2 in units of the cutoff; i2t(x) -> 16 pi^2 I_2(x), with I_2 the cutoff integral of
+Section 5 of the document.
 RUN: python3 code/python/dmde_check.py   (from any folder)
 """
 import csv
@@ -162,7 +166,7 @@ d, m = 0.2, 0.002
 f2 = d * d * i2t(d * d) / (4 * math.pi**2)
 ma2 = 4 * m * m * i2t(d * d + m * m) / i2t(d * d)
 vmin = v_th(d, m, math.pi / 2)
-dev = max(abs(v_th(d, m, math.pi / 2 + ps) - vmin - ma2 * f2 / 4 * (1 - math.cos(2 * ps))) / (ma2 * f2 / 2)
+dev = max(abs(v_th(d, m, math.pi / 2 - ps) - vmin - ma2 * f2 / 4 * (1 - math.cos(2 * ps))) / (ma2 * f2 / 2)
           for ps in [-math.pi / 2 + math.pi * k / 200 for k in range(201)])
 check("DP04", dev < 1e-3, f"m/Delta = 0.01: max |V - (m_a^2 F^2/4)(1 - cos 2 psi)|/(m_a^2 F^2/2) = {dev:.3e}")
 

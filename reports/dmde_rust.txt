@@ -11,7 +11,7 @@ CHECK DE08 PASS  with the Standard Model counted massless (28 bosonic, 90 fermio
 AX m/Delta = 1e-3: max |V_exact - (m_a^2 F^2/4)(1 - cos 2 psi)| / (m_a^2 F^2/2) = 1.446e-7
 AX m/Delta = 1e-2: max |V_exact - (m_a^2 F^2/4)(1 - cos 2 psi)| / (m_a^2 F^2/2) = 1.445e-5
 AX m/Delta = 1e-1: max |V_exact - (m_a^2 F^2/4)(1 - cos 2 psi)| / (m_a^2 F^2/2) = 1.434e-3
-CHECK AX01 PASS  for m_mho/Delta <= 0.01 the computed axion potential equals (m_a^2 F^2/4)(1 - cos 2 psi), psi = theta - pi/2, to 1.45e-5 of its height m_a^2 F^2/2
+CHECK AX01 PASS  for m_mho/Delta <= 0.01 the computed axion potential equals (m_a^2 F^2/4)(1 - cos 2 psi), psi = pi/2 - theta, to 1.45e-5 of its height m_a^2 F^2/2
 CHECK DM01 PASS  CVODE misalignment, harmonic limit psi_i = 1e-3: C = 3.698343e-7, exact Bessel value psi_i^2 Gamma(5/4)^2 sqrt(2)/pi = 3.698344e-7 (rel. dev. 2.92e-7)
 DM1 psi_i = 0.30: C = 3.429219e-2, anharmonic factor C/C_harmonic = 1.03026
 DM1 psi_i = 0.50: C = 1.006354e-1, anharmonic factor C/C_harmonic = 1.08844

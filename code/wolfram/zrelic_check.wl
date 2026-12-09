@@ -58,12 +58,13 @@
      Y_eq/Y < 1e-20 and the terms would underflow).  Omega_q h^2 = 4 M Y_q s0/rho_c, Omega_z h^2 = M_z Y_z s0/rho_c.
 
    NAMES (program -> symbols of the dark-matter document, Section 7).  As in the Rust program, the program writes
-     D = d - i g Z and the document D = d + i g_zeta Z (the same operator), so the program's Z, a and G are the
-     NEGATIVES of the document's fields, and every coupling with an odd total number of them has the opposite sign in
-     the document.
+     D = d - i g Z and the document D = d + i g_zeta Z (the same operator), so the program's Z is the NEGATIVE of the
+     document's zeugon field, and every coupling with an odd number of zeugon fields has the opposite sign in the
+     document; the axion a and the eaten phase G are the same fields in both, so the Ward identity of ZR03-wl, with
+     the factor -i per longitudinal zeugon here, has the factor +i for the zeugon field of the document.
      M -> M (the quasi-particle mass); M_z -> M_zeta; m_s -> m_sigma; m_c -> m_rel; g -> g_zeta (g in Y_eq is the
-     number of internal states g); y -> y_qp; v -> F/sqrt2; Z -> -Z_mu; a -> -a_ax (a in N = ln a is the scale
-     factor); G -> -G_eat (the eaten phase); h_L, h_R -> sqrt2 times the changes of the moduli of Phi_L, Phi_R;
+     number of internal states g); y -> y_qp; v -> F/sqrt2; Z -> -Z_mu; a -> a_ax (a in N = ln a is the scale
+     factor); G -> G_eat (the eaten phase); h_L, h_R -> sqrt2 times the changes of the moduli of Phi_L, Phi_R;
      sigma -> s_amp; chi -> s_rel; Psi, Psibar -> Psi_qp, Psibar_qp; gamma5 -> gamma^ch;
      QV - QA gamma5 -> 3/2 - (1/2) gamma^ch; s, t, u in the amplitudes, in W(s) and in Pi(s) -> the Mandelstam
      variables s-hat, t-hat, u-hat (s in Y = n/s and in s <sigma v> is the entropy density s); r -> M_zeta^2/s-hat in

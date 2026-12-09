@@ -41,6 +41,12 @@
            the diagonal chi2 agree point by point; the smallest chi2 of each fit range, over all points and over
            F <= M_Pl, and where it lies agree with the Rust checks DE04 and DE12.
    INPUTS: data/condensate/summary.csv (Stage 3, set A), reports/dmde_rust.txt (Rust values to compare with).
+   NAMES (program -> symbols of the dark-matter document): psi0, ps -> the initial value psi_i of the axion phase
+     psi = theta_ax = pi/2 - theta measured from the vacuum; phi (quint) -> the axion field a_ax = F psi in units of the
+     reduced Planck mass; ph (oscW) -> the same field near the minimum of its potential, in arbitrary units;
+     mu -> m_ax/H0; f -> F/M_Pl; nn, n -> N = ln a; Om, OmR, OmDE -> Omega_m, Omega_r, Omega_DE;
+     i2t[x] -> 16 pi^2 I_2(x), with I_2 the cutoff integral of Section 5 of the document; fpairW -> F/Lambda_UV of a
+     constant pair amplitude.
    RUN:  wolframscript -file code/wolfram/dmde_check.wl  (from the top folder)                                   *)
 
 root = DirectoryName[$InputFileName, 3];

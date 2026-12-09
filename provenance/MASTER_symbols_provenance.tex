@@ -198,4 +198,19 @@ No other symbol of the corrections was new: $\kappa_{\rm 4f}$, $\lambda_\zeta$, 
 \end{enumerate}
 \textbf{Gate and build.} \texttt{python3 code/\allowbreak{}scripts/\allowbreak{}claims\_\allowbreak{}gate.\allowbreak{}py provenance/\allowbreak{}MASTER\_\allowbreak{}symbols.\allowbreak{}md} at 15:39 PST: 0 problems. \texttt{bash code/\allowbreak{}scripts/\allowbreak{}build\_\allowbreak{}docs.\allowbreak{}sh} at 15:43 PST for the registry, this provenance, the provenance of the dark-matter document, the provenance of the comparison document and the task record: gate 0 problems for each. The registry has 38 pages and 42 overfull lines of at most 3.3 points; their widths are the same as in the build of 10:32, so the 35 new rows added none. This provenance: 10 pages, no overfull line.
 
+\section{Revision 7 of the dark-matter document: one sign of the axion phase}
+\textbf{Why.} Finding C2 of the fourth independent audit: the model document writes $a_{\rm ax}=f_{\rm ax}\theta_{\rm ax}$, the dark-matter document wrote $a_{\rm ax}=F\psi$ with $\psi=-\theta_{\rm ax}$. The registry recorded the difference (the row of $\psi$ in Section 5.9), but two signs of one symbol break the rule of one meaning, even when no result depends on the sign.
+
+\textbf{Changes of the registry} (2026-12-08, between 16:20 and 16:35 PST).
+
+\begin{enumerate}
+\item Section 5.9, row of $\psi$, $\psi_i$: now $\theta_{\rm ax}=\tfrac\pi2-\theta$, the convention of Section 5.5, with a note of the sign used before revision 7.
+\item Section 5.9, row of $G_{\rm eat}$: ``half the sum of their phases'' is added to the definition, and the row says that revision 7 made every formula agree with it (the formulas of Section 7 of the dark-matter document had used the opposite sign).
+\item Section 5.8, rows of the program names: \texttt{Z}, \texttt{a}, \texttt{G} of the relic programs are now $-\mathcal Z_\mu$, $a_{\rm ax}$, $G_{\rm eat}$, with the factor $-i$ of the Ward identity in the programs and $+i$ in the document; \texttt{theta\_\allowbreak{}+} is $G_{\rm eat}/F$. Two new rows name the variables of the dark-matter programs: \texttt{psi}, \texttt{psi\_\allowbreak{}i}, \texttt{ps}, \texttt{psi0} for $\psi$ and $\psi_i$, and \texttt{phi}, \texttt{ph} for the axion field of the quintessence and oscillation parts. This answers the open item of Section 16 of this provenance: the three dark-matter programs now have blocks NAMES.
+\item Section 9 records the decision.
+\end{enumerate}
+The claims ledger changed in the same way: the statement of ZR-EQUIV says that its factor $-i$ is in the conventions of the programs.
+
+\textbf{Gate.} \texttt{python3 code/\allowbreak{}scripts/\allowbreak{}claims\_\allowbreak{}gate.\allowbreak{}py provenance/\allowbreak{}MASTER\_\allowbreak{}symbols.\allowbreak{}md}: 0 problems (229 ledger entries, 585 checks PASS).
+
 \end{document}

@@ -47,11 +47,12 @@ THE MODEL (every mass in units of the quasi-particle mass M = Delta of the HS va
       <sigma v> = [1/(m1^2 m2^2 k2(m1/T) k2(m2/T))] Int_0^oo dz e^-z s W(s) p(s) k1(sqrt(s)/T).
 
 NAMES (program -> symbols of the dark-matter document, Section 7).  As in the Rust program, the program writes
-  D = d - i g Z and the document D = d + i g_zeta Z (the same operator), so the program's Z, a and G are the
-  NEGATIVES of the document's fields, and every coupling with an odd total number of them has the opposite sign in
-  the document.
+  D = d - i g Z and the document D = d + i g_zeta Z (the same operator), so the program's Z is the NEGATIVE of the
+  document's zeugon field, and every coupling with an odd number of zeugon fields has the opposite sign in the
+  document; the axion a and the eaten phase G are the same fields in both, and the factor of the Ward identity is
+  -i per longitudinal zeugon here and +i for the zeugon field of the document.
   M -> M (the quasi-particle mass); M_z -> M_zeta; m_s -> m_sigma; m_c -> m_rel; g -> g_zeta; y -> y_qp;
-  Z -> -Z_mu; a -> -a_ax; G -> -G_eat (the eaten phase); sigma -> s_amp; chi -> s_rel; Psi, Psibar -> Psi_qp,
+  Z -> -Z_mu; a -> a_ax; G -> G_eat (the eaten phase); sigma -> s_amp; chi -> s_rel; Psi, Psibar -> Psi_qp,
   Psibar_qp; gamma5 -> gamma^ch; Q = QV - QA gamma5 -> 3/2 - (1/2) gamma^ch; Gamma, Gamma_G -> the Dirac matrices
   between the spinors of the conversion amplitudes (not widths); p.sigma, p.sigmabar -> p_mu sigma^mu and
   p_mu sigmabar^mu with the Pauli matrices; xi in u(p) -> a two-component spin state (not the ratio xi_h);
