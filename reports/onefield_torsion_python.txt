@@ -1,0 +1,5 @@
+Torsion in the pair channels of the one field, set C, Python
+CHECK TO01 PASS  G_V = 1, c = 0.25: channel couplings [2.5, 2.5, -3.0] = (2(1+c), 2(1+c), -4(1-c)); the fraction c/G_V is the same in all three channels
+CHECK TO02 PASS  r_tor = 3 (Lambda/Mbar)^2/(32 pi^2 kappa) = 0.0073068 (Lambda/Mbar)^2 at kappa = 1.3; at Lambda = 0.80214 Mbar r_tor = 0.00470
+CHECK TO03 PASS  Phi is attracted only above Lambda = 11.6987 Mbar; torsion alone reaches the critical coupling 1 of a Cooper channel at Lambda = 10.2604 Mbar; both above the largest cutoff 0.80214 Mbar of Stage 4
+3/3 checks PASS

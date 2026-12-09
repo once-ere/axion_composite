@@ -24,10 +24,10 @@ $\tfrac{3}{8\bar M_{\rm Pl}^2}$ and the channel $\Phi$ with $\tfrac{3}{4\bar M_{
 channels with $G_D=2G_V$ and repels $\Phi$ with $4G_V=2G_D$ [C:OF-J5]. In units of $G_D=4\pi^2\kappa/\Lambda_{\rm UV}^2$,
 torsion adds to each Cooper coupling the fraction
 $$r_{\rm tor}=\frac{3}{32\pi^2\kappa}\Big(\frac{\Lambda_{\rm UV}}{\bar M_{\rm Pl}}\Big)^2 ,$$
-[Def] which at set C, $\kappa=1.3$, is $0.00731\,(\Lambda_{\rm UV}/\bar M_{\rm Pl})^2$ [Def], and it reduces the repulsion of $\Phi$ by
+[Def] which at set C, $\kappa=1.3$, is $0.00731\,(\Lambda_{\rm UV}/\bar M_{\rm Pl})^2$ [C:OF-TORS], and it reduces the repulsion of $\Phi$ by
 the same fraction [Def]. At the cutoffs that the axion dark matter requires, from $1.05\times10^{13}$ to $1.95\times10^{18}$ GeV
 [C:OF-DMDE], this fraction runs from $1.4\times10^{-13}$ to $0.0047$ [Def]. So the vacuum of Stage 3 is unchanged: torsion
-strengthens the Cooper pairing very slightly, and $\Phi$ stays repelled unless $\Lambda_{\rm UV}$ exceeds $11.7\,\bar M_{\rm Pl}$ [Def].
+strengthens the Cooper pairing very slightly, and $\Phi$ stays repelled unless $\Lambda_{\rm UV}$ exceeds $11.7\,\bar M_{\rm Pl}$ [C:OF-TORS].
 Gravity alone, without the contact term, would bind a Cooper pair only for $\Lambda_{\rm UV}\ge10.26\,\bar M_{\rm Pl}$, the same
 bound as in revision 1, above the Planck scale [C:GC-STRENGTH] [Def].
 

@@ -172,8 +172,8 @@ $7.9\times10^{-33}$ s at $2\times10^{18}$ GeV, and the decay rate equals the exp
 $1.7\times10^{-3}$ and $3.9\times10^{-6}$ times the cutoff [C:OF-ZDECAY]. The zeugon is therefore not a dark-matter
 candidate: any zeugons made in the early universe turn into relativistic axions [C:OF-ZDECAY].
 
-**What this requires of the early universe.** [A:AS-NOTHERM] At the cutoffs of Section 3 these particles weigh between
-$10^{12}$ and $4\times10^{17}$ GeV [C:OF-DMDE]. Their relic density after a thermal freeze-out is NOT COMPUTED for this model;
+**What this requires of the early universe.** [A:AS-NOTHERM] At the cutoffs of Section 3 the lighter quasi-particle weighs
+between $1.9\times10^{12}$ and $3.5\times10^{17}$ GeV [C:OF-DMDE] and the other $\Delta_{\rm R}/\Delta_{\rm L}=1.54$ times more [C:OF-SF]. Their relic density after a thermal freeze-out is NOT COMPUTED for this model;
 particles this heavy annihilate too slowly to reach the observed density, so the axion scenario assumes that the dark
 sector was never in thermal equilibrium at a temperature comparable with their masses [A:AS-NOTHERM]. Their production by
 gravity during and after inflation is NOT COMPUTED.

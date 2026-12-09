@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 13:11
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 13:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1151,12 +1151,12 @@ e amplitude modes. Write $[][] [] [][][] []
 ignored: Infinite glue shrinkage found in box being split [5] [6]
 File: ../figures/onefield/fig_de_hilltop.pdf Graphic file (type pdf)
 <use ../figures/onefield/fig_de_hilltop.pdf>
-
+ [7]
 Overfull \hbox (4.79222pt too wide) in paragraph at lines 214--214
 []|\TU/DejaVuSerif.ttf(0)/b/n/10 component|  
  []
 
-[7] [8] [9] (./stage4_dmde.aux)
+[8] [9] (./stage4_dmde.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
