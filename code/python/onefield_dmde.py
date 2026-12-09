@@ -145,9 +145,9 @@ for m in (2e-20, 1e-5, 1.0, 100.0):
     lam = fa / FA
     g6 = (m * 1e-9 / lam) ** 2 / MA2G6
     rows.append((m, fa, lam, g6, MZ * lam, DL * lam, LP * lam))
-ok2 = all(r[1] < MPL for r in rows) and rows[0][2] > rows[-1][2]
+ok2 = all(r[1] < MPL for r in rows) and rows[0][2] > rows[-1][2] and all(r[2] * r[3] ** -0.2 > MPL for r in rows)
 check("DM02", ok2, "theta_i = 1, Omega h^2 = 0.120: " + "; ".join(
-    f"m_a = {r[0]:.0e} eV: f_a = {r[1]:.4e}, Lambda_UV = {r[2]:.4e}, g6 = {r[3]:.3e}, M_zeta = {r[4]:.3e}, Delta_L = {r[5]:.3e}, Lambda_P = {r[6]:.3e} GeV"
+    f"m_a = {r[0]:.0e} eV: f_a = {r[1]:.4e}, Lambda_UV = {r[2]:.4e}, g6 = {r[3]:.3e}, M_zeta = {r[4]:.3e}, Delta_L = {r[5]:.3e}, Lambda_P = {r[6]:.3e} GeV, M6 = Lambda_UV g6^(-1/5) = {r[2] * r[3] ** -0.2:.3e} GeV = {r[2] * r[3] ** -0.2 / MPL:.3e} M_Pl"
     for r in rows))
 
 # ---------------------------------------------------------------- DM03

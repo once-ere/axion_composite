@@ -625,7 +625,9 @@ where an older symbol of Sections 5.3 to 5.5 has the same role, the equivalence 
 | $\Lambda_P$ | the Preskill bound on the cutoff |
 | $t_X$ | the scale of the CJT family $\Sigma_X=t_X\Sigma^{\rm sol}_X$ |
 | C | the benchmark set $(\kappa,\lambda)=(1.3,0.05)$ of the one-field model |
-| $\mathrm{UNK}$ | for the one-field Cooper vacuum, $\mathbb Z_2\times\mathbb Z_2$ |
+| $C(\theta_i)$ | the misalignment factor of Stage 4, revision 9 |
+| $M_6$ | the natural scale $\Lambda_{\rm UV}g6^{-1/5}$ of the six-field term |
+| $\varepsilon$, $w_0$ | the distance of the axion's start from the hilltop, and its equation of state today (Stage 4, revision 9) |
 
 # 6. The inputs, one by one
 

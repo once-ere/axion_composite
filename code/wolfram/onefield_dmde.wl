@@ -28,9 +28,9 @@ omega[ma_, f_, c_] := Module[{gg = gboth[tosc[ma]], a}, a = 2 Sqrt[Pi^2 gg[[1]]/
    ma f^2 c ma^-0.5 mpl^-1.5 a^1.5/(2 Pi^2/45 gg[[2]]) s0/rhoch2];
 freq[maev_, c_: Automatic] := Sqrt[0.120/omega[maev 10.^-9, 1., If[c === Automatic, c1, c]]];
 rows = Table[With[{f = freq[m]}, {m, f, f/fa, (m 10.^-9/(f/fa))^2/ma2g6, mz f/fa, dl f/fa, lp f/fa}], {m, {2.*^-20, 1.*^-5, 1., 100.}}];
-chk["DM02", AllTrue[rows, #[[2]] < mpl &] && rows[[1, 3]] > rows[[-1, 3]],
+chk["DM02", AllTrue[rows, #[[2]] < mpl && #[[3]] #[[4]]^(-1/5) > mpl &] && rows[[1, 3]] > rows[[-1, 3]],
   "theta_i = 1: " <> StringRiffle[Table["m_a = " <> ToString[CForm[r[[1]]]] <> " eV: f_a = " <> ToString[CForm[r[[2]]]] <>
-      ", Lambda_UV = " <> ToString[CForm[r[[3]]]] <> " GeV, g6 = " <> ToString[CForm[r[[4]]]], {r, rows}], "; "]];
+      ", Lambda_UV = " <> ToString[CForm[r[[3]]]] <> " GeV, g6 = " <> ToString[CForm[r[[4]]]] <> ", M6/M_Pl = " <> ToString[CForm[r[[3]] r[[4]]^(-1/5)/mpl]], {r, rows}], "; "]];
 
 (* DM03 *)
 lamlya = freq[mlya]/fa/mpl; needc = c1 lamlya^2;

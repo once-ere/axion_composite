@@ -847,3 +847,21 @@ entries, 646 checks PASS; the 6 checks that fail belong to an unfinished program
 repository and which no ledger entry cites). The four records were built with `bash code/scripts/build_docs.sh` at
 23:30 PST on 2026-12-08: 8, 10, 15 and 13 pages (the record of round 2 had 9 pages before the correction), with no
 overfull line and no missing character.
+
+# 16. Revision 9: the one-field superfluid (2026-12-09)
+
+**What changed.** [Def] The document was rewritten from the beginning for the one dark spinor field, with the numbers of
+Stage 3, revision 11 (set C, CJT method, Feynman gauge). Nothing of revisions 1 to 8, which described the withdrawn
+two-field model, is used; they remain in the history of the repository.
+
+**Programs and reports.** [Def] code/python/onefield_dmde.py (standard library only; the adaptive Dormand-Prince 5(4)
+integrator written in the file) and code/wolfram/onefield_dmde.wl (NDSolve): checks DM01 to DM06, 6 of 6 in each (claim
+OF-DMDE); reports reports/onefield_dmde_python.txt and reports/onefield_dmde_wolfram.txt. Input:
+reports/onefield_superfluid_table.txt. Cited constants: CI-PDG, CI-PLANCK, CI-LYA, CI-GSTAR.
+
+**A correction made while writing the programs.** [Def] The first version of the hilltop computation integrated the angle
+itself; near $\pi$ the spacing of double-precision numbers is about $4\times10^{-16}$, so a start closer to the top than
+that was rounded to the top. The programs now integrate the distance from the top (Python) or that distance divided by
+$\varepsilon$ (Wolfram Language).
+
+**Not yet done.** [Def] An independent audit of revision 9; a Rust version of the programs.
