@@ -4,6 +4,7 @@
 //!   IS01-IS03  isocurvature bound on the Hubble rate during inflation (code/python/onefield_iso.py); C/C' by a
 //!              five-point derivative of C(theta) from an adaptive Dormand-Prince 5(4) integration
 //!   RG01-RG03  graviton-exchange production of the heavy quasi-particles (code/python/onefield_gravprod.py)
+//!   OP01-OP03  mean-field phases (code/python/onefield_phases.py)
 //!   ZD01-ZD05  zeugon decay into three axions (code/python/onefield_zdecay.py); the width in the zeugon rest frame with
 //!              three explicit polarization vectors, integrated over the axion energies by the midpoint rule
 //!
@@ -339,6 +340,59 @@ impl Rate {
     }
 }
 
+// ---------------------------------------------------------------- mean-field phases (code/python/onefield_phases.py)
+fn ell(s: f64) -> f64 {
+    if s <= 0.0 {
+        return 0.0;
+    }
+    (1.0 - s * s) / 2.0 * s.ln_1p() + s / 2.0 + s * s / 2.0 * s.ln()
+}
+/// 16 pi^2 V(M, DL, DR, psi) with the zeugon exchange in the Fermi limit already in the couplings
+fn vphase(x: &[f64; 4], kp: f64, kl: f64, kr: f64) -> f64 {
+    let (m, dl, dr, psi) = (x[0], x[1], x[2], x[3]);
+    let a = dl * dl + dr * dr + 2.0 * m * m;
+    let det2 = dl * dl * dr * dr + m.powi(4) - 2.0 * dl * dr * m * m * psi.cos();
+    let d = (a * a - 4.0 * det2).max(0.0).sqrt();
+    2.0 * m * m / kp + dl * dl / kl + dr * dr / kr - (ell((a + d) / 2.0) + ell(((a - d) / 2.0).max(0.0)))
+}
+fn minimize_phase(kp: f64, kl: f64, kr: f64) -> (f64, [f64; 4]) {
+    let mut best = (f64::INFINITY, [0.0; 4]);
+    for psi in [0.0, PI] {
+        for i in 0..=20 {
+            for j in 0..=20 {
+                for k in 0..=20 {
+                    let x = [0.04 * i as f64, 0.04 * j as f64, 0.04 * k as f64, psi];
+                    let v = vphase(&x, kp, kl, kr);
+                    if v < best.0 {
+                        best = (v, x);
+                    }
+                }
+            }
+        }
+    }
+    let (mut v, mut x) = best;
+    let mut st = 0.02;
+    while st > 1e-5 {
+        let mut imp = false;
+        for i in 0..3 {
+            for sg in [1.0, -1.0] {
+                let mut y = x;
+                y[i] = (y[i] + sg * st).max(0.0);
+                let w = vphase(&y, kp, kl, kr);
+                if w < v - 1e-14 {
+                    v = w;
+                    x = y;
+                    imp = true;
+                }
+            }
+        }
+        if !imp {
+            st /= 2.0;
+        }
+    }
+    (v, x)
+}
+
 fn main() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
     let mut out: Vec<String> = Vec::new();
@@ -527,8 +581,33 @@ fn main() {
         parts.push(format!("m_a = {:e} eV: T_max = {:.3e} GeV, Omega h^2 = {:.3e}, Omega h^2 <= 0.0012 needs T_rh <= {:.3e} GeV", mas[i], tmax, om, a.exp()));
     }
     check("RG03", ok5, format!("J = {}; {}", jt.join(", "), parts.join("; ")));
+
+    // ------------------------------------------------ mean-field phases
+    let a = minimize_phase(0.9, 1e-9, 1e-9).1[0];
+    let b = minimize_phase(1.2, 1e-9, 1e-9).1[0];
+    check("OP01", a < 1e-3 && b > 0.1, format!("Dirac gap at kP 0.9: {:.4}, at 1.2: {:.4}", a, b));
+    let (lamp, kg) = (0.05, 1.2);
+    let mut nboth = 0;
+    let mut at = std::collections::HashMap::new();
+    for i in 0..26 {
+        let kd = 1.40 + 0.01 * i as f64;
+        let x = minimize_phase(kg + 2.0 * lamp, kd - 4.0 * lamp, kd - lamp).1;
+        let on = (x[0] > 1e-3, x[1] > 1e-3, x[2] > 1e-3);
+        if on.0 && on.1 && on.2 {
+            nboth += 1;
+        }
+        at.insert(i, on);
+    }
+    check(
+        "OP02",
+        at[&1] == (true, false, false) && at[&2] == (false, true, true) && nboth == 0,
+        format!("phase at 1.41 {:?}, at 1.42 {:?}, points with all three gaps: {}", at[&1], at[&2], nboth),
+    );
+    let (v1, v2) = (minimize_phase(1.5, 1.5, 1.5).0, minimize_phase(1.5, 1e-9, 1e-9).0);
+    check("OP03", (v1 - v2).abs() < 1e-9, format!("V mixed {:.10}, V Dirac-only {:.10}", v1, v2));
+
     let npass = out.iter().filter(|l| l.split_whitespace().nth(2) == Some("PASS")).count();
-    let report = format!("One-field checks TO, IS, ZD, RG, Rust\n{}\n{}/{} checks PASS\n", out.join("\n"), npass, out.len());
+    let report = format!("One-field checks TO, IS, ZD, RG, OP, Rust\n{}\n{}/{} checks PASS\n", out.join("\n"), npass, out.len());
     fs::write(root.join("reports/onefield_checks_rust.txt"), report).expect("write report");
     println!("{}/{}", npass, out.len());
 }

@@ -842,3 +842,8 @@ $f_a$ of the six rows with the Python table; the largest difference is $5\times1
 energy because, without the six-field term, the phases of $D_{\rm L}$ and $D_{\rm R}$ are independent [Def]. Command:
 `cargo run --release --manifest-path code/rust/Cargo.toml -p onefield_superfluid`; report
 `reports/onefield_superfluid_rust.txt`, 11/11 PASS, run time under one second. No build warnings.
+
+**Rust versions of the coupling window and the mean-field phases (2026-12-09).** [Def] SF09 (the window of couplings in
+which HS and KS in both gauges give both gaps) is now also in `code/rust/onefield_superfluid` (12/12 PASS), and OP01 to OP03
+(the mean-field phases) in `code/rust/onefield_checks` (17/17 PASS); both reproduce the Python results exactly, for example
+the same eight points of the window and $16\pi^2V=-0.0446175503$ for both minima of OP03 [C:OF-SFWIN] [C:OF-PHASES].

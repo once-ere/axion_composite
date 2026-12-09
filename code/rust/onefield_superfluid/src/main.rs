@@ -1,5 +1,5 @@
 //! Superfluid of the one dark spinor field in the Cooper phase, Rust version of code/python/onefield_superfluid.py
-//! (checks SF01-SF08, SF10, SF11), standard library only.
+//! (checks SF01-SF08, SF10, SF11) and of code/python/onefield_window.py (SF09), standard library only.
 //!
 //! Units: sharp Euclidean cutoff Lambda_UV = 1. kappa = 2 G_V Lambda^2/(4 pi^2), lam = 2 alpha_zeta/pi, lam_g = lam
 //! (Feynman gauge) or 3 lam/4 (Landau gauge). Channel kernels: L: kappa - 2 lam_g Dbar, R: kappa - lam_g/2 Dbar,
@@ -166,10 +166,10 @@ struct Res {
     arr: Option<(Vec<f64>, Vec<f64>, Vec<f64>)>,
 }
 
-fn selfcons_const(g: &Grid, hs: bool, p: &P) -> Res {
+fn selfcons_const(g: &Grid, hs: bool, p: &P, iters: usize) -> Res {
     let gap = |dm: &[Vec<f64>], c: Ch| if hs { hs_gap(g, dm, c, p) } else { ks_gap(g, dm, c, p) };
     let mut mz2 = 0.0;
-    for _ in 0..60 {
+    for _ in 0..iters {
         let dm = dmat(g, mz2);
         let (dl, dr) = (gap(&dm, Ch::L), gap(&dm, Ch::R));
         let new = 2.0 * PI2 * p.lam * (16.0 * f2const(dl) + 4.0 * f2const(dr));
@@ -375,8 +375,8 @@ fn main() {
     for landau in [false, true] {
         let p = P { kap, lam, landau };
         table.push(("CJT", landau, selfcons_cjt(&g, &p)));
-        table.push(("HS", landau, selfcons_const(&g, true, &p)));
-        table.push(("KS", landau, selfcons_const(&g, false, &p)));
+        table.push(("HS", landau, selfcons_const(&g, true, &p, 60)));
+        table.push(("KS", landau, selfcons_const(&g, false, &p, 60)));
     }
     let gname = |l: bool| if l { "Landau" } else { "Feynman" };
     let ok3 = table.iter().all(|(_, _, r)| r.dl > 1e-4 && r.dr > 1e-4 && r.v < 0.0);
@@ -462,6 +462,25 @@ fn main() {
         ));
     }
     check("SF08", ok8, format!("Feynman: {} (cutoff 1 lies below the Preskill bound)", t8.join("; ")));
+
+
+    // SF09: the window of couplings with both gaps for HS and KS in both gauges (onefield_window.py)
+    let mut inside = Vec::new();
+    let mut outside = Vec::new();
+    for kp in [1.1, 1.2, 1.3, 1.4] {
+        for lm in [0.02, 0.05, 0.1] {
+            let mut good = true;
+            for landau in [false, true] {
+                for hs in [true, false] {
+                    let r = selfcons_const(&g, hs, &P { kap: kp, lam: lm, landau }, 40);
+                    good &= r.dl > 1e-4 && r.dr > 1e-4;
+                }
+            }
+            if good { inside.push((kp, lm)) } else { outside.push((kp, lm)) }
+        }
+    }
+    let expect = [(1.1, 0.02), (1.2, 0.02), (1.2, 0.05), (1.3, 0.02), (1.3, 0.05), (1.4, 0.02), (1.4, 0.05), (1.4, 0.1)];
+    check("SF09", inside == expect, format!("window (both gaps, HS and KS, both gauges): {:?}; excluded: {:?}", inside, outside));
 
     let (mut lo, mut hi) = (0.5f64, 1.0f64);
     for _ in 0..80 {
