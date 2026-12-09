@@ -18,7 +18,8 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/dmde_python.txt)
   DP05  axion quintessence needs (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) (top of the potential) and, with F = F_CJT
         Lambda_UV, Lambda_UV >= M_Pl/F_CJT when F >= M_Pl.
   DP06  quasi-particle dark matter at the benchmark xi_h = 0.5: Born transfer cross-section per mass at 1000 km/s below
-        1 cm^2/g (mass from the Rust report).
+        1 cm^2/g for the Yukawa potential of zeugon exchange between the vector charges, alpha_V = alpha_zeta QV^2
+        (mass from the Rust report).
   DP07  dark radiation (revision 4): with xi_h = T_d/T fixed when the dark sector is uncondensed (g_d = 9) and the
         Standard Model has g_s = 106.75, Delta N_eff = (4/7)(9 x 10.75/106.75)^(4/3) xi_h^4 = 0.5012 xi_h^4, so
         xi_h <= 0.8691; the dark temperature at last scattering.
@@ -36,8 +37,13 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/dmde_python.txt)
   DP13  the smallest initial angle that keeps F below the reduced Planck mass at the Lyman-alpha bound.
   DP14  free-gas thermodynamics of the condensed dark sector (Simpson quadrature and a numerical derivative, an
         independent method) and e^x K_2(x), against the sample values printed by Rust.
-  DP15  multiplicity: <sigma v> = pi alpha_eff^2/M^2 at the benchmark mass in cm^3/s and its ratio to the calibration
-        value 2.2e-26 cm^3/s; the calibration value Omega h^2 = 0.1092 from the cited fit.
+  DP15  (revision 8) the annihilation coefficient c_ann of <sigma v> = c_ann/M^2, the threshold (s-wave) value of the
+        tree-level annihilation of a quasi-particle and its own antiparticle, from the closed forms
+          c_tt = g^4 (1 - r)^{3/2} (QV^2 + QA^2)^2/(4 pi (2 - r)^2),
+          c_tl = 2 g^4 (1 - r)^{5/2} QV^2 QA^2/(pi r (2 - r)^2),   c_za = g^2 y^2 QV^2 (4 - r)/(32 pi),
+        r = M_zeta^2/M^2, g = M_zeta/F, y = M/F, QV = 3/2, QA = 1/2, for the HS and CJT ratios of set A, against the Rust
+        note; multiplicity: <sigma v> at the benchmark mass in cm^3/s and its ratio to the calibration value
+        2.2e-26 cm^3/s; the calibration value Omega h^2 = 0.1092 from the cited fit.
   DP16  the free-particle g_* (top quark, W, Z, Higgs boson) at the oscillation temperature for m_a = 1e-5 eV and the
         change of the required F.
   DP17  the largest F/Lambda_UV of a constant pair amplitude (grid and parabola) and the axion masses that dark energy
@@ -177,18 +183,21 @@ check("DP05", abs(need - rust(r"sqrt\(6 Omega_DE\) = ([0-9.]+)")) < 1e-3 and abs
       f"top of the potential (m_a^2 F^2/2 = rho_DE = 3 Omega_DE H0^2 M_Pl^2): (m_a/H0)(F/M_Pl) >= sqrt(6 Omega_DE) = {need:.4f}; "
       f"F = F_CJT Lambda_UV >= M_Pl needs Lambda_UV >= {lam_min:.2f} M_Pl (F_CJT = {A['CJT_F']:.5e})")
 
-# DP06: Born transfer cross-section, xi = 0.5
+# DP06: Born transfer cross-section, xi = 0.5, for zeugon exchange between the vector charges QV = 3/2
 M = rust(r"xi_h = 0\.5 \(benchmark\): M = ([0-9.e+-]+) GeV")
-aeff = 0.15 * math.pi
+QV, QA = 1.5, 0.5
+alpha_zeta = (A["HS_Mzeta"] / A["HS_F"]) ** 2 / (4 * math.pi)
+alpha_v = alpha_zeta * QV**2
 lam_uv = M / A["HS_Delta"]
 mz = A["HS_Mzeta"] * lam_uv
 v = 1000 / 2.99792458e5
 r = M * v / mz
-sig = 8 * math.pi * aeff**2 / (M * M * v**4) * (math.log(1 + r * r) - r * r / (1 + r * r))
+sig = 8 * math.pi * alpha_v**2 / (M * M * v**4) * (math.log(1 + r * r) - r * r / (1 + r * r))
 som = sig / M * HBARC**2 / GEV_IN_G
 som_rust = rust(r"Born sigma_T/M at 1000 km/s = ([0-9.e+-]+) cm\^2/g")
 check("DP06", som < 1.0 and abs(som / som_rust - 1) < 1e-3,
-      f"M = {M:.4e} GeV, Lambda_UV = {lam_uv:.4e} GeV, M_zeta = {mz:.4e} GeV, sigma_T/M = {som:.4e} cm^2/g (Rust {som_rust:.4e}) < 1 cm^2/g")
+      f"M = {M:.4e} GeV, Lambda_UV = {lam_uv:.4e} GeV, M_zeta = {mz:.4e} GeV, alpha_V = alpha_zeta QV^2 = {alpha_v:.6f}, "
+      f"sigma_T/M = {som:.4e} cm^2/g (Rust {som_rust:.4e}) < 1 cm^2/g")
 
 
 # DP07 (revision 4)
@@ -389,15 +398,33 @@ check("DP14", worst14 < 1e-6,
       + "; ".join(lines14) + f"; e^x K_2(x) = {k2p[0]:.10e}, {k2p[1]:.10e}, {k2p[2]:.10e} at x = 3, 20, 100 (asymptotic series at 20: "
       f"{asym20:.6e}); largest relative difference {worst14:.2e}")
 
-# DP15: multiplicity and calibration
-aeff = 0.15 * math.pi
+# DP15: the annihilation coefficient (closed forms), multiplicity and calibration
+def c_ann_parts(m, mzeta, f):
+    """(c_tt, c_tl, c_za, c_ann) of <sigma v> = c_ann/M^2 at threshold, tree level (closed forms of the docstring)."""
+    rr, g, y = (mzeta / m) ** 2, mzeta / f, m / f
+    tt = g**4 * (1 - rr) ** 1.5 * (QV**2 + QA**2) ** 2 / (4 * math.pi * (2 - rr) ** 2)
+    tl = 2 * g**4 * (1 - rr) ** 2.5 * QV**2 * QA**2 / (math.pi * rr * (2 - rr) ** 2)
+    za = g**2 * y**2 * QV**2 * (4 - rr) / (32 * math.pi)
+    return tt, tl, za, tt + tl + za
+
+
+ann_hs = c_ann_parts(A["HS_Delta"], A["HS_Mzeta"], A["HS_F"])
+ann_cjt = c_ann_parts(A["CJT_Sigma0"], A["CJT_Mzeta"], A["CJT_F"])
+r_ann = [float(x) for x in re.search(r"c_tt = ([0-9.]+), c_tl = ([0-9.]+), c_za = ([0-9.]+), c_ann = ([0-9.]+) \(fraction "
+                                     r"into zeta zeta ([0-9.]+);", REP).groups()]
+r_ann_cjt = rust(r"CJT \(M = Sigma\(0\)\) r = [0-9.]+, g = [0-9.]+, y = [0-9.]+: c_ann = ([0-9.]+)")
+ok_ann = all(abs(a - b) <= 5e-7 for a, b in zip(list(ann_hs) + [(ann_hs[0] + ann_hs[1]) / ann_hs[3]], r_ann)) \
+    and abs(ann_cjt[3] - r_ann_cjt) <= 5e-7
 mb = rust(r"xi_h = 0\.5 \(benchmark\): M = ([0-9.e+-]+) GeV")
-sv_cm3s = math.pi * aeff**2 / mb**2 * HBARC**2 * 2.99792458e10
+sv_cm3s = ann_hs[3] / mb**2 * HBARC**2 * 2.99792458e10
 r_sv = rust(r"<sigma v> = ([0-9.e+-]+) cm\^3/s give Omega")
 om_sdb = (2.0 + 0.3 * math.log10(22.0)) / 22.0
 r_cal = rust(r"gives Omega h\^2 = ([0-9.]+); the fit of Steigman")
-check("DP15", abs(sv_cm3s / r_sv - 1) < 1e-3 and abs(om_sdb - 0.1092) < 1e-4 and abs(r_cal / om_sdb - 1) < 0.03,
-      f"<sigma v> = pi alpha_eff^2/M^2 = {sv_cm3s:.4e} cm^3/s at M = {mb:.5e} GeV (Rust {r_sv:.4e}), {sv_cm3s/2.2e-26:.3f} times 2.2e-26; "
+check("DP15", ok_ann and abs(sv_cm3s / r_sv - 1) < 1e-3 and abs(om_sdb - 0.1092) < 1e-4 and abs(r_cal / om_sdb - 1) < 0.03,
+      f"c_ann (HS) = {ann_hs[0]:.7f} + {ann_hs[1]:.7f} + {ann_hs[2]:.7f} = {ann_hs[3]:.7f}, fraction into zeta zeta "
+      f"{(ann_hs[0] + ann_hs[1]) / ann_hs[3]:.7f} (Rust {', '.join(f'{x:.6f}' for x in r_ann)}); c_ann (CJT) = {ann_cjt[3]:.7f} "
+      f"(Rust {r_ann_cjt:.6f}); <sigma v> = c_ann/M^2 = {sv_cm3s:.4e} cm^3/s at M = {mb:.5e} GeV (Rust {r_sv:.4e}), "
+      f"{sv_cm3s/2.2e-26:.3f} times 2.2e-26; "
       f"four two-state species each need about the cross-section of one self-conjugate species for a quarter of the density; "
       f"the fit gives Omega h^2 = {om_sdb:.4f} for 2.2e-26 cm^3/s, Rust's calibration {r_cal}")
 

@@ -18,7 +18,12 @@
      (revision 4)
      WD06  Boltzmann freeze-out written as a differential-algebraic system in N = ln a and integrated with IDA: the
            unknowns are ln Y, ln T and ln T_d, and the two algebraic equations are the separate conservation of the
-           Standard-Model and dark entropies.  Calibration (100 GeV Majorana fermion, sigma v = 2.2e-26 cm^3/s) agrees
+           Standard-Model and dark entropies.  (Revision 8) <sigma v> = c_ann/M^2, the threshold value of the tree-level
+           annihilation of a quasi-particle and its own antiparticle, from the closed forms (r = M_zeta^2/M^2,
+           g = M_zeta/F, y = M/F, QV = 3/2, QA = 1/2)
+             c_ann = g^4 (1 - r)^{3/2} (QV^2 + QA^2)^2/(4 pi (2 - r)^2) + 2 g^4 (1 - r)^{5/2} QV^2 QA^2/(pi r (2 - r)^2)
+                     + g^2 y^2 QV^2 (4 - r)/(32 pi),
+           written here as exact expressions in r, g and y, against the Rust values (HS and CJT ratios).  Calibration (100 GeV Majorana fermion, sigma v = 2.2e-26 cm^3/s) agrees
            with Rust within 2e-3; the benchmark xi_h = 0.5 with the Rust mass gives Omega h^2 = 0.120 within 1e-3; the
            total-yield form (g = 8, <sigma v>/4) gives the same relic within 1e-3.
      WD07  dark radiation: Delta N_eff = (4/7)(9 x 10.75/106.75)^(4/3) xi_h^4, the bound on xi_h and T_d at last
@@ -331,7 +336,15 @@ foDAE[m_?NumericQ, sv_?NumericQ, xi_?NumericQ, gq_?NumericQ, spec_, x0_?NumericQ
 
 s0O = s0/rhocPerH2;  (* Omega h^2 = (mass in GeV) x (yield) x s0O *)
 svCal = 2.2*^-26/(hbarc^2 2.99792458*^10);
-aeff = 0.15 Pi; svQP[m_] := Pi aeff^2/m^2;
+(* revision 8: the threshold value of the tree-level annihilation, <sigma v> = c_ann/M^2, for each vacuum *)
+cAnnExpr = gg^4 (1 - rr)^(3/2) (qV^2 + qA^2)^2/(4 Pi (2 - rr)^2) + 2 gg^4 (1 - rr)^(5/2) qV^2 qA^2/(Pi rr (2 - rr)^2) +
+   gg^2 yy^2 qV^2 (4 - rr)/(32 Pi) /. {qV -> 3/2, qA -> 1/2};
+cAnnOf[m_, mz_, f_] := cAnnExpr /. {rr -> (mz/m)^2, gg -> mz/f, yy -> m/f};
+cAnnHS = cAnnOf[col["HS_Delta"], col["HS_Mzeta"], col["HS_F"]];
+cAnnCJT = cAnnOf[col["CJT_Sigma0"], col["CJT_Mzeta"], col["CJT_F"]];
+rAnn = num[grab["c_za = " ~~ nstr ~~ ", c_ann = " ~~ x : nstr ~~ " (fraction" :> x]];
+rAnnCJT = num[grab["CJT (M = Sigma(0)) r = " ~~ nstr ~~ ", g = " ~~ nstr ~~ ", y = " ~~ nstr ~~ ": c_ann = " ~~ x : nstr :> x]];
+svQP[m_] := cAnnHS/m^2; svQPc[m_] := cAnnCJT/m^2;
 
 (* WD06: calibration and benchmark *)
 omCal = 100. foDAE[100., svCal, 1., 2., None, 3.] s0O;
@@ -339,9 +352,11 @@ rustCal = num[grab["gives Omega h^2 = " ~~ x : nstr ~~ "; the fit of Steigman" :
 mB = num[grab["xi_h = 0.5 (benchmark): M = " ~~ x : nstr ~~ " GeV" :> x]];
 omB = 4 mB foDAE[mB, svQP[mB], 0.5, 2., specHS, 3.] s0O;
 omBtot = mB foDAE[mB, svQP[mB]/4, 0.5, 8., specHS, 3.] s0O;
-check["WD06", Abs[omCal/rustCal - 1] < 2*^-3 && Abs[omB/0.120 - 1] < 1*^-3 && Abs[omBtot/omB - 1] < 1*^-3,
+check["WD06", Abs[omCal/rustCal - 1] < 2*^-3 && Abs[omB/0.120 - 1] < 1*^-3 && Abs[omBtot/omB - 1] < 1*^-3 &&
+   Abs[cAnnHS - rAnn] <= 5*^-7 && Abs[cAnnCJT - rAnnCJT] <= 5*^-7,
   "IDA differential-algebraic freeze-out in N = ln a: calibration Omega h^2 = " <> fe[omCal] <> " (Rust " <> fe[rustCal] <>
-   "); benchmark xi_h = 0.5, M = " <> fe[mB] <> " GeV (Rust): four species with g = 2 give " <> fe[omB] <>
+   "); c_ann = " <> fe[cAnnHS] <> " (HS) and " <> fe[cAnnCJT] <> " (CJT) from the closed form (Rust " <> fe[rAnn] <> ", " <>
+   fe[rAnnCJT] <> "); benchmark xi_h = 0.5, M = " <> fe[mB] <> " GeV (Rust): four species with g = 2 give " <> fe[omB] <>
    ", the total yield with g = 8 and <sigma v>/4 gives " <> fe[omBtot]];
 
 (* WD07: dark radiation *)
@@ -359,15 +374,15 @@ check["WD07", Abs[coef - rCoef] < 1*^-4 && Abs[ximax - rXi] < 1*^-4 && Abs[tdRec
 mH = num[grab["M = Sigma(0) Lambda_UV = " ~~ x : nstr ~~ " GeV" :> x]];
 x0m = num[grab["only for x0 >= " ~~ x : nstr ~~ " (xi_h = 1)" :> x]];
 rH3 = num[grab["would leave Omega h^2 = " ~~ x : nstr ~~ " (xi_h = 1)" :> x]];
-omH3 = 4 mH foDAE[mH, svQP[mH], 1., 2., specCJT, 3.] s0O;
-omHm = 4 mH foDAE[mH, svQP[mH], 1., 2., specCJT, x0m] s0O;
+omH3 = 4 mH foDAE[mH, svQPc[mH], 1., 2., specCJT, 3.] s0O;
+omHm = 4 mH foDAE[mH, svQPc[mH], 1., 2., specCJT, x0m] s0O;
 check["WD08", Abs[omH3/rH3 - 1] < 2*^-3 && Abs[omHm/0.120 - 1] < 2*^-3,
   "M = " <> fe[mH] <> " GeV, CJT ratios, xi_h = 1: from x0 = 3 Omega h^2 = " <> fe[omH3] <> " (Rust " <> fe[rH3] <>
    "); from x0 = " <> fe[x0m] <> " Omega h^2 = " <> fe[omHm]];
 
 (* WD09: CJT ratios at the benchmark *)
 mC = num[grab["Omega h^2 = 0.12000 needs M = " ~~ x : nstr ~~ " GeV" :> x]];
-omC = 4 mC foDAE[mC, svQP[mC], 0.5, 2., specCJT, 3.] s0O;
+omC = 4 mC foDAE[mC, svQPc[mC], 0.5, 2., specCJT, 3.] s0O;
 check["WD09", Abs[omC/0.120 - 1] < 1*^-3, "CJT ratios, xi_h = 0.5, M = " <> fe[mC] <> " GeV (Rust): Omega h^2 = " <> fe[omC]];
 
 (* WD10: HS ratios at xi_h = 1 and 0.3 *)

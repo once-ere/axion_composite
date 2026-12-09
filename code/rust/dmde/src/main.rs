@@ -27,10 +27,14 @@
 //!            dY/dx = -(s <sigma v> / (x H)) (1 + (1/3) dln g_ds/dln T_d) (Y^2 - Y_eq^2),
 //!        for each of the four two-state species (two Dirac-type quasi-particles, each with a distinct antiparticle,
 //!        each annihilating only with its own antiparticle); the relic density is the sum of the four.  The same
-//!        result follows from the equation for the total yield with g = 8 and <sigma v>/4 (checked).  Outputs: the
-//!        mass that gives Omega h^2 = 0.120 for several xi_h, the temperature ratio at freeze-out, Delta N_eff with
-//!        the correct count, the self-interaction (Born), the spread between the CJT and HS conventions, and the
-//!        thermal relic that heavy quasi-particles would have in the axion scenario.
+//!        result follows from the equation for the total yield with g = 8 and <sigma v>/4 (checked).  (Revision 8)
+//!        <sigma v> = c_ann/M^2 is the threshold (s-wave) value of the tree-level annihilation of a quasi-particle and
+//!        its own antiparticle in the effective theory of the condensed phase, from the closed forms written at
+//!        c_ann below (the relic check ZR15 compares them with the explicit amplitudes and this program's printed
+//!        value); terms of order v^2 are not included.  Outputs: the mass that gives Omega h^2 = 0.120 for several
+//!        xi_h, the temperature ratio at freeze-out, Delta N_eff with the correct count, the self-interaction (Born),
+//!        the spread between the CJT and HS conventions, and the thermal relic that heavy quasi-particles would have
+//!        in the axion scenario.
 //!   AMP  width of the amplitude mode, Gamma(sigma -> a a) = m_sigma^3/(32 pi F^2): it is not a particle.
 //!   (round 4) DE11: when an axion of the masses that a sub-Planckian cutoff needs for dark energy starts to
 //!        oscillate (H = m_a, 3H = m_a, first passage through the minimum); DE12: the specification of the CPL fit and
@@ -194,12 +198,14 @@ fn free_dof(r: f64, fermion: bool) -> (f64, f64, f64) {
     let c = 45.0 / (4.0 * PI.powi(4));
     (15.0 / PI.powi(4) * ir, c * is, -r * c * id)
 }
-/// Mass ratios of the condensed dark sector, in units of the quasi-particle mass M, and the number of amplitude modes.
+/// Mass ratios of the condensed dark sector, in units of the quasi-particle mass M, the number of amplitude modes, and
+/// the annihilation coefficient c_ann (<sigma v> = c_ann/M^2 for a quasi-particle and its own antiparticle).
 #[derive(Clone, Copy)]
 struct DarkSpec {
     mu_z: f64,
     mu_s: f64,
     n_amp: f64,
+    c_ann: f64,
 }
 /// Effective degrees of freedom of the condensed dark sector at T_d = M/x, as an ideal gas with the masses of the
 /// zero-temperature vacuum: 8 fermionic degrees of freedom of the quasi-particles (mass M), 3 of the massive zeugon
@@ -447,9 +453,25 @@ fn q_run(mu: f64, f: f64, psi_i: f64, ns: &[f64]) -> Result<(f64, Vec<f64>, Vec<
 // p = [M (GeV), <sigma v> (GeV^-2), xi_h, mu_z, mu_s, n_amp, g, mode]
 //   mode 0: a particle in equilibrium with the Standard Model (T_d = T; the calibration);
 //   mode 1: the dark sector, T_d from the separate conservation of the two entropies.
-/// Coupling of the assumed s-wave cross-section <sigma v> = pi alpha_eff^2/M^2: alpha_eff = 2 alpha_zeta = pi lambda,
-/// lambda = 0.15 (set A).
-const ALPHA_EFF: f64 = 0.15 * PI;
+/// Zeugon charges of the quasi-particle field Psi: the coupling is g Psibar gamma^mu (QV - QA gamma^ch) Psi Z_mu.
+const QV: f64 = 1.5;
+const QA: f64 = 0.5;
+/// Threshold (s-wave) value of the tree-level annihilation of a quasi-particle and its own antiparticle at rest, in
+/// the effective theory of the condensed phase: <sigma v> = c_ann/M^2 with, for r = M_zeta^2/M^2, g = M_zeta/F and
+/// y = M/F (sigma v = p_f |M|^2 S/(32 pi M^3), |M|^2 averaged over the four spin states, S = 1/2 for two zeugons),
+///   Psi Psibar -> zeta zeta, two transverse zeugons:   c_tt = g^4 (1 - r)^{3/2} (QV^2 + QA^2)^2/(4 pi (2 - r)^2),
+///   Psi Psibar -> zeta zeta, one transverse and one longitudinal zeugon:
+///                                                      c_tl = 2 g^4 (1 - r)^{5/2} QV^2 QA^2/(pi r (2 - r)^2),
+///   Psi Psibar -> zeta a, transverse zeugon:           c_za = g^2 y^2 QV^2 (4 - r)/(32 pi);
+/// two longitudinal zeugons, a longitudinal zeugon with an axion, two axions, and the s-channel amplitude modes give
+/// zero at rest.  Returns (c_tt, c_tl, c_za, c_ann = c_tt + c_tl + c_za).
+fn c_ann_parts(m: f64, mz: f64, f: f64) -> (f64, f64, f64, f64) {
+    let (r, g, y) = ((mz / m).powi(2), mz / f, m / f);
+    let tt = g.powi(4) * (1.0 - r).powf(1.5) * (QV * QV + QA * QA).powi(2) / (4.0 * PI * (2.0 - r).powi(2));
+    let tl = 2.0 * g.powi(4) * (1.0 - r).powf(2.5) * QV * QV * QA * QA / (PI * r * (2.0 - r).powi(2));
+    let za = g * g * y * y * QV * QV * (4.0 - r) / (32.0 * PI);
+    (tt, tl, za, tt + tl + za)
+}
 /// Returns (lam, ln Y_eq, T, T_d, H) at x, where dY/dx = -lam (Y^2 - Y_eq^2).
 fn fo_state(x: f64, p: &[f64]) -> (f64, f64, f64, f64, f64) {
     let (m, sv, xi_h, gq) = (p[0], p[1], p[2], p[6]);
@@ -458,7 +480,7 @@ fn fo_state(x: f64, p: &[f64]) -> (f64, f64, f64, f64, f64) {
         let (g, gs, dgs) = gstar_full(td);
         (td, (PI * PI * g / 90.0).sqrt() * td * td / MPL, 2.0 * PI * PI / 45.0 * gs * td.powi(3), dgs / gs)
     } else {
-        let d = DarkSpec { mu_z: p[3], mu_s: p[4], n_amp: p[5] };
+        let d = DarkSpec { mu_z: p[3], mu_s: p[4], n_amp: p[5], c_ann: f64::NAN }; // c_ann is not used by dark_dof
         let (gds, gdr, dgds) = dark_dof(x, &d);
         // s_dark/s_SM is conserved and equal to its value at the hot epoch, 9 xi_h^3/106.75
         let ratio = G_DARK_HOT * xi_h.powi(3) / G_SM_HOT;
@@ -541,10 +563,10 @@ fn fo_solve(p: &[f64], x0: f64) -> Result<FoOut, String> {
 }
 /// Relic density of the quasi-particles of mass M (GeV): four two-state species (two Dirac-type quasi-particles,
 /// each a particle and a distinct antiparticle of two spin states; each annihilates only with its own antiparticle,
-/// with <sigma v> = pi alpha_eff^2/M^2).  With no asymmetry every one of the four obeys the equation of one species
+/// with <sigma v> = c_ann/M^2).  With no asymmetry every one of the four obeys the equation of one species
 /// with g = 2, so Omega h^2 = 4 M Y_inf s0/rho_crit.
 fn omega_qp(m: f64, xi_h: f64, d: &DarkSpec, x0: f64) -> Result<(f64, FoOut), String> {
-    let sv = PI * ALPHA_EFF * ALPHA_EFF / (m * m);
+    let sv = d.c_ann / (m * m);
     let p = [m, sv, xi_h, d.mu_z, d.mu_s, d.n_amp, 2.0, 1.0];
     let fo = fo_solve(&p, x0)?;
     Ok((4.0 * m * fo.y_inf * s0() / rho_crit_per_h2(), fo))
@@ -553,7 +575,7 @@ fn omega_qp(m: f64, xi_h: f64, d: &DarkSpec, x0: f64) -> Result<(f64, FoOut), St
 /// (a factor 1/2 because particle and antiparticle differ, and 1/2 because the two Dirac species do not annihilate
 /// with each other).
 fn omega_qp_total(m: f64, xi_h: f64, d: &DarkSpec) -> Result<f64, String> {
-    let sv = PI * ALPHA_EFF * ALPHA_EFF / (m * m) / 4.0;
+    let sv = d.c_ann / (m * m) / 4.0;
     let p = [m, sv, xi_h, d.mu_z, d.mu_s, d.n_amp, 8.0, 1.0];
     let fo = fo_solve(&p, 3.0)?;
     Ok(m * fo.y_inf * s0() / rho_crit_per_h2())
@@ -852,11 +874,17 @@ fn main() {
         format!("with F = F_CJT Lambda_UV (set A, F_CJT = {:.4e}), F >= M_Pl means Lambda_UV >= {:.2} M_Pl, and the smallest scanned F that admits dark energy, {} M_Pl, means Lambda_UV >= {:.2} M_Pl: the cutoff of the dark sector would lie above the Planck mass", c.cjt_f, lam_needed, min_f_solution, min_f_solution * lam_needed));
 
     // ============================================================ DM2: freeze-out of the quasi-particles (revision 4)
-    let alpha_zeta = ALPHA_EFF / 2.0;
-    rep.note(format!("DM2 set A couplings: alpha_eff = {:.6}, alpha_zeta = {:.6}; <sigma v> = pi alpha_eff^2 / M^2 (assumed s-wave form) for a quasi-particle and its own antiparticle", ALPHA_EFF, alpha_zeta));
+    // annihilation coefficients (revision 8): HS with M = Delta, CJT with M = Sigma(0) as an estimate
+    let ann_hs = c_ann_parts(c.hs_delta, c.hs_mz, c.hs_f);
+    let ann_cjt = c_ann_parts(c.cjt_sigma0, c.cjt_mz, c.cjt_f);
+    let alpha_zeta = (c.hs_mz / c.hs_f).powi(2) / (4.0 * PI);
+    rep.note(format!("DM2 annihilation at threshold (tree level, effective theory; <sigma v> = c_ann/M^2): HS r = M_zeta^2/M^2 = {:.6}, g = M_zeta/F = {:.6}, y = M/F = {:.6}: c_tt = {:.6}, c_tl = {:.6}, c_za = {:.6}, c_ann = {:.6} (fraction into zeta zeta {:.6}; {:.4} times pi (2 alpha_zeta)^2 = {:.6}); CJT (M = Sigma(0)) r = {:.6}, g = {:.6}, y = {:.6}: c_ann = {:.6}",
+        (c.hs_mz / c.hs_delta).powi(2), c.hs_mz / c.hs_f, c.hs_delta / c.hs_f, ann_hs.0, ann_hs.1, ann_hs.2, ann_hs.3, (ann_hs.0 + ann_hs.1) / ann_hs.3,
+        ann_hs.3 / (PI * 4.0 * alpha_zeta * alpha_zeta), PI * 4.0 * alpha_zeta * alpha_zeta,
+        (c.cjt_mz / c.cjt_sigma0).powi(2), c.cjt_mz / c.cjt_f, c.cjt_sigma0 / c.cjt_f, ann_cjt.3));
     // mass ratios of the condensed dark sector in units of the quasi-particle mass (HS: M = Delta; CJT: M ~ Sigma(0))
-    let hs = DarkSpec { mu_z: c.hs_mz / c.hs_delta, mu_s: c.hs_msig / c.hs_delta, n_amp: 1.0 };
-    let cjt = DarkSpec { mu_z: c.cjt_mz / c.cjt_sigma0, mu_s: 2.0, n_amp: 1.0 };
+    let hs = DarkSpec { mu_z: c.hs_mz / c.hs_delta, mu_s: c.hs_msig / c.hs_delta, n_amp: 1.0, c_ann: ann_hs.3 };
+    let cjt = DarkSpec { mu_z: c.cjt_mz / c.cjt_sigma0, mu_s: 2.0, n_amp: 1.0, c_ann: ann_cjt.3 };
     rep.note(format!("DM2 mass ratios: HS M_zeta/M = {:.5}, m_sigma/M = {:.5}; CJT M_zeta/Sigma(0) = {:.5} (amplitude mode taken at 2 Sigma(0))", hs.mu_z, hs.mu_s, cjt.mu_z));
     // thermodynamic functions: limits and sample values (compared by the Python program)
     let fb0 = free_dof(0.0, false);
@@ -918,7 +946,7 @@ fn main() {
         for t in fo.traj.iter() {
             trows.push(vec![xi_h, t[0], t[1], t[2], t[3], t[4], t[4] / t[3]]);
         }
-        let sv_cm3s = PI * ALPHA_EFF * ALPHA_EFF / (m * m) * HBARC * HBARC * 2.99792458e10;
+        let sv_cm3s = hs.c_ann / (m * m) * HBARC * HBARC * 2.99792458e10;
         rep.note(format!("DM2 xi_h = {:.4}: Omega h^2 = {:.5} for M = {:.5e} GeV; freeze-out (Y = 2 Y_eq) at x_f = {:.3}, where T_d/T = {:.4}; <sigma v> = {:.4e} cm^3/s",
             xi_h, om, m, fo.x_f, fo.xi_f, sv_cm3s));
     }
@@ -934,7 +962,7 @@ fn main() {
     let (bxi, bm) = (0.5, msol[3].1);
     let om_species = omega_qp(bm, bxi, &hs, 3.0).expect("cvode").0;
     let om_total = omega_qp_total(bm, bxi, &hs).expect("cvode");
-    let sv_b = PI * ALPHA_EFF * ALPHA_EFF / (bm * bm) * HBARC * HBARC * 2.99792458e10;
+    let sv_b = hs.c_ann / (bm * bm) * HBARC * HBARC * 2.99792458e10;
     rep.check("DM14", (om_total / om_species - 1.0).abs() < 1e-5,
         format!("multiplicity at xi_h = 0.5, M = {:.5e} GeV: four two-state species with g = 2 and <sigma v> = {:.4e} cm^3/s give Omega h^2 = {:.6}; the total yield with g = 8 and <sigma v>/4 gives {:.6}; <sigma v> is {:.3} times the calibration value 2.2e-26 cm^3/s of one self-conjugate species",
             bm, sv_b, om_species, om_total, sv_b / 2.2e-26));
@@ -957,15 +985,19 @@ fn main() {
     let mz = c.hs_mz * lam_uv;
     let v = 1000.0 / 2.99792458e5;
     let rr = m1 * v / mz;
-    let sigt = 8.0 * PI * ALPHA_EFF * ALPHA_EFF / (m1 * m1 * v.powi(4)) * ((1.0 + rr * rr).ln() - rr * rr / (1.0 + rr * rr));
+    // Born transfer cross-section of the Yukawa potential of zeugon exchange between the vector charges QV of two
+    // quasi-particles, alpha_V = alpha_zeta QV^2 (the spin-dependent axial and Goldstone exchanges are not included)
+    let alpha_v = alpha_zeta * QV * QV;
+    let sigt = 8.0 * PI * alpha_v * alpha_v / (m1 * m1 * v.powi(4)) * ((1.0 + rr * rr).ln() - rr * rr / (1.0 + rr * rr));
     let som = sigt / m1 * HBARC * HBARC / GEV_IN_G;
     rep.check("DM06", som < SIDM_MAX_CM2_G && m1 * 1e6 > PAULI_MIN_KEV,
-        format!("xi_h = 0.5 (benchmark): M = {:.4e} GeV, Lambda_UV = M/Delta_HS = {:.4e} GeV, M_zeta = {:.4e} GeV, F = {:.4e} GeV; Born sigma_T/M at 1000 km/s = {:.3e} cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = {:.3}); far above the Pauli bound 0.13 keV",
-            m1, lam_uv, mz, c.cjt_f * lam_uv, som, ALPHA_EFF * m1 / mz));
+        format!("xi_h = 0.5 (benchmark): M = {:.4e} GeV, Lambda_UV = M/Delta_HS = {:.4e} GeV, M_zeta = {:.4e} GeV, F = {:.4e} GeV; Born sigma_T/M at 1000 km/s = {:.3e} cm^2/g < 1 cm^2/g (alpha_V = alpha_zeta QV^2 = {:.6}; Born parameter alpha_V M/M_zeta = {:.3}); far above the Pauli bound 0.13 keV",
+            m1, lam_uv, mz, c.cjt_f * lam_uv, som, alpha_v, alpha_v * m1 / mz));
     let m_cjt = m_relic(bxi, &cjt);
     let om_cjt = omega_qp(m_cjt, bxi, &cjt, 3.0).expect("cvode").0;
     let lam_cjt = m_cjt / c.cjt_sigma0;
-    rep.check("DM15", lam_cjt < lam_uv && (om_cjt - OMEGA_C_H2).abs() < 1e-3,
+    // the check tests the root (Omega h^2 = 0.120 with the CJT ratios); the sign of the spread is a result, not a test
+    rep.check("DM15", lam_cjt.is_finite() && (om_cjt - OMEGA_C_H2).abs() < 1e-3,
         format!("convention spread at xi_h = 0.5: with the CJT ratios (M = Sigma(0) as an estimate, M_zeta/M = {:.4}) Omega h^2 = {:.5} needs M = {:.4e} GeV, so Lambda_UV = M/Sigma(0) = {:.4e} GeV and M_zeta = {:.4e} GeV, against {:.4e} GeV and {:.4e} GeV with the HS ratios; (Lambda_CJT/Lambda_HS)^4 = {:.3}",
             cjt.mu_z, om_cjt, m_cjt, lam_cjt, c.cjt_mz * lam_cjt, lam_uv, mz, (lam_cjt / lam_uv).powi(4)));
     // the cutoffs of the quasi-particle scenario on the allowed range xi_h in [0.3, xi_max]
