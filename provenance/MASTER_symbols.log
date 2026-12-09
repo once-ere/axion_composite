@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 07:54
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 08:06
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1096,7 +1096,13 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 5.47441pt on input line 6.
  [1
 
-])
+]
+Underfull \hbox (badness 10000) in paragraph at lines 42--42
+ [] [][]\TU/DejaVuSerif.ttf(0)/b/n/10.95 Symbols of the note on the one dark sp
+inor field and its pairs 
+ []
+
+)
 \tf@toc=\write4
 \openout4 = `MASTER_symbols.toc'.
 
@@ -1432,21 +1438,23 @@ ignored: Infinite glue shrinkage found in box being split [38]
 ignored: Infinite glue shrinkag
 e found in box being split [39]
 ignored: Infinite glue shrinkage found in box being split
- [40] [41] [42] [43] [44] [45] (./MASTER_symbols.aux)
+ [40] [41] [42] [43] [44]
+ignored: Infinite glue shrinkage found in box being split [45] 
+[46] (./MASTER_symbols.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `MASTER_symbols.out' has not changed.
-(rerunfilecheck)             Checksum: 00B177ADE765C15D6367A45DF1758265;12583.
+(rerunfilecheck)             Checksum: 59EA54F91ADB14E06C4C097C8E25B299;12751.
  ) 
 Here is how much of TeX's memory you used:
  16713 strings out of 468168
  307502 string characters out of 5432815
- 1127126 words of memory out of 5000000
+ 1127295 words of memory out of 5000000
  45205 multiletter control sequences out of 15000+600000
  636307 words of font info for 139 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,11n,107p,2081b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on MASTER_symbols.pdf (45 pages).
+Output written on MASTER_symbols.pdf (46 pages).

@@ -37,29 +37,20 @@
 \setlength{\parskip}{0.55em}
 \emergencystretch=3em
 \sloppy
-\title{Provenance of the note on the two species\\[0.4em]\large docs/two\_species.md}
+\title{Provenance of the note on the one dark spinor field and its pairs\\[0.4em]\large docs/dark\_spinor\_pairs.md (replaces docs/two\_species.md)}
 \author{PROJECT axion\_composite}
 \date{2026-12-09}
 \begin{document}
 \maketitle
 \tableofcontents
 \bigskip
-\section{Request}
-[Def] On 2026-12-09 the author asked, in the project thread, what ``two species of the dark spinor'' means exactly, and whether the species are made by applying the creation operator twice to the vacuum. He asked for the answer to be documented in full, with provenance.
+\section{Request and correction}
+[Def] On 2026-12-09 the author asked what ``two species of the dark spinor'' means and whether they come from applying the creation operator twice. The first answer (docs/two\_species, commit 11f8531) described two fields. The author pointed out that the task has one dark spinor field, and that the second field had been introduced without his permission (Stage 2, commit b4f633e, 2026-12-07). He chose the one-field model with different zeugon charges on the left- and right-handed parts. The note was rewritten for that model and renamed.
 
 \section{Sources of each statement}
 \begin{itemize}
-\item Definition of the species, equal masses: docs/stage2\_model.md, Section 2, paragraph \emph{Species}; ledger AS-EQMASS.
-\item Charges $2$ and $-1$, anomaly freedom: docs/stage2\_model.md, Sections 4 and 8; ledger MA-ANOM (Rust, Wolfram, Python).
-\item Why one species is not enough: docs/stage2\_model.md, Section 8; ledger MA-SINGLE (Rust, Wolfram, Python).
-\item Charge factors of the pair channels: ledger MA-SAMESP (Rust, Wolfram, Python).
-\item Contact term with one current of each species: ledger AS-NOSAME. No Standard Model charge: ledger AS-NOSM.
-\item The plane-wave expansion, the anticommutation relations and the Pauli principle are the standard quantization of a free Dirac field. They are stated as definitions ([Def]); the note does not compute them.
+\item Charges, anomalies, pair charges, Goldstone count, exchange factors, number-violating operators, phase locking: code/python/onefield\_check.py and code/wolfram/onefield\_check.wl, checks OF01 to OF06, 6 of 6 in each (reports/onefield\_python.txt, reports/onefield\_wolfram.txt); ledger OF-ANOM, OF-CHARGES, OF-GOLD, OF-EXCH, OF-NUMVIOL, OF-LOCK.
+\item Expansion and anticommutators: the standard quantization of a free Dirac field, stated as definitions.
+\item The contact term for the Cooper pairs and the six-field term: choices made for the one-field model on 2026-12-09 and reported to the author; Stage 2 revision 8 states them.
 \end{itemize}
-\section{New symbols}
-$\hat c_i(\mathbf p,s)$ and $\hat d_i(\mathbf p,s)$, the annihilation operators of the particle and the antiparticle of species $i$, with $E_p$ and $u$, $v$. They are added to provenance/MASTER\_symbols.md. The letters c and d avoid the bi-quaternion $\mathbf b$ of the other documents.
-
-\section{Build}
-[Def] code/scripts/build\_docs.sh ran the claims gate (0 problems) and XeLaTeX.
-
 \end{document}

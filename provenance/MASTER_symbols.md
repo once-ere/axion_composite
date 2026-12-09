@@ -1284,11 +1284,13 @@ first column is the bare glyph; the last column says what the project writes.
   whose kind each document states; Section 6.8 refers to it. Section 5.11 lists what the document on misalignment uses,
   and its row for $\mathbf x$ no longer says that the point $x$ does not appear there.
 
-# Symbols of the note on the two species (docs/two_species.md, 2026-12-09)
+# Symbols of the note on the one dark spinor field and its pairs (docs/dark_spinor_pairs.md, 2026-12-09)
 
 | symbol | meaning |
 |:--|:--|
-| $\hat c_i(\mathbf p,s)$, $\hat c_i^{\,\dagger}(\mathbf p,s)$ | annihilation and creation operators of a particle of species $i$ with momentum $\mathbf p$ and spin label $s$ |
-| $\hat d_i(\mathbf p,s)$, $\hat d_i^{\,\dagger}(\mathbf p,s)$ | the same for the antiparticle of species $i$ |
+| $\hat c(\mathbf p,s)$, $\hat c^{\,\dagger}(\mathbf p,s)$ | annihilation and creation operators of a dark spinor particle with momentum $\mathbf p$ and spin label $s$ |
+| $\hat d(\mathbf p,s)$, $\hat d^{\,\dagger}(\mathbf p,s)$ | the same for the antiparticle |
 | $u(\mathbf p,s)$, $v(\mathbf p,s)$ | spinor solutions of positive and negative energy of the free Dirac equation |
-| $E_p$ | $\sqrt{\mathbf p^2+m_\mho^2}$ |
+| $E_p$ | $\sqrt{\mathbf p^2+m^2}$ |
+| $q_{\rm L}$, $q_{\rm R}$ | zeugon charges $2$ and $1$ of the left- and right-handed parts of the one dark spinor field |
+| $\Phi$, $D_{\rm L}$, $D_{\rm R}$ | the pair fields $\bar\mho_{\rm R}\mho_{\rm L}$, $\mho_{\rm L}^{\mathsf T}\mathsf E\mho_{\rm L}$, $\mho_{\rm R}^{\mathsf T}\mathsf E\mho_{\rm R}$ |
