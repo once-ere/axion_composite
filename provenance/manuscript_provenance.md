@@ -58,3 +58,8 @@ $D_{\rm L}$, $D_{\rm R}$, $\lambda_g$ in the Feynman gauge, $v_X$, $m_{\sigma X}
 to $r$); the zero-point counting of the unbroken phase is now called an assumption; the self-consistent CJT solve uses one
 start and the seven starts confirm the vacuum at fixed zeugon mass (wording); a duplicate tag; a species index left in
 Section 7.2. All numbers of Sections 4.5 to 6.3 and the algebra of Sections 3 to 5 were found correct.
+
+**Revision 4 (2026-12-09).** [Def] Section 6.2 now gives the production of the heavy quasi-particles by graviton exchange
+after an instantaneous reheating [C:OF-GRAVPROD] [A:AS-INSTRH], with reference 40 [R:CI-GRAVRATE]; programs
+`code/python/onefield_gravprod.py` and `code/wolfram/onefield_gravprod.wl`. The Rust program
+`code/rust/onefield_checks` repeats the torsion, isocurvature and zeugon-decay checks [C:OF-ZDECAY].

@@ -512,8 +512,15 @@ three methods and two gauges, the two amplitude modes nearly cancelling [C:OF-ZD
 at every cutoff of Section 6.1 [C:OF-ZDECAY], so it is not dark matter. The axion scenario therefore assumes a dark sector that was never hot enough to make these
 particles [A:AS-NOTHERM]. The isocurvature bound of Section 6.1 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of
 the lighter mass [C:OF-ISOCURV], so gravity makes them during inflation only with a suppression of order
-$e^{-2\pi\Delta_{\rm L}/H_I}$ [Def]; their production by graviton exchange after inflation, which depends on the reheating
-temperature, is not computed.
+$e^{-2\pi\Delta_{\rm L}/H_I}$ [Def]; after inflation the Standard Model plasma makes them through a virtual graviton. For an
+instantaneous reheating at $T_{\rm rh}$ followed by radiation domination [A:AS-INSTRH] the computed yield of each species
+is $Y=(M/\bar M)^3J(T_{\rm rh}/M)$, with $J=1.7\times10^{-5}$ at $T_{\rm rh}=M$ [C:OF-GRAVPROD]; our Boltzmann rate is $1.47$
+times below the published one with quantum statistics [40], which moves the limits below by at most 8 per cent
+[C:OF-GRAVPROD]. The isocurvature bound caps the reheating temperature at $T_{\rm max}=(90/\pi^2g_*)^{1/4}(\bar MH_I)^{1/2}$
+[Def]; at $T_{\rm rh}=T_{\rm max}$ the two quasi-particles give $\Omega h^2=0.0099$, $0.051$ and $0.0075$ at
+$m_a=10^{-5}$, $1$ and $100$ eV and nothing at the lightest mass [C:OF-GRAVPROD]. They never exceed the observed density,
+and staying below 1 per cent of it needs $T_{\rm rh}$ below $1.2\times10^{13}$, $1.8\times10^{12}$ and $1.2\times10^{12}$ GeV
+[C:OF-GRAVPROD].
 
 ## 6.3 Dark energy
 
@@ -650,7 +657,7 @@ dark-fermion number other than the six-field term [A:AS-PQQUAL]; and, for the da
 common initial angle and a dark sector never hot enough to make its heavy particles [A:AS-NOKICK] [A:AS-NOTHERM].
 
 **What is not computed.** [Def] Corrections beyond the ladder; the pole masses of the quasi-particles for the
-momentum-dependent CJT gaps; the production of the heavy particles by graviton exchange after inflation; the anomalous contraction of the pairs in the torsion energy; pairing in the
+momentum-dependent CJT gaps; the production of the heavy particles by graviton exchange during a non-instantaneous reheating; the anomalous contraction of the pairs in the torsion energy; pairing in the
 equation of state of a star; and the quantization of the metric.
 
 **Relation to other work.** [Def] Composite axions from fermion condensates go back to Kim [22] and were built since from
@@ -832,3 +839,4 @@ article are openly available in the public repository axion_composite of the aut
 37. H. Pagels and S. Stokar, Pion decay constant, electromagnetic form factor, and quark electromagnetic self-energy in quantum chromodynamics, Phys. Rev. D 20, 2947 (1979).
 38. K. K. Rogers and H. V. Peiris, Strong bound on canonical ultralight axion dark matter from the Lyman-alpha forest, Phys. Rev. Lett. 126, 071302 (2021).
 39. Planck Collaboration, Y. Akrami et al., Planck 2018 results. X. Constraints on inflation, Astron. Astrophys. 641, A10 (2020).
+40. Gravity as a portal to reheating, leptogenesis and dark matter, arXiv:2210.05716 (2022) [R:CI-GRAVRATE].

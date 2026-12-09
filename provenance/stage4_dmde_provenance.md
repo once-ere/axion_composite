@@ -901,3 +901,14 @@ polarization vectors, midpoint rule on 300 and 600 points per side), IS01 to IS0
 TO01 to TO03. Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p onefield_checks`; report
 `reports/onefield_checks_rust.txt`, 11/11 PASS, agreeing with the Python and Wolfram reports to four or more digits, for
 example $\Gamma/M_\zeta=2.6558\times10^{-10}$ and $H_I<9.046\times10^{11}$ GeV [C:OF-ZDECAY] [C:OF-ISOCURV]. No build warnings.
+
+**Production of the heavy quasi-particles by graviton exchange (2026-12-09).** [Def] `code/python/onefield_gravprod.py`
+(GP01 to GP05) builds the cross-section of SM SM $\to$ graviton $\to\chi\chi$ from the energy-momentum tensors, integrates the
+Boltzmann rate with the Bessel function $K_1$ and the yield from an instantaneous reheating [A:AS-INSTRH], and finds the
+reheating temperature for which the quasi-particles stay below 1 per cent of the dark matter. `code/wolfram/onefield_gravprod.wl`
+(WG01, WG02) recomputes the final spin sum as a Dirac trace with explicit gamma matrices; the cross-sections agree to
+$10^{-6}$ and the high-temperature rates to 0.13 per cent [C:OF-GRAVPROD]. The published coefficient
+$\beta_{1/2}=11351\pi^3/10368000$ [R:CI-GRAVRATE] was taken from web-search text; the full paper was not opened. Our
+Boltzmann rate is 1.47 times below it; GP05 shows that scaling to it moves the temperature limits by at most 8 per cent
+[C:OF-GRAVPROD]. Commands: `python3 code/python/onefield_gravprod.py` (4 s) and
+`wolframscript -file code/wolfram/onefield_gravprod.wl`.

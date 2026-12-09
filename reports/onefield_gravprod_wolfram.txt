@@ -1,0 +1,4 @@
+Graviton-exchange production of the heavy quasi-particles, Wolfram cross-check
+CHECK WG01 PASS  sigma/(M^2/Mbar^4) at s/M^2 = 5, 10, 100: 0.0323704, 0.277228, 4.53285; largest relative difference from Python 1.031657322791979e-6
+CHECK WG02 PASS  massless Dirac pair: sigma = 0.0469176 s/Mbar^4; Majorana Boltzmann rate 2 gamma = 0.0115597 T^8/Mbar^4; Python at T = 10 M 0.0115448 (the mass lowers it by about 1 per cent)
+2/2 checks PASS

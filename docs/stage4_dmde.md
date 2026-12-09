@@ -188,9 +188,36 @@ sector was never in thermal equilibrium at a temperature comparable with their m
 production of Stage 5B assumes a radiation era that starts with an expansion rate above the mass. Here the isocurvature
 bound of Section 3.3 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of the lighter mass [C:OF-ISOCURV], so the
 expansion never reaches the masses of these particles. Their production during inflation is then suppressed by a factor of
-order $e^{-2\pi\Delta_{\rm L}/H_I}$, below $e^{-2.4\times10^6}$ [Def]. Their production by graviton exchange in the hot plasma after
-inflation depends on the reheating temperature and is NOT COMPUTED; it is small if that temperature is well below
-$\Delta_{\rm L}$ [Def].
+order $e^{-2\pi\Delta_{\rm L}/H_I}$, below $e^{-2.4\times10^6}$ [Def]. **Production by graviton exchange after inflation.** [Def] After inflation the hot Standard Model plasma, of temperature
+$T$, makes the quasi-particles through a virtual graviton, SM SM $\to$ graviton $\to\chi\chi$. Here $\chi$ is either
+quasi-particle, a Majorana fermion of mass $M$, and $\bar M=2.435\times10^{18}$ GeV is the reduced Planck mass [Def]. The cross-section
+follows from the energy-momentum tensors of 4 real scalars, 45 Weyl fermions and 12 gauge bosons (the Standard Model above
+the electroweak scale) and of $\chi$, joined by the graviton propagator in de Donder gauge; at high energy it is
+$\sigma=0.0469\,s/\bar M^4$ for a Dirac pair [C:OF-GRAVPROD]. With Boltzmann statistics the number of $\chi$ made per unit
+volume and time is $0.01154\,T^8/\bar M^4$ for $T\gg M$ [C:OF-GRAVPROD]; the published rate with Bose-Einstein and Fermi-Dirac
+statistics is $1.47$ times larger [R:CI-GRAVRATE], which moves the temperature limits below by at most 8 per cent
+[C:OF-GRAVPROD]. For reheating at a temperature $T_{\rm rh}$, followed by radiation domination with $g_*=106.75$
+[A:AS-INSTRH], the yield of one species is
+$$
+Y_\chi=\frac{n_\chi}{s}=\Big(\frac{M}{\bar M}\Big)^3 J\Big(\frac{T_{\rm rh}}{M}\Big),
+$$
+[C:OF-GRAVPROD] with $J=8.5\times10^{-7}$, $1.7\times10^{-5}$ and $1.7\times10^{-4}$ at $T_{\rm rh}/M=0.5$, $1$ and $2$
+[C:OF-GRAVPROD]. The isocurvature bound limits the reheating temperature to
+$T_{\rm max}=(90/\pi^2g_*)^{1/4}(\bar M H_I)^{1/2}$ [Def]. Example: at $m_a=1$ eV the cutoff is $3.3\times10^{13}$ GeV,
+$T_{\rm max}=3.3\times10^{12}$ GeV $=0.55\,\Delta_{\rm L}$, and reheating at $T_{\rm max}$ gives the two quasi-particles
+$\Omega h^2=0.051$, 43 per cent of the dark matter [C:OF-GRAVPROD].
+
+| $m_a$ (eV) | $T_{\rm max}$ (GeV) | $T_{\rm max}/\Delta_{\rm L}$ | $\Omega h^2$ at $T_{\rm max}$ | $T_{\rm rh}$ for $\Omega h^2\le0.0012$ (GeV) |
+|:--|:--|:--|:--|:--|
+| $2\times10^{-20}$ | $8.0\times10^{14}$ | $0.0023$ | $<10^{-300}$ | any allowed |
+| $10^{-5}$ | $1.39\times10^{13}$ | $0.131$ | $0.0099$ | $\le1.23\times10^{13}$ |
+| $1$ | $3.31\times10^{12}$ | $0.551$ | $0.051$ | $\le1.84\times10^{12}$ |
+| $100$ | $1.86\times10^{12}$ | $0.980$ | $0.0075$ | $\le1.24\times10^{12}$ |
+
+[C:OF-GRAVPROD] Graviton exchange therefore never makes more than the observed dark matter within the isocurvature bound,
+but between $m_a=10^{-5}$ and $100$ eV it can make up to 43 per cent of it if the plasma is reheated near $T_{\rm max}$; keeping
+the quasi-particles below 1 per cent needs $T_{\rm rh}$ below $0.12$ to $0.65\,\Delta_{\rm L}$ [C:OF-GRAVPROD]. A
+non-instantaneous reheating, in which the plasma is hotter than $T_{\rm rh}$ for a while, is NOT COMPUTED [A:AS-INSTRH].
 
 **The other scenario, thermal quasi-particles as the dark matter**, needs quasi-particles of a mass in the region of
 $100$ TeV or below, hence $\Lambda_{\rm UV}$ below about $10^6$ GeV [Def], and therefore an axion with $f_a$ below about
@@ -268,10 +295,11 @@ reduced Planck mass [A:AS-SUBPL]; the cutoff counting of the zero-point energy [
 $\mathrm U(1)_{\rm V}$ beyond the six-field term [A:AS-PQQUAL].
 
 **Computed later** (Python and Wolfram Language, checks ZD01 to ZD05 and IS01 to IS03): the decay of the zeugon into
-three axions [C:OF-ZDECAY]; the isocurvature bound on the Hubble rate during inflation [C:OF-ISOCURV].
+three axions [C:OF-ZDECAY]; the isocurvature bound on the Hubble rate during inflation [C:OF-ISOCURV]; the production of
+the heavy particles by graviton exchange after an instantaneous reheating (checks GP01 to GP05, WG01, WG02) [C:OF-GRAVPROD].
 
 **NOT COMPUTED**: the decay of the amplitude modes; the
-production of the heavy particles by graviton exchange after inflation; the thermal scenario of Section 4; the change of
+production of the heavy particles by graviton exchange during a non-instantaneous reheating; the thermal scenario of Section 4; the change of
 $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
 
 # Appendix A. Definitions

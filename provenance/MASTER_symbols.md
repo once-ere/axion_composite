@@ -1326,3 +1326,6 @@ first column is the bare glyph; the last column says what the project writes.
 | $E_p$ | $\sqrt{\mathbf p^2+m^2}$ |
 | $q_{\rm L}$, $q_{\rm R}$ | zeugon charges $2$ and $1$ of the left- and right-handed parts of the one dark spinor field |
 | $\Phi$, $D_{\rm L}$, $D_{\rm R}$ | the pair fields $\bar\mho_{\rm R}\mho_{\rm L}$, $\mho_{\rm L}^{\mathsf T}\mathsf E\mho_{\rm L}$, $\mho_{\rm R}^{\mathsf T}\mathsf E\mho_{\rm R}$ |
+| $T_{\rm rh}$ | the reheating temperature: the temperature of the Standard Model plasma when radiation domination begins after inflation |
+| $T_{\rm max}$ | $(90/\pi^2g_*)^{1/4}(\bar M H_I)^{1/2}$, the largest reheating temperature that a Hubble rate $H_I$ during inflation allows |
+| $Y_\chi$, $J$ | the number of quasi-particles $\chi$ per entropy, $n_\chi/s$; and $J(T_{\rm rh}/M)=Y_\chi(\bar M/M)^3$, its dimensionless form for graviton-exchange production |
