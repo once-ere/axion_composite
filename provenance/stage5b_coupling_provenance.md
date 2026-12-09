@@ -48,6 +48,28 @@ the role of torsion, whether gravity can contribute to the pairing, and what is 
 - The benchmark is the quasi-particle-only benchmark of Stage 4. The two-component benchmark of zrelic (M = 3.97e3 GeV)
   makes the torsion and production effects smaller still, since both grow with M.
 
-# 5. Not yet done
+# 5. The independent audit (2026-12-09)
 
-The independent audit of this document.
+An independent reader checked the numbers against the reports and recomputed the relic, the unit conversions and the
+torsion coefficients by hand; all agreed. Its fourteen findings were acted on as follows.
+
+1. The torsion mean value holds for a normal gas; the paired phase adds an anomalous term, now stated and estimated
+   (Section 3), not computed.
+2. The sentence that R/4 makes a massive spinor feel the expansion was wrong (R is zero in the radiation era); it now
+   says that R/4 is the conformal coupling and the mass term couples the spinor to the expansion.
+3. The field equation in curved space-time is now written with the contact term and the cubic term of Hehl and Datta;
+   the source of Einstein's equations now names the zeugon and the torsion term.
+4. GC-TMUNU is now stated for free fields on their mass shell in flat space-time; the claim that the superfluid
+   interacts only through gravity and the zeugon was replaced by the assumption AS-NOSM.
+5. The gravitational-production relic is now stated as the alternative cosmology of a never-heated dark sector, and
+   the dependence of C1 on the assumed onset (about a fifth of C1 above kappa = 3) is stated.
+6. The pairing is attributed to the contact term together with the zeugon, not to the zeugon alone.
+7. The solar-mass ratio was removed from the ledger and is shown in the text as an arithmetic step; the unit
+   conversions are printed in a note line of the Rust report, not in a CHECK line (left as is).
+8. The agreement of T_d/T with Stage 4 is now called a check of consistency.
+9. "Redshift of the surface" was corrected to the difference of the potential between surface and centre.
+10. The star bound is now 6e-10 of the mass of the Sun.
+11. The difference between the CVODE and the exact C1 (1.4e-6) and the 8-node comparison are stated.
+12. The qualifiers (symmetrized Lagrangian, relative change of H, large kappa) were added.
+13. An appendix of the terms from the earlier stages was added; H_M was removed; the mode variable is kappa_k throughout.
+14. The literature on the torsion contact term (Hehl and Datta; Kerlick; Poplawski) is now compared.
