@@ -1,6 +1,6 @@
 ---
 title: "Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham"
-subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 7, which adds the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
+subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 8, which adds the search for a vacuum with both a pair condensate and a Dirac mass in Section 7.4; revision 7 added the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
 date: "2026-12-09"
 ---
 
@@ -29,7 +29,8 @@ potential of the model) and by the exchange of a zeugon. This document answers f
    own antiparticle, which would give the dark spinor a mass instead of pairing it. We compute this competition;
    its comparison of energies holds within the CJT potential, whose omitted parts Section 3 lists [C:CS-CJTSTAT];
    Section 7.3 computes those parts, and with them the paired vacuum of set A remains the lowest in both gauges
-   [C:TL-SETA-ORDER].
+   [C:TL-SETA-ORDER]. Section 7.4 looks for a vacuum with both a pair condensate and a Dirac mass and reaches none
+   [C:CX-NOCOEX].
 4. **What are the effective Lagrangians?** For each method we write $\mathcal L=\mathcal L_{\rm kin}-V$, a kinetic
    part plus a potential part, and derive the field equations of the condensate, the zeugon and the axion.
 5. **For which couplings do all three methods agree that there is a superfluid?** We adjust the couplings step by
@@ -735,8 +736,8 @@ Feynman gauge, below the paired vacua of sets R and Z [C:MC-MASSPH]. Within $V_{
 of the model [A:AS-NOSAME], the dark spinor of sets R and Z would therefore acquire a mass instead of pairing, and that
 of set A pairs [C:MC-MASSPH]. Section 7.3 adds the parts of the two-loop functional that $V_{\rm CJT}$ leaves out
 (Section 3): set A still pairs, and its paired vacuum is still the lowest in both gauges [C:TL-SETA-ORDER]. A phase with both a pair condensate and a Dirac mass, which a
-first-order transition could reach, was not studied: the linear stability of the paired vacuum and the comparison with
-the pure mass phase do not exclude it, and its energy is NOT COMPUTED.
+first-order transition could reach, is not excluded by the linear stability of the paired vacuum and the comparison with
+the pure mass phase; Section 7.4 looks for it.
 
 ![Largest eigenvalue $\varepsilon_m$ of the Dirac-mass operator in each paired vacuum (set, gauge F or L, method). Solid bars: stable ($\varepsilon_m<1$); hatched bars: unstable towards a dynamical mass. Only set A is stable [C:MC-STAB].](../figures/masschannel/fig_mass_channel_stability.pdf)
 
@@ -862,6 +863,65 @@ estimate at the CJT pair amplitude gives $0.41$ and $0.24$ [C:TL-QUENCH]. This i
 the contact interaction does most of the binding: with the zeugon alone (set Z) the pair amplitude is about $65$ times
 smaller [C:CS-SETZ].
 
+## 7.4 Can a pair condensate and a Dirac mass coexist?
+
+**The question.** [Def] A vacuum in which a finite pair amplitude $\Delta(p)$ and finite Dirac masses $m_1(p)$,
+$m_2(p)$ are present together is called here a *coexistence vacuum*. Section 7.2 tests the paired vacuum only against
+*small* masses (a linear test) and compares it only with the *pure* mass phase. A coexistence vacuum could lie lower
+than both and be reached by a first-order transition, which no linear test sees. This section solves the three coupled
+gap equations at finite size and looks for such a vacuum.
+
+**The equations.** [Def] The setting is $V_{\rm CJT}$ of Section 3 in the ladder truncation, with the contact term of
+the model [A:AS-NOSAME]. The equations are the three gap equations of Section 7.2 for $\Sigma(p)$, $m_1(p)$ and
+$m_2(p)$, now solved at finite size instead of linearized in the masses. The contact term enters only the pair
+equation [C:MA-FIERZPA]. For the program the fermion determinant is written as
+$$\mathcal P=k^4+k^2\,(2\Delta^2+\tau_m)+(\Delta^2+m_1m_2)^2 ,$$
+which equals the form of Section 7.2 identically and needs no cancellation when $k^2$ is much smaller than the masses,
+where the form of Section 7.2 loses all its digits. The value of $V_{\rm CJT}$ at a solution is
+$\int dk^2k^2\,[-\mathcal W+\tfrac12(\Delta\partial_\Delta\mathcal W+m_1\partial_{m_1}\mathcal W+m_2\partial_{m_2}\mathcal W)]/(16\pi^2)$,
+with $\mathcal W$ taken relative to its massless value $2\ln k^4$. The zeugon mass follows from the Higgs relation with
+the decay constant of the pair amplitude alone [A:AS-COEXF]; a vacuum without a pair amplitude has a massless zeugon.
+A solution is a local minimum when the largest eigenvalue $\varepsilon_{\rm all}$ of the linear operator of all three
+equations together, at the solution, is below one; at a paired solution it is the larger of the eigenvalue of the pair
+equation alone and $\varepsilon_m$ of Section 7.2.
+
+**The search.** [Def] Each of the three sets and two gauges is solved from eight starting points: a pair amplitude
+with small masses of both species; a mass of $\mho_1$ with a small pair amplitude; two points with a pair amplitude
+and masses of similar size; a mass of $\mho_2$ with a small pair amplitude; the pure pair amplitude; the pure mass of
+$\mho_1$; and zero. The Rust
+program iterates and then applies Newton's method with closed-form derivatives. The Python program uses a different
+grid, a numerically integrated angular average and numerical derivatives of $L$, and iterates only.
+
+**Result.** No start reaches a coexistence vacuum, in any set or gauge, in either program [C:CX-NOCOEX]. Every start
+ends in a vacuum with only a pair amplitude, only a mass of $\mho_1$ ($m_2=0$), or neither; starts with both amplitudes
+lose one of them [C:CX-NOCOEX]. The vacua reached, with their energies and stability, are:
+
+| set, gauge | lowest vacuum | $V$ | $\varepsilon_{\rm all}$ | other vacua reached ($\varepsilon_{\rm all}$) |
+|:--|:--|:--|:--|:--|
+| A, Feynman | paired | $-5.833\times10^{-5}$ | $0.776$ | mass $-2.81\times10^{-12}$ ($1.224$); normal ($1.225$) |
+| A, Landau | paired | $-2.309\times10^{-5}$ | $0.846$ | normal ($1.139$) |
+| R, Feynman | mass | $-2.917\times10^{-5}$ | $0.868$ | paired $-3.85\times10^{-6}$ ($1.133$); normal ($2.352$) |
+| R, Landau | mass | $-1.592\times10^{-6}$ | $0.881$ | paired $-1.14\times10^{-11}$ ($1.449$); normal ($1.764$) |
+| Z, Feynman | mass | $-2.917\times10^{-5}$ | $0.712$ | paired $-2.55\times10^{-12}$ ($1.977$); normal ($2.352$) |
+| Z, Landau | mass | $-1.592\times10^{-6}$ | $0.845$ | normal ($1.764$) |
+
+In each set and gauge exactly one vacuum has $\varepsilon_{\rm all}<1$, and it is the lowest [C:CX-SETA] [C:CX-RZ]. The paired vacuum
+of set A is therefore a local minimum also when both masses and the pair amplitude may change together, not only
+against small masses [C:CX-SETA]. In sets R and Z the mass phase is a local minimum that is stable also against a
+small pair amplitude, so a mass, once formed, does not turn into a coexistence vacuum, and the paired vacua of these
+sets are saddle points [C:CX-RZ]. The mass phases of sets R and Z have equal energies, because the contact
+term acts only in the pair equation [C:MA-FIERZPA]. The values at zero momentum and the energies change by at most
+$2.6\times10^{-6}$ (relative) when the grid is coarsened from 400 to 320 nodes, the two programs agree to
+$3.1\times10^{-6}$, and the Higgs relation holds in Python with its own pair amplitude to $4\times10^{-6}$
+[C:CX-NUM].
+
+**What this does and does not show.** Eight starts do not prove that no coexistence vacuum exists. They show that
+none is reached from starts that cover both amplitudes, and that the lowest vacuum reached is the only local minimum
+reached [C:CX-NOCOEX]. The computation is within $V_{\rm CJT}$; Section 7.3 shows that the parts it omits change the
+energies of set A by large factors but not the order of its vacua [C:TL-SETA-ORDER], and coexistence with those parts
+is NOT COMPUTED. Within $V_{\rm CJT}$ the conclusion of Section 7.2 stands: set A pairs and acquires no mass, and only
+one symmetry breaking occurs; sets R and Z acquire a mass of $\mho_1$ and do not pair [C:CX-SETA] [C:CX-RZ].
+
 # 8. The recursion: adjusting the couplings until all three methods admit the superfluid
 
 The three methods do not agree for every coupling, because the constant-gap methods have the higher critical line
@@ -906,6 +966,7 @@ neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the en
 | pair that condenses | $J=0$ doublet among the mixed-species pair channels; $0^+$, spin zero, selected by $m_\mho$ | C:CH-COMB, C:CS-SELS |
 | other channels | pairs of one species and particle-antiparticle channels other than the Dirac mass are stable in set A, in the normal vacuum | C:CH-SAMESP |
 | competing Dirac mass | stable in set A with the contact term of the model; below the mass phase within $V_{\rm CJT}$ | C:MC-STAB, C:MC-MASSPH, A:AS-NOSAME |
+| pair condensate together with a Dirac mass | no such vacuum is reached from eight starts in any set or gauge; within $V_{\rm CJT}$ set A pairs and has no mass, sets R and Z have a mass of $\mho_1$ and no pairing | C:CX-NOCOEX, C:CX-SETA, C:CX-RZ |
 | full two-loop functional (CJT) | set A pairs in both gauges and is the lowest vacuum; condensation energy $15$ times smaller (Feynman), $12$ per cent larger (Landau) | C:TL-SETA, C:TL-SETA-ORDER |
 | gap (one quasi-particle) | $\sqrt{\Delta^2+m_\mho^2}$ for a constant pair amplitude; the CJT pole mass is NOT COMPUTED | C:CS-BDGS |
 | amplitude mode | $2\Delta$ (HS, frozen $K$) | C:CS-HSAMP |
@@ -936,7 +997,7 @@ eleven viable points with its own solvers and finds all eleven viable [C:MC-WIND
 [A:AS-LADDER]; the form of the contact interaction, a product of the currents of the two species with no term of
 one species [A:AS-NOSAME], and its attractive sign [A:AS-ATTR]; the kinetic coefficient of the modulus of
 the pair field, used only for the amplitude mode [A:AS-DERIV]; that channels with $J\ge3$ bind more weakly
-[A:AS-JMAX]; the background used for the mass response of the constant-gap methods [A:AS-MASSBG]; that instanton and
+[A:AS-JMAX]; the background used for the mass response of the constant-gap methods [A:AS-MASSBG]; the zeugon mass of a vacuum with Dirac masses, taken from the pair amplitude alone [A:AS-COEXF]; that instanton and
 Pontryagin-density effects of the anomalies of the PQ rotation are left out [A:AS-NOINST] and that no other
 explicit breaking of the PQ rotation is present [A:AS-PQQUAL], so that the axion is massless at $m_\mho=0$; and that the dark spinor couples to the Standard Model only through gravity [A:AS-NOSM].
 
@@ -957,7 +1018,7 @@ condensation energy of set A larger with them than without them [C:TL-SETA].
 species and against the particle-antiparticle channels other than the Dirac mass, the KS point obtained by inserting
 the Higgs relation before minimizing, the CJT amplitude mode, the effect of the
 $\Delta$-dependence of the projected coupling on the HS amplitude mode, the vertex corrections to the axion mass, the
-corrections beyond the ladder, channels with $J\ge3$, a phase with both a pair condensate and a Dirac mass, the vacuum polarization of the dark spinors (the running of the zeugon coupling, whose size Section 7.3 estimates) and a zeugon propagator of the paired vacuum solved together with the fermions, the parts of the two-loop functional for the HS and KS methods, the stability of the paired vacuum when the quartic term also has operators of two fields of one species, the physical value of the cutoff $\Lambda_{\rm UV}$, and the coupling to gravity are NOT
+corrections beyond the ladder, channels with $J\ge3$, a phase with both a pair condensate and a Dirac mass beyond $V_{\rm CJT}$ (Section 7.4 finds none within it), the vacuum polarization of the dark spinors (the running of the zeugon coupling, whose size Section 7.3 estimates) and a zeugon propagator of the paired vacuum solved together with the fermions, the parts of the two-loop functional for the HS and KS methods, the stability of the paired vacuum when the quartic term also has operators of two fields of one species, the physical value of the cutoff $\Lambda_{\rm UV}$, and the coupling to gravity are NOT
 COMPUTED in this document. The identification of the condensate, the axion and the zeugon
 with dark matter or dark energy is also NOT COMPUTED here.
 
@@ -974,6 +1035,7 @@ with dark matter or dark energy is also NOT COMPUTED here.
   $(0.9,0.15)$, R $(0.45,0.3)$, Z $(0,0.3)$; only A survives every requirement.
 * **Charge-conjugate field**: the field $\mho^c$ that describes the antiparticle of $\mho$ as a particle; it carries
   the opposite charges. A pair $\mho_1\mho_2$ is described as a self-energy between $\mho_1$ and $\mho_2^c$.
+* **Coexistence vacuum**: a vacuum in which a pair amplitude and Dirac masses are present together (Section 7.4).
 * **Full two-loop functional**: the two-loop two-particle-irreducible functional of the contact interaction and of the
   exchange of one zeugon with all its components: the pairing part kept by $V_{\rm CJT}$, the normal part, and the
   zeugon's own one-loop energy (Section 7.3).
@@ -1163,6 +1225,7 @@ with dark matter or dark energy is also NOT COMPUTED here.
 | $\mathcal A_c$, $\mathcal A^{\rm contact}_c$ | linearized zeugon operator and contact operator of channel $c$ |
 | $\varepsilon_c$, $\lambda_c$, $r_c$ | leading eigenvalue of $\mathcal A_c$, critical zeugon coupling $1/\varepsilon_c$, critical scaling of both couplings |
 | $\varepsilon_m$ | largest eigenvalue of the linearized mass operator; $\varepsilon_m>1$ means instability (Section 7.2) |
+| $\varepsilon_{\rm all}$ | largest eigenvalue of the linear operator of the pair and both mass equations together (Section 7.4) |
 | $E_\pm$ | Nambu quasi-particle masses with two Dirac masses |
 | $\tau_m$, $\delta_m$ | $m_1^2+m_2^2$ and $m_1^2-m_2^2$ |
 | $A_1(k)$, $A_2(k)$ | wave-function factors of species 1 and 2 in the paired fields (Section 7.3); set A is a label, not this letter |
