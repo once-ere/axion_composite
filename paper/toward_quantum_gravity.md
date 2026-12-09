@@ -521,7 +521,10 @@ coefficient exactly, and scaling to it moves the limits below by at most 8 per c
 [Def]; at $T_{\rm rh}=T_{\rm max}$ the two quasi-particles give $\Omega h^2=0.0099$, $0.051$ and $0.0075$ at
 $m_a=10^{-5}$, $1$ and $100$ eV and nothing at the lightest mass [C:OF-GRAVPROD]. They never exceed the observed density,
 and staying below 1 per cent of it needs $T_{\rm rh}$ below $1.2\times10^{13}$, $1.8\times10^{12}$ and $1.2\times10^{12}$ GeV
-[C:OF-GRAVPROD].
+[C:OF-GRAVPROD]. If the plasma is made instead by the decay of the inflaton at a constant rate $\Gamma_\phi\le H_I$
+[A:AS-PERTDECAY], it never gets hotter than $0.58\,T_{\rm max}$, and the 1 per cent limit remains only at $m_a=1$ eV, as
+$T_{\rm rh}\le1.7\times10^{12}$ GeV, with $T_{\rm rh}$ the temperature at which radiation and inflaton have equal energy
+[C:OF-REHEAT].
 
 ## 6.3 Dark energy
 
@@ -658,7 +661,7 @@ dark-fermion number other than the six-field term [A:AS-PQQUAL]; and, for the da
 common initial angle and a dark sector never hot enough to make its heavy particles [A:AS-NOKICK] [A:AS-NOTHERM].
 
 **What is not computed.** [Def] Corrections beyond the ladder; the pole masses of the quasi-particles for the
-momentum-dependent CJT gaps; the production of the heavy particles by graviton exchange during a non-instantaneous reheating; the anomalous contraction of the pairs in the torsion energy; pairing in the
+momentum-dependent CJT gaps; the production of the heavy particles during preheating; the anomalous contraction of the pairs in the torsion energy; pairing in the
 equation of state of a star; and the quantization of the metric.
 
 **Relation to other work.** [Def] Composite axions from fermion condensates go back to Kim [22] and were built since from

@@ -3,7 +3,7 @@
 //!   TO01-TO03  torsion in the pair channels (code/python/onefield_torsion.py)
 //!   IS01-IS03  isocurvature bound on the Hubble rate during inflation (code/python/onefield_iso.py); C/C' by a
 //!              five-point derivative of C(theta) from an adaptive Dormand-Prince 5(4) integration
-//!   RG01-RG03  graviton-exchange production of the heavy quasi-particles (code/python/onefield_gravprod.py)
+//!   RG01-RG04  graviton-exchange production of the heavy quasi-particles (code/python/onefield_gravprod.py)
 //!   OF01-OF10  group theory of the one field (code/python/onefield_check.py)
 //!   OP01-OP03  mean-field phases (code/python/onefield_phases.py)
 //!   ZD01-ZD05  zeugon decay into three axions (code/python/onefield_zdecay.py); the width in the zeugon rest frame with
@@ -430,6 +430,65 @@ fn unbroken(ch: &[[i64; 2]]) -> Vec<(i64, i64)> {
     v
 }
 
+/// inflaton-decay reheating (units Mbar = 1): one Majorana species of mass m, decay rate gam, H_I = hi.
+/// gd(t) is the Dirac reaction rate in units M^8 at t = T/M, jf the radiation-era yield integral.
+/// Returns (Y = n/s, T_peak, T_rh) with T_rh the temperature when rho_R first equals rho_phi.
+fn reheat(m: f64, hi: f64, gam: f64, rtol: f64, gd: &dyn Fn(f64) -> f64, jf: &dyn Fn(f64) -> f64) -> (f64, f64, f64) {
+    let gs = 106.75;
+    let cr = PI * PI * gs / 30.0;
+    let f = |n: f64, y: &[f64; 3]| -> [f64; 3] {
+        let a = n.exp();
+        let (ph, r) = (y[0].max(0.0), y[1].max(0.0));
+        let h = ((ph / a.powi(3) + r / a.powi(4)) / 3.0).sqrt();
+        let t = if r > 0.0 { (r / a.powi(4) / cr).powf(0.25) } else { 0.0 };
+        let src = if t > 0.0 { m.powi(8) * gd(t / m) } else { 0.0 };
+        [-gam / h * ph, gam / h * ph * a, a.powi(3) * src / h]
+    };
+    let (mut n, mut y, mut h) = (0.0f64, [3.0 * hi * hi, 0.0, 0.0], 1e-3f64);
+    let (mut tpk, mut trh) = (0.0f64, -1.0f64);
+    loop {
+        let a = n.exp();
+        let hub = ((y[0] / a.powi(3) + y[1] / a.powi(4)) / 3.0).sqrt();
+        if gam / hub > 60.0 && trh > 0.0 {
+            break;
+        }
+        let mut k = [[0.0f64; 3]; 7];
+        for i in 0..7 {
+            let ai = a_coef(i);
+            let mut yi = y;
+            for j in 0..3 {
+                yi[j] += h * ai.iter().enumerate().map(|(q, c)| c * k[q][j]).sum::<f64>();
+            }
+            k[i] = f(n + CC[i] * h, &yi);
+        }
+        let mut y5 = y;
+        let mut y4 = y;
+        for j in 0..3 {
+            y5[j] += h * (0..7).map(|q| B5[q] * k[q][j]).sum::<f64>();
+            y4[j] += h * (0..7).map(|q| B4[q] * k[q][j]).sum::<f64>();
+        }
+        let err = (0..2)
+            .filter(|&j| y5[j] != 0.0 || y[j] != 0.0)
+            .map(|j| (y5[j] - y4[j]).abs() / (1e-300 + rtol * y[j].abs().max(y5[j].abs())))
+            .fold(0.0f64, f64::max);
+        if err <= 1.0 {
+            n += h;
+            y = y5;
+            let a = n.exp();
+            let tn = (y[1] / a.powi(4) / cr).powf(0.25);
+            tpk = tpk.max(tn);
+            if trh < 0.0 && y[1] / a >= y[0] {
+                trh = tn;
+            }
+        }
+        h = 0.02f64.min(h * 5.0f64.min(0.2f64.max(0.9 * (err + 1e-300).powf(-0.2))));
+    }
+    let a = n.exp();
+    let tend = (y[1] / a.powi(4) / cr).powf(0.25);
+    let s_end = 2.0 * PI * PI / 45.0 * gs * tend.powi(3);
+    (y[2] / a.powi(3) / s_end + m.powi(3) * jf(tend / m), tpk, trh)
+}
+
 fn main() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
     let mut out: Vec<String> = Vec::new();
@@ -618,6 +677,62 @@ fn main() {
         parts.push(format!("m_a = {:e} eV: T_max = {:.3e} GeV, Omega h^2 = {:.3e}, Omega h^2 <= 0.0012 needs T_rh <= {:.3e} GeV", mas[i], tmax, om, a.exp()));
     }
     check("RG03", ok5, format!("J = {}; {}", jt.join(", "), parts.join("; ")));
+    // RG04: inflaton-decay reheating (GP07, GP08 in Python)
+    let lft: Vec<f64> = ft.iter().map(|&v| if v > 0.0 { v.ln() } else { -745.0 }).collect();
+    let beta_d = rate.gamma(10.0) / 1e8;
+    let gd = |t: f64| -> f64 {
+        let lt = t.ln();
+        if lt <= l0 {
+            return 0.0;
+        }
+        if lt >= l1 {
+            return beta_d * t.powi(8);
+        }
+        let k = ((lt - l0) / (l1 - l0) * nt as f64) as usize;
+        let w = (lt - lts[k]) / (lts[k + 1] - lts[k]);
+        (lft[k] + w * (lft[k + 1] - lft[k])).exp() * ch * t.powi(5)
+    };
+    let lam1 = fas[2] / fa_l;
+    let m1 = dlc * lam1 / mpl;
+    let hi1 = his[2] / mpl;
+    let gt = 1e-3 * hi1;
+    let (ya, tpa, _) = reheat(m1, hi1, gt, 1e-8, &gd, &jf);
+    let (yb, _, _) = reheat(m1, hi1, gt, 1e-10, &gd, &jf);
+    let tpk_an = (0.4 * 3.0 * gt * hi1 * ((3.0f64 / 8.0).powf(0.6) - (3.0f64 / 8.0).powf(1.6)) / (PI * PI * gstar / 30.0)).powf(0.25);
+    let om_rh = |gam: f64, lam: f64, hi: f64| -> (f64, f64) {
+        let mut om = 0.0;
+        let mut trh = 0.0;
+        for (i, d) in [dlc, drc].iter().enumerate() {
+            let (y, _, tr) = reheat(d * lam / mpl, hi, gam, 1e-9, &gd, &jf);
+            om += d * lam * y * s0rho;
+            if i == 0 {
+                trh = tr * mpl;
+            }
+        }
+        (om, trh)
+    };
+    let mut t6 = Vec::new();
+    let mut ok6 = (ya / yb - 1.0).abs() < 1e-3 && (tpa / tpk_an - 1.0).abs() < 0.01;
+    for i in 1..4 {
+        let lam = fas[i] / fa_l;
+        let hi = his[i] / mpl;
+        let top = om_rh(hi, lam, hi).0;
+        if top <= 0.0012 {
+            t6.push(format!("m_a = {:e} eV: Omega h^2 = {:.3e} at Gamma_phi = H_I, no limit", mas[i], top));
+            ok6 &= i != 2;
+            continue;
+        }
+        let (mut lo, mut up) = ((1e-12 * hi).ln(), hi.ln());
+        for _ in 0..30 {
+            let mid = 0.5 * (lo + up);
+            if om_rh(mid.exp(), lam, hi).0 > 0.0012 { up = mid } else { lo = mid }
+        }
+        let trh = om_rh(lo.exp(), lam, hi).1;
+        ok6 &= i == 2;
+        t6.push(format!("m_a = {:e} eV: Omega h^2 = {:.3e} at Gamma_phi = H_I; Omega h^2 <= 0.0012 needs Gamma_phi <= {:.3e} H_I, T_rh <= {:.3e} GeV", mas[i], top, lo.exp() / hi, trh));
+    }
+    check("RG04", ok6, format!("Gamma_phi = 1e-3 H_I at m_a = 1 eV: Y = {:.6e}, {:.6e} (two tolerances), peak {:.5} M (analytic {:.5} M); {}", ya, yb, tpa / m1, tpk_an / m1, t6.join("; ")));
+
 
     // ------------------------------------------------ mean-field phases
     let a = minimize_phase(0.9, 1e-9, 1e-9).1[0];

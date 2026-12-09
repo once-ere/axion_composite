@@ -1329,3 +1329,4 @@ first column is the bare glyph; the last column says what the project writes.
 | $T_{\rm rh}$ | the reheating temperature: the temperature of the Standard Model plasma when radiation domination begins after inflation |
 | $T_{\rm max}$ | $(90/\pi^2g_*)^{1/4}(\bar M H_I)^{1/2}$, the largest reheating temperature that a Hubble rate $H_I$ during inflation allows |
 | $Y_\chi$, $J$ | the number of quasi-particles $\chi$ per entropy, $n_\chi/s$; and $J(T_{\rm rh}/M)=Y_\chi(\bar M/M)^3$, its dimensionless form for graviton-exchange production |
+| $\rho_\phi$, $\rho_R$, $\Gamma_\phi$ | the energy densities of the inflaton and of the Standard Model radiation after inflation, and the decay rate of the inflaton |

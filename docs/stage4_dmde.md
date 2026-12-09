@@ -219,8 +219,22 @@ $\Omega h^2=0.051$, 43 per cent of the dark matter [C:OF-GRAVPROD].
 
 [C:OF-GRAVPROD] Graviton exchange therefore never makes more than the observed dark matter within the isocurvature bound,
 but between $m_a=10^{-5}$ and $100$ eV it can make up to 43 per cent of it if the plasma is reheated near $T_{\rm max}$; keeping
-the quasi-particles below 1 per cent needs $T_{\rm rh}$ below $0.12$ to $0.65\,\Delta_{\rm L}$ [C:OF-GRAVPROD]. A
-non-instantaneous reheating, in which the plasma is hotter than $T_{\rm rh}$ for a while, is NOT COMPUTED [A:AS-INSTRH].
+the quasi-particles below 1 per cent needs $T_{\rm rh}$ below $0.12$ to $0.65\,\Delta_{\rm L}$ [C:OF-GRAVPROD]. These
+numbers assume that the whole energy of inflation turns into a plasma at once [A:AS-INSTRH], which is the hottest possible
+start and so the strongest constraint.
+
+**Reheating by the decay of the inflaton.** [Def] If instead the inflaton, of energy density $\rho_\phi=3\bar M^2H_I^2$ at
+the end of inflation, decays into the plasma at a constant rate $\Gamma_\phi\le H_I$ [A:AS-PERTDECAY], the plasma heats up
+gradually. We solve $\dot\rho_\phi=-3H\rho_\phi-\Gamma_\phi\rho_\phi$, $\dot\rho_R=-4H\rho_R+\Gamma_\phi\rho_\phi$ and
+$\dot n_\chi=-3Hn_\chi+\gamma_\chi(T)$ together, with $\gamma_\chi$ the production rate of the section above, and define
+$T_{\rm rh}$ as the temperature at which $\rho_R=\rho_\phi$ [C:OF-REHEAT]. For $\Gamma_\phi\ll H_I$ the largest temperature
+follows from $\rho_R^{\rm max}=\frac65\big[(\tfrac38)^{3/5}-(\tfrac38)^{8/5}\big]\Gamma_\phi H_I\bar M^2$, which the program
+reproduces to $10^{-4}$ [C:OF-REHEAT]. Even with $\Gamma_\phi=H_I$ the plasma reaches only $0.58\,T_{\rm max}$, and the yield
+is $0.047$ of the instantaneous one at $m_a=1$ eV [C:OF-REHEAT]. With $H_I$ at the isocurvature bound the quasi-particles
+then give $\Omega h^2=1.8\times10^{-7}$, $1.8\times10^{-3}$ and $6.6\times10^{-4}$ at $m_a=10^{-5}$, $1$ and $100$ eV for the
+fastest decay, and only at $m_a=1$ eV does the 1 per cent limit bite, at $T_{\rm rh}\le1.7\times10^{12}$ GeV $=0.28\,\Delta_{\rm L}$
+[C:OF-REHEAT]. Example: a decay rate $\Gamma_\phi=10^{-3}H_I$ at $m_a=1$ eV gives $T_{\rm rh}=0.011\,M$ and a largest
+temperature of $0.060\,M$, and the yield $Y_\chi=3\times10^{-41}$ is negligible [C:OF-REHEAT].
 
 **The other scenario, thermal quasi-particles as the dark matter**, needs quasi-particles of a mass in the region of
 $100$ TeV or below, hence $\Lambda_{\rm UV}$ below about $10^6$ GeV [Def], and therefore an axion with $f_a$ below about
@@ -299,10 +313,12 @@ $\mathrm U(1)_{\rm V}$ beyond the six-field term [A:AS-PQQUAL].
 
 **Computed later** (Python and Wolfram Language, checks ZD01 to ZD05 and IS01 to IS03): the decay of the zeugon into
 three axions [C:OF-ZDECAY]; the isocurvature bound on the Hubble rate during inflation [C:OF-ISOCURV]; the production of
-the heavy particles by graviton exchange after an instantaneous reheating (checks GP01 to GP05, WG01, WG02) [C:OF-GRAVPROD].
+the heavy particles by graviton exchange after an instantaneous reheating (checks GP01 to GP06, WG01, WG02, RG01 to RG03)
+[C:OF-GRAVPROD] and during reheating by inflaton decay (GP07, GP08, RG04) [C:OF-REHEAT].
 
 **NOT COMPUTED**: the decay of the amplitude modes; the
-production of the heavy particles by graviton exchange during a non-instantaneous reheating; the thermal scenario of Section 4; the change of
+production of the heavy particles during preheating or any reheating other than instantaneous thermalization and
+perturbative decay at a constant rate; the thermal scenario of Section 4; the change of
 $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
 
 # Appendix A. Definitions

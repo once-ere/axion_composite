@@ -33,6 +33,15 @@ CHECKS (reports/onefield_gravprod_python.txt)
         coefficient is reproduced exactly with Bose-Einstein and Fermi-Dirac distributions AND a weight 45 on the
         spin-summed Dirac-pair amplitude, whereas this program weights it 22.5 (two Weyl fields make one Dirac pair, and
         each f fbar pair is counted once); the factor 1.47 is 1.48 from that weight times 0.99 from the statistics
+  GP07  reheating by the decay of the inflaton (non-instantaneous): rho_phi = 3 Mbar^2 H_I^2 at the end of inflation decays
+        at the rate Gamma_phi into radiation; T_rh is defined by H = Gamma_phi in a radiation universe at T_rh.
+        In N = ln a: dPhi/dN = -(Gamma/H) Phi, dR/dN = (Gamma/H) Phi a, dX/dN = a^3 gamma_D(T)/H, with Phi = rho_phi a^3,
+        R = rho_R a^4, X = n_chi a^3 (adaptive Dormand-Prince 5(4)); after Gamma/H > 60 the radiation-era J finishes it.
+        Error control on Phi and R; X follows with the same steps, at most 0.02 in N. Checks: two tolerances agree; for
+        Gamma_phi << H_I the largest temperature equals the analytic (rho_R = (6/5)((3/8)^(3/5) - (3/8)^(8/5)) Gamma H_I);
+        with Gamma_phi = H_I the plasma stays below the T_max of instantaneous thermalization
+  GP08  with H_I at the isocurvature bound and Gamma_phi <= H_I, the largest T_rh (temperature when rho_R = rho_phi) for
+        which the quasi-particles stay below 1 per cent of the dark matter, against instantaneous thermalization (GP04)
 """
 import math
 import os
@@ -374,6 +383,122 @@ check("GP06", dev < 1e-5 and abs(b45q / pub - 1) < 1e-9 and abs(b22m / (24 * (4 
       f"pair beta = {b22m:.6e} (weight 22.5, Maxwell-Boltzmann, this program), {b22q:.6e} (22.5, quantum), {b45m:.6e} (45, "
       f"Maxwell-Boltzmann), {b45q:.9e} (45, quantum) = published 11351 pi^3/20736000 = {pub:.9e}; weight factor "
       f"{b45m / b22m:.4f}, statistics factor {b45q / b45m:.4f}")
+
+# ---------------------------------------------------------------- GP07, GP08: reheating by inflaton decay (units Mbar = 1)
+DP_C = [0.0, 1 / 5, 3 / 10, 4 / 5, 8 / 9, 1.0, 1.0]
+DP_A = [[], [1 / 5], [3 / 40, 9 / 40], [44 / 45, -56 / 15, 32 / 9],
+        [19372 / 6561, -25360 / 2187, 64448 / 6561, -212 / 729],
+        [9017 / 3168, -355 / 33, 46732 / 5247, 49 / 176, -5103 / 18656],
+        [35 / 384, 0.0, 500 / 1113, 125 / 192, -2187 / 6784, 11 / 84]]
+DP_B5 = [35 / 384, 0.0, 500 / 1113, 125 / 192, -2187 / 6784, 11 / 84, 0.0]
+DP_B4 = [5179 / 57600, 0.0, 7571 / 16695, 393 / 640, -92097 / 339200, 187 / 2100, 1 / 40]
+LFT = [math.log(v) if v > 0 else -745.0 for v in FT]
+BETA_D = gamma_hat(10.0) / 10.0**8
+
+
+def gam_d(t):
+    """Dirac reaction rate (= particles per Majorana species) in units M^8/Mbar^4 at t = T/M"""
+    lt = math.log(t)
+    if lt <= LT0:
+        return 0.0
+    if lt >= LT1:
+        return BETA_D * t**8
+    k = int((lt - LT0) / (LT1 - LT0) * NT)
+    w = (lt - LTS[k]) / (LTS[k + 1] - LTS[k])
+    return math.exp(LFT[k] + w * (LFT[k + 1] - LFT[k])) * CH * t**5
+
+
+def reheat(m, hi, gam, rtol=1e-9):
+    """one Majorana species of mass m, inflaton decay rate gam (units Mbar); returns (Y = n/s, T_peak, T_rh) with T_rh
+    the temperature when rho_R first equals rho_phi"""
+    c_r = math.pi**2 * GS / 30
+
+    def f(n, y):
+        a = math.exp(n)
+        ph, r = max(y[0], 0.0), max(y[1], 0.0)
+        h = math.sqrt((ph / a**3 + r / a**4) / 3)
+        t = (r / a**4 / c_r) ** 0.25 if r > 0 else 0.0
+        src = m**8 * gam_d(t / m) if t > 0 else 0.0
+        return [-gam / h * ph, gam / h * ph * a, a**3 * src / h]
+
+    n, y, h = 0.0, [3 * hi * hi, 0.0, 0.0], 1e-3
+    tpk, trh = 0.0, None
+    while True:
+        a = math.exp(n)
+        hub = math.sqrt((y[0] / a**3 + y[1] / a**4) / 3)
+        if gam / hub > 60 and trh is not None:
+            break
+        k = []
+        for i in range(7):
+            yi = [y[j] + h * sum(DP_A[i][q] * k[q][j] for q in range(i)) for j in range(3)]
+            k.append(f(n + DP_C[i] * h, yi))
+        y5 = [y[j] + h * sum(DP_B5[q] * k[q][j] for q in range(7)) for j in range(3)]
+        y4 = [y[j] + h * sum(DP_B4[q] * k[q][j] for q in range(7)) for j in range(3)]
+        # error control on the background (Phi, R) only; X follows it with the same fifth-order steps, at most 0.02 in N
+        err = max(abs(y5[j] - y4[j]) / (1e-300 + rtol * max(abs(y[j]), abs(y5[j]))) for j in range(2) if y5[j] != 0 or y[j] != 0)
+        if err <= 1.0:
+            n, y = n + h, y5
+            a = math.exp(n)
+            tnow = (y[1] / a**4 / c_r) ** 0.25
+            tpk = max(tpk, tnow)
+            if trh is None and y[1] / a >= y[0]:
+                trh = tnow
+        h = min(0.02, h * min(5.0, max(0.2, 0.9 * (err + 1e-300) ** -0.2)))
+    a = math.exp(n)
+    tend = (y[1] / a**4 / c_r) ** 0.25
+    s_end = (2 * math.pi**2 / 45) * GS * tend**3
+    return y[2] / a**3 / s_end + m**3 * J(tend / m), tpk, trh
+
+
+def omega_rh(gam, lam, hi):
+    """Omega h^2 of both species and (T_peak, T_rh) in GeV, for decay rate gam and H_I = hi (units Mbar)"""
+    om, out = 0.0, None
+    for d in (DL, DR):
+        y, tpk, trh = reheat(d * lam / MPL, hi, gam)
+        om += d * lam * y * S0_RHOC
+        out = out or (tpk * MPL, trh * MPL)
+    return om, out[0], out[1]
+
+
+# GP07 at m_a = 1 eV
+lam1 = FAS[2] / FA_LAM
+m1 = DL * lam1 / MPL
+hi1 = HIS[2] / MPL
+g_test = 1e-3 * hi1
+ya, tpa, tra = reheat(m1, hi1, g_test, 1e-8)
+yb, tpb, trb = reheat(m1, hi1, g_test, 1e-10)
+# analytic peak for Gamma << H_I: rho_R = (2/5)(Gamma/H_I) 3 H_I^2 (a^-3/2 - a^-4), largest at a^(5/2) = 8/3
+rho_pk = 0.4 * 3 * g_test * hi1 * ((3 / 8) ** 0.6 - (3 / 8) ** 1.6)
+tpk_an = (rho_pk / (math.pi**2 * GS / 30)) ** 0.25
+yi, tpi, tri = reheat(m1, hi1, hi1, 1e-9)
+tmax1 = rows[2][2] / MPL
+yinst = m1**3 * J(tmax1 / m1)
+check("GP07", abs(ya / yb - 1) < 1e-3 and abs(tpa / tpk_an - 1) < 0.01 and tpi < tmax1,
+      f"m_a = 1 eV, lighter species, Gamma_phi = 1e-3 H_I: Y = {ya:.6e} (rtol 1e-8), {yb:.6e} (1e-10); T_rh = "
+      f"{tra / m1:.4f} M, largest temperature {tpa / m1:.5f} M, analytic {tpk_an / m1:.5f} M; Gamma_phi = H_I: largest "
+      f"temperature {tpi / tmax1:.4f} T_max, Y = {yi:.4e}, {yi / yinst:.3f} of instantaneous thermalization at T_max")
+
+# GP08: with H_I at the isocurvature bound, the decay rate (and T_rh) for which Omega h^2 = 0.0012
+lim = []
+for i in (1, 2, 3):
+    lam = FAS[i] / FA_LAM
+    hi = HIS[i] / MPL
+    om_top = omega_rh(hi, lam, hi)[0]
+    lo, up = math.log(1e-12 * hi), math.log(hi)
+    for _ in range(30):
+        mid = 0.5 * (lo + up)
+        if omega_rh(math.exp(mid), lam, hi)[0] > 0.0012:
+            up = mid
+        else:
+            lo = mid
+    om, tpk, trh = omega_rh(math.exp(lo), lam, hi)
+    lim.append((MAS[i], math.exp(lo) / hi, trh, tpk, DL * lam, rows[i][5], om_top))
+check("GP08", lim[1][6] > 0.0012 and lim[0][6] < 0.0012 and lim[2][6] < 0.0012 and lim[1][2] < lim[1][5],
+      "; ".join((f"m_a = {l[0]:.0e} eV: Omega h^2 = {l[6]:.3e} at Gamma_phi = H_I, so no limit for Gamma_phi <= H_I "
+                 f"(T_rh up to {l[2]:.3e} GeV = {l[2] / l[4]:.4f} Delta_L)") if l[6] <= 0.0012 else
+                (f"m_a = {l[0]:.0e} eV: Omega h^2 = {l[6]:.3e} at Gamma_phi = H_I; Omega h^2 <= 0.0012 needs Gamma_phi <= "
+                 f"{l[1]:.3e} H_I, T_rh <= {l[2]:.3e} GeV = {l[2] / l[4]:.4f} Delta_L (largest temperature {l[3]:.3e} GeV; "
+                 f"instantaneous thermalization allows {l[5]:.3e} GeV)") for l in lim))
 
 with open(os.path.join(ROOT, "reports", "onefield_gravprod_python.txt"), "w") as f:
     f.write("Graviton-exchange production of the heavy quasi-particles, one-field set C, Python\n" + "\n".join(OUT) + "\n")

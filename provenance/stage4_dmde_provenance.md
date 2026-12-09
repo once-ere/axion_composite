@@ -921,3 +921,11 @@ factor to quantum statistics, which was wrong [C:OF-GRAVPROD]. GP05 shows that s
 also runs RG01 to RG03: the cross-section agrees with Python to the six printed digits, the high-temperature rate to 0.13
 per cent of $24a/\pi^4$, and the density and temperature limits to four digits [C:OF-GRAVPROD]. Report
 `reports/onefield_checks_rust.txt`, 14/14 PASS, run time about one second.
+
+**Reheating by the decay of the inflaton (2026-12-09).** [Def] GP07 and GP08 in `code/python/onefield_gravprod.py` and RG04
+in `code/rust/onefield_checks` integrate the inflaton, radiation and quasi-particle densities in the number of e-folds with an
+adaptive Dormand-Prince 5(4) step under [A:AS-PERTDECAY]. A first version controlled the error of the quasi-particle number
+too; because that number starts at zero and its source rises like $e^{-2M/T}$, the step size collapsed and the run stalled.
+The final version controls the error of the two energy densities only and caps the step at 0.02 e-folds; two tolerances then
+agree to $10^{-6}$ [C:OF-REHEAT]. Python and Rust agree on the limit $T_{\rm rh}\le1.681\times10^{12}$ GeV at $m_a=1$ eV
+[C:OF-REHEAT].
