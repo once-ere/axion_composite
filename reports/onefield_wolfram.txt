@@ -1,0 +1,7 @@
+CHECK OF01 PASS  Tr Q^3 = 7, Tr Q = 1
+CHECK OF02 PASS  zeta charges {Phi -> 1, DL -> 4, DR -> 2}
+CHECK OF03 PASS  ranks {1, 2}
+CHECK OF04 PASS  exchange factors {2, -4, -1}
+CHECK OF05 PASS  smallest number-violating invariant {{-2, 4}, {2, -4}}
+CHECK OF06 PASS  charges of conj(Phi)^2 DL conj(DR): {0, 0}
+6/6 checks PASS

@@ -1,0 +1,7 @@
+CHECK OF01 PASS  Tr Q^3 = 7, Tr Q = 1
+CHECK OF02 PASS  zeta charges {'Phi': 1, 'D_L': 4, 'D_R': 2}
+CHECK OF03 PASS  rank with Phi alone 1 (eaten by zeta, no physical Goldstone); rank with Phi, D_L, D_R 2 (one eaten, one physical)
+CHECK OF04 PASS  exchange factors Phi 2, D_L -4, D_R -1
+CHECK OF05 PASS  smallest number-violating invariant has 6 fields: [(-2, 4), (2, -4)]
+CHECK OF06 PASS  charges of conj(Phi)^2 D_L conj(D_R) under (L, R): [0, 0]
+6/6 checks PASS

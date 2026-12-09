@@ -1,0 +1,17 @@
+(* onefield_check.wl -- the checks OF01-OF06 of code/python/onefield_check.py, in the Wolfram Language.
+   One Dirac field mho with zeugon charges qL = 2 (left-handed part) and qR = 1 (right-handed part). *)
+qL = 2; qR = 1; res = {};
+chk[id_, ok_, what_] := (AppendTo[res, ok]; Print["CHECK ", id, " ", If[ok, "PASS", "FAIL"], "  ", what]);
+weyl = {qL, -qR};
+chk["OF01", Total[weyl^3] == 7 && Total[weyl] == 1, "Tr Q^3 = " <> ToString[Total[weyl^3]] <> ", Tr Q = " <> ToString[Total[weyl]]];
+pairs = <|"Phi" -> {1, -1}, "DL" -> {2, 0}, "DR" -> {0, 2}|>;
+z = Map[#.{qL, qR} &, pairs];
+chk["OF02", Values[z] == {1, 4, 2}, "zeta charges " <> ToString[Normal[z]]];
+r1 = MatrixRank[{pairs["Phi"]}]; r3 = MatrixRank[Values[pairs]];
+chk["OF03", r1 == 1 && z["Phi"] != 0 && r3 == 2, "ranks " <> ToString[{r1, r3}]];
+chk["OF04", {qL qR, -qL^2, -qR^2} == {2, -4, -1}, "exchange factors " <> ToString[{qL qR, -qL^2, -qR^2}]];
+sols = SortBy[Select[Tuples[Range[-8, 8], 2], #[[1]] qL + #[[2]] qR == 0 && Total[#] != 0 && EvenQ[Total[Abs[#]]] &], Total[Abs[#]] &];
+chk["OF05", Total[Abs[First[sols]]] == 6 && MemberQ[sols, {2, -4}], "smallest number-violating invariant " <> ToString[Take[sols, 2]]];
+op = -2 pairs["Phi"] + pairs["DL"] - pairs["DR"];
+chk["OF06", op == {0, 0}, "charges of conj(Phi)^2 DL conj(DR): " <> ToString[op]];
+Print[Count[res, True], "/", Length[res], " checks PASS"];
