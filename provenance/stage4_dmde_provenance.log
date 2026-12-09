@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 18:36
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 23:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1164,12 +1164,12 @@ L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage4_dmde_provenance.out' has not changed.
 
-(rerunfilecheck)             Checksum: 2B13A13AFCE662EFD01DA048E58F4009;3200.
+(rerunfilecheck)             Checksum: D792D79E1E404EA4488D5C39823B4901;3677.
  ) 
 Here is how much of TeX's memory you used:
  16661 strings out of 468168
  306287 string characters out of 5432815
- 880960 words of memory out of 5000000
+ 881457 words of memory out of 5000000
  45170 multiletter control sequences out of 15000+600000
  636187 words of font info for 124 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191

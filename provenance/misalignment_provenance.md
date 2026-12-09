@@ -611,6 +611,25 @@ The build ran the claims gate and LaTeX on the document, this provenance, the re
 and the three corrected files of Stage 6; the document has 23 pages. The commit and the push are recorded in the
 following lines, which were written after they took place.
 
+The build ran from 23:21 to 23:22 PST on 2026-12-08. It gave: the document 23 pages, this provenance 21, the records
+of the two audits 22 and 17, the registry 43, and the three corrected files of Stage 6 17, 16 and 24; the claims gate
+found 0 problems in each; no character was missing; the registry has 42 lines that overflow the margin by at most
+3.3 points, as in its previous build, and the other documents have none. The 52 files of the work, listed one by one
+by name, were scanned for private data (names, e-mail addresses and paths of the writer's computer, in the text, in
+the text of the PDF files and in the logs of LaTeX); the scans found nothing. They were committed at 23:22:59 PST as
+commit `61d4ebf`, which was pushed to the public repository of the project at 23:23 PST.
+
+Section 7.7 says that the false statements about the reviewers of Stages 2 to 4 were to be corrected in the next
+commit. They were corrected in the commit that follows `61d4ebf`, which also carries these lines, after the writer
+had checked the stored record of each of the four runs (23:24 to 23:28 PST). That check confirmed that each reviewer
+also received the general instruction files, and found more than Section 7.7 names: the record of round 1 said that
+its reviewer had been given read access to exactly three files, while it had only been told to read them; the
+provenance of the model document said that the reviewer of round 2 was restricted to the documents and the ledger;
+the reviewer of round 1 printed its files with commands of the shell although it had been told not to run programs;
+and the reviewer of round 3 wrote seven calculator scripts outside the project although it had been told not to write
+any file. Each of these is now stated in the record of its audit, with a dated note of correction, and in a new
+section of the provenance of each of the three stages.
+
 # Appendix A. The symbols used in this provenance
 
 | symbol | meaning |

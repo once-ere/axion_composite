@@ -1,6 +1,6 @@
 ---
 title: "Independent audit of the Stage 2, Stage 3 and Stage 4 documents, round 4"
-subtitle: "The report of a separate reviewer who saw only the three documents and the claims ledger, and how its findings are being resolved"
+subtitle: "The report of a separate reviewer, who was told to read only the three documents and the claims ledger, and how its findings are being resolved"
 date: "2026-12-08"
 gate: process
 ---
@@ -20,6 +20,14 @@ misalignment equation and for the axion quintessence) integrate with a Runge-Kut
 the freeze-out) uses the backward Euler method. These scripts are the reviewer's private calculator; the project's own
 programs use the IDA and CVODE solvers.
 
+Only its instructions limited the reviewer: it had the general tools of its environment, a shell among them. Those
+instructions told it to read only the four files and not to modify, create or delete any file of the repository, and
+allowed it to write calculator scripts of its own in a scratch folder outside the project. The record of its run
+shows that it kept to them: it read the four files and no other file of the project, and it wrote only in that
+scratch folder. Like every agent of its environment, it also received, besides the instructions of the audit, the general
+instruction files of that environment: two files of rules for writing program code, and a two-line index of the
+notes kept on the project, which names the notes and their subjects but does not contain them. It ran for about 65 minutes.
+
 The reviewer delivered its report as a message, not as a file. The message began with a covering note of three
 sentences: that it had not been able to write the report to a file in its scratch directory, that its scripts and
 their logs are in that directory, and that it had changed nothing in the repository. The covering note is not part of
@@ -29,6 +37,10 @@ the absolute paths of the four files on the author's computer were shortened to 
 the path of the reviewer's temporary scratch directory was replaced by the words "[temporary scratch directory]"; and
 long lines were broken so that they fit the page (a continuation line is indented by four more spaces). Line numbers
 in the report refer to the audited files. Section 3 records how the findings were resolved, and which are still open.
+
+*Correction of 2026-12-08.* Until this correction, the title of this record said that the reviewer saw only the three
+documents and the claims ledger; it also received the general instruction files of its environment. The writer had described the reviewer from the instructions that the writer gave it, without checking the record
+of its run or what else the environment gives every agent.
 
 # 2. The reviewer's report, verbatim
 

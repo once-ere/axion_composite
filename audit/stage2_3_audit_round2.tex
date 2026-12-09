@@ -37,7 +37,7 @@
 \setlength{\parskip}{0.55em}
 \emergencystretch=3em
 \sloppy
-\title{Independent audit of the Stage 2 and Stage 3 documents, round 2\\[0.4em]\large The report of a separate reviewer who saw only the two documents and the claims ledger, and how each finding was resolved}
+\title{Independent audit of the Stage 2 and Stage 3 documents, round 2\\[0.4em]\large The report of a separate reviewer, who was told to read only the two documents and the claims ledger, and how each finding was resolved}
 \author{PROJECT axion\_composite}
 \date{2026-12-07}
 \begin{document}
@@ -46,6 +46,10 @@
 \bigskip
 \section{How the audit was made}
 The author's rule E5 requires an independent audit by a reviewer who sees only the text and the claims ledger. Round 2 audited revision 2 of the two documents, as committed in 336f59f. The reviewer was a separate agent with no access to the conversation in which the documents were written. As Section 1 of its report states, it read only \texttt{docs/\allowbreak{}stage2\_\allowbreak{}model.\allowbreak{}md}, \texttt{docs/\allowbreak{}stage3\_\allowbreak{}condensation.\allowbreak{}md} and \texttt{ledger/\allowbreak{}claims.\allowbreak{}csv}, redid every derivation by hand, and opened no program, figure or other report. Its report follows in Section 2. The words are unchanged; only the title line was replaced by the heading of Section 2, and long lines were broken so that they fit the page. Line numbers in the report refer to the audited files. Section 3 records how each finding was resolved.
+
+The reviewer had been told that it may read exactly these three files and nothing else, and that the only file it may write was the file of this record, into which it wrote its report; the writer then built this record around that report. Only these instructions limited the reviewer: it had the general tools of its environment. The record of its run shows that it read the three files and no other, ran no command of the shell and wrote no other file. Like every agent of its environment, it also received, besides the instructions of the audit, the general instruction files of that environment: two files of rules for writing program code, and a two-line index of the notes kept on the project, which names the notes and their subjects but does not contain them. It ran for about 13 minutes.
+
+\emph{Correction of 2026-12-08.} Until this correction, the title of this record said that the reviewer saw only the two documents and the claims ledger; it also received the general instruction files of its environment. The writer had described the reviewer from the instructions that the writer gave it, without checking the record of its run or what else the environment gives every agent.
 
 \section{The reviewer's report, verbatim}
 \begin{small}\XeTeXinterchartokenstate=1
@@ -440,7 +444,7 @@ A1 & The anomaly paragraph of the model document gives every trace linear in the
 A2 & The first term of the CJT potential is written $-\mathrm{Tr}\ln(S^{-1}S_0)$ and the second $-\mathrm{Tr}(S_0^{-1}S-1)$, each with the sign of a closed fermion loop. \\
 A3 & Both omissions of the ladder, the would-be Goldstone boson of the $R_\xi$ gauges and the wave-function factor one, are stated in AS-LADDER and in Sections 2 and 9 of the condensation document; agreement of the two gauges is described as a test inside the truncation. \\
 A4 & The second stationary point of $V_{\rm KS}$, a maximum at $\Delta=0.74187\,\Lambda_{\rm UV}$ for every $K$, is stated. New checks CS16b-rs and CP20-py, ledger entry CS-KSMAX. \\
-A5 & "for an integrand that does not depend on the direction of $k$" added. \\
+A5 & ``for an integrand that does not depend on the direction of $k$'' added. \\
 A6 & AS-DERIV now tags only statements about the amplitude-mode mass $m_\sigma$; the zeugon mass uses only the phase part of the kinetic term, fixed by the Pagels-Stokar formula. \\
 A7 & A pair channel of $O(4)$ spin $J$ is an irreducible tensor of rank $J$; for $J=2$ there are the symmetric traceless set J2s and the antisymmetric set J2a. \\
 B1 & The text was right. MA-PQROT now states both conventions of the rotation, and check MA04 tests both in Rust, Python and Wolfram. \\
@@ -449,10 +453,10 @@ B3 & See A1. \\
 B4 & ``in the CJT method, the only one used for this comparison, its energy lies far below ...''. \\
 B5 & Limited to the two computed sets R ($\kappa_{\rm 4f}=0.45$) and Z ($\kappa_{\rm 4f}=0$) at $\lambda_\zeta=0.3$. \\
 B6 & Retagged [Def]. \\
-B7 & "the normal vacuum of set Z is linearly stable ... ($r_c=1.148>1$), so no CJT gap bifurcates from it". \\
+B7 & ``the normal vacuum of set Z is linearly stable ... ($r_c=1.148>1$), so no CJT gap bifurcates from it''. \\
 B8 & New checks MC09b-rs and MP10-py (ledger MC-WINDOWX, two languages) for the excluded grid point. The text states that it lies on the Feynman-gauge constant-gap critical line and gives the Landau-gauge result. MC-WINDOW is still checked in Rust only and is listed among the one-language results. \\
 B9 & MA-FIERZPA states that the particle-antiparticle form of the contact term contains only the mixed bilinears $\bar\mho_1\Gamma\mho_2$ and $\bar\mho_2\Gamma\mho_1$, and it is cited. \\
-B10 & Pairs of one species and the particle-antiparticle channels are now computed with the same linearized operators, in Rust, Python and Wolfram (checks CH09-rs, CHP5-py, CHP6-py, CHW6; ledger CH-SAMESP). The sign argument of revision 2 was incomplete: in some channels the zeugon attracts a pair of one species. Such a pair forms only for $\lambda\ge1.006$ ($\mho_1\mho_1$) or $\lambda\ge4.03$ ($\mho_2\mho_2$) on the computed grid, and set A is stable in all classes. CH-ZEUGON and CH-COMB now say "mixed-species pair channels of $O(4)$ spin $J\le2$". \\
+B10 & Pairs of one species and the particle-antiparticle channels are now computed with the same linearized operators, in Rust, Python and Wolfram (checks CH09-rs, CHP5-py, CHP6-py, CHW6; ledger CH-SAMESP). The sign argument of revision 2 was incomplete: in some channels the zeugon attracts a pair of one species. Such a pair forms only for $\lambda\ge1.006$ ($\mho_1\mho_1$) or $\lambda\ge4.03$ ($\mho_2\mho_2$) on the computed grid, and set A is stable in all classes. CH-ZEUGON and CH-COMB now say ``mixed-species pair channels of $O(4)$ spin $J\le2$''. \\
 B11 & MA-GROUP2 states the determinant $-8$ and that the kernel contains the rotation by $\pi$ in both PQ and A3. \\
 B12 & ``nonzero'' removed; the pair operator is ``not identically zero'', a [Def] statement with its argument. \\
 B13 & CS-AXMASS states that $m_{\rm ax}$ vanishes at $m_\mho=0$. \\
@@ -471,15 +475,15 @@ D2 & Renamed in the condensation document: $\varepsilon_c$, $\varepsilon_m$ (eig
 D3 & Appendix B of both documents rewritten and checked against every symbol used. \\
 D4 & $\lvert\Delta_{LL}\rvert^2+\lvert\Delta_{RR}\rvert^2=\lvert\Delta\rvert^2=\rho^2$, hence $\rho_0^2=2v^2$, is stated in both documents. \\
 D5 & $\theta$ is defined only by $\theta=\pi/2-\theta_{\rm ax}$. \\
-D6 & XXX and UNK are explained as placeholder names kept from the statement of the problem; both couplings are called dimensionless; the exact-exchange approximation is defined; the recursion lowers $\lambda$ "to at most $\tfrac14$". The text does not depend on the figures. \\
+D6 & XXX and UNK are explained as placeholder names kept from the statement of the problem; both couplings are called dimensionless; the exact-exchange approximation is defined; the recursion lowers $\lambda$ ``to at most $\tfrac14$''. The text does not depend on the figures. \\
 D7 & Tagged CS-SETA, MC-SETA-L and CS-AXMASS. \\
 E1 & New assumption AS-NOINST: instanton and Pontryagin-density effects are left out (an abelian gauge field has no instantons in flat space). It is cited wherever PQ or A3 is called exact; the combination $3\,\mathrm{PQ}-5\,\mathrm{A3}$ is discussed. \\
 E2 & ``Most results ...'' and a list of the results checked in one language only (Section 9 of the condensation document). \\
 E3 & Section 2 of the condensation document names the quantities given in the Feynman gauge only. \\
-E4 & "at $\lambda=0.3$ the zeugon alone gives no superfluid in the sense of Section 6.1". \\
+E4 & ``at $\lambda=0.3$ the zeugon alone gives no superfluid in the sense of Section 6.1''. \\
 E5 & Set A is called an interior point of the viable window, chosen by convention; its four grid neighbours are also viable. \\
 E6 & Both documents state that a phase with both a pair amplitude and a Dirac mass, which a first-order transition could reach, was not studied (NOT COMPUTED). \\
-E7 & "consistent with the essential-singularity (Miransky) scaling ...; a single value of $\lambda$ cannot test it". \\
+E7 & ``consistent with the essential-singularity (Miransky) scaling ...; a single value of $\lambda$ cannot test it''. \\
 E8 & No change needed. \\
 \bottomrule
 \end{longtable}

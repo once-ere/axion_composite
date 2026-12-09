@@ -1,6 +1,6 @@
 ---
 title: "Independent audit of the Stage 2 and Stage 3 documents, round 1"
-subtitle: "The report of a separate reviewer who saw only the two documents and the claims ledger, and how each finding is handled"
+subtitle: "The report of a separate reviewer, who was told to read only the two documents and the claims ledger, and how each finding is handled"
 date: "2026-12-08"
 gate: process
 ---
@@ -8,12 +8,26 @@ gate: process
 # 1. How the audit was made
 
 The author's rule E5 requires an independent audit by a reviewer who sees only the text and the claims ledger. The
-reviewer was a separate agent with no access to the conversation in which the documents were written. It was given
-read access to exactly three files, `docs/stage2_model.md`, `docs/stage3_condensation.md` and `ledger/claims.csv`,
-and was told not to open programs, reports, figures or any other file, not to run programs and not to use the web.
+reviewer was a separate agent with no access to the conversation in which the documents were written. It was told
+that it may read only three files, `docs/stage2_model.md`, `docs/stage3_condensation.md` and `ledger/claims.csv`, and
+nothing else: not to open programs, reports, figures or any other file, not to run programs and not to use the web.
 It was asked to re-derive the equations, to test every tag against the ledger, to compare the two documents, to judge
 self-containment and pedagogy, and to flag overstatements and any link of the dark spinor to Standard Model
 neutrinos. The documents audited are those of commits b4f633e (Stage 2) and a432ba5 (Stage 3).
+
+Only these instructions limited the reviewer: it had the general tools of its environment, a shell among them. The
+record of its run shows that it read the three files and no other, printing them with the shell commands `cat` and
+`wc` (three commands in all), although it had been told not to run programs, and reading the condensation document
+again with the tool that reads a file; and that it wrote no file. Like every agent of its environment, it also received, besides the instructions of the audit, the general
+instruction files of that environment: two files of rules for writing program code, and a two-line index of the
+notes kept on the project, which names the notes and their subjects but does not contain them.
+It ran for about 9 minutes.
+
+*Correction of 2026-12-08.* Until this correction, this record said that the reviewer saw only the two documents and
+the claims ledger, and that it had been given read access to exactly three files. Both statements were false: the
+three files were all that it was told to read, not all that it could read, and it also received the general
+instruction files. The writer had described the reviewer from the instructions that the writer gave it, without checking the record
+of its run or what else the environment gives every agent.
 
 # 2. The reviewer's report, verbatim
 

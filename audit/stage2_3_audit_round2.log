@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 02:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 23:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1088,42 +1088,45 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
 (Font)              scaled to size 8.54097pt on input line 48.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
+(Font)              scaled to size 9.85492pt on input line 52.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 51.
+(Font)              scaled to size 8.99994pt on input line 55.
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
-(Font)              scaled to size 7.79999pt on input line 52.
+(Font)              scaled to size 7.79999pt on input line 56.
  [1
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 428--428
+Underfull \hbox (badness 10000) in paragraph at lines 432--432
 []    \TU/DejaVuSansMono.ttf(0)/m/n/10 $\tfrac2\pi\int\sin^2\vartheta/(a-b\cos\
 vartheta)=2/(a+\sqrt{a^2-
  []
 
 [2] [3] [4] [5] [6] [7]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 436.
+(Font)              scaled to size 8.99994pt on input line 440.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 439.
+(Font)              scaled to size 10.00107pt on input line 443.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 439.
+(Font)              scaled to size 7.00075pt on input line 443.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 439.
+(Font)              scaled to size 5.00053pt on input line 443.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 439.
+(Font)              scaled to size 9.99893pt on input line 443.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 439.
+(Font)              scaled to size 6.99925pt on input line 443.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 439.
+(Font)              scaled to size 4.99947pt on input line 443.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 439.
+(Font)              scaled to size 8.99994pt on input line 443.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 6.29996pt on input line 439.
+(Font)              scaled to size 6.29996pt on input line 443.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 4.49997pt on input line 439.
+(Font)              scaled to size 4.49997pt on input line 443.
 
-ignored: Infinite glue shrinkage found in box being split [8] [9] (./stage2_3_audit_roun
-d2.aux)
+ignored: Infinite glue shrinkage found in box being split [8]
+ignored: Infinite glue shrinkage fou
+nd in box being split [9] [10] (./stage2_3_audit_round2.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1132,12 +1135,12 @@ Package rerunfilecheck Info: File `stage2_3_audit_round2.out' has not changed.
 (rerunfilecheck)             Checksum: 3AF664927945E52F7FA01B2D4EFF7394;465.
  ) 
 Here is how much of TeX's memory you used:
- 16627 strings out of 468168
- 305046 string characters out of 5432815
- 903861 words of memory out of 5000000
- 45147 multiletter control sequences out of 15000+600000
- 633326 words of font info for 104 fonts, out of 8000000 for 9000
+ 16629 strings out of 468168
+ 305149 string characters out of 5432815
+ 906898 words of memory out of 5000000
+ 45148 multiletter control sequences out of 15000+600000
+ 633334 words of font info for 105 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,8n,107p,964b,566s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage2_3_audit_round2.pdf (9 pages).
+Output written on stage2_3_audit_round2.pdf (10 pages).

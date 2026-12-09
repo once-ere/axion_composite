@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:46
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 23:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1088,40 +1088,41 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
 (Font)              scaled to size 8.54097pt on input line 48.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 53.
-LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
-(Font)              scaled to size 7.79999pt on input line 54.
  [1
 
-] [2] [3] [4]
+]
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
+(Font)              scaled to size 9.85492pt on input line 54.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
+(Font)              scaled to size 8.99994pt on input line 57.
+LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
+(Font)              scaled to size 7.79999pt on input line 58.
+ [2] [3] [4]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(4)/m/n' will be
-(Font)              scaled to size 8.00003pt on input line 562.
- [5] [6] [7] [8] [9]
+(Font)              scaled to size 8.00003pt on input line 566.
+ [5] [6] [7] [8] [9] [10]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 570.
+(Font)              scaled to size 8.99994pt on input line 574.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 573.
+(Font)              scaled to size 10.00107pt on input line 577.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 573.
+(Font)              scaled to size 7.00075pt on input line 577.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 573.
+(Font)              scaled to size 5.00053pt on input line 577.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 573.
+(Font)              scaled to size 9.99893pt on input line 577.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 573.
+(Font)              scaled to size 6.99925pt on input line 577.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 573.
+(Font)              scaled to size 4.99947pt on input line 577.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 573.
+(Font)              scaled to size 8.99994pt on input line 577.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 6.29996pt on input line 573.
+(Font)              scaled to size 6.29996pt on input line 577.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 4.49997pt on input line 573.
+(Font)              scaled to size 4.49997pt on input line 577.
 
-ignored: Infinite glue shrinkage found in box being split [10]
-ignored: Infinite glue shrinkage fo
-und in box being split
+ignored: Infinite glue shrinkage found in box being split
 [11]
 ignored: Infinite glue shrinkage found in box being split [12] [13] (./stage2_3_4_au
 dit_round4.aux)
@@ -1134,11 +1135,11 @@ Package rerunfilecheck Info: File `stage2_3_4_audit_round4.out' has not changed
 (rerunfilecheck)             Checksum: 996B5EE54431E1DEA49896E57D6D50D2;554.
  ) 
 Here is how much of TeX's memory you used:
- 16629 strings out of 468168
- 305167 string characters out of 5432815
- 918814 words of memory out of 5000000
- 45148 multiletter control sequences out of 15000+600000
- 633391 words of font info for 105 fonts, out of 8000000 for 9000
+ 16631 strings out of 468168
+ 305270 string characters out of 5432815
+ 910895 words of memory out of 5000000
+ 45149 multiletter control sequences out of 15000+600000
+ 633399 words of font info for 106 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,8n,107p,1528b,566s stack positions out of 10000i,1000n,20000p,200000b,200000s
 

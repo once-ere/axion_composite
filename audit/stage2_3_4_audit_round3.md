@@ -1,6 +1,6 @@
 ---
 title: "Independent audit of the Stage 2, Stage 3 and Stage 4 documents, round 3"
-subtitle: "The report of a separate reviewer who saw only the three documents and the claims ledger, and how each finding was resolved"
+subtitle: "The report of a separate reviewer, who was told to read only the three documents and the claims ledger, and how each finding was resolved"
 date: "2026-12-08"
 gate: process
 ---
@@ -17,12 +17,28 @@ provenance or earlier audit. It did use small calculator scripts of its own, out
 formulas printed in S3 and S4; one of them integrates the misalignment equation with a Runge-Kutta method of order
 four. That script is the reviewer's private calculator; the project's own programs use the IDA and CVODE solvers.
 
+Only its instructions limited the reviewer: it had the general tools of its environment, a shell among them. Those
+instructions told it to read only the four files, not to list directories, not to run programs, not to write or
+modify any file, and to use a shell only as a calculator, for example with one-line commands of python3. The record
+of its run shows that it read the four files and no other file of the project, searching and printing them with the
+shell commands grep, sed, head and wc, as its report says; and that, although it had been told not to write any
+file, it wrote seven calculator scripts into a scratch folder outside the project and ran them there. Like every agent of its environment, it also received, besides the instructions of the audit, the general
+instruction files of that environment: two files of rules for writing program code, and a two-line index of the
+notes kept on the project, which names the notes and their subjects but does not contain them.
+It ran for about 69 minutes.
+
 The report follows in Section 2. Its words are unchanged, with three exceptions: the title line ("Round-3 referee report: Stage 2 (model), Stage 3 (condensation), Stage 4 (dark matter and dark energy) and the claims ledger")
 was replaced by the heading of Section 2; the absolute paths of the four files on the author's computer were shortened
 to paths relative to the repository, and the path of the reviewer's temporary scratch directory was replaced by the
 words "[temporary scratch directory]"; and long lines were broken so that they fit the page (a continuation line is
 indented by four more spaces). Line numbers in the report refer to the audited files. Section 3 records how each
 finding was resolved.
+
+*Correction of 2026-12-08.* Until this correction, the title of this record said that the reviewer saw only the three
+documents and the claims ledger, and this section did not say that the reviewer had written its scripts although it
+had been told not to write any file. The reviewer also received the general instruction files of its environment.
+The writer had described the reviewer from the instructions that the writer gave it, without checking the record
+of its run or what else the environment gives every agent.
 
 # 2. The reviewer's report, verbatim
 

@@ -102,7 +102,7 @@ not seventy).
 
 # 7. Revision 2 (after the first independent audit)
 
-**Why.** A separate reviewer, who saw only the two documents and the claims ledger, reported errors and warnings in
+**Why.** A separate reviewer, who was told to read only the two documents and the claims ledger, reported errors and warnings in
 round 1 of the audit (`audit/stage2_3_audit_round1.md`, Sections 2 and 3). The ones that concern this document were:
 a competing channel had been missed (the dynamical Dirac mass of one species, of ladder strength $2\lambda$); set R
 had been called a reliable superfluid without a Landau-gauge computation; the scalar-versus-pseudoscalar selection had
@@ -236,8 +236,8 @@ the symbol registry were converted again with the corrected converter and are by
 
 # 9. Revision 4 (after the third independent audit)
 
-**Why.** Round 3 of the independent audit (`audit/stage2_3_4_audit_round3.md`; the reviewer saw only the documents of
-Stages 2, 3 and 4 and the claims ledger) accepted revision 3 of this document with revisions. The reviewer reproduced
+**Why.** Round 3 of the independent audit (`audit/stage2_3_4_audit_round3.md`; the reviewer was told to read only the
+documents of Stages 2, 3 and 4 and the claims ledger) accepted revision 3 of this document with revisions. The reviewer reproduced
 the central numbers independently: the CJT solutions of sets A, R and Z in both gauges, HS and KS, the stability
 eigenvalue and the critical lines. The required changes were these:
 
@@ -500,3 +500,43 @@ The tolerances $0.004$ and $0.005$ of B5 are those of the check CH04-rs in `code
 ledger entries, 585 checks PASS). `bash code/scripts/build_docs.sh docs/stage3_condensation.md`, run at 16:45 PST on
 2026-12-08: 31 pages, seven overfull lines of at most 3.8 points, all in the table of the results of set A, the same
 seven as in revision 5.1.
+
+# 13. Correction of the descriptions of the reviewers of the four audits (2026-12-08)
+
+**What was wrong.** The records of the four rounds of the independent audit of Stages 2 to 4
+(`audit/stage2_3_audit_round1.md`, `audit/stage2_3_audit_round2.md`, `audit/stage2_3_4_audit_round3.md` and
+`audit/stage2_3_4_audit_round4.md`) said in their titles that the reviewer saw only the documents and the claims
+ledger, and the record of round 1 said that its reviewer had been given read access to exactly three files. Sections
+7 and 9 of this provenance said that the reviewer of round 1 saw only the two documents and the claims ledger, and
+that the reviewer of round 3 saw only the documents of Stages 2, 3 and 4 and the claims ledger. These statements were false: the files were all that each reviewer was told to read, not all that it
+could read, and each reviewer also received general instruction files.
+
+**What the records of the runs show.** The writer checked the stored record of each run on 2026-12-08, between
+23:24 and 23:28 PST. Each reviewer received, besides the instructions of the audit, the general instruction files
+that its environment gives every agent: two files of rules for writing program code, and a two-line index of the
+notes kept on the project, which names the notes and their subjects but does not contain them. Only its instructions
+limited each reviewer: it had the general tools of its environment, a shell among them. Each read the files that it
+was told to read and no other file of the project. The reviewer of round 1 printed its three files with the shell
+commands `cat` and `wc`, although it had been told not to run programs. The reviewer of round 2 wrote its report, as
+instructed, into the file of its record, and wrote nothing else. The reviewer of round 3 had been told not to write
+any file and to use a shell only as a calculator; it wrote seven calculator scripts of its own into a scratch folder
+outside the project and ran them there. The reviewer of round 4 kept to its instructions, which allowed such scripts
+in a scratch folder. The runs took about 9, 13, 69 and 65 minutes.
+
+**Why the false statements were written.** The writer described each reviewer from the instructions that the writer
+had given it, without checking the record of its run or what else the environment gives every agent. The same error
+in the record of the audit of Stage 6 was found on 2026-12-08 between 22:20 and 22:30 PST, while the records of the
+two audits of the document on misalignment were checked against the records of their runs; it was corrected first,
+by 22:57 PST.
+
+**What was corrected.** The titles of the records now say that the reviewer was told to read only the documents and
+the claims ledger; Section 1 of each record now states what the record of the run shows, and ends with a dated note
+of correction that says what was false and why it was written. Sections 7 and 9 of this provenance now say that the reviewer was told to read only the
+files named there. The findings of the audits, and how they were resolved, are unchanged: the correction concerns only
+the description of the reviewers.
+
+**Gate and build.** The claims gate passes with 0 problems on the four records and on this provenance (248 ledger
+entries, 646 checks PASS; the 6 checks that fail belong to an unfinished program whose report is not in the
+repository and which no ledger entry cites). The four records were built with `bash code/scripts/build_docs.sh` at
+23:30 PST on 2026-12-08: 8, 10, 15 and 13 pages (the record of round 2 had 9 pages before the correction), with no
+overfull line and no missing character.

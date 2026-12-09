@@ -141,8 +141,8 @@ convention $\mho\to e^{+ia\gamma^{\rm ch}}\mho$ is stated where it is used.
 
 # 8. Revision 3 (after the second independent audit)
 
-**Why.** Round 2 of the independent audit (`audit/stage2_3_audit_round2.md`; reviewer restricted to this document,
-the condensation document and the claims ledger) did not accept revision 2 of this document. It reported three
+**Why.** Round 2 of the independent audit (`audit/stage2_3_audit_round2.md`; the reviewer was told to read only
+this document, the condensation document and the claims ledger) did not accept revision 2 of this document. It reported three
 errors. The sentence about the anomaly traces linear in the zeugon charge with two global generators was false
 ($\mathrm{Tr}\,Q_\zeta\,\mathrm{D3}\,\mathrm{PQ}=6$ and $\mathrm{Tr}\,Q_\zeta\,\mathrm{D3}\,\mathrm{A3}=2$). The ledger
 gave the PQ rotation of the pairing matrix with the sign opposite to the text. A clause about the contact term cited
@@ -205,8 +205,8 @@ The audit file records the resolution of every finding (its Section 3).
 
 # 9. Revision 4 (after the third independent audit)
 
-**Why.** Round 3 of the independent audit (`audit/stage2_3_4_audit_round3.md`; the reviewer saw only the documents of
-Stages 2, 3 and 4 and the claims ledger) accepted revision 3 of this document with revisions. It required four
+**Why.** Round 3 of the independent audit (`audit/stage2_3_4_audit_round3.md`; the reviewer was told to read only the
+documents of Stages 2, 3 and 4 and the claims ledger) accepted revision 3 of this document with revisions. It required four
 changes:
 
 * remove a sentence, left over from revision 2, which said that pairs of one species were excluded by an argument
@@ -476,3 +476,44 @@ uses, and spin and parity lost their letter, because they appear only as $0^+$ a
 **Gate and build.** `python3 code/scripts/claims_gate.py docs/stage2_model.md` passes with 0 problems (229 ledger
 entries, 585 checks PASS). `bash code/scripts/build_docs.sh docs/stage2_model.md`, run at 16:45 PST on 2026-12-08:
 20 pages, one overfull line of 1.2 points, the same line as in revisions 4 to 5.1.
+
+# 13. Correction of the descriptions of the reviewers of the four audits (2026-12-08)
+
+**What was wrong.** The records of the four rounds of the independent audit of Stages 2 to 4
+(`audit/stage2_3_audit_round1.md`, `audit/stage2_3_audit_round2.md`, `audit/stage2_3_4_audit_round3.md` and
+`audit/stage2_3_4_audit_round4.md`) said in their titles that the reviewer saw only the documents and the claims
+ledger, and the record of round 1 said that its reviewer had been given read access to exactly three files. Sections
+8 and 9 of this provenance said that the reviewer of round 2 was restricted to this document, the condensation
+document and the claims ledger, and that the reviewer of round 3 saw only the documents of Stages 2, 3 and 4 and the
+claims ledger. These statements were false: the files were all that each reviewer was told to read, not all that it
+could read, and each reviewer also received general instruction files.
+
+**What the records of the runs show.** The writer checked the stored record of each run on 2026-12-08, between
+23:24 and 23:28 PST. Each reviewer received, besides the instructions of the audit, the general instruction files
+that its environment gives every agent: two files of rules for writing program code, and a two-line index of the
+notes kept on the project, which names the notes and their subjects but does not contain them. Only its instructions
+limited each reviewer: it had the general tools of its environment, a shell among them. Each read the files that it
+was told to read and no other file of the project. The reviewer of round 1 printed its three files with the shell
+commands `cat` and `wc`, although it had been told not to run programs. The reviewer of round 2 wrote its report, as
+instructed, into the file of its record, and wrote nothing else. The reviewer of round 3 had been told not to write
+any file and to use a shell only as a calculator; it wrote seven calculator scripts of its own into a scratch folder
+outside the project and ran them there. The reviewer of round 4 kept to its instructions, which allowed such scripts
+in a scratch folder. The runs took about 9, 13, 69 and 65 minutes.
+
+**Why the false statements were written.** The writer described each reviewer from the instructions that the writer
+had given it, without checking the record of its run or what else the environment gives every agent. The same error
+in the record of the audit of Stage 6 was found on 2026-12-08 between 22:20 and 22:30 PST, while the records of the
+two audits of the document on misalignment were checked against the records of their runs; it was corrected first,
+by 22:57 PST.
+
+**What was corrected.** The titles of the records now say that the reviewer was told to read only the documents and
+the claims ledger; Section 1 of each record now states what the record of the run shows, and ends with a dated note
+of correction that says what was false and why it was written. Sections 8 and 9 of this provenance now say that the reviewer was told to read only the
+files named there. The findings of the audits, and how they were resolved, are unchanged: the correction concerns only
+the description of the reviewers.
+
+**Gate and build.** The claims gate passes with 0 problems on the four records and on this provenance (248 ledger
+entries, 646 checks PASS; the 6 checks that fail belong to an unfinished program whose report is not in the
+repository and which no ledger entry cites). The four records were built with `bash code/scripts/build_docs.sh` at
+23:30 PST on 2026-12-08: 8, 10, 15 and 13 pages (the record of round 2 had 9 pages before the correction), with no
+overfull line and no missing character.

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 02:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 23:30
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1088,32 +1088,34 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
 (Font)              scaled to size 8.54097pt on input line 48.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 51.
-LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
-(Font)              scaled to size 7.79999pt on input line 52.
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
+(Font)              scaled to size 9.85492pt on input line 52.
  [1
 
 ]
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
+(Font)              scaled to size 8.99994pt on input line 55.
+LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
+(Font)              scaled to size 7.79999pt on input line 56.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(4)/m/n' will be
-(Font)              scaled to size 8.00003pt on input line 316.
+(Font)              scaled to size 8.00003pt on input line 320.
  [2] [3] [4] [5]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 333.
+(Font)              scaled to size 8.99994pt on input line 337.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 341.
+(Font)              scaled to size 10.00107pt on input line 345.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 341.
+(Font)              scaled to size 7.00075pt on input line 345.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 341.
+(Font)              scaled to size 5.00053pt on input line 345.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 341.
+(Font)              scaled to size 9.99893pt on input line 345.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 341.
+(Font)              scaled to size 6.99925pt on input line 345.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 341.
-
-ignored: Infinite glue shrinkage found in box being split [6] [7] [8]
+(Font)              scaled to size 4.99947pt on input line 345.
+ [6]
+ignored: Infinite glue shrinkage found in box being split [7] [8]
 (./stage2_3_audit_round1.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -1123,12 +1125,12 @@ Package rerunfilecheck Info: File `stage2_3_audit_round1.out' has not changed.
 (rerunfilecheck)             Checksum: F7DC6F980E09214D8851B5E8BC623524;563.
  ) 
 Here is how much of TeX's memory you used:
- 16625 strings out of 468168
- 304958 string characters out of 5432815
- 884929 words of memory out of 5000000
- 45147 multiletter control sequences out of 15000+600000
- 633367 words of font info for 102 fonts, out of 8000000 for 9000
+ 16627 strings out of 468168
+ 305061 string characters out of 5432815
+ 883916 words of memory out of 5000000
+ 45148 multiletter control sequences out of 15000+600000
+ 633375 words of font info for 103 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,8n,107p,970b,566s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,8n,107p,973b,566s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on stage2_3_audit_round1.pdf (8 pages).

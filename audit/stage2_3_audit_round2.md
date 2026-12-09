@@ -1,6 +1,6 @@
 ---
 title: "Independent audit of the Stage 2 and Stage 3 documents, round 2"
-subtitle: "The report of a separate reviewer who saw only the two documents and the claims ledger, and how each finding was resolved"
+subtitle: "The report of a separate reviewer, who was told to read only the two documents and the claims ledger, and how each finding was resolved"
 date: "2026-12-07"
 gate: process
 ---
@@ -14,6 +14,18 @@ access to the conversation in which the documents were written. As Section 1 of 
 opened no program, figure or other report. Its report follows in Section 2. The words are unchanged; only the title
 line was replaced by the heading of Section 2, and long lines were broken so that they fit the page. Line numbers in
 the report refer to the audited files. Section 3 records how each finding was resolved.
+
+The reviewer had been told that it may read exactly these three files and nothing else, and that the only file it
+may write was the file of this record, into which it wrote its report; the writer then built this record around that
+report. Only these instructions limited the reviewer: it had the general tools of its environment. The record of its
+run shows that it read the three files and no other, ran no command of the shell and wrote no other file. Like every agent of its environment, it also received, besides the instructions of the audit, the general
+instruction files of that environment: two files of rules for writing program code, and a two-line index of the
+notes kept on the project, which names the notes and their subjects but does not contain them.
+It ran for about 13 minutes.
+
+*Correction of 2026-12-08.* Until this correction, the title of this record said that the reviewer saw only the two
+documents and the claims ledger; it also received the general instruction files of its environment. The writer had described the reviewer from the instructions that the writer gave it, without checking the record
+of its run or what else the environment gives every agent.
 
 # 2. The reviewer's report, verbatim
 

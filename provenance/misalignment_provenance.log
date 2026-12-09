@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 23:21
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 23:31
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1140,12 +1140,11 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 (Font)              scaled to size 10.79993pt on input line 185.
  [9] [10]
-[11] [12] [13] [14] [15]
-ignored: Infinite glue shrinkage found in box being split [16]
-ignored: In
-finite glue shrinkage found in box being split [17]
+[11] [12] [13] [14] [15] [16]
+ignored: Infinite glue shrinkage found in box being split [
+17]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
-(Font)              scaled to size 8.99994pt on input line 349.
+(Font)              scaled to size 8.99994pt on input line 353.
 
 ignored: Infinite glue shrinkage found in box being split [18]
 ignored: Infinite glue shrinkage fo
@@ -1164,7 +1163,7 @@ Package rerunfilecheck Info: File `misalignment_provenance.out' has not changed
 Here is how much of TeX's memory you used:
  16682 strings out of 468168
  306942 string characters out of 5432815
- 944191 words of memory out of 5000000
+ 950191 words of memory out of 5000000
  45183 multiletter control sequences out of 15000+600000
  636235 words of font info for 130 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
