@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:13
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1214,20 +1214,21 @@ File: ../figures/masschannel/fig_mass_channel_stability.pdf Graphic file (type
 pdf)
 <use ../figures/masschannel/fig_mass_channel_stability.pdf>
  [21] [22] [23] [24] [25] [26] [27]
-[28]
-ignored: Infinite glue shrinkage found in box being split [29] [30]
+[28] [29] [30]
 File: ../figures/condensate/fig_recursion.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_recursion.pdf>
 File: ../figures/condensate/fig_gap_vs_kappa.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_gap_vs_kappa.pdf>
 File: ../figures/masschannel/fig_viable_window.pdf Graphic file (type pdf)
 <use ../figures/masschannel/fig_viable_window.pdf>
-
-ignored: Infinite glue shrinkage found in box being split [31] [32] [33] [34] [35] [36] 
+ [31]
+ignored: Infinite glue shrinkage found in box being split [32] [33] [34] [35] [36] 
 [37]
 ignored: Infinite glue shrinkage found in box being split [38]
 ignored: Infinite glue shrinkag
-e found in box being split [39] [40]
+e found in box being split [39]
+ignored: Infinite glue shrinkage found in box being split
+ [40] [41]
 (./stage3_condensation.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -1239,10 +1240,10 @@ Package rerunfilecheck Info: File `stage3_condensation.out' has not changed.
 Here is how much of TeX's memory you used:
  16788 strings out of 468168
  311481 string characters out of 5432815
- 954937 words of memory out of 5000000
+ 957937 words of memory out of 5000000
  45274 multiletter control sequences out of 15000+600000
  636251 words of font info for 132 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,11n,107p,2607b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,11n,107p,2607b,506s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage3_condensation.pdf (40 pages).
+Output written on stage3_condensation.pdf (41 pages).

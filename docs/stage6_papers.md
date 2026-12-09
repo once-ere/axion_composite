@@ -679,7 +679,9 @@ chirality pairs, $\Delta_{\rm LL}\ne0$ with $\Delta_{\rm RR}=0$, has since been 
 condensation document): it lies above the parity-symmetric paired vacuum in both gauges and is unstable towards
 pairing the other chirality [C:OC-ORDER] [C:OC-STAB]. From the charges of $\Delta_{\rm LL}$ [C:MA-BREAK2],
 such a vacuum would break parity, which exchanges $\Delta_{\rm LL}$ and $\Delta_{\rm RR}$; it would leave the
-combination $\mathrm{PQ}-2\zeta$ unbroken, since its charge on $\Delta_{\rm LL}$ is $2-2\times1=0$; and its one
+combination $\mathrm{PQ}-2\zeta$ unbroken, since its charge on $\Delta_{\rm LL}$ is $2-2\times1=0$ (with the
+PQ charge $+2$ of $\Delta_{\rm LL}$ of [C:MA-BREAK2]; Section 2 of the condensation document rotates by the opposite
+angle, in which the same combination reads $\mathrm{PQ}+2\zeta$); and its one
 complex field would have one phase, charged under $\mathrm U(1)_\zeta$ and so eaten by the zeugon, leaving no axion
 [Def].
 

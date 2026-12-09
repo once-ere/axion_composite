@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:11
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1398,7 +1398,7 @@ ignored: Infinite glue shrinkage found in box being spli
 t [27]
 ignored: Infinite glue shrinkage found in box being split [28] [29] [30] [31] [32]
  [33] [34] [35]
-Underfull \hbox (badness 10000) in paragraph at lines 800--801
+Underfull \hbox (badness 10000) in paragraph at lines 801--802
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Lovelock-4+4-Nash.nb\TU/DejaVuSerif.ttf(0)/m/
 n/10.95 ), I12 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Einstein-Lovelock-7+1-Nash.nb
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 ), I13 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Eins
@@ -1406,7 +1406,7 @@ tein-Lovelock-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 800--801
+Underfull \hbox (badness 10000) in paragraph at lines 801--802
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Eternal.nb\TU/DejaVuSerif.ttf(0)/m/n/10.95 ),
  I15 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Generalized _Kronecker_Delta_4+4.nb\TU/
 DejaVuSerif.ttf(0)/m/n/10.95 ), I30 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 det-g.nb
@@ -1414,14 +1414,14 @@ DejaVuSerif.ttf(0)/m/n/10.95 ), I30 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 det-g.nb
  []
 
 
-Underfull \hbox (badness 1152) in paragraph at lines 811--812
+Underfull \hbox (badness 1152) in paragraph at lines 812--813
 \TU/DejaVuSerif.ttf(0)/b/n/10.95 What they are. \TU/DejaVuSerif.ttf(0)/m/n/10.9
 5 I21 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Pair_Creation_of_Universes_WaveFunctio
 nOfUniverse-4+4-Einstein-
  []
 
 
-Underfull \hbox (badness 7030) in paragraph at lines 811--812
+Underfull \hbox (badness 7030) in paragraph at lines 812--813
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Lovelock-Nash.nb\TU/DejaVuSerif.ttf(0)/m/n/10
 .95 ), I24 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 WaveFunctionUniverse-4+4-Einstein
 -Lovelock-Nash.nb\TU/DejaVuSerif.ttf(0)/m/n/10.95 ) and I25
@@ -1443,7 +1443,7 @@ Package rerunfilecheck Info: File `MASTER_symbols.out' has not changed.
 Here is how much of TeX's memory you used:
  16712 strings out of 468168
  307496 string characters out of 5432815
- 1119628 words of memory out of 5000000
+ 1121628 words of memory out of 5000000
  45204 multiletter control sequences out of 15000+600000
  636307 words of font info for 139 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191

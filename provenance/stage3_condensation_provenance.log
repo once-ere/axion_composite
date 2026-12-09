@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:13
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1125,7 +1125,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 133--134
 /m/n/10.95 , \TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/python/
  []
 
-
+[6]
 Underfull \hbox (badness 1231) in paragraph at lines 146--147
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 Outputs: \TU/DejaVuSansMono.ttf(0)/m/n/10.95 r
 eports/channels_rust.txt\TU/DejaVuSerif.ttf(0)/m/n/10.95 , \TU/DejaVuSansMono.t
@@ -1133,13 +1133,13 @@ tf(0)/m/n/10.95 reports/channels_python.txt\TU/DejaVuSerif.ttf(0)/m/n/10.95 , \
 TU/DejaVuSansMono.ttf(0)/m/n/10.95 reports/channels_wolfram.
  []
 
-[6] [7] [8] [9]
+[7] [8] [9]
 Underfull \hbox (badness 1472) in paragraph at lines 232--233
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 Gaussian-rational arithmetic, exact Grassmann 
 algebra, Simpson quadrature) and \TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/
  []
 
-[10] [11] [12] [13] [14] [15] [16] [17] [18] [19] [20]
+[10] [11] [12] [13] [14] [15] [16] [17] [18] [19] [20] [21]
 (./stage3_condensation_provenance.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -1147,15 +1147,15 @@ L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage3_condensation_provenance.out' has not 
 changed.
-(rerunfilecheck)             Checksum: 619A3F9F8CBDBD34A55692EDA48E5172;5870.
+(rerunfilecheck)             Checksum: C1EF873D8FA0F5F346E44AA7E9E9E5C2;6121.
  ) 
 Here is how much of TeX's memory you used:
  16620 strings out of 468168
  305059 string characters out of 5432815
- 874654 words of memory out of 5000000
+ 875925 words of memory out of 5000000
  45143 multiletter control sequences out of 15000+600000
  634317 words of font info for 104 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,6n,107p,3758b,412s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,6n,107p,3758b,414s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage3_condensation_provenance.pdf (20 pages).
+Output written on stage3_condensation_provenance.pdf (21 pages).

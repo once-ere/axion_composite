@@ -768,3 +768,42 @@ beyond $V_{\rm CJT}$.
 **The channel table (revision 10).** The table SP-CHANNELS at the start of Section 7 copies its first five columns
 from the report line SP04c-py (`reports/papers_python.txt`, lines 16 to 23) and its last column from the claims
 CH-COMB, MC-NORMAL, MC-STAB and CH-SAMESP; the same table is in Section 5 of the model document.
+
+# 21. The audit of Section 7.6 (2026-12-09)
+
+An independent reviewer, a separate agent that only read the files and ran nothing, audited Section 7.6, the channel
+table and the passages of the model and papers documents that depend on them. It reported 13 findings. The changes
+made for each:
+
+1. The Landau eigenvalue of the unpaired sector is $1.128498$; the text had $1.129$, rounded from the already rounded
+   $1.12850$. It now reads $1.128$.
+2. The grid change was written "at most $7\times10^{-7}$" while the report gives $7.4\times10^{-7}$. The text now
+   says $7.4\times10^{-7}$, largest for $M_\zeta^2$, for the one-chirality vacuum.
+3. $C$, $P_{L,R}$, $\Delta_L$ and $\Delta_R$ were not defined, and their normalization differed from that of Section 6.3
+   without saying so. They are now defined, with $\Delta_{L,R}=\sqrt2\,|\Delta_{LL,RR}|$ (the gap of each sector). The
+   table column is now "gap of a paired sector at $k=0$", and "larger pair amplitude" is now "larger gap in the
+   paired sector". In the normalization of Section 6.3 the one-chirality vacuum has the smaller $|\Delta_{LL}|$.
+4. The halving of $F^2$ and of the energy was tagged [Def], but it is a derived statement that both programs impose
+   and do not test. The text now derives it from the kinetic term of Section 6.3 and from $\mathcal W$ of one sector.
+   It is entered as the assumption OC-HALF, and the text says that the programs impose it.
+5. "Saddle point" needed a stable direction, which was not computed with the zeugon mass free. The text now says "a
+   stationary point that is not a minimum".
+6. "Parity stays unbroken" was broader than the linear tests. The text now says that no linear instability towards
+   breaking parity is found, and that a vacuum with unequal gaps is not excluded by these tests alone.
+7. The ladder part of OP01 holds by the block structure of the chiral basis. It is now described as a check of the
+   chirality counting (Feynman vertex, massless lines). The ledger also says that the gaps were real and positive.
+8. The check OC01-rs, a consistency check of shared code, was cited for the separation of the sectors. It has moved
+   to OC-NUM.
+9. Python computes only the eigenvalue of the unpaired sector. OC-STAB now says that the eigenvalues of the paired
+   vacuum come from Rust only.
+10. The Python check shares the energy formula, the Pagels-Stokar formula and the halving with Rust. The text now
+    says that the agreement checks the numerics, not these inputs.
+11. The summary in Section 1 lacked "within $V_{\rm CJT}$, with zero Dirac masses"; this has been added. The reviewer
+    also asked for $-0.776$ instead of $-0.775$. This was NOT changed: §19 item 12 records that $-0.7756$ is rounded
+    towards the inside of the window, so the stated window lies inside the computed one.
+12. The Section 9 row now says $V_{\rm one}/V_{\rm paired}=0.530$ (Feynman), $0.531$ (Landau).
+13. The ledger entry MA-BREAK2 gives the PQ charge of $\Delta_{LL}$ as $+2$, while Section 2 rotates by the opposite
+    angle. A sentence in Section 2 now states that both conventions describe the same rotation. The papers document
+    names its convention and gives the combination in the other one ($\mathrm{PQ}+2\zeta$).
+
+Nothing was recomputed. Every number is unchanged except the rounding in item 1.
