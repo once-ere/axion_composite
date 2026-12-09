@@ -176,6 +176,10 @@ bi-quaternions (the elements with $\mathbf b=0$), and more: directions that are 
 
 ## 2.4 Spinor charges, isospin and isodoublets
 
+[Def] The algebra of the Dirac matrices, the equivalence of Dirac spinors and complex vectors, spin one-half wave
+equations and the split octonions have been studied before [31, 32, 33, 34]; every result that this paper uses is
+derived here in full.
+
 [Def] **Spinor charges.** The elements $\mathbf b\,\mathbf e_4$ of the bi-octonions, one for each bi-quaternion
 $\mathbf b$, are the directions at the unit that do not lie in the bi-quaternions. We call them the *spinor charges*.
 As a real vector space they have dimension eight, with the basis $\mathbf e_p\mathbf e_4$ and $i\mathbf e_p\mathbf e_4$
@@ -573,6 +577,8 @@ Planck mass [C:DD-PLANCKF]. So none of the candidates is a viable dark energy on
 
 ## 7.1 Tetrad, spin connection and Lord's gauge theory
 
+[Def] Gravitational interactions built from spinor degrees of freedom have also been proposed in another form [35].
+
 [Def] In a curved space-time a spinor cannot be attached to the coordinates directly, because spinors transform under
 the Lorentz group and not under general changes of coordinates. One attaches at each point a *tetrad* (vierbein)
 $E^a{}_\mu(x)$, four vectors that are orthonormal in the metric, $g_{\mu\nu}=\eta_{ab}E^a{}_\mu E^b{}_\nu$; Latin
@@ -862,3 +868,8 @@ article are openly available in the public repository axion_composite of the aut
 28. P. Cox, T. Gherghetta and A. Paul, A common origin for the QCD axion and sterile neutrinos from SU(5) strong dynamics, J. High Energy Phys. 12 (2023) 180.
 29. Y. Nambu and G. Jona-Lasinio, Dynamical model of elementary particles based on an analogy with superconductivity. I, Phys. Rev. 122, 345 (1961).
 30. W. A. Bardeen, C. T. Hill and M. Lindner, Minimal dynamical symmetry breaking of the standard model, Phys. Rev. D 41, 1647 (1990).
+31. P. L. Nash, Identities satisfied by the generators of the Dirac algebra, J. Math. Phys. 25, 204 (1984).
+32. P. L. Nash, A new spin 1/2 wave equation, J. Math. Phys. 26, 1363 (1985).
+33. P. L. Nash, On the exceptional equivalence of complex Dirac spinors and complex space-time vectors, J. Math. Phys. 27, 1185 (1986).
+34. P. L. Nash, On the structure of the split octonion algebra, Nuovo Cimento B 105, 31 (1990).
+35. P. L. Nash, Second gravity, J. Math. Phys. 51, 042501 (2010).

@@ -19,8 +19,7 @@ has been contacted.
 - **Suggested PhySH concepts**: Dark matter; Dark energy; Axions; Superfluidity; Spontaneous symmetry breaking; Effective
   field theory; Dynamical symmetry breaking; Einstein-Cartan theory; Quantum fields in curved spacetime; Particle
   production in cosmology.
-- **Bibliography**: the author was asked once whether to list his own published papers; until he answers, they are not
-  listed.
+- **Bibliography**: at the author's request, five of his published papers are listed for credit (Refs. 31 to 35).
 
 # Files to upload
 
