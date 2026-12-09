@@ -1,6 +1,6 @@
 ---
 title: "Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham"
-subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 5.1, after the comparison with seven published papers)"
+subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 6, which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
 date: "2026-12-08"
 ---
 
@@ -69,20 +69,21 @@ positive sign of $G_{\rm 4f}$ is the one that attracts in the scalar pair channe
 [A:AS-ATTR]. The mass term is the quadratic part and the current-current term the quartic part of the
 self-interaction potential of the dark spinor.
 
-**Chirality, the pair fields and the Peccei-Quinn rotation.** [Def] The Dirac matrices $\gamma^\mu$ of Minkowski space are
-taken in the chiral basis, in which the chirality matrix is $\gamma^{\rm ch}=i\gamma^0\gamma^1\gamma^2\gamma^3=
-\mathrm{diag}(-1,-1,1,1)$; the upper two components of a dark spinor form its left-handed part $\mho_L$
-($\gamma^{\rm ch}=-1$) and the lower two its right-handed part $\mho_R$. With the second Pauli matrix $\sigma_2$, the
-Lorentz-scalar pair operators of the two species are $\Delta_{LL}=\mho_{1L}^{\mathsf T}(i\sigma_2)\mho_{2L}$ and
-$\Delta_{RR}=\mho_{1R}^{\mathsf T}(i\sigma_2)\mho_{2R}$, and their combinations $\Delta_S=-(\Delta_{LL}+\Delta_{RR})$ and
-$\Delta_P=\Delta_{LL}-\Delta_{RR}$ are the scalar ($J^P=0^+$) and the pseudoscalar ($0^-$) pair [C:MA-PARITY]. [Def] The
-Peccei-Quinn (PQ) rotation by an angle $\beta_{\rm PQ}$ acts on both species as
-$\mho_i\to e^{+i\beta_{\rm PQ}\gamma^{\rm ch}}\mho_i$. It multiplies $\mho_L$ by $e^{-i\beta_{\rm PQ}}$ and $\mho_R$ by
-$e^{+i\beta_{\rm PQ}}$, hence $\Delta_{LL}$ by $e^{-2i\beta_{\rm PQ}}$ and $\Delta_{RR}$ by $e^{+2i\beta_{\rm PQ}}$, so that
-$\Delta_S\to\cos(2\beta_{\rm PQ})\,\Delta_S+i\sin(2\beta_{\rm PQ})\,\Delta_P$: it rotates the scalar pair into the pseudoscalar one. The
-zeugon coupling and the contact term contain the dark spinors only through vector currents, which do not change under
-it; the mass term does. In the effective description of Section 6 the pair operators are represented by pair fields
-with the same charges and parity, denoted by the same letters.
+**Chirality, the pair fields and the Peccei-Quinn rotation.** [Def] The Dirac matrices $\gamma^\mu$ of Minkowski space
+are taken in the chiral basis, in which the chirality matrix is
+$\gamma^{\rm ch}=i\gamma^0\gamma^1\gamma^2\gamma^3= \mathrm{diag}(-1,-1,1,1)$; the upper two components of a dark spinor
+form its left-handed part $\mho_L$ ($\gamma^{\rm ch}=-1$) and the lower two its right-handed part $\mho_R$. With the
+second Pauli matrix $\sigma_2$, the Lorentz-scalar pair operators of the two species are
+$\Delta_{LL}=\mho_{1L}^{\mathsf T}(i\sigma_2)\mho_{2L}$ and $\Delta_{RR}=\mho_{1R}^{\mathsf T}(i\sigma_2)\mho_{2R}$, and
+their combinations $\Delta_S=-(\Delta_{LL}+\Delta_{RR})$ and $\Delta_P=\Delta_{LL}-\Delta_{RR}$ are the scalar (spin
+zero and even parity, $0^+$) and the pseudoscalar ($0^-$) pair [C:MA-PARITY]. [Def] The Peccei-Quinn (PQ) rotation by an
+angle $\beta_{\rm PQ}$ acts on both species as $\mho_i\to e^{+i\beta_{\rm PQ}\gamma^{\rm ch}}\mho_i$. It multiplies
+$\mho_L$ by $e^{-i\beta_{\rm PQ}}$ and $\mho_R$ by $e^{+i\beta_{\rm PQ}}$, hence $\Delta_{LL}$ by
+$e^{-2i\beta_{\rm PQ}}$ and $\Delta_{RR}$ by $e^{+2i\beta_{\rm PQ}}$, so that
+$\Delta_S\to\cos(2\beta_{\rm PQ})\,\Delta_S+i\sin(2\beta_{\rm PQ})\,\Delta_P$: it rotates the scalar pair into the
+pseudoscalar one. The zeugon coupling and the contact term contain the dark spinors only through vector currents, which
+do not change under it; the mass term does. In the effective description of Section 6 the pair operators are represented
+by pair fields with the same charges and parity, denoted by the same letters.
 
 **A remark on the word superfluid.** The pair carries the charge $q_\Delta$ of the gauged $\mathrm U(1)_\zeta$. A gauge
 symmetry cannot be broken spontaneously in the strict sense (Elitzur's theorem): without a fixed gauge only
@@ -282,12 +283,14 @@ $$\int\mathcal D\Delta\,\mathcal D\Delta^*\;\exp\!\Big\{i\!\int\!d^4x\Big[-\frac
 with a constant $\mathcal N$, is obtained by completing the square, $\Delta\to\Delta+G\Phi$. This is the
 Hubbard-Stratonovich identity: the quartic term $G\,\Phi^\dagger\Phi$ is traded for a term quadratic in the fermions.
 The fermions can then be integrated out, which gives an effective potential for $\Delta$ alone. At its minimum
-$\Delta$ is the pair condensate. The current-current interaction of the model, rearranged into pair operators,
-contains $\Phi^\dagger\Phi$ in its scalar part with the coefficient $+G_{\rm 4f}$ [C:MA-FIERZSP]; it is attractive when
-$G_{\rm 4f}>0$, and that sign is an assumption of the model [A:AS-ATTR].
+$\Delta$ is the pair condensate. The current-current interaction of the model, rewritten by a *Fierz rearrangement*
+(the identity that rewrites a product of two fermion bilinears as a sum of products of other bilinears, with the four
+fermion fields in another order) as a sum of products of pair operators, contains $\Phi^\dagger\Phi$ in its scalar
+part with the coefficient $+G_{\rm 4f}$ [C:MA-FIERZSP]; it is attractive when $G_{\rm 4f}>0$, and that sign is an
+assumption of the model [A:AS-ATTR].
 
-**The HS potential.** [Def] For a constant pair field and a constant total coupling $K$ (in the units of $\kappa$) the
-HS potential, measured from the normal vacuum, is
+**The HS potential.** [Def] For a constant pair field and a constant projected coupling $K$ (defined below, in the
+units of $\kappa$) the HS potential, measured from the normal vacuum, is
 $$V_{\rm HS}(\Delta)=\frac{\Delta^2}{4\pi^2K}-\mathrm{Loop}(\Delta^2).$$
 The first term is the cost of the auxiliary field, the second the energy gained by the fermions when they acquire the
 pair amplitude $\Delta$. By Worked example 1, $dV_{\rm HS}/d\Delta=2\Delta\big[1-K\tilde I(\Delta^2)\big]/(4\pi^2K)$, so the gap condition is
@@ -314,9 +317,11 @@ $W(u)=\int_0^udk^2\,w(k)$, the double integral of $w(p)\,w(k)/\max(p^2,k^2)$ equ
 $2\int_0^{\Lambda_{\rm UV}^2}dp^2\,w(p)\,W(p^2)/p^2$, by the symmetry of the integrand. Because $w(k)$ increases with
 $k^2$, its mean $W(u)/u$ over the interval from $0$ to $u$ increases with $u$, so $W(u)/u\le W(\Lambda_{\rm UV}^2)$ in
 units of the cutoff, and the double integral is at most $2\,W(\Lambda_{\rm UV}^2)^2$. Hence
-$\langle\!\langle\bar D\rangle\!\rangle\le2$ and $K\le\kappa+2\lambda_g\le\kappa+2\lambda$; the programs confirm the
-bound on a grid of pair amplitudes and zeugon masses [C:CS-KSMAX]. For every set of couplings at which this document
-uses the constant-gap methods, $\kappa+2\lambda\le1.45$ [C:CS-KSMAX].
+$\langle\!\langle\bar D\rangle\!\rangle\le2$ and $K\le\kappa+2\lambda_g\le\kappa+2\lambda$ [Def]. On a grid of pair
+amplitudes and zeugon masses the programs find values of the average up to $2.0012$ (Rust) and $2.0122$ (Python), at
+$\Delta=10^{-4}$ and $M_\zeta=0$, slightly above the exact bound; the excess is the error of the quadrature at $p=k$,
+where the integrand $1/\max(p^2,k^2)$ has a kink [C:CS-KSMAX]. For every set of couplings at which this document uses
+the constant-gap methods, $\kappa+2\lambda\le1.45$ [C:CS-KSMAX].
 
 **Why the zeugon cannot simply be replaced by a contact interaction.** One might try to treat the zeugon as heavy and
 replace its exchange by a contact interaction of strength $2g_\zeta^2/M_\zeta^2$. But the zeugon gets its mass from the
@@ -325,16 +330,16 @@ bound as $\Delta\to0$. The left side $K\tilde I$ of the gap condition then excee
 [C:CS-NAIVEHS]: the local gap equation has no root and the "solution" runs away. The momentum dependence of zeugon
 exchange must be kept, which is what the projection above does.
 
-**Worked example 3 (the amplitude mode at the pair-breaking threshold, for a frozen coupling).** Hold the total coupling $K$ fixed
-at its value at the solution. Differentiate the gap condition once more: at a root of $K\tilde I=1$, and with
-$\tilde I\,'=-\tilde I_2$ from Worked example 1,
-$V_{\rm HS}''(\Delta)=4\Delta^2\tilde I_2(\Delta^2)/(4\pi^2)=16\,\Delta^2\,\mathcal I_2(\Delta^2)$. Section 6 shows that,
-if the modulus of the pair field has the kinetic coefficient $Z_\Delta=2\mathcal I_2$ [A:AS-DERIV], its mass is
+**Worked example 3 (the amplitude mode at the pair-breaking threshold, for a frozen coupling).** Hold the projected
+coupling $K$ fixed at its value at the solution. Differentiate the gap condition once more: at a root of $K\tilde I=1$,
+and with $\tilde I\,'=-\tilde I_2$ from Worked example 1,
+$V_{\rm HS}''(\Delta)=4\Delta^2\tilde I_2(\Delta^2)/(4\pi^2)=16\,\Delta^2\,\mathcal I_2(\Delta^2)$. Section 6 shows
+that, if the modulus of the pair field has the kinetic coefficient $Z_\Delta=2\mathcal I_2$ [A:AS-DERIV], its mass is
 $m_\sigma^2=V''/(4\mathcal I_2)$; hence $m_\sigma^2=4\Delta^2$, $m_\sigma=2\Delta$ [C:CS-HSAMP]. Under these two
 conditions (frozen $K$, and the assumed kinetic coefficient) the amplitude mode sits exactly at the threshold for
 breaking a pair into two fermions of mass $\Delta$. In the full HS potential $K$ depends on $\Delta$ through the
-projection; that dependence would shift $m_\sigma$, as it does in the KS method below, and it is not included in the
-HS entries of the tables, which use $K$ frozen at the solution [C:CS-HSAMP].
+projection; that dependence would shift $m_\sigma$, as it does in the KS method below, and it is not included in the HS
+entries of the tables, which use $K$ frozen at the solution [C:CS-HSAMP].
 
 ![Critical lines in the plane of the contact coupling $\kappa$ and the zeugon coupling $\lambda$, Feynman gauge. Solid: CJT ladder, $\kappa_c=(1+\sqrt{1-4\lambda})^2/4$, with the numerical points; dashed: constant gap (HS and KS), $\kappa_c=1-2\lambda$. Above a line the corresponding method finds a superfluid. The three benchmark sets A, R and Z are marked [C:CS-CJTCRIT] [C:CS-CONSTCRIT].](../figures/condensate/fig_critical_lines.pdf)
 
@@ -484,7 +489,7 @@ that case the one-axion state at rest is the first excited state of the whole th
 zeugon is.
 
 **Why the scalar pair and not the pseudoscalar.** The channel competition of Section 7 cannot distinguish the
-Lorentz-scalar pair ($J^P=0^+$) from the pseudoscalar pair ($0^-$): the two are $\gamma_5$ partners, which have the
+Lorentz-scalar pair ($0^+$) from the pseudoscalar pair ($0^-$): the two are $\gamma_5$ partners, which have the
 same critical coupling for a reason of symmetry given in Section 7.1 [Def] [C:CH-G5], and at $m_\mho=0$ they are
 related by a Peccei-Quinn rotation. The bare mass decides. With a pseudoscalar
 pair the quasi-particle masses would be $|\Delta-m_\mho|$ and $\Delta+m_\mho$ [C:CS-BDGP], and for a condensate
@@ -784,16 +789,20 @@ neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the en
 | viable couplings | eleven of twelve grid points, including set A; the excluded point lies on the constant-gap critical line | C:MC-WINDOW, C:MC-WINDOWX |
 
 **Results checked in one language only.** Most results are computed in Rust and checked in Python or in the Wolfram
-Language. The following were computed in one language only: the completeness of the structure lists of the pair
-channels, the normalization of the contact operator and the equality of each channel with its $\gamma_5$ partner,
-which Section 7.1 also derives from a symmetry [C:CH-CLOSURE] [C:CH-CONTACT] [C:CH-G5], the grid convergence of set A
-[C:CS-GRID], the unboundedness of the constant-gap CJT functional [C:CS-KSBOUND], the viable window [C:MC-WINDOW],
-and, among the results of set A in the Feynman gauge [C:CS-SETA], the values of $V_{\rm min}$, of the projected
-coupling $K$ and of the KS ratio $m_\sigma/\Delta$, in Rust (the pair amplitudes and the zeugon masses of set A are also
-computed in Python, and the CJT axion mass is computed in Rust and in Python [C:CS-CJTAX]); and the symbolic results
-of Section 6, namely the relation between the mixing angle and the axion phase, the effective field equations, the
-axion decay constant, the equality of KS and HS at a stationary point and the Pagels-Stokar formula for a constant
-pair amplitude [C:CS-ANGLE] [C:CS-EFT] [C:CS-FAX] [C:CS-KSHS] [C:CS-PS], in the Wolfram Language.
+Language. The following were computed in one language only: the normalization of the contact operator and the equality
+of each channel with its $\gamma_5$ partner, which Section 7.1 also derives from a symmetry [C:CH-CONTACT] [C:CH-G5],
+the grid convergence of set A [C:CS-GRID], the unboundedness of the constant-gap CJT functional [C:CS-KSBOUND], and,
+among the results of set A in the Feynman gauge [C:CS-SETA], the values of $V_{\rm min}$, of the projected coupling $K$
+and of the KS ratio $m_\sigma/\Delta$, in Rust (the pair amplitudes and the zeugon masses of set A are also computed in
+Python, and the CJT axion mass is computed in Rust and in Python [C:CS-CJTAX]); and the symbolic results of Section 6,
+namely the relation between the mixing angle and the axion phase, the effective field equations, the axion decay
+constant, the equality of KS and HS at a stationary point and the Pagels-Stokar formula for a constant pair amplitude
+[C:CS-ANGLE] [C:CS-EFT] [C:CS-FAX] [C:CS-KSHS] [C:CS-PS], in the Wolfram Language. Two results are also checked in
+Python. Python projects the kernel applied to every structure of each of the twelve pair channels onto the structures of
+its list, at momenta, zeugon masses and gauges other than those of Rust; the largest residual is $6.4\times10^{-16}$ of
+the size of the integrand, the level of rounding, while a control list without one structure leaves $1.7\times10^{-2}$,
+so no structure is missing [C:CH-CLOSURE]. And Python recomputes the four requirements of the viable window at its
+eleven viable points with its own solvers and finds all eleven viable [C:MC-WINDOW].
 
 **Assumptions.** The ladder truncation with a sharp cutoff, solved in the Feynman and the Landau gauge
 [A:AS-LADDER]; the form of the contact interaction, a product of the currents of the two species with no term of
@@ -860,6 +869,9 @@ with dark matter or dark energy is also NOT COMPUTED here.
 * **Feynman and Landau gauges**: the choices $\xi=1$ and $\xi=0$ of the gauge parameter in the zeugon propagator.
 * **Fermion determinant**: the determinant of the inverse fermion propagator, which the integral over the fermion
   fields produces; its logarithm enters the effective potential.
+* **Fierz rearrangement**: the identity that rewrites a product of two fermion bilinears as a sum of products of
+  other bilinears, with the four fermion fields in another order; here it rewrites the product of the currents of
+  the two species as a sum of products of pair operators.
 * **$\gamma_5$ partner**: the pair channel obtained by multiplying every Dirac structure of a channel by $\gamma_5$.
 * **Gap**: the least energy needed to create one fermionic excitation at rest in the paired vacuum. For a constant pair
   amplitude $\Delta$ it is $\sqrt{\Delta^2+m_\mho^2}$, equal to $\Delta$ when $m_\mho=0$; for the momentum-dependent CJT
@@ -954,10 +966,10 @@ with dark matter or dark energy is also NOT COMPUTED here.
 | $m_1,m_2$ | dynamical Dirac masses of the two species (Section 7.2) |
 | $G_{\rm 4f}$ | strength of the four-fermion contact interaction |
 | $\Lambda_{\rm UV}$ | momentum cutoff, the unit of all numbers |
-| $\kappa$ | $G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$, dimensionless contact coupling |
+| $\kappa$ | $G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$, dimensionless contact coupling (also written $\kappa_{\rm 4f}$, with the label of the four-fermion term) |
 | $\kappa_c$ | critical value of $\kappa$ at given $\lambda$: on the CJT critical line (Section 3) or on the constant-gap line $\kappa_c=1-2\lambda$ (Section 4), Feynman gauge; in the Landau gauge $\lambda$ is replaced by $\tfrac34\lambda$ |
 | $\alpha_c$ | critical value of $\alpha_{\rm eff}$ of the massless ladder: $\pi/4$ (Feynman gauge), $\pi/3$ (Landau gauge) |
-| $\lambda$, $\lambda_g$ | $\alpha_{\rm eff}/\pi=2\alpha_\zeta/\pi$, dimensionless zeugon coupling; zeugon kernel strength, $\lambda$ (Feynman) or $\tfrac34\lambda$ (Landau) |
+| $\lambda$, $\lambda_g$ | $\alpha_{\rm eff}/\pi=2\alpha_\zeta/\pi$, dimensionless zeugon coupling (also written $\lambda_\zeta$); zeugon kernel strength, $\lambda$ (Feynman) or $\tfrac34\lambda$ (Landau) |
 | $\xi$, $R_\xi$ | gauge parameter ($1$ Feynman, $0$ Landau); the family of covariant gauges with parameter $\xi$ |
 | $k^0$, $k_4$ | time component of a Minkowski momentum; its Euclidean counterpart, $k^0=ik_4$ |
 | $p$, $k$ | external and loop Euclidean momenta (four-vectors), and their lengths |
@@ -981,14 +993,14 @@ with dark matter or dark energy is also NOT COMPUTED here.
 | $G$, $G_c$ | coupling of the Hubbard-Stratonovich identity; critical contact coupling $1/(4\mathcal I(0))$ |
 | $\Phi$, $\mathcal C$ | pair operator and the matrix that makes it a Lorentz scalar |
 | $\mathcal D\Delta\,\mathcal D\Delta^*$, $\mathcal N$ | integration measure of the auxiliary field; a constant factor |
-| $\Delta$, $\Delta(x)$ | constant pair amplitude of HS and KS; the auxiliary field of the Hubbard-Stratonovich identity (Section 4) and the pair field of the effective description (Section 6), whose value in the ground state is the pair amplitude |
+| $\Delta$, $\Delta(x)$ | the pair field: the auxiliary field of the Hubbard-Stratonovich identity (Section 4), which is also the field of the effective description (Section 6); in the vacua of HS and KS it is constant, and its value there, the pair amplitude of these methods, is written $\Delta$ without an argument |
 | $\Delta_s$ | constant pairing potential of the KS reference system |
 | $\Delta_{LL},\Delta_{RR}$, $v$ | left- and right-handed Lorentz-scalar pair fields and their common modulus |
 | $\Delta_S,\Delta_P$ | scalar ($0^+$) and pseudoscalar ($0^-$) pair combinations |
-| $J^P$ | spin and parity |
+| $0^+$, $0^-$ | spin zero with even and with odd parity |
 | $\beta_{\rm PQ}$ | angle of the Peccei-Quinn rotation |
 | $\beta$ | parameter of the axial rotation of species 1 alone (Section 7.1) |
-| $K$, $K_*$ | projected total coupling of the constant-gap methods; the value $2.326$ of $K$ above which the second stationary point of KS is a minimum (Section 5) |
+| $K$, $K_*$ | projected coupling of the constant-gap methods; the value $2.326$ of $K$ above which the second stationary point of KS is a minimum (Section 5) |
 | $\langle\!\langle\bar D\rangle\!\rangle$, $w(k)$, $W(u)$ | weighted average of $\bar D$; its weight $k^2/(k^2+\Delta^2)$; the integral $\int_0^udk^2\,w(k)$, with $u$ a squared momentum (Section 4) |
 | $V_{\rm CJT}$, $V_{\rm HS}$, $V_{\rm KS}$ | the three effective potentials |
 | $V^X$, $V^X_{\rm ax}$ | potential of the pair modulus and axion potential of method $X$ (also written $V^{\rm HS}$, $V^{\rm KS}$) |
@@ -1006,7 +1018,7 @@ with dark matter or dark energy is also NOT COMPUTED here.
 | $m_{\rm ax}$, $m_\sigma$ | axion mass, amplitude-mode mass |
 | $J_\Sigma$ | $\int_k\Sigma^2/(k^2+\Sigma^2)^2$ |
 | $O(4)$ | rotation group of Euclidean four-vectors |
-| $J$, $c$ | $O(4)$ spin of a pair channel; label of a channel |
+| $J$, $c$ | $O(4)$ spin of a pair channel, the only meaning of $J$; label of a channel |
 | $\chi(p)$ | $4\times4$ matrix amplitude of a pair |
 | $\mathcal A_c$, $\mathcal A^{\rm contact}_c$ | linearized zeugon operator and contact operator of channel $c$ |
 | $\varepsilon_c$, $\lambda_c$, $r_c$ | leading eigenvalue of $\mathcal A_c$, critical zeugon coupling $1/\varepsilon_c$, critical scaling of both couplings |

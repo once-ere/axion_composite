@@ -1,6 +1,6 @@
 ---
 title: "The dark spinor, its symmetry group, its potential and the zeugon"
-subtitle: "Stage 2 of PROJECT axion_composite: the model, its symmetries, the pattern of their breaking, and the composite axion (revision 5.1, after the comparison with seven published papers)"
+subtitle: "Stage 2 of PROJECT axion_composite: the model, its symmetries, the pattern of their breaking, and the composite axion (revision 6, which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
 date: "2026-12-08"
 ---
 
@@ -21,7 +21,9 @@ field of its own, the **zeugon**. We show, step by step, that
    term, whose form (one field of each species) and attractive sign we *assume* [A:AS-NOSAME] [A:AS-ATTR], gives the
    operator of such a pair, of spin zero,
    a nonzero vacuum expectation value [C:CS-SETA] [C:CH-COMB]: the vacuum becomes a condensate of pairs (*Cooper
-   pairs*);
+   pairs*). This is found with the gap equations in the ladder truncation (Section 6.1) [A:AS-LADDER], among the
+   pair channels whose O(4) spin, the spin defined after the rotation to Euclidean momenta (Section 6.2), is at most
+   two; channels of higher spin are assumed to bind more weakly [A:AS-JMAX];
 3. when such pairs condense in the vacuum, the symmetries break in a definite pattern: the Lorentz group
    $\mathrm{SL}(2,\mathbb C)$ survives, two abelian groups survive (one of them only when the bare mass of the dark
    spinor vanishes) [C:MA-BREAK2] [C:MA-QUOT], the zeugon becomes massive by the Higgs mechanism [C:CS-EFT], and one
@@ -29,6 +31,9 @@ field of its own, the **zeugon**. We show, step by step, that
 4. the paired vacuum is stable against the competing *dynamical Dirac mass* of a single species, for the couplings
    used below (benchmark set A) and with the four-fermion term of the assumed form [A:AS-NOSAME], but not for the
    two sets with the larger zeugon coupling $\lambda_\zeta=0.3$ that were also computed (Section 6.2) [C:MC-STAB];
+   this stability is computed in the ladder truncation [A:AS-LADDER] and, for the two methods whose pair amplitude
+   does not depend on momentum, with the momentum-dependent kernel in their own background (Section 6.2)
+   [A:AS-MASSBG];
 5. the symmetry breaks once, and only once: one condensate both gives the zeugon its mass and produces the axion
    [C:SP-ONEBREAK];
    charge conjugation is an exact symmetry under which the zeugon is odd and the axion even, and the zeugon is the
@@ -103,17 +108,18 @@ $\Delta_{\rm LL}=\mho_{1\rm L}^{\mathsf T}\mathsf E\,\mho_{2\rm L}$ and $\Delta_
 right pair operators, and $\Delta_S=\mho_1^{\mathsf T}\mathsf{Sing}\,\mho_2=-(\Delta_{\rm LL}+\Delta_{\rm RR})$,
 $\Delta_P=\mho_1^{\mathsf T}C\,\mho_2=\Delta_{\rm LL}-\Delta_{\rm RR}$ the scalar and pseudoscalar pair operators.
 
-**Lorentz transformations.** [Def] An element $\mathbf g$ of $\mathrm{SL}(2,\mathbb C)$ (a complex $2\times2$ matrix
-$M$ of determinant one) acts on a Dirac spinor through $\mathsf S_{\rm LL}(\mathbf g)=\mathrm{diag}\big((M^\dagger)^{-1},M\big)$.
-Both pair matrices are antisymmetric and Lorentz invariant, $\mathsf S^{\mathsf T}\mathsf{Sing}\,\mathsf S=\mathsf{Sing}$ and
+**Lorentz transformations.** [Def] An element $\mathbf g$ of $\mathrm{SL}(2,\mathbb C)$ (a complex $2\times2$ matrix $M$
+of determinant one) acts on a Dirac spinor through
+$\mathsf S_{\rm LL}(\mathbf g)=\mathrm{diag}\big((M^\dagger)^{-1},M\big)$. Both pair matrices are antisymmetric and
+Lorentz invariant, $\mathsf S^{\mathsf T}\mathsf{Sing}\,\mathsf S=\mathsf{Sing}$ and
 $\mathsf S^{\mathsf T}C\,\mathsf S=C$ [C:MA-PAIRLOR]. Because they are antisymmetric, the pair operators of
 anticommuting fields do not cancel: for example
 $\mho^{\mathsf T}\mathsf{Sing}\,\mho=\sum_{n,n'}\mathsf{Sing}_{nn'}\mho_n\mho_{n'}$ of a single species pairs an
 antisymmetric matrix with antisymmetric products of fields, so it is not identically zero [Def], and it is a Lorentz
 scalar [C:MA-PAIRLOR]. Under parity, $\gamma^{0\mathsf T}\mathsf{Sing}\,\gamma^0=+\mathsf{Sing}$ and
-$\gamma^{0\mathsf T}C\gamma^0=-C$, so $\Delta_S$ is a scalar ($J^P=0^+$) and $\Delta_P$ a pseudoscalar ($0^-$)
-[C:MA-PARITY]. Note the labels: the *scalar* pair contains the matrix $\gamma^{\rm ch}$, and the pair without it is the
-*pseudoscalar* one, because $C$ itself is odd under parity [C:MA-PARITY].
+$\gamma^{0\mathsf T}C\gamma^0=-C$, so $\Delta_S$ is a scalar (spin zero and even parity, $0^+$) and $\Delta_P$ a
+pseudoscalar ($0^-$) [C:MA-PARITY]. Note the labels: the *scalar* pair contains the matrix $\gamma^{\rm ch}$, and the
+pair without it is the *pseudoscalar* one, because $C$ itself is odd under parity [C:MA-PARITY].
 
 # 4. The symmetry group $\mathrm{cg}\rtimes\mathrm{ncg}$
 
@@ -286,8 +292,9 @@ the same $\kappa_{\rm 4f}$ and no zeugon none of the three methods finds one [C:
 mediates the pairing [C:CS-MEDIATE]. The ladder depends on the gauge chosen for the zeugon propagator. [Def] Two gauges are used: the
 *Feynman gauge*, in which the Euclidean propagator of a zeugon of momentum $\ell$ is $\delta_{\mu\nu}/(\ell^2+M_\zeta^2)$,
 and the *Landau gauge*, in which it is $(\delta_{\mu\nu}-\ell_\mu\ell_\nu/\ell^2)/(\ell^2+M_\zeta^2)$, with
-$\delta_{\mu\nu}$ the Kronecker symbol. Set A is paired in all three methods in the Feynman gauge [C:CS-SETA] and in
-the Landau gauge [C:MC-SETA-L].
+$\delta_{\mu\nu}$ the Kronecker symbol and $M_\zeta$ the mass of the zeugon, which it acquires in the paired vacuum by
+the Higgs mechanism (Section 6.4) [C:CS-EFT] and which the programs determine together with the pair amplitude
+[C:CS-SETA]. Set A is paired in all three methods in the Feynman gauge [C:CS-SETA] and in the Landau gauge [C:MC-SETA-L].
 
 **Why set A.** Set A is one representative point of a window of couplings. On the grid
 $\kappa_{\rm 4f}\in\{0.8,0.9,0.95\}$, $\lambda_\zeta\in\{0.10,0.15,0.20,0.25\}$ every point except $(0.8,0.10)$ meets every
@@ -304,7 +311,12 @@ neighbours on the grid, $(0.8,0.15)$, $(0.95,0.15)$, $(0.9,0.10)$ and $(0.9,0.20
 
 **Pair channels.** Among the pair channels of one $\mho_1$ and one $\mho_2$ (the *mixed-species* channels) of spin
 $J\le2$, computed with the full momentum dependence, the contact term and the zeugon, the two spin-zero pairs
-$\{\Delta_S,\Delta_P\}$ need the smallest coupling; in set A they form the only unstable pair channel [C:CH-COMB].
+$\{\Delta_S,\Delta_P\}$ need the smallest coupling, in both gauges [C:CH-COMB]. In set A, in the Feynman gauge and with
+the zeugon mass $M_\zeta^2=0.0064$ (in units of the cutoff) used for this comparison, they form the only one of these
+channels in which the vacuum without a condensate is unstable towards pairing: the leading eigenvalue of the ladder
+kernel of a channel, linearized about that vacuum, is $1.197$ for them and at most $0.327$ for every other channel
+[C:CH-COMB]. [Def] A channel is unstable when this eigenvalue exceeds one: a small pair amplitude in it then grows when
+the linearized gap equation is iterated.
 [Def] Here the *O(4) spin* $J$ of a channel is defined after the rotation to Euclidean momenta, which turns the Lorentz
 group into the rotation group $O(4)$ of four-dimensional Euclidean space: it is the rank of the irreducible $O(4)$
 tensor, built from Dirac matrices and the direction of the momentum, by which the pair amplitude of the channel
@@ -339,7 +351,9 @@ zeugon coupling of the pair. The
 computation gives:
 
 * in set A the paired vacuum is stable against small Dirac masses of both species, in all three methods and in both
-  gauges [C:MC-STAB]; in the CJT method, the only one used for this comparison, its energy lies far below that of a
+  gauges [C:MC-STAB]; for HS and KS, whose pair amplitude does not depend on momentum, the stability is computed with
+  the momentum-dependent ladder kernel, in the background of their constant pair amplitude and with their own zeugon
+  mass [A:AS-MASSBG]; in the CJT method, the only one used for this comparison, its energy lies far below that of a
   vacuum with a dynamical mass of species 1 alone, within the CJT energy functional, which leaves out parts of the
   two-loop functional of the same approximation whose size is NOT COMPUTED [C:MC-MASSPH] [C:CS-CJTSTAT];
 * for the two sets computed with the larger zeugon coupling $\lambda_\zeta=0.3$, set R ($\kappa_{\rm 4f}=0.45$) and
@@ -360,8 +374,8 @@ modes of the quasi-particles, to which each fermionic mode contributes minus hal
 pseudoscalar pair are equivalent at $m_\mho=0$ (worked example 3). With a mass,
 the scalar pair gives every quasi-particle the mass $\sqrt{\Delta^2+m_\mho^2}$ [C:CS-BDGS], the pseudoscalar pair gives
 $|\Delta-m_\mho|$ and $\Delta+m_\mho$ [C:CS-BDGP], and the zero-point energy is lower for the scalar pair
-[C:CS-SELS]. The mass term therefore selects the condensate $J^P=0^+$, of spin $S=0$: this is the *superfluid* solution
-of the model, a vacuum with a condensate of charged pairs (Section 6.3 explains the name).
+[C:CS-SELS]. The mass term therefore selects the condensate $0^+$, of spin $S=0$ and even parity: this is the
+*superfluid* solution of the model, a vacuum with a condensate of charged pairs (Section 6.3 explains the name).
 
 ## 6.3 Which symmetries survive
 
@@ -390,10 +404,12 @@ of cg leaves both condensates invariant [C:MA-QUOT]. [Def] The element $-1_2$ of
 rotation by $2\pi$, also multiplies every spinor by $-1$, since $\mathsf S_{\rm LL}(-1_2)=-1_4$, and it leaves every
 boson invariant; on the fields of the model it therefore acts like the common element of A3 and D3. This fixes how
 the factors of the unbroken group are glued together and changes none of the statements about which symmetries are
-broken. When $m_\mho\neq0$ the mass term breaks A3 explicitly, and only $\mathrm U(1)_{\rm D3}$ remains exact
-[C:MA-BREAK2]: UNK is an approximate symmetry, exact in the limit $m_\mho\to0$ provided that the effects of its
-anomaly (Section 7) are neglected, as this document assumes [A:AS-NOINST], and that no other explicit breaking is
-present (Section 7) [A:AS-PQQUAL].
+broken. The formula above displays the group before this last identification: the element made of $-1_2$ and the
+rotation by $\pi$ of A3 acts on every field as the identity, so the group that acts faithfully on the fields is the
+quotient of the displayed group by the group $\mathbb Z_2$ that this element generates [Def]. When $m_\mho\neq0$ the
+mass term breaks A3 explicitly, and only $\mathrm U(1)_{\rm D3}$ remains exact [C:MA-BREAK2]: UNK is an approximate
+symmetry, exact in the limit $m_\mho\to0$ provided that the effects of its anomaly (Section 7) are neglected, as this
+document assumes [A:AS-NOINST], and that no other explicit breaking is present (Section 7) [A:AS-PQQUAL].
 
 **The two phase modes.** Two generators are broken, so there are two phase modes. Write
 $\theta_\pm=\tfrac12(\theta_{\rm L}\pm\theta_{\rm R})$. The even combination $\theta_+$ is shifted by $\mathrm U(1)_\zeta$,
@@ -629,9 +645,9 @@ the one-loop statement only says that the assumption is stable at that order.
 | field content | two species of a four-component Grassmann Dirac field, zeugon charges $+2$, $-1$; no Standard Model charge | [Def] [A:AS-NOSM] |
 | symmetry group | $\mathrm{cg}\rtimes\mathrm{ncg}=\mathrm{SL}(2,\mathbb C)\ltimes(\mathrm{cg}\times\mathrm T_4)$, cg the torus of chiral phases generated by $\zeta$ (gauged), D3, PQ, A3 | [C:MA-GROUP2] |
 | potential | $V_{\rm ds}$: mass term (equal for the two species) plus the current-current quartic term $J_1\cdot J_2$ of assumed form and attractive sign; it is not the low-energy limit of vector exchange | [Def] [A:AS-EQMASS] [A:AS-NOSAME] [A:AS-ATTR] [C:SP-VECBOUND] |
-| attraction into $S=0$ | the spin-zero pair doublet leads the mixed-species pair channels; set A is stable against a dynamical mass, with the contact term of assumed form | [C:CH-COMB] [C:MC-STAB] [A:AS-NOSAME] |
+| attraction into $S=0$ | the spin-zero pair doublet leads the mixed-species pair channels of O(4) spin $J\le2$, higher spins being assumed weaker; set A is stable against a dynamical mass, with the contact term of assumed form and, for HS and KS, the momentum-dependent kernel in their own background; all in the ladder truncation | [C:CH-COMB] [C:MC-STAB] [A:AS-NOSAME] [A:AS-JMAX] [A:AS-MASSBG] [A:AS-LADDER] |
 | parity of the condensate | $0^+$, selected by the mass term | [C:CS-SELS] |
-| breaking pattern | $\to\mathrm{SL}(2,\mathbb C)\ltimes\big((\mathrm U(1)_{\rm A3}\times\mathrm U(1)_{\rm D3})/\mathbb Z_2\times\mathrm T_4\big)$; A3 exact only at $m_\mho=0$, if instanton effects and other explicit breaking are neglected | [C:MA-BREAK2] [C:MA-QUOT] [A:AS-NOINST] [A:AS-PQQUAL] |
+| breaking pattern | $\to\mathrm{SL}(2,\mathbb C)\ltimes\big((\mathrm U(1)_{\rm A3}\times\mathrm U(1)_{\rm D3})/\mathbb Z_2\times\mathrm T_4\big)$, which acts faithfully on the fields only after $-1_2$ is identified with the rotation by $\pi$ of A3; A3 exact only at $m_\mho=0$, if instanton effects and other explicit breaking are neglected | [C:MA-BREAK2] [C:MA-QUOT] [A:AS-NOINST] [A:AS-PQQUAL] |
 | number of breakings | one, and only one: the pair condensate gives the zeugon its mass and produces the axion; set A is stable against a second, zeugon-neutral condensate (a dynamical Dirac mass) and lies below it within the CJT functional, and a phase with both condensates is NOT COMPUTED | [C:SP-ONEBREAK] [C:MC-STAB] [C:MC-MASSPH] [A:AS-NOSAME] |
 | charge conjugation | exact; zeugon odd, axion even; the zeugon is the lightest odd state and is stable | [C:SP-CPARITY] [C:SP-CVAC] [C:SP-ZSTABLE] |
 | zeugon | spin one, mass by the Higgs mechanism, $\rho_\zeta=1$ while D3 is unbroken | [C:CS-EFT] [C:MA-CUST] |
@@ -642,12 +658,13 @@ the one-loop statement only says that the assumption is stable at that order.
 
 **Results checked in one language only.** The following computed results were checked in one programming language
 only: the block forms of the charge-conjugation matrix and of the pair matrix [C:MA-EXPLICIT], in Python; the equality
-of each pair channel with its $\gamma^{\rm ch}$ partner, which Section 6.2 also derives from a symmetry [C:CH-G5], and
-the window of viable couplings [C:MC-WINDOW], in Rust; and the symbolic results on the axion, namely its parity and its
+of each pair channel with its $\gamma^{\rm ch}$ partner, which Section 6.2 also derives from a symmetry [C:CH-G5], in
+Rust; and the symbolic results on the axion, namely its parity and its
 PQ charge [C:MA-AXPAR], the effective field equations and the Higgs relation of the zeugon [C:CS-EFT], the equality of
 the decay constants of the axion phase and of the eaten phase [C:CS-FAX], the relation between the mixing angle and the
 axion phase [C:CS-ANGLE] and the Pagels-Stokar formula for a constant pair amplitude [C:CS-PS], in the Wolfram
-Language.
+Language. The window of viable couplings was computed in Rust; Python recomputes the four requirements at its eleven
+viable points with its own solvers and finds all eleven viable [C:MC-WINDOW].
 
 The dark-matter and dark-energy interpretation of the axion and of the condensate is NOT COMPUTED in this document.
 
@@ -762,7 +779,7 @@ The dark-matter and dark-energy interpretation of the axion and of the condensat
 | $\Delta_{\rm LL}$, $\Delta_{\rm RR}$, $\Delta_S$, $\Delta_P$ | left, right, scalar and pseudoscalar pair operators; from Section 6.3 on also the pair fields that represent them |
 | $\lvert\mathcal O\rvert^2$, $\mathcal O_1$, $\mathcal O_2$ | $\mathcal O^\dagger\mathcal O$ for an operator $\mathcal O$; any two operators (worked example 3) |
 | $\mathbf g$, $M$, $\mathsf S_{\rm LL}$ | element of $\mathrm{SL}(2,\mathbb C)$, its $2\times2$ matrix, its spinor matrix |
-| $J^P$, $S$, $J$ | spin and parity of a state; spin of a pair; $O(4)$ spin of a pair channel (Section 6.2) |
+| $0^+$, $0^-$; $S$; $J$ | spin zero with even and with odd parity; spin of a pair; $O(4)$ spin of a pair channel (Section 6.2), the only meaning of $J$ |
 | $\mathrm T_4$ | group of space-time translations |
 | cg, ncg, XXX, UNK, $K_8$ | compact factor, Poincare group, $\mathrm{cg}\times\mathrm T_4$, $\mathrm U(1)_{\rm A3}$, the order-eight kernel |
 | $\mathbb Z_2$ | group of order two; in Section 6.3 the common element of $\mathrm U(1)_{\rm A3}$ and $\mathrm U(1)_{\rm D3}$ |
@@ -794,7 +811,7 @@ The dark-matter and dark-energy interpretation of the axion and of the condensat
 | $p^0$; $p_1,\dots,p_4$ | energy component of a momentum; components of a Euclidean momentum, $p^0=ip_4$ |
 | $\ell$, $\delta_{\mu\nu}$ | Euclidean momentum of the zeugon; Kronecker symbol |
 | $d_{\rm PS}$ | number of internal states summed in the formula of Pagels and Stokar; $1$ here |
-| $\Delta$ | constant pair amplitude of HS and KS; in Sections 6.3 and 6.4 the pair field of the effective Lagrangian |
+| $\Delta$ | the pair field: the auxiliary field of HS, which is also the field of the effective Lagrangian of Sections 6.3 and 6.4; in the vacua of HS and KS it is constant, and its value there is the pair amplitude of these methods |
 | $\lvert\Delta\rvert$, $\phi$, $\rho_0$ | modulus and phase of the pair field; modulus in the vacuum (the pair amplitude) |
 | $V(\lvert\Delta\rvert)$, $Z_\Delta$ | potential and kinetic coefficient of the pair field |
 | $v$, $\theta_{\rm L}$, $\theta_{\rm R}$, $\theta_\pm$ | modulus ($\rho_0^2=2v^2$) and phases of the pair fields in the vacuum, $\theta_\pm=\tfrac12(\theta_{\rm L}\pm\theta_{\rm R})$ |

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:31
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1122,7 +1122,9 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 ignored: Infinite glue shrinkage found in box being split [10]
 ignored: Infinite glue shrinkage fo
 und in box being split
-[11] [12] (./stage2_3_4_audit_round4.aux)
+[11]
+ignored: Infinite glue shrinkage found in box being split [12] [13] (./stage2_3_4_au
+dit_round4.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1134,10 +1136,10 @@ Package rerunfilecheck Info: File `stage2_3_4_audit_round4.out' has not changed
 Here is how much of TeX's memory you used:
  16629 strings out of 468168
  305167 string characters out of 5432815
- 900814 words of memory out of 5000000
+ 918814 words of memory out of 5000000
  45148 multiletter control sequences out of 15000+600000
  633391 words of font info for 105 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,8n,107p,1528b,566s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage2_3_4_audit_round4.pdf (12 pages).
+Output written on stage2_3_4_audit_round4.pdf (13 pages).

@@ -550,8 +550,10 @@ written: the checks ZR01 to ZR13 of the programs of the zeugon relic, in Rust (w
 (with IDA) and in Python, whose results are the ledger entries with names that begin with ZR. Revision 7 of S4 answers
 findings A3, B3 (for S4), B6, B7, C2, C5, D1, D2, D4 and E2. Its new checks were also run before the text: the window of
 couplings recomputed in Python (MP11-py), the onset of oscillation (DE11 in Rust, WD14 in the Wolfram Language), the
-range of the CPL fit (DE12, WD15) and the whole quintessence scan repeated in the Wolfram Language (WD16). The other
-findings are not yet resolved; they are listed after the table and are the next work of the project.
+range of the CPL fit (DE12, WD15) and the whole quintessence scan repeated in the Wolfram Language (WD16). Revision 6
+of the model document (S2) answers its findings B3, B8, C4, D5, D6 and E1, and revision 6 of the condensation
+document (S3) its findings B3, B4, C3, C4 and D3; finding B5 was answered in the ledger, and finding C3 for S2 and S4
+by revision 7.1 of S4. With these, every finding of the audit is answered.
 
 | item | resolution |
 |:--|:--|
@@ -571,7 +573,17 @@ findings are not yet resolved; they are listed after the table and are the next 
 | D2 | Revision 7, S4 Section 5: unweighted least squares on the 32 of 400 output points with $a\ge1/3$; the upper error of $w_a$ when the fitted $w_a$ lies above $-0.86$. The smallest indicator is $3.00$, $4.04$ and $4.59$ for the ranges $a\ge1/2$, $1/3$ and $1/4$ ($3.14$, $4.95$ and $6.24$ for $F\le M_{\rm Pl}$), and its position moves with the range, as the reviewer found [C:DD-CPLFIT]. |
 | D4 | Revision 7, S4 Section 2: the common phase of the two pair fields is absorbed by the zeugon, and half their difference is the axion phase, which $m_\mho$ makes light. |
 | E2 | Revision 7, S4 result 3, Section 5 and Section 8: the bound $27.39\,H_0$ holds for a constant pair amplitude, and $42.15\,H_0$ for set A [C:DD-FMAX]; Section 5 gives the Pagels-Stokar formula [R:LIT-PAGELS] and lists the bound for every momentum-dependent amplitude under NOT COMPUTED. |
+| B3 (S2, S3) | Revision 6 of S2 (Section 9) and of S3 (Section 9): the window of couplings and, in S3, the completeness of the lists of Dirac structures are no longer counted among the results checked in one language. Python recomputes the four requirements of the window at its eleven viable points and finds all eleven viable [C:MC-WINDOW]; it projects the kernel applied to every structure of each of the twelve channels onto the structures of its list, with the largest residual $6.4\times10^{-16}$ of the size of the integrand, against $1.7\times10^{-2}$ for a control list without one structure [C:CH-CLOSURE]. |
+| B4 | Revision 6, S3 Section 4: the bound $\langle\!\langle\bar D\rangle\!\rangle\le2$ is tagged as a derivation, and the text states the largest values on the grids, $2.0012$ (Rust) and $2.0122$ (Python) at $\Delta=10^{-4}$, $M_\zeta=0$, above the exact bound by the error of the quadrature at $p=k$ [C:CS-KSMAX]. |
+| B5 | Ledger: the statement of CH-LIMITS contains the extrapolated critical couplings $0.25002$ (Feynman) and $0.33336$ (Landau) and the tolerances $0.004$ and $0.005$ of the check [C:CH-LIMITS]; S3 already quoted them. |
+| B8 | Revision 6, S2 Section 6.2: the spin-zero doublet needs the smallest coupling in both gauges, and in set A, in the Feynman gauge with $M_\zeta^2=0.0064$, it is the only mixed-species channel of O(4) spin up to two in which the vacuum without a condensate is unstable, with the leading eigenvalue $1.197$ against at most $0.327$ [C:CH-COMB]. |
+| C3 | Revision 7.1 of S4, Appendix B: the rows of $C$, $p$, $\rho$, $s$, $w$, $M$, $t$, $U(r)$, $J_{1/4}$ and $\Gamma(\cdot)$ say which of the meanings of the other documents the letter does not have in S4, and the row of $\kappa$, $\lambda$ gives the labelled forms; revision 6 of S3, Appendix B, gives $\kappa_{\rm 4f}$ and $\lambda_\zeta$. No letter was renamed: each has one meaning within each document. |
+| C4 | Revision 6 of S2 and S3, Appendix B and the text: $\Delta$ has one meaning, the pair field, constant in the vacua of HS and KS, where its value is their pair amplitude; spin and parity are written $0^+$ and $0^-$ without a letter, so $J$ is only the O(4) spin; S3 calls $K$ the projected coupling everywhere. |
+| D3 | Revision 6, S3 Section 4 and Appendix A: the Fierz rearrangement is defined where it is first used. |
+| D5 | Revision 6, S2 Section 6.1: $M_\zeta$ is defined where it is first used, as the mass that the zeugon acquires in the paired vacuum by the Higgs mechanism (Section 6.4), determined by the programs together with the pair amplitude [C:CS-EFT] [C:CS-SETA]. |
+| D6 | Revision 6, S2 Section 6.3 and Section 9: the formula displays the group before the identification of $-1_2$ with the rotation by $\pi$ of A3; the group that acts faithfully on the fields is its quotient by the $\mathbb Z_2$ that this element generates. |
+| E1 | Revision 6, S2 items 2 and 4 of Section 1, Section 6.2 and the summary of Section 9: the condensation and its stability are stated with their assumptions, the ladder truncation [A:AS-LADDER], the neglect of channels of O(4) spin three and more [A:AS-JMAX], and the momentum-dependent kernel in the background of HS and KS for their stability against a Dirac mass [A:AS-MASSBG]. |
 | C1 | Revision 6, S4 Section 2, paragraph "Which method is used where": the axion scenario takes $F$ and $M_\zeta$ from CJT; the scenario of quasi-particles and zeugons (Sections 6 and 7) takes every quantity from the HS vacuum of set A, with $M_\zeta/F=1.720721$ and $M/F=4.139804$ [C:ZR-COUPL], so that its decay constant is $F=M/4.1398$ [C:ZR-BENCH]. |
 
-**Not yet resolved.** In S2: B3, B8, C3, C4, D5, D6 and E1. In S3: B3, B4, B5, C3, C4 and D3. Revisions 5 and 5.1 may have
-answered some of these in part; each will be checked against the current text, answered, and recorded here.
+**All findings answered.** Every finding of the reviewer's report has a row in the table above, which names the
+revision and the place of the answer.

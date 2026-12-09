@@ -415,3 +415,64 @@ AS-NOSM, which this document cites, was extended in the ledger: it now adds that
 the Standard Model and is not related to the neutrinos, because no term of the model contains a field of the Standard
 Model, as the task requires. Section 2 of this document already said so in its own words. No sentence of this document
 changed, and the gate passes it with 0 problems after the change of the ledger.
+
+# 12. Revision 6: the remaining findings of the fourth audit
+
+**Why.** After revisions 5 and 5.1, seven findings of the fourth independent audit about this document were still
+open. B3: the window of viable couplings was counted among the results checked in one language, although it states
+that the requirements hold at every point of the grid but one, a statement about the absence of an instability. B8:
+the statement that the spin-zero pair doublet is "the only unstable pair channel" of set A dropped its conditions,
+the Feynman gauge and the zeugon mass $M_\zeta^2=0.0064$ of the comparison. C3: several letters mean one thing in this
+document and another in the dark-matter document. C4: $\Delta$ had two meanings in the symbol table, and the letter
+$J$ two ($J^P$, spin and parity, and $J$, the O(4) spin). D5: Section 6.1 used $M_\zeta$ before Section 6.4 defines
+it. D6: the formula of the breaking pattern does not show that $-1_2$ of $\mathrm{SL}(2,\mathbb C)$ is identified
+with the common element of A3 and D3. E1: the introduction and the summary did not name the assumptions on which the
+condensation and its stability rest: the ladder truncation (AS-LADDER), the neglect of pair channels of O(4) spin
+three and more (AS-JMAX), and the kernel with which the stability of the HS and KS vacua against a Dirac mass is
+computed (AS-MASSBG), which the document did not mention at all. The work of this section was done on 2026-12-08,
+after the commit of revision 7 of the dark-matter document at 16:31 PST.
+
+**The checks came first (rule E6).** The one new statement of a computed result is the second language of the
+window. The Python check MP11 (`code/python/masschannel_check.py`, committed at 16:04 PST) recomputes the four
+requirements of the window at the eleven points that the Rust program finds viable, with its own solvers, and finds
+all eleven viable: the smallest pair amplitude over the points, the methods and the gauges is $0.0456$, and the largest
+eigenvalue of the response to a Dirac mass is $0.631$, below one. The ledger row MC-WINDOW names this check since the
+commit of 16:15 PST. The numbers added for B8 ($1.197$, $0.327$, $M_\zeta^2=0.0064$) are those of the ledger row
+CH-COMB and of its checks CH08-rs and CHW5, which state them in the Feynman gauge at that zeugon mass.
+
+**The text, finding by finding.**
+
+* B3: Section 9 no longer lists the window among the results checked in one language, and it says that the window
+  was computed in Rust and that Python recomputes its four requirements at the eleven viable points.
+* B8: Section 6.2 says that the spin-zero doublet needs the smallest coupling in both gauges, and that in set A, in
+  the Feynman gauge with $M_\zeta^2=0.0064$, it is the only one of the mixed-species channels of O(4) spin up to two
+  in which the vacuum without a condensate is unstable, with the leading eigenvalues $1.197$ and at most $0.327$; it
+  defines the instability of a channel by a leading eigenvalue above one.
+* C3: no change in this document. The letters at issue ($C$, $\rho$, $U$, $\Gamma$ here) keep their meanings, and the
+  symbol table of the dark-matter document marks them with the meanings that they do not have there (its revision
+  7.1). This document already wrote $\kappa_{\rm 4f}$ and $\lambda_\zeta$ and said that they are also written $\kappa$
+  and $\lambda$.
+* C4: the row of $\Delta$ in Appendix B gives one meaning, the pair field, which is constant in the vacua of HS and
+  KS, where its value is their pair amplitude. Spin and parity are written $0^+$ and $0^-$ without a letter (Sections 3
+  and 6.2 and Appendix B), so that $J$ is only the O(4) spin.
+* D5: Section 6.1 says, where it first uses $M_\zeta$, that it is the mass of the zeugon, which the zeugon acquires in
+  the paired vacuum by the Higgs mechanism (Section 6.4) and which the programs determine with the pair amplitude.
+* D6: Section 6.3 says that the formula displays the group before the identification of $-1_2$ with the rotation by
+  $\pi$ of A3, and that the group that acts faithfully on the fields is the quotient by the $\mathbb Z_2$ that this
+  element generates; the summary row of the breaking pattern says the same.
+* E1: items 2 and 4 of the introduction and the summary row of the attraction into spin zero cite AS-LADDER, AS-JMAX
+  and AS-MASSBG and say in words what each assumes; Section 6.2 states AS-MASSBG where it reports the stability of set
+  A.
+* The subtitle says revision 6.
+
+**The ledger.** The column of citing sections of AS-LADDER, AS-JMAX and AS-MASSBG adds Sections 1 and 9 of this
+document (and Section 6.2 for AS-MASSBG). No statement of the ledger changed.
+
+**Decisions.** For D6 the text states the identification instead of a second quotient in the displayed formula: the
+formula shows which factors are unbroken, which is what Section 6.3 derives, and a nested quotient would be harder to
+read than one sentence. For C4 the letter $J$ was kept for the O(4) spin, which every section of the pair channels
+uses, and spin and parity lost their letter, because they appear only as $0^+$ and $0^-$.
+
+**Gate and build.** `python3 code/scripts/claims_gate.py docs/stage2_model.md` passes with 0 problems (229 ledger
+entries, 585 checks PASS). `bash code/scripts/build_docs.sh docs/stage2_model.md`, run at 16:45 PST on 2026-12-08:
+20 pages, one overfull line of 1.2 points, the same line as in revisions 4 to 5.1.

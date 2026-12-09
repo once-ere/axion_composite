@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 10:31
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1208,11 +1208,11 @@ File: ../figures/condensate/fig_axion_potential.pdf Graphic file (type pdf)
  [16] [17]
 File: ../figures/channels/fig_channel_ranking.pdf Graphic file (type pdf)
 <use ../figures/channels/fig_channel_ranking.pdf>
- [18] [19]
+ [18] [19] [20]
 File: ../figures/masschannel/fig_mass_channel_stability.pdf Graphic file (type 
 pdf)
 <use ../figures/masschannel/fig_mass_channel_stability.pdf>
- [20] [21]
+ [21]
 File: ../figures/condensate/fig_recursion.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_recursion.pdf>
 File: ../figures/condensate/fig_gap_vs_kappa.pdf Graphic file (type pdf)
@@ -1235,7 +1235,7 @@ Package rerunfilecheck Info: File `stage3_condensation.out' has not changed.
 Here is how much of TeX's memory you used:
  16783 strings out of 468168
  311454 string characters out of 5432815
- 930512 words of memory out of 5000000
+ 931583 words of memory out of 5000000
  45269 multiletter control sequences out of 15000+600000
  636251 words of font info for 132 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191

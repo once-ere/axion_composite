@@ -642,3 +642,38 @@ fit is unweighted. Whether a hilltop start could give the evolution that DESI re
 
 **Build.** `bash code/scripts/build_docs.sh docs/stage4_dmde.md` built the document; the gate passed it with 0 problems
 (229 ledger entries, 585 checks PASS), and it has 33 pages with no overfull line.
+
+**Commit.** Revision 7, with its programs, outputs, registry and provenance, was committed at 16:31 PST on 2026-12-08
+as `1bcaade` and pushed to the public repository.
+
+# 13. Revision 7.1: marks in the table of symbols
+
+**Why.** Finding C3 of the fourth independent audit: ten letters have one meaning in the model or condensation
+document and another in this one, without a mark: $C$ (charge-conjugation matrix there, adiabatic constant here), $p$
+(Euclidean momentum, pressure), $\rho$ (modulus of the pair field, energy density), $s$ (the function $s(k)$, entropy
+density), $w$ (the weight $w(k)$, equation of state), $M$ (a mass in general, the quasi-particle mass), $t$
+($\ln k^2$, time), $U$ (rotation matrix of PQ, Yukawa potential), $J$ (O(4) spin, the Bessel function $J_{1/4}$) and
+$\Gamma$ (Dirac matrix, Gamma function); and $\kappa$, $\lambda$ are written $\kappa_{\rm 4f}$, $\lambda_\zeta$ in the
+model document. The audit asked for one meaning across the documents, or a mark at each change in the symbol tables.
+The work was done on 2026-12-08, after the commit of revision 7 at 16:31 PST.
+
+**Change.** Appendix B opens with a sentence saying that each symbol has one meaning in this document and that letters
+often used for other quantities in the theory of condensation are marked. Each of the rows of $C$, $p$, $\rho$, $s$,
+$w$, $M$, $t$, $U(r)$, $J_{1/4}$ and $\Gamma(\cdot)$ says in a parenthesis which of those meanings the letter does
+not have here, and the row of $G_{\rm 4f}$, $\kappa$, $\lambda$ gives the labelled forms $\kappa_{\rm 4f}$ and
+$\lambda_\zeta$. The marks name meanings, not documents, so that the document still refers the reader to no other
+file (rule C3). The subtitle says revision 7.1. No formula and no statement of physics changed, and no program was run
+for this revision.
+
+**Decision.** Marks rather than new letters: each of these letters already has one meaning inside this document, as
+the registry records, and renaming the pressure, the energy density, the time or the Gamma function would make the
+formulas of cosmology look unlike those of every textbook that a first-year student reads.
+
+**Checks of the marks.** Before writing them, the document was searched for every use of each letter. $p$ appears
+only as the pressure, $\rho$ only as an energy density, $C$ only as the adiabatic constant (charge conjugation is named
+in words and has no matrix here), $s$ only as the entropy density (the Mandelstam variable is $\hat s$), $J$ only in
+$J_{1/4}$ (the O(4) spin of Section 2 is named in words), and $M$ only as the quasi-particle mass.
+
+**Gate and build.** `python3 code/scripts/claims_gate.py docs/stage4_dmde.md` passes with 0 problems (229 ledger
+entries, 585 checks PASS). `bash code/scripts/build_docs.sh docs/stage4_dmde.md`, run at 16:45 PST on 2026-12-08: 33
+pages, no overfull line.

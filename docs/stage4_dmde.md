@@ -1,6 +1,6 @@
 ---
 title: "Dark matter and dark energy from the superfluid of dark spinors"
-subtitle: "Stage 4 of PROJECT axion_composite (revision 7, which answers the remaining findings of the fourth audit; revision 6 computed the relic density of the stable zeugon): which particles of the condensed dark sector can be the dark matter, whether anything in it can be the dark energy, and what the condensation energy and the zero-point energy say about the cosmological constant"
+subtitle: "Stage 4 of PROJECT axion_composite (revision 7.1, which marks in Appendix B the letters that have other meanings in the theory of condensation; revision 7 answered the remaining findings of the fourth audit, and revision 6 computed the relic density of the stable zeugon): which particles of the condensed dark sector can be the dark matter, whether anything in it can be the dark energy, and what the condensation energy and the zero-point energy say about the cosmological constant"
 date: "2026-12-08"
 ---
 
@@ -1036,11 +1036,11 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
   in their centre-of-momentum frame.
 * **Euclidean momentum $k_E$**: a four-momentum after the energy variable has been rotated to the imaginary axis; its
   square is the sum of the squares of its four components and is not negative.
+* **Fermion determinant**: the determinant of the inverse fermion propagator, which the integral over the fermion
+  fields produces; its logarithm enters the energy functional of the CJT method.
 * **Feynman and Landau gauges**: the two gauges of the zeugon propagator used by the programs, with the Euclidean
   propagators $\delta_{\mu\nu}/(\ell^2+M_\zeta^2)$ and $(\delta_{\mu\nu}-\ell_\mu\ell_\nu/\ell^2)/(\ell^2+M_\zeta^2)$ for a
   momentum transfer $\ell$.
-* **Fermion determinant**: the determinant of the inverse fermion propagator, which the integral over the fermion
-  fields produces; its logarithm enters the energy functional of the CJT method.
 * **Freeze-out**: the end of the annihilation of a species when its rate falls below the expansion rate.
 * **Gap**: the energy needed to create one excitation; for a constant pair amplitude at $m_\mho=0$ it equals $\Delta$.
 * **Gap equation**: the condition that the self-energy equal the loop diagram built from the propagator that contains
@@ -1118,6 +1118,10 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 
 # Appendix B. Symbols
 
+Each symbol has one meaning in this document. Letters that are often used for other quantities in the theory of
+condensation are marked where they appear below, so that a reader who knows that theory does not carry its meanings
+over. [Def]
+
 | symbol | meaning |
 |:--|:--|
 | $\mho_1,\mho_2$, $\bar\mho$ | the two species of dark spinor; Dirac adjoint $\mho^\dagger\gamma^0$ |
@@ -1128,7 +1132,7 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 | $\mathcal Z_\mu$, $\mathcal Z_{\mu\nu}$, $\tilde{\mathcal Z}^{\mu\nu}$ | zeugon field, field strength, dual field strength (the field strength contracted with the totally antisymmetric tensor, times one half) |
 | $q_1,q_2$ ($q_j$) | zeugon charges, $2$ and $-1$ |
 | $g_\zeta$, $\alpha_\zeta$, $\alpha_{\rm eff}$ | zeugon coupling, $\alpha_\zeta=g_\zeta^2/(4\pi)$, $\alpha_{\rm eff}=2\alpha_\zeta$ |
-| $G_{\rm 4f}$, $\kappa$, $\lambda$ | contact coupling, $\kappa=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$, $\lambda=2\alpha_\zeta/\pi$ |
+| $G_{\rm 4f}$, $\kappa$, $\lambda$ | contact coupling, $\kappa=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$, $\lambda=2\alpha_\zeta/\pi$ (also written $\kappa_{\rm 4f}$ and $\lambda_\zeta$, with labels) |
 | $K$ | projected coupling of the HS method (Section 2) |
 | $\Lambda_{\rm UV}$ | cutoff of the dark sector |
 | $m_\mho$ | bare mass of the dark spinor |
@@ -1144,7 +1148,7 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 | $\beta_{\rm PQ}$ | angle of the Peccei-Quinn rotation |
 | $M_\zeta$ | zeugon mass |
 | $V_{\rm min}$ | condensation energy density (the value of the CJT functional at its stationary point) |
-| $M$ | quasi-particle mass |
+| $M$ | quasi-particle mass, the only meaning of $M$ here; every other mass carries a label |
 | $m_{\rm ax}$, $a_{\rm ax}$ | axion mass and axion field, $a_{\rm ax}=F\psi=f_{\rm ax}\theta_{\rm ax}$ |
 | $\theta_{\rm ax}$ | axion phase: half the difference of the phases of the left-handed and the right-handed parts of the pair condensate, the left-handed minus the right-handed |
 | $\theta$ | shifted variable $\theta=\pi/2-\theta_{\rm ax}$ |
@@ -1172,9 +1176,9 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 | $Y_{\rm qp}$, $Y_{\rm qp,eq}$, $Y_\zeta$, $Y_{\zeta,\rm eq}$ | yields of one quasi-particle species and of the zeugons, and their equilibrium values |
 | $\Omega_\zeta$ | relic density of the zeugons |
 | $\alpha_\sigma$, $b_{\rm Som}$, $m_{\rm red}$, $S_{\rm Som}$ | strength of the Yukawa potential of the exchange of $s_{\rm amp}$, the parameter $2m_{\rm red}\alpha_\sigma/m_\sigma$, the reduced mass, the Sommerfeld factor |
-| $t$, $\tau$ | time (a dot denotes $d/dt$); $\tau=m_{\rm ax}t$ (a prime on $\psi$ denotes $d/d\tau$) |
-| $C$, $C_{\rm harm}$ | adiabatic constant and its harmonic value |
-| $J_{1/4}$, $\Gamma(\cdot)$, $K_1$, $K_2$ | Bessel function, Gamma function (always written with its argument), modified Bessel functions |
+| $t$, $\tau$ | time (a dot denotes $d/dt$; $t$ is never a logarithm of a momentum here); $\tau=m_{\rm ax}t$ (a prime on $\psi$ denotes $d/d\tau$) |
+| $C$, $C_{\rm harm}$ | adiabatic constant and its harmonic value (not a charge-conjugation matrix, which this document does not use) |
+| $J_{1/4}$, $\Gamma(\cdot)$, $K_1$, $K_2$ | Bessel function ($J$ appears only with this index and is not a spin; the O(4) spin of Section 2 has no symbol here), Gamma function (always written with its argument; $\Gamma$ is never a Dirac matrix here), modified Bessel functions |
 | $E_{\rm ax}$ | axion energy in units of $m_{\rm ax}^2F^2$ |
 | $H$, $H_0$, $h$ | Hubble rate, its present value, $H_0=100h$ km/s/Mpc |
 | $M_{\rm Pl}$, $G_{\rm N}$ | reduced Planck mass, Newton's constant |
@@ -1188,9 +1192,9 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 | $g_\rho$, $g_s$ | energy and entropy counts of one degree of freedom of a free gas |
 | $m_t$, $m_W$, $m_Z$, $m_H$ | masses of the top quark, the $W$ and $Z$ bosons and the Higgs boson |
 | $a$ | scale factor of the universe |
-| $w$, $w_0$, $w_a$ | equation of state of dark energy and its CPL parameters |
+| $w$, $w_0$, $w_a$ | equation of state of dark energy and its CPL parameters ($w$ is not a weight function here) |
 | $\chi^2$ | diagonal chi-square of the fitted CPL parameters against the DESI values |
-| $p$, $\rho$ | pressure and energy density |
+| $p$, $\rho$ | pressure and energy density ($p$ is never a momentum, and $\rho$ never the modulus of a pair field, here) |
 | $\rho_\gamma$, $\rho_{\rm rad}$ | energy densities of the photons and of all radiation |
 | $T$, $T_{\rm d}$, $T_{\rm osc}$, $T_\nu$, $T_0$ | temperature of the Standard Model, of the dark sector, at the start of the oscillation, of the neutrinos, of the photons today |
 | $\xi_h$ | $T_{\rm d}/T$ at the hot epoch |
@@ -1198,12 +1202,12 @@ any mechanism that would cancel the vacuum energy. All of these are NOT COMPUTED
 | $T_{\rm step}$ | temperatures at which the steps of the model of $g_*$ and $g_{*s}$ are placed |
 | $g_{\rm d}$, $g_{\rm ds}$, $g_{{\rm d}\rho}$ | degrees of freedom of the dark sector: at the hot epoch, entropy, energy |
 | $g$ | number of internal states in $n_{\rm eq}$ |
-| $s$, $s_0$ | entropy density of the Standard Model and its present value |
+| $s$, $s_0$ | entropy density of the Standard Model and its present value ($s$ is never a function of a momentum here; the Mandelstam variable is $\hat s$) |
 | $n$, $n_{\rm eq}$, $Y$, $Y_{\rm eq}$, $Y_{\rm tot}$ | number density, its equilibrium value, yield, equilibrium yield, total yield |
 | $x$, $x_f$, $x_0$ | $M/T_{\rm d}$; its value at freeze-out; its value at the start |
 | $\langle\sigma_{\rm ann}v_{\rm rel}\rangle$ | thermal average of the annihilation cross-section of the quasi-particles times the relative velocity; $\langle\sigma_{\zeta\zeta}v_{\rm rel}\rangle$ and $\langle\sigma_{\rm conv}v_{\rm rel}\rangle$ the same for the zeugons |
 | $\sigma_T$ | transfer cross-section |
 | $v_{\rm rel}$, $R$ | relative velocity, $Mv_{\rm rel}/M_\zeta$ |
-| $U(r)$, $r$ | Yukawa potential of the exchange of a zeugon between two quasi-particles; the distance between two particles |
+| $U(r)$, $r$ | Yukawa potential of the exchange of a zeugon between two quasi-particles, always written with its argument (no rotation matrix is written $U$ here); the distance between two particles |
 | $N_{\rm eff}$, $\Delta N_{\rm eff}$ | effective number of neutrino species and its excess |
 | $z_*$ | redshift of the release of the cosmic microwave background |

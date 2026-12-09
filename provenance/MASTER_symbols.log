@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:31
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1388,12 +1388,10 @@ ignored: Infinite glue shrinkage
 found in box being split [19]
 ignored: Infinite glue shrinkage found in box being split [
 20]
-ignored: Infinite glue shrinkage found in box being split [21]
-ignored: Infinite glue shrinkage
- found in box being split [22]
-ignored: Infinite glue shrinkage found in box being split 
-[23] [24] [25] [26]
-[27] [28] [29]
+ignored: Infinite glue shrinkage found in box being split [21] [22]
+ignored: Infinite glue shri
+nkage found in box being split [23] [24] [25] [26]
+[27] [28] [29] [30]
 Underfull \hbox (badness 10000) in paragraph at lines 743--744
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Lovelock-4+4-Nash.nb\TU/DejaVuSerif.ttf(0)/m/
 n/10.95 ), I12 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Einstein-Lovelock-7+1-Nash.nb
@@ -1409,7 +1407,7 @@ DejaVuSerif.ttf(0)/m/n/10.95 ), I30 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 det-g.nb
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 ) and I31
  []
 
-[30]
+
 Underfull \hbox (badness 1152) in paragraph at lines 754--755
 \TU/DejaVuSerif.ttf(0)/b/n/10.95 What they are. \TU/DejaVuSerif.ttf(0)/m/n/10.9
 5 I21 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Pair_Creation_of_Universes_WaveFunctio
@@ -1426,7 +1424,9 @@ Underfull \hbox (badness 7030) in paragraph at lines 754--755
 [31] [32]
 ignored: Infinite glue shrinkage found in box being split [33]
 ignored: Infinite glue shr
-inkage found in box being split [34] [35] [36] [37] [38] (./MASTER_symbols.aux)
+inkage found in box being split [34]
+ignored: Infinite glue shrinkage found in box being 
+split [35] [36] [37] [38] [39] (./MASTER_symbols.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1437,10 +1437,10 @@ Package rerunfilecheck Info: File `MASTER_symbols.out' has not changed.
 Here is how much of TeX's memory you used:
  16711 strings out of 468168
  307489 string characters out of 5432815
- 1068176 words of memory out of 5000000
+ 1072176 words of memory out of 5000000
  45203 multiletter control sequences out of 15000+600000
  636307 words of font info for 139 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,11n,107p,2049b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,11n,107p,2021b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on MASTER_symbols.pdf (38 pages).
+Output written on MASTER_symbols.pdf (39 pages).

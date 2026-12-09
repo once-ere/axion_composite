@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 15:43
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:46
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1145,9 +1145,9 @@ Underfull \hbox (badness 1342) in paragraph at lines 143--144
 e listed in the bibliography of the
  []
 
+[7]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
 (Font)              scaled to size 9.85492pt on input line 149.
-[7]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 (Font)              scaled to size 10.79993pt on input line 151.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
@@ -1162,12 +1162,10 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 6.29996pt on input line 172.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 4.49997pt on input line 172.
-
-ignored: Infinite glue shrinkage found in box being split [8]
-ignored: Infinite glue shrinkage fou
-nd in box being split [9]
-ignored: Infinite glue shrinkage found in box being split [10] 
-[11] [12] (./P0_task_record.aux)
+ [8]
+ignored: Infinite glue shrinkage found in box being split [9]
+ignored: Infinite glue shrinkage
+ found in box being split [10] [11] [12] (./P0_task_record.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1182,6 +1180,6 @@ Here is how much of TeX's memory you used:
  45188 multiletter control sequences out of 15000+600000
  636299 words of font info for 138 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,11n,107p,1391b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,11n,107p,1457b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on P0_task_record.pdf (12 pages).
