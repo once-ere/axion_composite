@@ -8,7 +8,7 @@ Ladder (rainbow) gap equations, Euclidean, cutoff 1, k^2 on 64 Gauss-Legendre no
 with f_Phi = 2, f_L = -4, f_R = -1 (OF-EXCH), kappa_Phi = kG, kappa_L = kappa_R = kD, lam_g = lam (Feynman) or 3 lam/4
 (Landau), Dbar the angle-averaged zeugon propagator.  CJT energy (times 16 pi^2):
   V = int dk^2 k^2 [-2 tr ln(1 + Mm^2/k^2) + 4 tr(Mm s)] - 2 sum_ij int dp^2 p^2 s_ij (K s)_ij,
-stationary exactly on the gap equations.  Every solution is found by damped iteration from seven starting points; the
+stationary exactly on the gap equations.  Gap values are reported at the smallest momentum node. Every solution is found by damped iteration from seven starting points; the
 vacuum is the solution of lowest V.  Checks:
   OC01  contact alone (lam = 0): Dirac gap at kG = 1.05, none at kG = 0.95 (critical coupling 1)
   OC02  lam = 0.05, kG = 1.2, massless zeugon, Feynman and Landau: for kD from 1.30 to 1.54 the vacuum is Phi-only below
@@ -30,7 +30,7 @@ def gl(n):
             if abs(dx)<1e-15: break
         xs.append(x); ws.append(2/((1-x*x)*dp*dp))
     return xs,ws
-xs,ws=gl(N); a,b=math.log(1e-6),0.0
+xs,ws=gl(N); xs,ws=map(list,zip(*sorted(zip(xs,ws)))); a,b=math.log(1e-6),0.0  # ascending k^2: index 0 is the infrared end
 K2=[math.exp((b-a)/2*x+(b+a)/2) for x in xs]; W=[(b-a)/2*w*k for w,k in zip(ws,K2)]  # dk^2 = k^2 dt
 def Dbar(p2,k2,mz2):
     om=p2+k2+mz2; return 2/(om+math.sqrt(max(om*om-4*p2*k2,0)))
