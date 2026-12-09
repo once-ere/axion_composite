@@ -73,3 +73,11 @@ torsion coefficients by hand; all agreed. Its fourteen findings were acted on as
 12. The qualifiers (symmetrized Lagrangian, relative change of H, large kappa) were added.
 13. An appendix of the terms from the earlier stages was added; H_M was removed; the mode variable is kappa_k throughout.
 14. The literature on the torsion contact term (Hehl and Datta; Kerlick; Poplawski) is now compared.
+
+# Revision 2: one dark spinor field (2026-12-09)
+
+[Def] A Section 0 was added. It states which parts of revision 1 hold for the one field (Sections 2, 4, 5 and 6, with one
+species), gives the torsion term in the pair channels of the one field from the exact Fierz form of claim OF-J5
+(code/python/onefield_j5.py, code/wolfram/onefield_j5.wl), the fraction $3(\Lambda_{\rm UV}/\bar M_{\rm Pl})^2/(32\pi^2\kappa)$ by
+which torsion strengthens the Cooper couplings and weakens the repulsion of $\Phi$, its values at the cutoffs of Stage 4,
+revision 9 (claim OF-DMDE), and the statements of revision 1 that belong to the withdrawn model.

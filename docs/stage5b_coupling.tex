@@ -37,13 +37,32 @@
 \setlength{\parskip}{0.55em}
 \emergencystretch=3em
 \sloppy
-\title{The dark spinor coupled to gravity\\[0.4em]\large Stage 5B of PROJECT axion\_composite (task item 7, parts v and vi): the covariant derivative with Lord's connection and the gauge fields of XXX, the field equation in a curved space-time, Einstein-Cartan torsion, the flat FLRW universe, gravitational production and a static star}
+\title{The dark spinor coupled to gravity\\[0.4em]\large Stage 5B of PROJECT axion\_composite (task item 7, parts v and vi): the covariant derivative with Lord's connection and the gauge fields of XXX, the field equation in a curved space-time, Einstein-Cartan torsion, the flat FLRW universe, gravitational production and a static star; revision 2 for the one-field model}
 \author{PROJECT axion\_composite}
 \date{2026-12-09}
 \begin{document}
 \maketitle
 \tableofcontents
 \bigskip
+\section{Revision 2: one dark spinor field (read this first)}
+\textbf{What changed.} [Def] Revision 1 coupled to gravity the two species $\mho_1$, $\mho_2$ of a model that the author withdrew on 2026-12-09. The model now has one dark spinor field $\mho$ with the contact term $G_VJ\!\cdot\!J$, and its Cooper pairs $D_{\rm L}$, $D_{\rm R}$ condense (Stage 2, revision 9; Stage 3, revision 11) [C:OF-SF].
+
+\textbf{What stays valid.} [Def] Sections 2, 4, 5 and 6 treat each species separately: the covariant derivative, the field equation, the energy-momentum tensor, the FLRW universe, the gravitational production and the star of one species. They hold for the one field by keeping only $i=1$. The elimination of the contortion in Section 3 holds with $J_5^a=\bar\mho\gamma^a\gamma^{\rm ch}\mho$, a single term [C:GC-HD].
+
+\textbf{Torsion in the pair channels of the one field.} [C:OF-J5] The exact Fierz form of the axial-axial product of one field is
+
+\begin{equation*}
+J_5\!\cdot\!J_5=2D_{\rm L}^\dagger D_{\rm L}+2D_{\rm R}^\dagger D_{\rm R}+4\,\Phi^\dagger\Phi ,
+\end{equation*}
+[C:OF-J5] up to terms with two fields, with $\Phi=\mho_{\rm R}^\dagger\mho_{\rm L}$. With $8\pi G=\bar M_{\rm Pl}^{-2}$ the torsion term $+\tfrac{3}{16\bar M_{\rm Pl}^2}J_5\!\cdot\!J_5$ [C:GC-HD] therefore attracts each Cooper channel with strength $\tfrac{3}{8\bar M_{\rm Pl}^2}$ and the channel $\Phi$ with $\tfrac{3}{4\bar M_{\rm Pl}^2}$ [Def]. The contact term attracts the Cooper channels with $G_D=2G_V$ and repels $\Phi$ with $4G_V=2G_D$ [C:OF-J5]. In units of $G_D=4\pi^2\kappa/\Lambda_{\rm UV}^2$, torsion adds to each Cooper coupling the fraction
+
+\begin{equation*}
+r_{\rm tor}=\frac{3}{32\pi^2\kappa}\Big(\frac{\Lambda_{\rm UV}}{\bar M_{\rm Pl}}\Big)^2 ,
+\end{equation*}
+[Def] which at set C, $\kappa=1.3$, is $0.00731\,(\Lambda_{\rm UV}/\bar M_{\rm Pl})^2$ [Def], and it reduces the repulsion of $\Phi$ by the same fraction [Def]. At the cutoffs that the axion dark matter requires, from $1.05\times10^{13}$ to $1.95\times10^{18}$ GeV [C:OF-DMDE], this fraction runs from $1.4\times10^{-13}$ to $0.0047$ [Def]. So the vacuum of Stage 3 is unchanged: torsion strengthens the Cooper pairing very slightly, and $\Phi$ stays repelled unless $\Lambda_{\rm UV}$ exceeds $11.7\,\bar M_{\rm Pl}$ [Def]. Gravity alone, without the contact term, would bind a Cooper pair only for $\Lambda_{\rm UV}\ge10.26\,\bar M_{\rm Pl}$, the same bound as in revision 1, above the Planck scale [C:GC-STRENGTH] [Def].
+
+\textbf{What is replaced.} [Def] Statements of revision 1 that name two species, the pair $\mho_1^{\mathsf T}\mathsf{Sing}\,\mho_2$, set A, or the torus of the chiral phases of two species are replaced by those above and by Stage 3, revision 11: the internal symmetry of the one field is $\mathrm U(1)_{\rm L}\times\mathrm U(1)_{\rm R}$, of which the zeugon gauges one combination, and its Cooper vacuum keeps $\mathbb Z_2\times\mathbb Z_2$ [C:OF-COOPER]. The fraction $0.01055$ of Section 7 is the value for set A of the withdrawn model [C:GC-STRENGTH]. The anomalous mean value of $J_5\!\cdot\!J_5$ in the Cooper phase is NOT COMPUTED.
+
 \section{What this document does}
 [Def] Stage 5 (the document ``Lord's gauge theory of gravitation, read and understood'') showed that Lord's local group of changes of representation of the Dirac matrices is the $\mathrm{SL}(2,\mathbb C)$ of this project. This document uses that result. It couples the dark spinor $\mho_i$ ($i=1,2$, the two species of Stage 2) to gravity, writes down the equations that follow, and solves them in two examples: the spatially flat Friedmann-Lemaitre-Robertson-Walker (FLRW) universe and a static star. It then answers the questions of part (vi) of item 7: what the coupling predicts, what torsion does, whether gravity can help the pairing, and what is classical and what is quantum.
 

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:44
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 09:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1083,17 +1083,17 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 (Font)              scaled to size 9.85492pt on input line 1.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.95116pt on input line 3.
+(Font)              scaled to size 10.95116pt on input line 4.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.6658pt on input line 3.
+(Font)              scaled to size 7.6658pt on input line 4.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.47559pt on input line 3.
+(Font)              scaled to size 5.47559pt on input line 4.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 10.94882pt on input line 3.
+(Font)              scaled to size 10.94882pt on input line 4.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 7.66417pt on input line 3.
+(Font)              scaled to size 7.66417pt on input line 4.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 5.47441pt on input line 3.
+(Font)              scaled to size 5.47441pt on input line 4.
 )
 \tf@toc=\write4
 \openout4 = `stage5b_coupling.toc'.
@@ -1108,73 +1108,73 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 
 ]
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
-(Font)              scaled to size 8.54097pt on input line 50.
-LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 10.79993pt on input line 61.
+(Font)              scaled to size 8.54097pt on input line 69.
  [2]
+LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
+(Font)              scaled to size 10.79993pt on input line 80.
+ [3]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 9.85492pt on input line 100.
+(Font)              scaled to size 9.85492pt on input line 119.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 6.89844pt on input line 100.
+(Font)              scaled to size 6.89844pt on input line 119.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 4.92746pt on input line 100.
- [3] [4]
+(Font)              scaled to size 4.92746pt on input line 119.
+ [4] [5]
 File: ../figures/coupling/fig_gc_flrw.pdf Graphic file (type pdf)
 <use ../figures/coupling/fig_gc_flrw.pdf>
- [5] [6]
+ [6] [7]
 File: ../figures/coupling/fig_gc_beta.pdf Graphic file (type pdf)
 <use ../figures/coupling/fig_gc_beta.pdf>
 File: ../figures/coupling/fig_gc_relic.pdf Graphic file (type pdf)
 <use ../figures/coupling/fig_gc_relic.pdf>
- [7] [8]
+ [8] [9]
 File: ../figures/coupling/fig_gc_star.pdf Graphic file (type pdf)
 <use ../figures/coupling/fig_gc_star.pdf>
- [9] [10]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 237.
+(Font)              scaled to size 8.99994pt on input line 256.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 240.
- [11]
+(Font)              scaled to size 8.99994pt on input line 259.
+ [10] [11] [12]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 277.
+(Font)              scaled to size 8.99994pt on input line 296.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 6.29996pt on input line 277.
+(Font)              scaled to size 6.29996pt on input line 296.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 4.49997pt on input line 277.
+(Font)              scaled to size 4.49997pt on input line 296.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 277.
+(Font)              scaled to size 10.00107pt on input line 296.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 277.
+(Font)              scaled to size 7.00075pt on input line 296.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 277.
+(Font)              scaled to size 5.00053pt on input line 296.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 277.
+(Font)              scaled to size 9.99893pt on input line 296.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 277.
+(Font)              scaled to size 6.99925pt on input line 296.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 277.
+(Font)              scaled to size 4.99947pt on input line 296.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 277.
+(Font)              scaled to size 8.99994pt on input line 296.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 6.29996pt on input line 277.
+(Font)              scaled to size 6.29996pt on input line 296.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 4.49997pt on input line 277.
- [12]
-(./stage5b_coupling.aux)
+(Font)              scaled to size 4.49997pt on input line 296.
+
+[13] (./stage5b_coupling.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage5b_coupling.out' has not changed.
-(rerunfilecheck)             Checksum: DCD40441FB9CFAD784492759A2FB9DE0;2651.
+(rerunfilecheck)             Checksum: 58C21B9B132E726A164EFDEB0750863B;2980.
  ) 
 Here is how much of TeX's memory you used:
  16730 strings out of 468168
  308603 string characters out of 5432815
- 876459 words of memory out of 5000000
+ 876844 words of memory out of 5000000
  45220 multiletter control sequences out of 15000+600000
  636283 words of font info for 136 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,8n,107p,1046b,420s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,8n,107p,1034b,456s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage5b_coupling.pdf (12 pages).
+Output written on stage5b_coupling.pdf (13 pages).
