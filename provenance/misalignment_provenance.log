@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 23:31
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 09:22
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1098,13 +1098,14 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 \tf@toc=\write4
 \openout4 = `misalignment_provenance.toc'.
 
+ [1
+
+]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
 (Font)              scaled to size 9.85492pt on input line 48.
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
 (Font)              scaled to size 8.54097pt on input line 48.
- [1
-
-] [2]
+ [2]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 9.85492pt on input line 76.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
@@ -1150,7 +1151,7 @@ ignored: Infinite glue shrinkage found in box being split [18]
 ignored: Infinite glue shrinkage fo
 und in box being split [19]
 ignored: Infinite glue shrinkage found in box being split [20
-] [21]
+] [21] [22]
 (./misalignment_provenance.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -1158,15 +1159,15 @@ L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `misalignment_provenance.out' has not changed
 .
-(rerunfilecheck)             Checksum: FE7A535F8354358E612E0AC8D3BD60C7;4192.
+(rerunfilecheck)             Checksum: C3BADB3ED3960FB31273C3857DCBCB31;4552.
  ) 
 Here is how much of TeX's memory you used:
- 16682 strings out of 468168
- 306942 string characters out of 5432815
- 950191 words of memory out of 5000000
- 45183 multiletter control sequences out of 15000+600000
- 636235 words of font info for 130 fonts, out of 8000000 for 9000
+ 16688 strings out of 468168
+ 307099 string characters out of 5432815
+ 956571 words of memory out of 5000000
+ 45186 multiletter control sequences out of 15000+600000
+ 636259 words of font info for 133 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,9n,107p,1789b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on misalignment_provenance.pdf (21 pages).
+Output written on misalignment_provenance.pdf (22 pages).

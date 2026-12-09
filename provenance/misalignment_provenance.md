@@ -721,3 +721,11 @@ whose checks they name.
 | SP-NOQCD | computed | Every dark field is a singlet of the Standard Model, so the anomaly coefficients of the dark symmetries with two gluons are $0$: the axion has no coupling to gluons and is an axion-like particle rather than the axion of quantum chromodynamics. |
 | SP-ONEBREAK | computed | A parity-invariant condensate of any Lorentz-scalar bilinear of dark spinors that carries the charge of $\mathrm U(1)_\zeta$ breaks $\mathrm U(1)_\zeta$ and $\mathrm U(1)_{\rm PQ}$ together: one phase is absorbed by the zeugon, and the other is a physical Nambu-Goldstone boson of $\mathrm U(1)_{\rm PQ}$, so the condensate that gives the zeugon its mass also breaks $\mathrm U(1)_{\rm PQ}$. |
 | SP-PERIOD | computed | The axion phases $\psi$ and $\psi+\pi$ are related by the gauge rotation of $\mathrm U(1)_\zeta$ by the angle $\pi$, so the physical values of $\psi$ fill an interval of length $\pi$. |
+
+# Revision 2: the axion of the one-field model (2026-12-09)
+
+[Def] A Section 0 was added. It gives the dictionary $\psi=a/(2f_a)$, $F=2f_a$, $m_{\rm ax}=m_a$ under which the potential of
+revision 1 is exactly the potential of the one-field axion, so that Sections 2 and 4 to 8 hold unchanged, and it replaces
+the model-specific numbers of Sections 1, 3, 9 and 10 by those of Stage 4, revision 9 (claim OF-DMDE, programs
+code/python/onefield_dmde.py and code/wolfram/onefield_dmde.wl). Sections 1, 3, 9 and 10 were left as written for the
+withdrawn two-field model, and Section 0 says so.
