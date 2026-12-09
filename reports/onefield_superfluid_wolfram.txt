@@ -1,0 +1,12 @@
+CHECK SF01 PASS  <<Dbar>>(1e-4,0) = 2.00231
+CHECK SF02 PASS  CJT critical lines (1+Sqrt[1+8 lam])^2/4 and (1+Sqrt[1+2 lam])^2/4: {True, True, True, True}
+CHECK SF03 PASS  {CJT, False} dL 0.1809 dR 0.2778 Mz 0.1577; {HS, False} dL 0.1967 dR 0.2829 Mz 0.1572; {KS, False} dL 0.2063 dR 0.2852 Mz 0.1607; {CJT, True} dL 0.2168 dR 0.2855 Mz 0.1688; {HS, True} dL 0.2298 dR 0.2892 Mz 0.1686; {KS, True} dL 0.2367 dR 0.2909 Mz 0.1708
+CHECK SF04 PASS  Delta_L < Delta_R in all six
+CHECK SF05 PASS  vacua (Phi, DL, DR) Feynman, Landau:            -67                                  -47
+{{8.9706 10   , 0.180901, 0.277806}, {1.02977 10   , 0.216848, -0.28548}}
+CHECK SF06 PASS  HS m_sigma/(2 Delta): {1., 1.}
+CHECK SF07 PASS  KS curvature at the minimum, L and R: {0.0033958, 0.00442661}; m_sigma = {0.345993, 0.458528}
+CHECK SF08 PASS  Feynman {method, F_L, F_R, f_a, M_z, m_a^2/g6, Lambda_P}: {{CJT, 0.0339127, 0.0412301, 0.0176157, 0.157709, 0.000118052, 45.5973}, {HS, 0.0337689, 0.0412199, 0.0175922, 0.157211, 0.000113036, 45.4531}, {KS, 0.0347385, 0.041387, 0.0177782, 0.160682, 0.000116166, 46.4567}}
+CHECK SF10 PASS  Delta_* = 0.741869, K_* = 2.32555, largest K used 1.27276
+CHECK SF11 PASS  CJT scaled family, minimum at t = 1; m_sigma (Fey L, Fey R, Lan L, Lan R) = {0.360223, 0.462403, 0.403361, 0.468487}
+10/10 checks PASS

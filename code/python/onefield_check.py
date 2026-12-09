@@ -16,6 +16,7 @@ and (mho_R)^c (charge -qR).  Checks (exact rational arithmetic):
   OF06  the quartic invariant conj(Phi)^2 D_L conj(D_R) has charge 0 under U(1)_L and U(1)_R (it locks the phases)
   OF07  the map U(1)_zeta x U(1)_V -> U(1)_L x U(1)_R, (a, b) -> (2a + b, a + b), has determinant 1: an isomorphism
   OF08  anomalies with the global dark-fermion number V (L: +1, R: +1): Tr V Q^2 = 3, Tr V^2 Q = 1, Tr V^3 = 0, Tr V = 0
+  OF10  Cooper phase (D_L, D_R only): rank 2 and unbroken group Z_2 x Z_2 = {(0,0),(pi,0),(0,pi),(pi,pi)}
   OF09  the phase rotations (aL, aR) that leave Phi, D_L and D_R unchanged are (0, 0) and (pi, pi) only (a Z_2,
         fermion parity), found on a grid of 24 x 24 rotations by multiples of pi/12
 """
@@ -79,5 +80,11 @@ check("OF08", tr == (3, 1, 0, 0), "Tr V Q^2, Tr V^2 Q, Tr V^3, Tr V = %s" % (tr,
 keep = [(a, b) for a in range(24) for b in range(24)
         if all((x * a + y * b) % 24 == 0 for x, y in pairs.values())]
 check("OF09", keep == [(0, 0), (12, 12)], "unbroken rotations (in units of pi/12): %s" % keep)
+# OF10 the Cooper phase of revision 9 (D_L and D_R condensed, Phi = 0): rank 2 (one eaten, one physical: the axion), and
+# the unbroken rotations are (0,0), (pi,0), (0,pi), (pi,pi): Z_2 x Z_2 (fermion parity and the sign of mho_L alone)
+coop = {k: v for k, v in pairs.items() if k != "Phi"}
+keep2 = [(a, b) for a in range(24) for b in range(24) if all((x * a + y * b) % 24 == 0 for x, y in coop.values())]
+check("OF10", rank(list(coop.values())) == 2 and keep2 == [(0, 0), (0, 12), (12, 0), (12, 12)],
+      "Cooper phase: rank %d; unbroken rotations (units of pi/12): %s" % (rank(list(coop.values())), keep2))
 n = sum(ok for _, ok in res)
 print("%d/%d checks PASS" % (n, len(res)))

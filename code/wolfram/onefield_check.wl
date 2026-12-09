@@ -1,4 +1,4 @@
-(* onefield_check.wl -- the checks OF01-OF06 of code/python/onefield_check.py, in the Wolfram Language.
+(* onefield_check.wl -- the checks OF01-OF10 of code/python/onefield_check.py, in the Wolfram Language.
    One Dirac field mho with zeugon charges qL = 2 (left-handed part) and qR = 1 (right-handed part). *)
 qL = 2; qR = 1; res = {};
 chk[id_, ok_, what_] := (AppendTo[res, ok]; Print["CHECK ", id, " ", If[ok, "PASS", "FAIL"], "  ", what]);
@@ -19,4 +19,7 @@ V = {1, -1}; tr = {Total[V weyl^2], Total[V^2 weyl], Total[V^3], Total[V]};
 chk["OF08", tr == {3, 1, 0, 0}, "Tr V Q^2, Tr V^2 Q, Tr V^3, Tr V = " <> ToString[tr]];
 keep = Select[Tuples[Range[0, 23], 2], AllTrue[Values[pairs], Function[c, Mod[c.#, 24] == 0]] &];
 chk["OF09", keep == {{0, 0}, {12, 12}}, "unbroken rotations (units of pi/12): " <> ToString[keep]];
+coop = KeyDrop[pairs, "Phi"];
+keep2 = Select[Tuples[Range[0, 23], 2], AllTrue[Values[coop], Function[c, Mod[c.#, 24] == 0]] &];
+chk["OF10", MatrixRank[Values[coop]] == 2 && keep2 == {{0, 0}, {0, 12}, {12, 0}, {12, 12}}, "Cooper phase: rank " <> ToString[MatrixRank[Values[coop]]] <> "; unbroken rotations (units of pi/12): " <> ToString[keep2]];
 Print[Count[res, True], "/", Length[res], " checks PASS"];
