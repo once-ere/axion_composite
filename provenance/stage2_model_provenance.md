@@ -566,3 +566,8 @@ author, who chose $J\!\cdot\!J$ (the option that keeps the axion) on 2026-12-09.
 
 **New checks.** [Def] OF10 (claim OF-COOPER) in code/python/onefield_check.py and code/wolfram/onefield_check.wl,
 10 of 10 checks in each; reports reports/onefield_python.txt, reports/onefield_wolfram.txt.
+
+**Rust version of the group-theory checks of the one field (2026-12-09).** [Def] OF01 to OF10 of
+`code/python/onefield_check.py` are repeated in `code/rust/onefield_checks/src/main.rs` with exact integer arithmetic
+(ranks by fraction-free elimination, the unbroken rotations on the same $24\times24$ grid); every line of the report agrees
+with the Python report [C:OF-ANOM] [C:OF-UNBROKEN] [C:OF-COOPER]. Report `reports/onefield_checks_rust.txt`, 27/27 PASS.

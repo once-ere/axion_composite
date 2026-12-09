@@ -4,6 +4,7 @@
 //!   IS01-IS03  isocurvature bound on the Hubble rate during inflation (code/python/onefield_iso.py); C/C' by a
 //!              five-point derivative of C(theta) from an adaptive Dormand-Prince 5(4) integration
 //!   RG01-RG03  graviton-exchange production of the heavy quasi-particles (code/python/onefield_gravprod.py)
+//!   OF01-OF10  group theory of the one field (code/python/onefield_check.py)
 //!   OP01-OP03  mean-field phases (code/python/onefield_phases.py)
 //!   ZD01-ZD05  zeugon decay into three axions (code/python/onefield_zdecay.py); the width in the zeugon rest frame with
 //!              three explicit polarization vectors, integrated over the axion energies by the midpoint rule
@@ -393,6 +394,42 @@ fn minimize_phase(kp: f64, kl: f64, kr: f64) -> (f64, [f64; 4]) {
     (v, x)
 }
 
+// ---------------------------------------------------------------- group theory (code/python/onefield_check.py)
+/// rank of a small integer matrix by fraction-free Gaussian elimination
+fn irank(rows: &[[i64; 2]]) -> usize {
+    let mut m: Vec<[i64; 2]> = rows.to_vec();
+    let mut r = 0;
+    for c in 0..2 {
+        let p = match (r..m.len()).find(|&i| m[i][c] != 0) {
+            Some(p) => p,
+            None => continue,
+        };
+        m.swap(r, p);
+        for i in 0..m.len() {
+            if i != r && m[i][c] != 0 {
+                let (a, b) = (m[r][c], m[i][c]);
+                for k in 0..2 {
+                    m[i][k] = a * m[i][k] - b * m[r][k];
+                }
+            }
+        }
+        r += 1;
+    }
+    r
+}
+/// rotations (aL, aR) in units of pi/12 that leave every pair field with (L, R) charges in `ch` unchanged
+fn unbroken(ch: &[[i64; 2]]) -> Vec<(i64, i64)> {
+    let mut v = Vec::new();
+    for a in 0..24 {
+        for b in 0..24 {
+            if ch.iter().all(|c| (c[0] * a + c[1] * b).rem_euclid(24) == 0) {
+                v.push((a, b));
+            }
+        }
+    }
+    v
+}
+
 fn main() {
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../..");
     let mut out: Vec<String> = Vec::new();
@@ -606,8 +643,48 @@ fn main() {
     let (v1, v2) = (minimize_phase(1.5, 1.5, 1.5).0, minimize_phase(1.5, 1e-9, 1e-9).0);
     check("OP03", (v1 - v2).abs() < 1e-9, format!("V mixed {:.10}, V Dirac-only {:.10}", v1, v2));
 
+
+    // ------------------------------------------------ group theory of the one field, exact integer arithmetic
+    let (ql, qr) = (2i64, 1i64);
+    let weyl = [ql, -qr];
+    let (t3, t1) = (weyl.iter().map(|q| q * q * q).sum::<i64>(), weyl.iter().sum::<i64>());
+    check("OF01", t3 == 7 && t1 == 1, format!("Tr Q^3 = {}, Tr Q = {}", t3, t1));
+    let pairs: [(&str, [i64; 2]); 3] = [("Phi", [1, -1]), ("D_L", [2, 0]), ("D_R", [0, 2])];
+    let z: Vec<i64> = pairs.iter().map(|(_, c)| c[0] * ql + c[1] * qr).collect();
+    check("OF02", z == vec![1, 4, 2], format!("zeta charges Phi {}, D_L {}, D_R {}", z[0], z[1], z[2]));
+    let all: Vec<[i64; 2]> = pairs.iter().map(|(_, c)| *c).collect();
+    let (r1, r3) = (irank(&all[..1]), irank(&all));
+    check("OF03", r1 == 1 && z[0] != 0 && r3 == 2, format!("rank with Phi alone {} (eaten by zeta, no physical Goldstone); rank with Phi, D_L, D_R {} (one eaten, one physical)", r1, r3));
+    check("OF04", (ql * qr, -ql * ql, -qr * qr) == (2, -4, -1), format!("exchange factors Phi {}, D_L {}, D_R {}", ql * qr, -ql * ql, -qr * qr));
+    let mut sols: Vec<(i64, i64)> = Vec::new();
+    for a in -8..=8i64 {
+        for b in -8..=8i64 {
+            if a * ql + b * qr == 0 && a + b != 0 && (a.abs() + b.abs()) % 2 == 0 {
+                sols.push((a, b));
+            }
+        }
+    }
+    let smallest = sols.iter().map(|(a, b)| a.abs() + b.abs()).min().unwrap_or(0);
+    let small: Vec<&(i64, i64)> = sols.iter().filter(|(a, b)| a.abs() + b.abs() == smallest).collect();
+    check("OF05", smallest == 6 && sols.contains(&(2, -4)) && ql - qr != 0, format!("smallest number-violating invariant has {} fields: {:?}", smallest, small));
+    let op: Vec<i64> = (0..2).map(|i| -2 * all[0][i] + all[1][i] - all[2][i]).collect();
+    check("OF06", op == vec![0, 0], format!("charges of conj(Phi)^2 D_L conj(D_R) under (L, R): {:?}", op));
+    check("OF07", 2 * 1 - 1 * 1 == 1, "det [[2, 1], [1, 1]] = 1".to_string());
+    let vv = [1i64, -1];
+    let tr = (
+        (0..2).map(|i| vv[i] * weyl[i] * weyl[i]).sum::<i64>(),
+        (0..2).map(|i| vv[i] * vv[i] * weyl[i]).sum::<i64>(),
+        vv.iter().map(|v| v * v * v).sum::<i64>(),
+        vv.iter().sum::<i64>(),
+    );
+    check("OF08", tr == (3, 1, 0, 0), format!("Tr V Q^2, Tr V^2 Q, Tr V^3, Tr V = {:?}", tr));
+    let k1 = unbroken(&all);
+    check("OF09", k1 == vec![(0, 0), (12, 12)], format!("unbroken rotations (in units of pi/12): {:?}", k1));
+    let k2 = unbroken(&all[1..]);
+    check("OF10", irank(&all[1..]) == 2 && k2 == vec![(0, 0), (0, 12), (12, 0), (12, 12)], format!("Cooper phase: rank {}; unbroken rotations (units of pi/12): {:?}", irank(&all[1..]), k2));
+
     let npass = out.iter().filter(|l| l.split_whitespace().nth(2) == Some("PASS")).count();
-    let report = format!("One-field checks TO, IS, ZD, RG, OP, Rust\n{}\n{}/{} checks PASS\n", out.join("\n"), npass, out.len());
+    let report = format!("One-field checks TO, IS, ZD, RG, OP, OF, Rust\n{}\n{}/{} checks PASS\n", out.join("\n"), npass, out.len());
     fs::write(root.join("reports/onefield_checks_rust.txt"), report).expect("write report");
     println!("{}/{}", npass, out.len());
 }
