@@ -833,3 +833,12 @@ axion and the massive zeugon (no continuous custodial group); the contact term $
 Pagels and Stokar, Phys. Rev. D 20, 2947 (1979) (LIT-PAGELS); Preskill, Ann. Phys. 210, 323 (1991) (LIT-PRESKILL1991).
 
 **Not yet done.** [Def] An independent audit of revision 11; a Rust version of the programs.
+
+**Rust version of the one-field superfluid (2026-12-09).** [Def] `code/rust/onefield_superfluid/src/main.rs` (standard
+library only) repeats SF01 to SF08, SF10 and SF11 of `code/python/onefield_superfluid.py` with the same grid, kernels and
+iterations, and adds SF12, which compares the 36 entries $\Delta_{\rm L}$, $\Delta_{\rm R}$, $M_\zeta$, $F_{\rm L}$, $F_{\rm R}$,
+$f_a$ of the six rows with the Python table; the largest difference is $5\times10^{-7}$, below the printed six decimals
+[C:OF-SF]. In SF05 the Feynman-gauge vacuum is found with the opposite sign of $\Delta_{\rm R}$; the two signs have the same
+energy because, without the six-field term, the phases of $D_{\rm L}$ and $D_{\rm R}$ are independent [Def]. Command:
+`cargo run --release --manifest-path code/rust/Cargo.toml -p onefield_superfluid`; report
+`reports/onefield_superfluid_rust.txt`, 11/11 PASS, run time under one second. No build warnings.

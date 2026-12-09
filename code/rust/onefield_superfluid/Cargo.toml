@@ -1,0 +1,8 @@
+[package]
+name = "onefield_superfluid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Superfluid of the one dark spinor field (CJT, HS, KS) in Rust: checks SF01-SF11 of PROJECT axion_composite; standard library only"
+
+[dependencies]

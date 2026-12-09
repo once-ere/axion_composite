@@ -1,0 +1,13 @@
+One-field superfluid, Rust
+CHECK SF01 PASS  <<Dbar>>(1e-4, 0) = 2.0023 (limit 2): constant-gap lines kappa_c,L = 1 + 4 lam_g, kappa_c,R = 1 + lam_g
+CHECK SF02 PASS  CJT critical lines, massless zeugon: L lam 0.05 kc 1.1916 true; L lam 0.10 kc 1.3708 true; R lam 0.05 kc 1.0494 true; R lam 0.10 kc 1.0977 true
+CHECK SF03 PASS  set C (kappa 1.3, lam 0.05): CJT Fey dL 0.1809 dR 0.2778 Mz 0.1577 V -1.134e-4; HS Fey dL 0.1967 dR 0.2829 Mz 0.1572 V -1.128e-4; KS Fey dL 0.2063 dR 0.2852 Mz 0.1607 V -1.133e-4; CJT Lan dL 0.2168 dR 0.2855 Mz 0.1688 V -1.371e-4; HS Lan dL 0.2298 dR 0.2892 Mz 0.1686 V -1.368e-4; KS Lan dL 0.2367 dR 0.2909 Mz 0.1708 V -1.371e-4
+CHECK SF04 PASS  Delta_L < Delta_R in all six
+CHECK SF05 PASS  Feynman vacuum (Phi, DL, DR) = (0.0000, 0.1809, -0.2778); Landau vacuum (Phi, DL, DR) = (0.0000, 0.2168, -0.2855)
+CHECK SF06 PASS  HS amplitude modes, frozen K: L m_sigma/(2 Delta) = 1.00000; R m_sigma/(2 Delta) = 1.00000
+CHECK SF07 PASS  KS amplitude modes, K(Delta) varying, Feynman: L m_sigma = 0.3460 (Delta 0.2063); R m_sigma = 0.4585 (Delta 0.2852)
+CHECK SF08 PASS  Feynman: CJT F_L 0.03391 F_R 0.04123 f_a 0.01762 M_z 0.15771 v_L 2.253e-3 v_R 2.852e-3 m_a^2/g6 1.1805e-4 Lambda_P 45.6; HS F_L 0.03377 F_R 0.04122 f_a 0.01759 M_z 0.15721 v_L 2.174e-3 v_R 2.837e-3 m_a^2/g6 1.1304e-4 Lambda_P 45.5; KS F_L 0.03474 F_R 0.04139 f_a 0.01778 M_z 0.16068 v_L 2.257e-3 v_R 2.852e-3 m_a^2/g6 1.1617e-4 Lambda_P 46.5 (cutoff 1 lies below the Preskill bound)
+CHECK SF10 PASS  Delta_* = 0.74187, K_* = 2.3256, largest K used 1.2728
+CHECK SF11 PASS  CJT scaled family: minimum at t = 1, Fey L m_sigma 0.3602 (2 Sigma(0) = 0.3618); Fey R m_sigma 0.4624 (2 Sigma(0) = 0.5556); Lan L m_sigma 0.4034 (2 Sigma(0) = 0.4337); Lan R m_sigma 0.4685 (2 Sigma(0) = 0.5710)
+CHECK SF12 PASS  36 entries (Delta_L, Delta_R, M_z, F_L, F_R, f_a for six rows) agree with the Python table to 5.0e-7 (printed to six decimals)
+11/11 checks PASS
