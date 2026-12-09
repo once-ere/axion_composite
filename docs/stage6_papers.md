@@ -134,8 +134,10 @@ abstract and from three later accounts: a review by Kim and Carosi, a paper of D
 Giannotti, Nardi and Visinelli (Section 4.7).
 
 The comparison then went in four steps, each made by separate reviewers. Each reviewer was a separate run of an
-automated assistant of the same kind as the one that wrote these documents, started with only the material and the
-instructions described here. First, for each paper, a reader read the paper, checked its bibliographic data and wrote
+automated assistant of the same kind as the one that wrote these documents. It started with the material and the
+instructions described here and with the general instruction files of the environment in which it ran: two files of
+rules for writing program code, and a two-line index of the notes kept on the project, which names the notes and their
+subjects but does not contain them. First, for each paper, a reader read the paper, checked its bibliographic data and wrote
 notes on what it does: which fermions condense and in which channel, which symmetry breaks and how, what gives the
 axion its mass, every gauge boson and the sign of its exchange, gravity, cosmology and every numerical prediction. The
 readers were given neither the documents of the project nor the private reading notes. The reader of Kim's paper had

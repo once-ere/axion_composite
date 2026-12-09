@@ -389,7 +389,8 @@ in the Feynman gauge, and $2.309\times10^{-5}$ in the Landau gauge.
    document. The four rounds of the independent audit of Stages 2 to 4, on 2026-12-07 and 2026-12-08, broke the rule in
    the same way (their reviewers ran for 9 to 69 minutes); the provenance of those stages and the task record now say
    so. The independent audit of this document (Section 10) kept to the rule: its eleven reviewers ran for 12.3 to 45.5
-   seconds, under a timer set to stop them at 360 seconds.
+   seconds. A background timer of 350 seconds ran beside them to warn the writer; it could not have stopped them
+   (item 10 below).
 2. **The description of the reviews and of the sources.** The first draft of Section 3 of the document said that each
    item was given to a separate reviewer (the items of each paper went to one verifier), that the reviewers checked
    programs first, then reports, then sentences (no reviewer was asked to; that is the order of the corrections), and
@@ -416,6 +417,24 @@ in the Feynman gauge, and $2.309\times10^{-5}$ in the Landau gauge.
    equations (7.14) and (7.16) of Xue's paper have $\alpha^2$, a misreading of the HTML rendering (item XUE-PE3). The
    comparer of Xue's paper found it, and its verifier confirmed it from the LaTeX source of arXiv version 3. The notes
    were corrected at 07:50, and no document was affected.
+10. **Two false statements about the reviewers.** The versions of 2026-12-08 of the record of the audit of this
+   document and of this provenance said that a timer that would stop the run at 360 seconds was set: in the record,
+   "A timer that would have stopped the run at 360 seconds was set and was not needed"; here, in item 1 of this
+   section, "under a timer set to stop them at 360 seconds", and in Section 10, "A timer set to stop the run at 360
+   seconds was not needed". That was not true. The timer was a background wait of 350 seconds, started at 09:58:25,
+   3 seconds after the run, to warn the writer before the limit was reached; it could not stop the run by itself, and
+   it was stopped at 09:59:30, after the run had ended at 09:59:09. The record also said that each reviewer of the
+   audit "started with only the two files and the instructions below", and Section 3 of the document said that each
+   reviewer of the comparison "started with only the material and the instructions described here". That was not true
+   either: every reviewer, of the audit and of the comparison, also received the general instruction files of the
+   environment in which it ran, two files of rules for writing program code and a two-line index of the notes kept on
+   the project, which names the notes and their subjects but does not contain them. The writer wrote the first
+   statement from what the timer was meant to do rather than from what it could do, and the second from the
+   instructions that the writer gave, without checking what else the environment gives every reviewer. Both were
+   found on 2026-12-08 between 22:20 and 22:30 PST, when the record of a later audit was checked against the record of its run;
+   the record of the audit, the document and this provenance were corrected the same evening, and the author is told
+   with the delivery of the corrections. That each reviewer of the audit opened its two files and nothing else is
+   true: the record of the run shows it.
 
 # 10. Limits, build and audit
 
@@ -462,7 +481,10 @@ sections into eleven consecutive slices of 55 to 102 lines (lines 1 to 55, 56 to
 367, 368 to 442, 443 to 511, 512 to 608, 609 to 690, 691 to 752 and 753 to 831; the program that cut them also
 numbered an empty line 832 after the last line break, so the last reviewer was told lines 753 to 832). Each slice went
 to a separate reviewer, a separate run of an automated assistant of the same kind as the writer, with no access to
-the conversation in which the document was written. A reviewer received two files: the lines of its slice, each with
+the conversation in which the document was written. Besides its instructions it received the general instruction
+files of the environment in which it ran: two files of rules for writing program code, and a two-line index of the
+notes kept on the project, which names the notes and their subjects but does not contain them. A reviewer received two
+files of the audit: the lines of its slice, each with
 its number, and the rows of the ledger that those lines cite (2 to 40 rows). It was allowed to read the full ledger
 as well, and forbidden any other file, any program, the web and any writing. Its instructions explained how the
 document marks its statements and asked it to report, with the line, a short quotation, the problem and the fix,
@@ -471,7 +493,8 @@ status; a sentence that says more than its entries (a number, sign, range, unit,
 support); the mark of a definition on a result; and a contradiction within its lines. It was told to return what it
 had after five minutes at most. The record of the run shows that each reviewer opened its two files and nothing else.
 The eleven reviewers ran at the same time, from 09:58:22 to 09:59:09; each took 12.3 to 45.5 seconds, and the whole
-run 46.2 seconds. A timer set to stop the run at 360 seconds was not needed.
+run 46.2 seconds. A background timer of 350 seconds, started at 09:58:25 to warn the writer, could not have stopped
+the run; it was stopped at 09:59:30, after the run had ended (item 10 of Section 9).
 
 The reviewers returned 76 findings: 44 sentences that said more than their entries, 18 statements without a tag, 12
 marks of a definition on a result, one tag whose entry has another status, and one contradiction. The writer checked

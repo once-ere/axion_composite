@@ -18,8 +18,11 @@ that cut the slices also numbered an empty line 832 after the last line break, s
 to 832). For each slice two files were made: the lines of the slice, each with its line number in front, and the rows
 of the claims ledger that the tags of those lines cite (2, 27, 9, 20, 16, 20, 20, 17, 40, 30 and 2 rows). Each slice
 went to a separate reviewer: a separate run of an automated assistant of the same kind as the one that wrote the
-document, started with only the two files and the instructions below, and with no access to the conversation in which
-the document was written. The instructions allowed the reviewer to read the full ledger as well, and forbade any other
+document. It started with the two files, the instructions below and the general instruction files of the environment
+in which it ran: two files of rules for writing program code, and a two-line index of the notes kept on the project,
+which names the notes and their subjects but does not contain them. It had no access to the conversation in which the
+document was written. (The first version of this record said that each reviewer started with only the two files and
+the instructions; that was not true.) The instructions allowed the reviewer to read the full ledger as well, and forbade any other
 file, any program, the web and any writing. The record of the run shows that each reviewer opened its two files and
 nothing else.
 
@@ -61,7 +64,10 @@ five above), the problem, the ledger rows that it compared and the fix.
 
 **The limit of 360 seconds.** The author's rule A5 limits every agent and every stage to 360 seconds. The eleven
 reviewers ran at the same time, from 09:58:22 to 09:59:09 PST; each took between 12.3 and 45.5 seconds, and the whole
-run 46.2 seconds. A timer that would have stopped the run at 360 seconds was set and was not needed.
+run 46.2 seconds. A background timer of 350 seconds was started at 09:58:25, 3 seconds after the run, to warn the
+writer before the limit was reached; it could not stop the run by itself, and it was stopped at 09:59:30, after the
+run had ended. (The first version of this record said that a timer that would have stopped the run at 360 seconds was
+set; that was not true, because the timer could only warn.)
 
 **What this audit cannot see.** No reviewer saw the whole document, so a contradiction between two slices, or a
 statement whose support is given in another slice, could be missed or reported wrongly. The reviewers checked the text

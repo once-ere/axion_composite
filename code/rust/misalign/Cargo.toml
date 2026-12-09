@@ -1,0 +1,9 @@
+[package]
+name = "misalign"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "PROJECT axion_composite: the computations behind the explanation of axion dark matter by misalignment (CVODE BDF only; never RK4)"
+
+[dependencies]
+odes = { path = "../odes" }
