@@ -56,6 +56,7 @@ NAMES (program -> symbols of the dark-matter document, Section 7).  As in the Ru
   Psibar_qp; gamma5 -> gamma^ch; Q = QV - QA gamma5 -> 3/2 - (1/2) gamma^ch; Gamma, Gamma_G -> the Dirac matrices
   between the spinors of the conversion amplitudes (not widths); p.sigma, p.sigmabar -> p_mu sigma^mu and
   p_mu sigmabar^mu with the Pauli matrices; xi in u(p) -> a two-component spin state (not the ratio xi_h);
+  Gamma(chi -> zeta a) -> Gamma_rel (the width of s_rel);
   s, t, u -> the Mandelstam variables s-hat, t-hat, u-hat; r -> M_zeta^2/s-hat in Im Pi(s), and
   r_zeta = M_zeta^2/m_sigma^2 in the widths; sigma(s) and sigma v -> a cross-section; e, e1, e2 -> the polarization
   vectors epsilon_1, epsilon_2; T in the thermal averages -> T_d; m1, m2 -> the masses of the two colliding
@@ -83,6 +84,15 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/zrelic_python.txt)
            expansion solved by the same collocation give phi'(oo) = 1 - kappa + (1 - ln 2) kappa^2, hence
            S = 1 + 2 kappa + (1 + 2 ln 2) kappa^2 (the first-order solution is known in closed form); the two
            factors against Rust.
+  ZR14-py  width of the relative amplitude mode, chi -> zeta a, from the covariant polarization sum against the closed
+           form (m^2 - M_z^2)^3/(16 pi F^2 m^3) = 2 Gamma(sigma -> a a)(1 - r)^3 and against Rust; the limit of a light
+           zeugon against the eaten phase; the decay into two quasi-particles, which closes at m_chi = 2M.
+  ZR15-py  annihilation of the quasi-particles at tree level, Psi Psibar -> zeta zeta and -> zeta a, with explicit u and
+           v spinors and covariant polarization sums (Rust: traces and explicit polarization vectors): the two-photon
+           limit pi alpha^2/M^2; at threshold the result does not depend on the direction of the final state; the
+           matrix of zeta a equals the crossed conversion matrix of ZR03-py; Psi Psibar -> a a with the pseudoscalar
+           coupling and its contact vertex equals the derivative coupling, and is zero at threshold; sigma v at
+           threshold, the fractions of the two channels and the zeugons per annihilation against Rust.
 CITED INPUTS: K_n(x) = [sqrt(pi) (x/2)^n/Gamma(n + 1/2)] Int_1^oo e^(-x t)(t^2 - 1)^(n - 1/2) dt, the Wronskian
   I_n K_(n+1) + I_(n+1) K_n = 1/x, the series of I_n and the asymptotic series of K_n (Abramowitz & Stegun, Handbook of
   Mathematical Functions, 1964, 9.6.23, 9.6.15, 9.6.10, 9.7.2); Dirac spinors in the chiral representation (Peskin &
@@ -780,6 +790,208 @@ check("ZR11-py", conv_s < 1e-9 and abs(a1 + 1) < 1e-9 and abs(a2 - (1 - math.log
       f"S = 1 + 2 kappa + {c2:.11f} kappa^2 (1 + 2 ln 2 = {1 + 2 * math.log(2):.11f}; Rust's extrapolation "
       f"{r_c2}); zeugon pairs alpha = {a_zz:.4f}, kappa = {k_zz:.5f}, S = {s128[0]:.6f} (Rust {r_szz}); zeugon on "
       f"quasi-particle alpha = {a_zp:.4f}, kappa = {k_zp:.5f}, S = {s128[1]:.6f} (Rust {r_szp})")
+
+# ================================================================================================ ZR14-py width of chi
+# chi (rest frame, mass m_c) -> zeta(k, e) a(q) through the coupling -(2 M_z/F) chi Z.da: M = (2 M_z/F) e(k).q up to a
+# phase.  The sum over the three polarizations uses the covariant projector P_{mu rho} = -eta_{mu rho} + k_mu k_rho/M_z^2
+# contracted with the contravariant q (Rust: explicit polarization vectors); Gamma = (|k|/(8 pi m^2)) Sum|M|^2 for two
+# different particles.  chi is odd under charge conjugation and has no coupling to a a or to Z Z.
+def width_chi(m, mz):
+    """Gamma(chi -> zeta a) for a chi of mass m and a zeugon of mass mz, at the decay constant F."""
+    kk = (m * m - mz * mz) / (2 * m)
+    kvec = ((m * m + mz * mz) / (2 * m), 0.0, 0.0, kk)
+    qvec = (kk, 0.0, 0.0, -kk)
+    pp = projector(kvec, mz)
+    ssum = (2 * mz / F) ** 2 * sum(pp[a][b] * qvec[a] * qvec[b] for a in range(4) for b in range(4))
+    return kk / (8 * math.pi * m * m) * ssum
+
+
+m = MC
+g_rel_cov = width_chi(m, MZ)
+g_rel = (m * m - MZ * MZ) ** 3 / (16 * math.pi * F * F * m ** 3)
+r14 = (MZ / m) ** 2
+g_aa14 = m ** 3 / (32 * math.pi * F * F)
+# equivalence: a zeugon of mass 1e-6 m at the same F against the eaten phase G, coupled by (2/F) chi dG.da;
+# G and a are massless, so k.q = m^2/2 and M = (2/F)(m^2/2)
+g_small = width_chi(m, 1e-6 * m)
+g_gold = (m / 2) / (8 * math.pi * m * m) * ((2 / F) * (m * m / 2)) ** 2
+# chi -> Psi Psibar for the quasi-particles of both pairs (Yukawa couplings -y chi and +y chi): 2 y^2 m beta^3/(8 pi)
+beta2 = 1 - 4 * M * M / (m * m)
+g_qq = 2 * Y * Y * m * beta2 ** 1.5 / (8 * math.pi) if beta2 > 0 else 0.0
+r_grel = rust(r"gives Gamma\(chi -> zeta a\) = ([0-9.e+-]+) M against")
+cut14_txt = re.search(r"in units of the cutoff Gamma\(chi -> zeta a\) = ([0-9.]+), Gamma/m_chi = ([0-9.]+);", REP).groups()
+mine14 = [g_rel * DELTA, g_rel / m]
+cut14_ok = all(abs(a - b) <= 0.51 * 10 ** -len(t.split(".")[1]) for a, b, t in zip(mine14, map(float, cut14_txt), cut14_txt))
+r_gqq = rust(r"\(the exact HS value\), gives ([0-9.e+-]+) M at")
+check("ZR14-py", abs(g_rel_cov / g_rel - 1) < 1e-13 and abs(g_rel / (2 * g_aa14 * (1 - r14) ** 3) - 1) < 1e-13
+      and abs(g_rel_cov / r_grel - 1) < 1e-11 and cut14_ok and abs(g_small / g_gold - 1) < 1e-9
+      and abs(g_qq / r_gqq - 1) < 0.01 and g_qq < 1e-9 * g_rel,
+      f"relative amplitude mode: covariant polarization sum Gamma(chi -> zeta a) = {g_rel_cov:.12e} M against the "
+      f"closed form (m^2 - M_z^2)^3/(16 pi F^2 m^3) = {g_rel:.12e} M = 2 Gamma(sigma -> a a)(1 - r)^3 "
+      f"(r = {r14:.5f}; Rust {r_grel:.12e}); in units of the cutoff {mine14[0]:.5f}, Gamma/m_chi = {mine14[1]:.5f} "
+      f"(Rust {', '.join(cut14_txt)}); with M_z = 1e-6 m the width is {g_small:.10e} M and the eaten phase gives "
+      f"{g_gold:.10e} M; chi -> Psi Psibar at the computed m_chi = {m:.9f} M: {g_qq:.3e} M (Rust {r_gqq:.2e}), "
+      f"{g_qq / g_rel:.1e} of the width")
+
+# ================================================================================================ ZR15-py annihilation
+# Psi(p1) Psibar(p2) -> zeta(k1) zeta(k2) and -> zeta(k1) a(k2) at tree level (couplings in the docstring above):
+#   zeta zeta:  Gamma = -g^2 [ e2/ Q (p1/ - k1/ + M) e1/ Q/(t - M^2) + e1/ Q (p1/ - k2/ + M) e2/ Q/(u - M^2) ]
+#                       + 2 y (M_z^2/F) (e1.e2) D_sigma(s);
+#   zeta a:     Gamma = -g y [ gamma5 (p1/ - k1/ + M) e/ Q/(t - M^2) + e/ Q (p1/ - k2/ + M) gamma5/(u - M^2) ]
+#                       + (2 M_z/F) y (e.k2) D_chi(s);
+# M = vbar(p2) Gamma u(p1) up to a phase.  The amplitudes are computed with the polarization vectors replaced by the
+# unit vectors e_(alpha) (upper components) and contracted with the polarization sums P^{alpha gamma} =
+# -eta^{alpha gamma} + k^alpha k^gamma/M_z^2.  At threshold (s = 4 M^2) sigma v = p_f |Mbar|^2 S/(32 pi M^3) with
+# |Mbar|^2 = (1/4) Sum|M|^2 and S = 1/2 for two zeugons.
+def projector_up(p, m):
+    """Polarization sum with upper indices: P^{mu rho} = -eta^{mu rho} + p^mu p^rho/m^2."""
+    eta = (1.0, -1.0, -1.0, -1.0)
+    return [[(-eta[a] if a == b else 0.0) + p[a] * p[b] / (m * m) for b in range(4)] for a in range(4)]
+
+
+def vspinors(p, m):
+    """v(p) = (sqrt(p.sigma) eta, -sqrt(p.sigmabar) eta) for eta = (1, 0), (0, 1)."""
+    return [u[:2] + [-u[2], -u[3]] for u in spinors(p, m)]
+
+
+def q_apply(v, qv, qa):
+    """(qv - qa gamma5) v with gamma5 = diag(-1, -1, 1, 1)."""
+    return [(qv + qa) * v[0], (qv + qa) * v[1], (qv - qa) * v[2], (qv - qa) * v[3]]
+
+
+def unit(a):
+    return tuple(1.0 if b == a else 0.0 for b in range(4))
+
+
+def ann_sumsq(s, c, par, final, width=True):
+    """Sum over spins and polarizations of |M|^2 for Psi Psibar -> zeta zeta (final = 'zz') or zeta a ('za') at s and
+    cos theta = c, with the couplings and masses in par; also returns the momenta."""
+    g, y, mz, f, qv, qa, ms, mc = (par[k] for k in ("g", "y", "mz", "f", "qv", "qa", "ms", "mc"))
+    m2 = mz if final == "zz" else 0.0
+    rs, pa, kf = math.sqrt(s), pcm(s, M, M), pcm(s, mz, m2)
+    sn = math.sqrt(max(1 - c * c, 0.0))
+    p1, p2 = (rs / 2, 0.0, 0.0, pa), (rs / 2, 0.0, 0.0, -pa)
+    k1 = (math.sqrt(kf * kf + mz * mz), kf * sn, 0.0, kf * c)
+    k2 = (math.sqrt(kf * kf + m2 * m2), -kf * sn, 0.0, -kf * c)
+    pt, pu = vsub(p1, k1), vsub(p1, k2)
+    t, uu = dot(pt, pt), dot(pu, pu)
+    spt, spu = slash_plus(pt, M), slash_plus(pu, M)
+    r = mz * mz / s
+    im_s = s * s / (32 * math.pi * f * f) * (1 + (math.sqrt(1 - 4 * r) * (1 - 4 * r + 12 * r * r) if 4 * r < 1 else 0.0))
+    d_s = 1 / complex(s - ms * ms, im_s if width else 0.0)
+    d_c = 1 / complex(s - mc * mc, (s - mz * mz) ** 3 / (16 * math.pi * f * f * s) if width else 0.0)
+    P1 = projector_up(k1, mz)
+    tot = 0.0
+    for u1 in spinors(p1, M):
+        for v2 in vspinors(p2, M):
+            if final == "zz":
+                tab = [[0j] * 4 for _ in range(4)]
+                for a in range(4):
+                    e1s = slash_plus(unit(a), 0.0)
+                    for b in range(4):
+                        e2s = slash_plus(unit(b), 0.0)
+                        x1 = matvec(e2s, q_apply(matvec(spt, matvec(e1s, q_apply(u1, qv, qa))), qv, qa))
+                        x2 = matvec(e1s, q_apply(matvec(spu, matvec(e2s, q_apply(u1, qv, qa))), qv, qa))
+                        cs = 2 * y * mz * mz / f * dot(unit(a), unit(b)) * d_s
+                        gu = [-g * g * (x1[i] / (t - M * M) + x2[i] / (uu - M * M)) + cs * u1[i] for i in range(4)]
+                        tab[a][b] = ubar_dot(v2, gu)
+                tot += sumsq_cov(tab, P1, projector_up(k2, mz))
+            else:
+                amp = []
+                for a in range(4):
+                    es = slash_plus(unit(a), 0.0)
+                    x1 = g5v(matvec(spt, matvec(es, q_apply(u1, qv, qa))))
+                    x2 = matvec(es, q_apply(matvec(spu, g5v(u1)), qv, qa))
+                    cc = 2 * mz / f * y * dot(unit(a), k2) * d_c
+                    gu = [-g * y * (x1[i] / (t - M * M) + x2[i] / (uu - M * M)) + cc * u1[i] for i in range(4)]
+                    amp.append(ubar_dot(v2, gu))
+                tot += sum((P1[a][b] * amp[a] * amp[b].conjugate()).real for a in range(4) for b in range(4))
+    return tot, p1, p2, k1, k2
+
+
+PAR = {"g": G, "y": Y, "mz": MZ, "f": F, "qv": QV, "qa": QA, "ms": MS, "mc": MC}
+# the two-photon limit: a vector boson of mass 1e-3 M with QV = 1, QA = 0 and coupling 0.3
+par_qed = {"g": 0.3, "y": 0.0, "mz": 1e-3, "f": 1.0, "qv": 1.0, "qa": 0.0, "ms": 3.0, "mc": 3.0}
+a_qed = 0.3 ** 2 / (4 * math.pi)
+sv_qed = math.sqrt(1 - 1e-6) * ann_sumsq(4.0, 0.37, par_qed, "zz")[0] / 4 * 0.5 / (32 * math.pi)
+qed15 = sv_qed / (math.pi * a_qed ** 2)
+# threshold values and their independence of the direction of the final state
+szz = [ann_sumsq(4.0, c, PAR, "zz")[0] for c in (0.3, -0.8, 0.7)]
+sza = [ann_sumsq(4.0, c, PAR, "za")[0] for c in (0.3, -0.8, 0.7)]
+iso15 = max(abs(v / szz[0] - 1) for v in szz) + max(abs(v / sza[0] - 1) for v in sza)
+sv_zz15 = math.sqrt(1 - MZ * MZ) * szz[0] / 4 * 0.5 / (32 * math.pi)
+sv_za15 = (4 - MZ * MZ) / 4 * sza[0] / 4 / (32 * math.pi)
+sv_est15 = math.pi * (0.15 * math.pi) ** 2
+# crossing: away from threshold, vbar(p2) Gamma u(p1) of zeta a equals the conversion matrix of ZR03-py with
+# zeta(p1) -> zeta(-k1) and ubar(p3) -> vbar(p2), summed over spins and polarizations (tree-level propagators)
+cross15 = 0.0
+for sq, c in ((4.7, 0.4), (7.0, -0.6), (25.0, 0.85)):
+    tot_a, p1, p2, k1, k2 = ann_sumsq(sq, c, PAR, "za", width=False)
+    mk1 = vscale(k1, -1.0)
+    tot_b = 0.0
+    for u1 in spinors(p1, M):
+        for v2 in vspinors(p2, M):
+            amp = [ubar_dot(v2, gamma_u(u1, mk1, p1, k2, unit(a), QV)) for a in range(4)]
+            P1 = projector_up(k1, MZ)
+            tot_b += sum((P1[a][b] * amp[a] * amp[b].conjugate()).real for a in range(4) for b in range(4))
+    cross15 = max(cross15, abs(tot_a / tot_b - 1))
+# Psi Psibar -> a a: the pseudoscalar coupling with the contact vertex (y/F) of the second-order term
+# (y/(2F)) a^2 Psibar Psi of the mass term, against the derivative coupling (d_mu a/(2F)) Psibar gamma^mu gamma5 Psi
+# that the field redefinition Psi -> exp(-i a gamma5/(2F)) Psi gives; the s-channel sigma is the same in both.
+def aa_amps(s, c, deriv):
+    """The four spin amplitudes vbar(p2) Gamma u(p1) of Psi Psibar -> a a at s and cos theta = c."""
+    rs, pa = math.sqrt(s), pcm(s, M, M)
+    sn = math.sqrt(max(1 - c * c, 0.0))
+    p1, p2 = (rs / 2, 0.0, 0.0, pa), (rs / 2, 0.0, 0.0, -pa)
+    k1, k2 = (rs / 2, rs / 2 * sn, 0.0, rs / 2 * c), (rs / 2, -rs / 2 * sn, 0.0, -rs / 2 * c)
+    pt, pu = vsub(p1, k1), vsub(p1, k2)
+    t, uu = dot(pt, pt), dot(pu, pu)
+    spt, spu = slash_plus(pt, M), slash_plus(pu, M)
+    cs = -2 * Y * dot(k1, k2) / F * d_sigma(s, True)
+    k1s, k2s = slash_plus(k1, 0.0), slash_plus(k2, 0.0)
+    out = []
+    for u1 in spinors(p1, M):
+        for v2 in vspinors(p2, M):
+            if deriv:
+                x1 = matvec(k2s, g5v(matvec(spt, matvec(k1s, g5v(u1)))))
+                x2 = matvec(k1s, g5v(matvec(spu, matvec(k2s, g5v(u1)))))
+                gu = [(x1[i] / (t - M * M) + x2[i] / (uu - M * M)) / (4 * F * F) + cs * u1[i] for i in range(4)]
+            else:
+                x1 = g5v(matvec(spt, g5v(u1)))
+                x2 = g5v(matvec(spu, g5v(u1)))
+                gu = [Y * Y * (x1[i] / (t - M * M) + x2[i] / (uu - M * M)) + (Y / F + cs) * u1[i] for i in range(4)]
+            out.append(ubar_dot(v2, gu))
+    return out
+
+
+deriv15 = 0.0
+for sq, c in ((4.7, 0.4), (7.0, -0.6), (25.0, 0.85)):
+    a_ps, a_dv = aa_amps(sq, c, False), aa_amps(sq, c, True)
+    deriv15 = max(deriv15, max(abs(x - y) for x, y in zip(a_ps, a_dv)) / max(abs(y) for y in a_dv))
+sv_aa15 = 0.5 / (4 * 32 * math.pi) * sum(abs(x) ** 2 for x in aa_amps(4.0, 0.3, False))
+b_zz15 = sv_zz15 / (sv_zz15 + sv_za15)
+n_zeta15 = 2 * b_zz15 + (1 - b_zz15)
+r15f = re.search(r"fractions ([0-9.]+) \(zeta zeta\) and ([0-9.]+) \(zeta a\), so ([0-9.]+) zeugons", REP).groups()
+r15 = {k: re.search(pat, REP).group(1) for k, pat in (
+    ("zz", r"threshold sigma v: Psi Psibar -> zeta zeta ([0-9.]+)/M\^2"),
+    ("za", r"Psi Psibar -> zeta a ([0-9.]+)/M\^2"),
+    ("tot", r"together ([0-9.]+)/M\^2 = ([0-9.]+) times the estimate"),
+    ("x", r"/M\^2 = ([0-9.]+) times the estimate"))}
+dec_ok = lambda val, txt: abs(val - float(txt)) <= 0.51 * 10 ** -len(txt.split(".")[1])
+ok15 = (dec_ok(sv_zz15, r15["zz"]) and dec_ok(sv_za15, r15["za"]) and dec_ok(sv_zz15 + sv_za15, r15["tot"])
+        and dec_ok((sv_zz15 + sv_za15) / sv_est15, r15["x"]) and dec_ok(b_zz15, r15f[0]) and dec_ok(1 - b_zz15, r15f[1])
+        and dec_ok(n_zeta15, r15f[2]))
+check("ZR15-py", abs(qed15 - 1) < 1e-5 and iso15 < 1e-12 and cross15 < 1e-12 and deriv15 < 1e-12
+      and sv_aa15 < 1e-12 * (sv_zz15 + sv_za15) and ok15,
+      f"annihilation of the quasi-particles at tree level with explicit u, v spinors and covariant polarization sums: "
+      f"two-photon limit (QV = 1, QA = 0, mass 1e-3 M) sigma v = {qed15:.8f} pi alpha^2/M^2; at threshold the summed "
+      f"|M|^2 depends on the direction of the final state by {iso15:.1e}; the zeta a matrix equals the crossed "
+      f"conversion matrix to {cross15:.1e}; the a a amplitudes with the pseudoscalar coupling and its contact vertex "
+      f"equal those with the derivative coupling to {deriv15:.1e}; threshold sigma v: zeta zeta {sv_zz15:.7f}/M^2, "
+      f"zeta a {sv_za15:.7f}/M^2, a a {sv_aa15:.1e}/M^2, together {sv_zz15 + sv_za15:.7f}/M^2 = "
+      f"{(sv_zz15 + sv_za15) / sv_est15:.5f} times pi alpha_eff^2/M^2 = {sv_est15:.7f}/M^2; fractions {b_zz15:.5f} and "
+      f"{1 - b_zz15:.5f}, {n_zeta15:.5f} zeugons per annihilation (Rust {r15['zz']}, {r15['za']}, {r15['tot']}, "
+      f"{r15['x']}; {', '.join(r15f)})")
 
 OUT.append(f"# timing: ZR01-ZR03 {t_zr03:.1f} s, ZR04 {t_zr04 - t_zr03:.1f} s, total {time.time() - T_START:.1f} s")
 OUT.append(f"# SUMMARY {NPASS} PASS, {NFAIL} FAIL")

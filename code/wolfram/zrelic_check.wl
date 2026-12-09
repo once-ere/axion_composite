@@ -68,7 +68,7 @@
      sigma -> s_amp; chi -> s_rel; Psi, Psibar -> Psi_qp, Psibar_qp; gamma5 -> gamma^ch;
      QV - QA gamma5 -> 3/2 - (1/2) gamma^ch; s, t, u in the amplitudes, in W(s) and in Pi(s) -> the Mandelstam
      variables s-hat, t-hat, u-hat (s in Y = n/s and in s <sigma v> is the entropy density s); r -> M_zeta^2/s-hat in
-     Im Pi(s), and r_zeta = M_zeta^2/m_sigma^2 in the widths; Y_q, Y_z, Y_eq -> Y_qp, Y_zeta and their equilibrium
+     Im Pi(s), and r_zeta = M_zeta^2/m_sigma^2 in the widths; Gamma(chi -> zeta a) -> Gamma_rel; Y_q, Y_z, Y_eq -> Y_qp, Y_zeta and their equilibrium
      values; x -> M/T_d; Omega_q, Omega_z -> the relic density of the quasi-particles and Omega_zeta; s0, rho_c ->
      s_0 and rho_crit; K2 -> K_2; k_n(x) -> e^x K_n(x); Sommerfeld: kappa -> b_Som (not kappa_4f of the condensation
      programs); S -> S_Som; rho -> m_sigma r, the scaled distance (not an energy density).
@@ -117,6 +117,15 @@
               (factors compared with ZR11-wl); from the IDA relics of ZR09-wl, the share of the dark entropy that the
               relic quasi-particles and zeugons keep when the microwave background is released (bound: the
               Sackur-Tetrode entropy of a non-relativistic gas at the dark temperature), against Rust.
+     ZR14-wl  width of the relative amplitude mode, chi -> zeta a, from the covariant polarization sum in closed form,
+              (m^2 - M_z^2)^3/(16 pi F^2 m^3) = 2 Gamma(sigma -> a a)(1 - M_z^2/m^2)^3; its limit for a massless
+              zeugon equals the width computed from the eaten phase; the numbers against Rust.
+     ZR15-wl  annihilation of a quasi-particle and its antiparticle at rest, Psi Psibar -> zeta zeta and -> zeta a, in
+              closed form (symbolic traces): the s-channel amplitude modes drop out at threshold; the two-photon limit
+              pi alpha^2/M^2; Psi Psibar -> a a is zero at threshold, with the pseudoscalar coupling and its contact
+              vertex and with the derivative coupling; sigma v in the vacuum of set A, the fractions of the two
+              channels and the zeugons per annihilation against Rust; with IDA, the relic of the quasi-particles at
+              the Rust mass obtained with this cross-section.
    CITED INPUTS: the asymptotic series of K_n (Abramowitz & Stegun, Handbook of Mathematical Functions, 1964, 9.7.2);
      Dirac matrices in the chiral representation (Peskin & Schroeder, An Introduction to Quantum Field Theory, 1995,
      Section 3.2); thermal average (Gondolo & Gelmini, Nucl. Phys. B 360 (1991) 145); reduced Planck mass
@@ -792,6 +801,113 @@ check["ZR13-wl", okUZ && devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && dev
    "keep at most the fraction " <> fe[Max[entW[[All, 2]]], 4] <> " of the dark entropy (per solution " <> fl[entW[[All, 2]], 4] <>
    "; Rust " <> p12["nrat"] <> ", " <> p12["frac"] <> "): " <> tf[entOK]];
 lap["ZR13"];
+
+(* ================================================================== ZR14-wl  width of the relative amplitude mode *)
+(* chi (rest frame, mass m) -> zeta(k, e) a(q) through the coupling -(2 M_z/F) chi Z.da of ZR01-wl:
+   M = (2 M_z/F) e(k).q (the factor i and the sign dropped).  The sum over the three polarizations of the zeugon is
+   q_mu P^{mu nu} q_nu with the projector projV (upper indices) and q_mu = eta.q; Gamma = (|k|/(8 pi m^2)) Sum|M|^2
+   for two different particles.  chi is odd under charge conjugation, so it has no coupling to a a or to Z Z. *)
+kkR = (mcy^2 - mzy^2)/(2 mcy);
+kvR = {(mcy^2 + mzy^2)/(2 mcy), 0, 0, kkR}; qvR = {kkR, 0, 0, -kkR};
+sumR = (2 mzy/fy)^2 (eta . qvR) . projV[kvR, mzy] . (eta . qvR);
+gamRel = kkR/(8 Pi mcy^2) sumR;
+okR = Simplify[gamRel - (mcy^2 - mzy^2)^3/(16 Pi fy^2 mcy^3), Assumptions -> {mcy > mzy > 0, fy > 0}] === 0;
+okR2 = Simplify[gamRel - 2 mcy^3/(32 Pi fy^2) (1 - mzy^2/mcy^2)^3, Assumptions -> {mcy > mzy > 0, fy > 0}] === 0;
+(* equivalence: for a massless zeugon at fixed F the width equals the one computed from the eaten phase G, coupled by
+   (2/F) chi dG.da; G and a are massless, so k.q = m^2/2 and M = (2/F)(m^2/2) *)
+gamGold = (mcy/2)/(8 Pi mcy^2) ((2/fy) mcy^2/2)^2;
+okRG = Simplify[Limit[gamRel, mzy -> 0] - gamGold, Assumptions -> {mcy > 0, fy > 0}] === 0;
+relM = gamRel /. {mcy -> mC, mzy -> mZ, fy -> fF};           (* units of M; m_chi = m_sigma *)
+relNum = gamRel /. {mcy -> msL, mzy -> mzL, fy -> fL};       (* units of the cutoff *)
+rRelM = grab["gives Gamma(chi -> zeta a) = " ~~ x : nstr ~~ " M against" :> x];
+rRelS = {First[StringCases[repText, "in units of the cutoff Gamma(chi -> zeta a) = " ~~ x : nstr ~~ "," :> x]],
+   First[StringCases[repText, "Gamma/m_chi = " ~~ x : nstr ~~ ";" :> x]]};
+check["ZR14-wl", okR && okR2 && okRG && Abs[relM/rRelM - 1] < 1*^-11 && decOK[relNum, rRelS[[1]]] && decOK[relNum/msL, rRelS[[2]]],
+  "relative amplitude mode: the covariant polarization sum gives, in closed form, Gamma(chi -> zeta a) = " <>
+   "(m^2 - M_z^2)^3/(16 pi F^2 m^3) = 2 Gamma(sigma -> a a)(1 - M_z^2/m^2)^3: " <> tf[okR && okR2] <> "; its limit for " <>
+   "a massless zeugon equals the width computed from the eaten phase, (2/F) chi dG.da: " <> tf[okRG] <> "; " <>
+   fe[relM, 13] <> " M (Rust " <> fe[rRelM, 13] <> "); in units of the cutoff " <> fe[relNum, 6] <> " and Gamma/m_chi = " <>
+   fe[relNum/msL, 6] <> " (Rust " <> StringRiffle[rRelS, ", "] <> ")"];
+lap["ZR14"];
+
+(* ================================================================== ZR15-wl  annihilation of the quasi-particles *)
+(* Psi(p1) Psibar(p2) -> zeta(k1) zeta(k2) and -> zeta(k1) a(k2) with both quasi-particles at rest (M = 1), in closed
+   form.  The matrices of the amplitudes vbar(p2) Gamma u(p1), from the couplings of ZR01-wl:
+     zeta zeta:  -g^2 [ e2/ Q (p1/ - k1/ + 1) e1/ Q/(t - 1) + e1/ Q (p1/ - k2/ + 1) e2/ Q/(u - 1) ] + cS (e1.e2),
+     zeta a:     -g y [ gamma5 (p1/ - k1/ + 1) e/ Q/(t - 1) + e/ Q (p1/ - k2/ + 1) gamma5/(u - 1) ] + cC (e.k2),
+   Q = qv - qa gamma5; cS and cC stand for the s-channel sigma and chi (coupling times propagator, complex) and are
+   kept as symbols, to show that they drop out at threshold.  Sum over spins: Tr[(p1/ - 1) Gamma (p1/ + 1) Gammabar],
+   Gammabar = gamma0 Gamma^dagger gamma0 (the other symbols are real).  Explicit polarization vectors along z: two
+   transverse and the longitudinal (|k|, 0, 0, +-E)/M_z.  sigma v = p_f |Mbar|^2 S/(32 pi), |Mbar|^2 = (1/4) Sum|M|^2,
+   S = 1/2 for two zeugons. *)
+pT = {1, 0, 0, 0};
+qM = qvs id4 - qas gm5;
+lpT = slash[pT] - id4; rpT = slash[pT] + id4;
+conjM[mat_] := gm0 . ((Transpose[mat] /. Complex[a_, b_] :> Complex[a, -b]) /. {cS -> cSc, cC -> cCc}) . gm0;
+spinSum[mat_] := Simplify[Tr[lpT . mat . rpT . conjM[mat]], Assumptions -> {0 < mzs < 1}];
+kfZ = Sqrt[1 - mzs^2]; k1Z = {1, 0, 0, kfZ}; k2Z = {1, 0, 0, -kfZ};
+gamZZ[e1_, e2_] := -gs^2 (slash[e2] . qM . (slash[pT - k1Z] + id4) . slash[e1] . qM/(mdot[pT - k1Z, pT - k1Z] - 1) +
+      slash[e1] . qM . (slash[pT - k2Z] + id4) . slash[e2] . qM/(mdot[pT - k2Z, pT - k2Z] - 1)) + cS mdot[e1, e2] id4;
+polZ1 = {{0, 1, 0, 0}, {0, 0, 1, 0}, {kfZ, 0, 0, 1}/mzs}; polZ2 = {{0, 1, 0, 0}, {0, 0, 1, 0}, {kfZ, 0, 0, -1}/mzs};
+tabZZ = Table[spinSum[gamZZ[polZ1[[i]], polZ2[[j]]]], {i, 3}, {j, 3}];
+e1A = (4 + mzs^2)/4; kfA = (4 - mzs^2)/4; k1A = {e1A, 0, 0, kfA}; k2A = {kfA, 0, 0, -kfA};
+gamZA[e_] := -gs ys (gm5 . (slash[pT - k1A] + id4) . slash[e] . qM/(mdot[pT - k1A, pT - k1A] - 1) +
+      slash[e] . qM . (slash[pT - k2A] + id4) . gm5/(mdot[pT - k2A, pT - k2A] - 1)) + cC mdot[e, k2A] id4;
+polA = {{0, 1, 0, 0}, {0, 0, 1, 0}, {kfA, 0, 0, e1A}/mzs};
+tabZA = Table[spinSum[gamZA[polA[[i]]]], {i, 3}];
+okSch = FreeQ[{tabZZ, tabZA}, cS | cSc | cC | cCc];
+(* the parts of sigma v: two transverse zeugons, one transverse and one longitudinal, two longitudinal; zeta a with a
+   transverse and with a longitudinal zeugon *)
+svZZparts = Simplify[kfZ/(4 32 Pi) (1/2) {Total[tabZZ[[1 ;; 2, 1 ;; 2]], 2], Total[tabZZ[[1 ;; 2, 3]]] +
+       Total[tabZZ[[3, 1 ;; 2]]], tabZZ[[3, 3]]}, Assumptions -> {0 < mzs < 1}];
+svZAparts = Simplify[kfA/(4 32 Pi) {tabZA[[1]] + tabZA[[2]], tabZA[[3]]}, Assumptions -> {0 < mzs < 1}];
+(* the two-photon limit: qa = 0, M_z -> 0 gives pi alpha^2 with alpha = g^2/(4 pi) *)
+okQED = Simplify[Limit[Total[svZZparts] /. {qas -> 0, qvs -> 1}, mzs -> 0] - Pi (gs^2/(4 Pi))^2] === 0;
+(* Psi Psibar -> a(k1) a(k2) at rest: with the pseudoscalar coupling y gamma5 and the contact vertex y/F = y^2 (F = 1/y
+   in units of M) of the second-order term of the mass term, and with the derivative coupling
+   (d_mu a/(2F)) Psibar gamma^mu gamma5 Psi of the redefined field (vertex -(y/2) k/ gamma5); cS stands for the
+   s-channel sigma.  Both spin sums must vanish: the pair at rest is in an s wave, which two axions cannot be. *)
+k1a = {1, 0, 0, 1}; k2a = {1, 0, 0, -1};
+gamAAps = ys^2 (gm5 . (slash[pT - k1a] + id4) . gm5/(mdot[pT - k1a, pT - k1a] - 1) +
+      gm5 . (slash[pT - k2a] + id4) . gm5/(mdot[pT - k2a, pT - k2a] - 1)) + (ys^2 + cS) id4;
+gamAAdv = (ys^2/4) (slash[k2a] . gm5 . (slash[pT - k1a] + id4) . slash[k1a] . gm5/(mdot[pT - k1a, pT - k1a] - 1) +
+      slash[k1a] . gm5 . (slash[pT - k2a] + id4) . slash[k2a] . gm5/(mdot[pT - k2a, pT - k2a] - 1)) + cS id4;
+svAA = {spinSum[gamAAps], spinSum[gamAAdv]};
+okAA = svAA === {0, 0};
+(* the model: y = M/F and M_z = g F, so y = g/M_z in units of M *)
+svModel = Simplify[{svZZparts, svZAparts} /. ys -> gs/mzs, Assumptions -> {0 < mzs < 1}];
+numZZ = svZZparts /. {gs -> gZ, mzs -> mZ, qvs -> qV, qas -> qA};
+numZA = svZAparts /. {gs -> gZ, ys -> yY, mzs -> mZ, qvs -> qV, qas -> qA};
+svTree = Total[numZZ] + Total[numZA]; xTree = svTree/(Pi aeff^2);
+rZZs = First[StringCases[repText, "threshold sigma v: Psi Psibar -> zeta zeta " ~~ x : nstr ~~ "/M^2" :> x]];
+rZZparts = First[StringCases[repText, "(two transverse zeugons " ~~ a : nstr ~~ ", one transverse and one longitudinal " ~~
+      b : nstr ~~ "," :> {a, b}]];
+rZAs = First[StringCases[repText, "Psi Psibar -> zeta a " ~~ x : nstr ~~ "/M^2" :> x]];
+rTot = First[StringCases[repText, "together " ~~ x : nstr ~~ "/M^2 = " ~~ y : nstr ~~ " times the estimate" :> {x, y}]];
+(* the fractions of the two channels and the zeugons made per annihilation at rest *)
+bZZ = Total[numZZ]/svTree; bZA = Total[numZA]/svTree; nZeta = 2 bZZ + bZA;
+rFrac = First[StringCases[repText, "fractions " ~~ a : nstr ~~ " (zeta zeta) and " ~~ b : nstr ~~ " (zeta a), so " ~~
+      c : nstr ~~ " zeugons" :> {a, b, c}]];
+okNum = decOK[Total[numZZ], rZZs] && decOK[numZZ[[1]], rZZparts[[1]]] && decOK[numZZ[[2]], rZZparts[[2]]] &&
+   decOK[Total[numZA], rZAs] && decOK[svTree, rTot[[1]]] && decOK[xTree, rTot[[2]]] && Abs[numZZ[[3]]] < 1*^-12 &&
+   Abs[numZA[[2]]] < 1*^-12 && decOK[bZZ, rFrac[[1]]] && decOK[bZA, rFrac[[2]]] && decOK[nZeta, rFrac[[3]]];
+(* the quasi-particles alone at xi_h = 0.5 with the tree-level value: the Rust mass must give Omega h^2 = 0.120 (IDA) *)
+mTreeStr = First[StringCases[repText, "and at M = " ~~ x : nstr ~~ " GeV with the threshold value of the tree level" :> x]];
+oqTree = Block[{svQ = Function[mm, xTree Pi aeff^2/mm^2]}, relic[toNum[mTreeStr], 0.5, 0.]]["Oq"];
+check["ZR15-wl", okSch && okQED && okAA && okNum && Abs[oqTree/0.12 - 1] < 1*^-4,
+  "annihilation of the quasi-particles at rest in closed form (units of M): the s-channel sigma and chi drop out at " <>
+   "threshold: " <> tf[okSch] <> "; the two-photon limit (QA = 0, M_z -> 0) is pi alpha^2: " <> tf[okQED] <>
+   "; the spin sums of a a at threshold (pseudoscalar coupling with contact vertex, derivative coupling) = " <>
+   ToString[InputForm[svAA]] <>
+   "; sigma v of zeta zeta {two transverse, one longitudinal, two longitudinal} = " <> ToString[InputForm[svZZparts]] <>
+   "; of zeta a {transverse, longitudinal} = " <> ToString[InputForm[svZAparts]] <> "; with y = g M/M_z: " <>
+   ToString[InputForm[svModel]] <> "; in the vacuum of set A " <> fl[numZZ, 7] <> " and " <> fl[numZA, 7] <>
+   ", together " <> fe[svTree, 7] <> "/M^2 = " <> fe[xTree, 6] <> " times pi alpha_eff^2/M^2 (Rust " <> rZZs <> ", " <>
+   StringRiffle[rZZparts, ", "] <> ", " <> rZAs <> ", " <> StringRiffle[rTot, ", "] <> "); fractions " <> fe[bZZ, 6] <>
+   " and " <> fe[bZA, 6] <> ", " <> fe[nZeta, 6] <> " zeugons per annihilation (Rust " <> StringRiffle[rFrac, ", "] <>
+   "); the quasi-particles alone at " <>
+   "xi_h = 0.5 and the Rust mass " <> mTreeStr <> " GeV with this cross-section: Omega_q h^2 = " <> fe[oqTree, 8] <> " (IDA)"];
+lap["ZR15"];
 
 (* ================================================================== figure: yields at the benchmark *)
 oi = {RGBColor[0, 114/255, 178/255], RGBColor[213/255, 94/255, 0], RGBColor[0, 158/255, 115/255],

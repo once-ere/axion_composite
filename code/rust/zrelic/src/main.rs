@@ -77,7 +77,7 @@
 //!   cal-J <sigma_conv v_rel>, with cal-J = s (1 + gam/3)/(x H) the factor of the Boltzmann equations;
 //!   gam -> d ln g_ds/d ln T_d; K0, K1, K2 -> K_0, K_1, K_2; Omega_z -> Omega_zeta.
 //!   Widths and Sommerfeld factors: Gamma(sigma -> a a), Gamma(sigma -> zeta zeta) -> Gamma_sigma,ax,
-//!   Gamma_sigma,zeta; alpha -> alpha_sigma; mu -> m_red; kappa -> b_Som (not kappa_4f of the condensation
+//!   Gamma_sigma,zeta; Gamma(chi -> zeta a) -> Gamma_rel; alpha -> alpha_sigma; mu -> m_red; kappa -> b_Som (not kappa_4f of the condensation
 //!   programs); S -> S_Som; rho -> m_sigma r, the scaled distance (not an energy density); phi -> the radial function
 //!   of the zero-energy scattering state.
 //!
@@ -129,6 +129,14 @@
 //!         quasi-particles and zeugons keep when the microwave background is released (bounded by the Sackur-Tetrode
 //!         entropy of a non-relativistic gas at the dark temperature), which the extra radiation Delta N_eff of Stage 4
 //!         counts in the axion.
+//!   ZR14  width of the relative amplitude mode chi -> zeta a: the explicit polarization sum against the closed form
+//!         (m^2 - M_z^2)^3/(16 pi F^2 m^3) = 2 Gamma(sigma -> a a)(1 - r)^3; the limit of a light zeugon against the
+//!         eaten phase (equivalence); the decay into two quasi-particles, which closes at m_chi = 2M.
+//!   ZR15  annihilation of the quasi-particles at tree level, Psi Psibar -> zeta zeta and -> zeta a (the channels whose
+//!         amplitudes start in an s wave): sigma v of a pair at rest against the estimate pi alpha_eff^2/M^2 of the
+//!         freeze-out; checks of the normalization (the two-photon limit, pi alpha^2/M^2), of current conservation for
+//!         QA = 0, of the crossing from the conversion and of its Ward identity; the mass of the quasi-particles at the
+//!         benchmark xi_h = 0.5 with the tree-level value.  (ZR13 is the number of a check of the Wolfram program only.)
 //!
 //! CITED INPUTS: reduced Planck mass 2.435e18 GeV; rho_crit/h^2 = 1.05375e-5 GeV cm^-3; s0 = 2891.2 cm^-3;
 //!   T0 = 2.7255 K (Review of Particle Physics, PDG 2024, Astrophysical constants); Omega_c h^2 = 0.120, h = 0.674,
@@ -753,6 +761,148 @@ fn w_conv(pr: &Par, s: f64) -> f64 {
     }
     pf / (64.0 * PI * PI * s) * 2.0 * PI * acc / 6.0
 }
+// ------------------------------------------------------------------ annihilation of the quasi-particles (ZR15)
+/// Centre-of-mass kinematics of Psi(p1) Psibar(p2) -> X(k1) Y(k2) at s: the quasi-particle along +z, X (mass m1) at
+/// polar angle theta in the x-z plane and Y (mass m2) opposite; returns p1, p2, k1, k2.  At s = 4 M^2 both
+/// quasi-particles are at rest.
+fn kin_ann(pr: &Par, s: f64, cth: f64, m1: f64, m2: f64) -> (V4, V4, V4, V4) {
+    let rs = s.sqrt();
+    let pa = pcm(s, pr.m, pr.m);
+    let kf = pcm(s, m1, m2);
+    let (e1, e2) = ((kf * kf + m1 * m1).sqrt(), (kf * kf + m2 * m2).sqrt());
+    let sn = (1.0 - cth * cth).max(0.0).sqrt();
+    ([0.5 * rs, 0.0, 0.0, pa], [0.5 * rs, 0.0, 0.0, -pa], [e1, kf * sn, 0.0, kf * cth], [e2, -kf * sn, 0.0, -kf * cth])
+}
+/// The three real polarization vectors of a massive vector of mass m and four-momentum k in the x-z plane: the
+/// transverse (0, n_z, 0, -n_x) and (0, 0, 1, 0), and the longitudinal (|k|, E n)/m, where n is the direction of k.
+fn pols_xz(k: &V4, m: f64) -> [V4; 3] {
+    let ka = (k[1] * k[1] + k[3] * k[3]).sqrt();
+    let (nx, nz) = (k[1] / ka, k[3] / ka);
+    [[0.0, nz, 0.0, -nx], [0.0, 0.0, 1.0, 0.0], [ka / m, k[0] * nx / m, 0.0, k[0] * nz / m]]
+}
+/// Imaginary part of the one-loop self-energy of the relative amplitude mode from its decay into a zeugon and an axion:
+/// Im Pi_chi(s) = sqrt(s) Gamma(sqrt(s)) = (s - M_z^2)^3/(16 pi F^2 s) (ZR14).
+fn im_pi_chi(pr: &Par, s: f64) -> f64 {
+    if s <= pr.mz * pr.mz {
+        return 0.0;
+    }
+    (s - pr.mz * pr.mz).powi(3) / (16.0 * PI * pr.f * pr.f * s)
+}
+/// Propagator of chi: 1/(s - m_chi^2 + i Im Pi_chi(s)) (width = true) or 1/(s - m_chi^2).
+fn prop_chi(pr: &Par, s: f64, width: bool) -> C {
+    let d = s - pr.mc * pr.mc;
+    if !width {
+        return C { re: 1.0 / d, im: 0.0 };
+    }
+    let g = im_pi_chi(pr, s);
+    let den = d * d + g * g;
+    C { re: d / den, im: -g / den }
+}
+/// The matrix Gamma of Psi(p1) Psibar(p2) -> zeta(k1,e1) zeta(k2,e2), iM = i vbar(p2) Gamma u(p1):
+///   Gamma = -g^2 [ e2/ Q (p1/ - k1/ + M) e1/ Q/(t - M^2) + e1/ Q (p1/ - k2/ + M) e2/ Q/(u - M^2) ]
+///           + 2 y (M_z^2/F) (e1.e2) D_sigma(s),        Q = QV - QA gamma5,  t = (p1 - k1)^2,  u = (p1 - k2)^2.
+/// The first two terms exchange a quasi-particle (vertices i g gamma^mu Q, propagator i(p/ + M)/(p^2 - M^2)); the last
+/// is the s-channel amplitude mode (vertices -i y and 2 i (M_z^2/F) g^{mu nu}, propagator i D_sigma).  chi has no
+/// coupling to two zeugons.
+fn gamma_ann_zz(pr: &Par, p1: &V4, k1: &V4, k2: &V4, e1: &V4, e2: &V4, width: bool) -> M4 {
+    let d = dirac();
+    let q = msub(&mscale_r(&mid(), pr.qv), &mscale_r(&d.g5, pr.qa));
+    let mm = mscale_r(&mid(), pr.m);
+    let (pt, pu, ps) = (vsub(p1, k1), vsub(p1, k2), vadd(k1, k2));
+    let (s, t, u) = (dot(&ps, &ps), dot(&pt, &pt), dot(&pu, &pu));
+    let e1q = mmul(&slash(e1), &q);
+    let e2q = mmul(&slash(e2), &q);
+    let gt = mmul(&mmul(&e2q, &madd(&slash(&pt), &mm)), &e1q);
+    let gu = mmul(&mmul(&e1q, &madd(&slash(&pu), &mm)), &e2q);
+    let ferm = madd(&mscale_r(&gt, -pr.g * pr.g / (t - pr.m * pr.m)), &mscale_r(&gu, -pr.g * pr.g / (u - pr.m * pr.m)));
+    madd(&ferm, &mscale(&mid(), prop_sigma(pr, s, width) * (2.0 * pr.y * pr.mz * pr.mz / pr.f * dot(e1, e2))))
+}
+/// The matrix Gamma of Psi(p1) Psibar(p2) -> zeta(k1,e) a(k2), iM = vbar(p2) Gamma u(p1):
+///   Gamma = -g y [ gamma5 (p1/ - k1/ + M) e/ Q/(t - M^2) + e/ Q (p1/ - k2/ + M) gamma5/(u - M^2) ]
+///           + (2 M_z/F) y (e.k2) D_chi(s).
+/// It is the matrix of the conversion zeta Psi -> Psi a (gamma_conv) crossed, zeta(p1) -> zeta(-k1) and
+/// ubar(p3) -> vbar(p2): the s-channel quasi-particle of the conversion becomes the t-channel here, and its t-channel
+/// chi becomes the s-channel (checked in ZR15).  sigma has no coupling to a zeugon and an axion.
+fn gamma_ann_za(pr: &Par, p1: &V4, k1: &V4, k2: &V4, e: &V4, width: bool) -> M4 {
+    let d = dirac();
+    let q = msub(&mscale_r(&mid(), pr.qv), &mscale_r(&d.g5, pr.qa));
+    let mm = mscale_r(&mid(), pr.m);
+    let (pt, pu, ps) = (vsub(p1, k1), vsub(p1, k2), vadd(k1, k2));
+    let (s, t, u) = (dot(&ps, &ps), dot(&pt, &pt), dot(&pu, &pu));
+    let eq = mmul(&slash(e), &q);
+    let gt = mmul(&mmul(&d.g5, &madd(&slash(&pt), &mm)), &eq);
+    let gu = mmul(&mmul(&eq, &madd(&slash(&pu), &mm)), &d.g5);
+    let ferm = madd(&mscale_r(&gt, -pr.g * pr.y / (t - pr.m * pr.m)), &mscale_r(&gu, -pr.g * pr.y / (u - pr.m * pr.m)));
+    madd(&ferm, &mscale(&mid(), prop_chi(pr, s, width) * (2.0 * pr.mz / pr.f * pr.y * dot(e, k2))))
+}
+/// Sum over the spins of |vbar(p2) Gamma u(p1)|^2 = Tr[(p2/ - M) Gamma (p1/ + M) Gammabar], Gammabar = gamma0
+/// Gamma^dagger gamma0 (Sum u ubar = p/ + M, Sum v vbar = p/ - M).
+fn spin_sum_ann(pr: &Par, gam: &M4, p1: &V4, p2: &V4) -> f64 {
+    let d = dirac();
+    let mm = mscale_r(&mid(), pr.m);
+    let gbar = mmul(&mmul(&d.g[0], &mdag(gam)), &d.g[0]);
+    mtr(&mmul(&mmul(&msub(&slash(p2), &mm), gam), &mmul(&madd(&slash(p1), &mm), &gbar))).re
+}
+/// The matrix Gamma of Psi(p1) Psibar(p2) -> a(k1) a(k2), iM = i vbar(p2) Gamma u(p1):
+///   Gamma = y^2 [ gamma5 (p1/ - k1/ + M) gamma5/(t - M^2) + gamma5 (p1/ - k2/ + M) gamma5/(u - M^2) ] + y/F
+///           - 2 y (k1.k2) D_sigma(s)/F,
+/// from the vertex y gamma5 of -i y a Psibar gamma5 Psi, the contact vertex i y/F of the second-order term
+/// (y/(2F)) a^2 Psibar Psi of the mass term -M Psibar exp(i a gamma5/F) Psi, and the s-channel sigma (vertices -i y and
+/// -2 i (k1.k2)/F from (1/F) sigma (da)^2).  chi has no coupling to two axions.
+fn gamma_ann_aa(pr: &Par, p1: &V4, k1: &V4, k2: &V4, width: bool) -> M4 {
+    let d = dirac();
+    let mm = mscale_r(&mid(), pr.m);
+    let (pt, pu, ps) = (vsub(p1, k1), vsub(p1, k2), vadd(k1, k2));
+    let (s, t, u) = (dot(&ps, &ps), dot(&pt, &pt), dot(&pu, &pu));
+    let gt = mmul(&mmul(&d.g5, &madd(&slash(&pt), &mm)), &d.g5);
+    let gu = mmul(&mmul(&d.g5, &madd(&slash(&pu), &mm)), &d.g5);
+    let ferm = madd(&mscale_r(&gt, pr.y * pr.y / (t - pr.m * pr.m)), &mscale_r(&gu, pr.y * pr.y / (u - pr.m * pr.m)));
+    let sc = C { re: pr.y / pr.f, im: 0.0 } - prop_sigma(pr, s, width) * (2.0 * pr.y * dot(k1, k2) / pr.f);
+    madd(&ferm, &mscale(&mid(), sc))
+}
+/// The same process after the field redefinition Psi -> exp(-i a gamma5/(2F)) Psi, which removes the axion from the
+/// mass term and couples it through (d_mu a/(2F)) Psibar gamma^mu gamma5 Psi (vertex -(1/(2F)) k/ gamma5 for an outgoing
+/// axion of momentum k); the s-channel sigma is the same.  Between on-shell spinors both forms must agree.
+fn gamma_ann_aa_deriv(pr: &Par, p1: &V4, k1: &V4, k2: &V4, width: bool) -> M4 {
+    let d = dirac();
+    let mm = mscale_r(&mid(), pr.m);
+    let (pt, pu, ps) = (vsub(p1, k1), vsub(p1, k2), vadd(k1, k2));
+    let (s, t, u) = (dot(&ps, &ps), dot(&pt, &pt), dot(&pu, &pu));
+    let (k1g, k2g) = (mmul(&slash(k1), &d.g5), mmul(&slash(k2), &d.g5));
+    let gt = mmul(&mmul(&k2g, &madd(&slash(&pt), &mm)), &k1g);
+    let gu = mmul(&mmul(&k1g, &madd(&slash(&pu), &mm)), &k2g);
+    let c4 = 1.0 / (4.0 * pr.f * pr.f);
+    let ferm = madd(&mscale_r(&gt, c4 / (t - pr.m * pr.m)), &mscale_r(&gu, c4 / (u - pr.m * pr.m)));
+    madd(&ferm, &mscale(&mid(), prop_sigma(pr, s, width) * (-2.0 * pr.y * dot(k1, k2) / pr.f)))
+}
+/// Psi Psibar -> a a at s and angle theta: the spin sum.
+fn sumsq_ann_aa(pr: &Par, s: f64, cth: f64, width: bool) -> f64 {
+    let (p1, p2, k1, k2) = kin_ann(pr, s, cth, 0.0, 0.0);
+    spin_sum_ann(pr, &gamma_ann_aa(pr, &p1, &k1, &k2, width), &p1, &p2)
+}
+/// Psi Psibar -> zeta zeta at s and angle theta: the spin sum for each pair of polarizations (index 3 i + j, with
+/// 0, 1 transverse and 2 longitudinal).
+fn sumsq_ann_zz(pr: &Par, s: f64, cth: f64, width: bool) -> [f64; 9] {
+    let (p1, p2, k1, k2) = kin_ann(pr, s, cth, pr.mz, pr.mz);
+    let (pa, pb) = (pols_xz(&k1, pr.mz), pols_xz(&k2, pr.mz));
+    let mut out = [0.0; 9];
+    for (i, e1) in pa.iter().enumerate() {
+        for (j, e2) in pb.iter().enumerate() {
+            out[3 * i + j] = spin_sum_ann(pr, &gamma_ann_zz(pr, &p1, &k1, &k2, e1, e2, width), &p1, &p2);
+        }
+    }
+    out
+}
+/// Psi Psibar -> zeta a at s and angle theta: the spin sum for each polarization of the zeugon.
+fn sumsq_ann_za(pr: &Par, s: f64, cth: f64, width: bool) -> [f64; 3] {
+    let (p1, p2, k1, k2) = kin_ann(pr, s, cth, pr.mz, 0.0);
+    let mut out = [0.0; 3];
+    for (i, e) in pols_xz(&k1, pr.mz).iter().enumerate() {
+        out[i] = spin_sum_ann(pr, &gamma_ann_za(pr, &p1, &k1, &k2, e, width), &p1, &p2);
+    }
+    out
+}
+
 /// Thermal average of sigma v (Moller velocity) for two particles of masses m1, m2 at temperature t, Maxwell-Boltzmann
 /// statistics:  <sigma v> = [1/(2 m1^2 m2^2 T K2(m1/T) K2(m2/T))] Int_{(m1+m2)^2}^oo ds sigma p^2 sqrt(s) K1(sqrt(s)/T).
 /// With W = sigma p, sqrt(s) = m1 + m2 + z T and z = y^2 the exponentials of the Bessel functions cancel:
@@ -1702,6 +1852,151 @@ fn main() {
             s_zp, s_zz, m12[4], m12[4] / mb2, fz12[4], t_rec * 1e9, gs_rec, nrat_max, frac_max,
             ent.iter().map(|e| format!("{:.3e}", e.1)).collect::<Vec<_>>().join(", ")));
     lap("ZR12");
+
+    // ============================================================ ZR14 width of the relative amplitude mode
+    // chi (rest frame, mass m_c = m_sigma) -> zeta(k) a(q) through the cubic coupling -(2 M_z/F) chi Z.da: the
+    // amplitude is M = (2 M_z/F) e(k).q (the factor i and the sign dropped) for each of the three real polarization
+    // vectors of the zeugon, and Gamma = (|k|/(8 pi m^2)) Sum|M|^2 (two different particles).  Closed form, from
+    // Sum e^mu e^nu = -eta^{mu nu} + k^mu k^nu/M_z^2, q.q = 0 and k.q = (m^2 - M_z^2)/2:
+    //   Gamma(chi -> zeta a) = (m^2 - M_z^2)^3/(16 pi F^2 m^3) = 2 Gamma(sigma -> a a)(1 - r)^3,  r = M_z^2/m^2.
+    // chi is odd under charge conjugation, so the cubic Lagrangian has no chi a a and no chi Z Z coupling.  Its decay
+    // into two quasi-particles (Yukawa coupling -y chi Psibar Psi, and +y for the quasi-particles of the right-handed
+    // pair) has the rate 2 y^2 m beta^3/(8 pi), beta^2 = 1 - 4 M^2/m^2, which closes at m = 2M.  In HS the amplitude
+    // modes have exactly m = 2M (CS03 of the condensation program); the m_chi of summary.csv exceeds 2M by the
+    // numerical error, about 1e-7, of the derivative expansion that computes it.
+    let m = pr.mc;
+    let ez = (m * m + pr.mz * pr.mz) / (2.0 * m);
+    let kz = (m * m - pr.mz * pr.mz) / (2.0 * m);
+    let qa: V4 = [kz, 0.0, 0.0, -kz];
+    let c14 = 2.0 * pr.mz / pr.f;
+    let g_rel_pol: f64 = pols(ez, kz, pr.mz, 1.0).iter().map(|e| (c14 * dot(e, &qa)).powi(2)).sum::<f64>() * kz / (8.0 * PI * m * m);
+    let r14 = (pr.mz / m).powi(2);
+    let g_aa14 = m.powi(3) / (32.0 * PI * pr.f * pr.f);
+    let g_rel = (m * m - pr.mz * pr.mz).powi(3) / (16.0 * PI * pr.f * pr.f * m.powi(3));
+    // equivalence: a zeugon of mass 1e-6 m (same F) against the eaten phase G, coupled by (2/F) chi dG.da (ZR01)
+    let mzs = 1e-6 * m;
+    let (ezs, kzs) = ((m * m + mzs * mzs) / (2.0 * m), (m * m - mzs * mzs) / (2.0 * m));
+    let qs: V4 = [kzs, 0.0, 0.0, -kzs];
+    let g_small: f64 = pols(ezs, kzs, mzs, 1.0).iter().map(|e| (2.0 * mzs / pr.f * dot(e, &qs)).powi(2)).sum::<f64>() * kzs / (8.0 * PI * m * m);
+    let kg: V4 = [0.5 * m, 0.0, 0.0, 0.5 * m];
+    let qg: V4 = [0.5 * m, 0.0, 0.0, -0.5 * m];
+    let a_gold = 2.0 / pr.f * dot(&kg, &qg);
+    let g_gold = (0.5 * m) / (8.0 * PI * m * m) * a_gold * a_gold;
+    let beta2 = 1.0 - 4.0 * pr.m * pr.m / (m * m);
+    let g_qq = if beta2 > 0.0 { 2.0 * pr.y * pr.y * m * beta2.powf(1.5) / (8.0 * PI) } else { 0.0 };
+    rep.check("ZR14", (g_rel_pol / g_rel - 1.0).abs() < 1e-12 && (g_rel / (2.0 * g_aa14 * (1.0 - r14).powi(3)) - 1.0).abs() < 1e-13
+        && (g_small / g_gold - 1.0).abs() < 1e-9 && g_qq < 1e-9 * g_rel,
+        format!("relative amplitude mode: the explicit polarization sum gives Gamma(chi -> zeta a) = {:.12e} M against the closed form (m^2 - M_z^2)^3/(16 pi F^2 m^3) = 2 Gamma(sigma -> a a)(1 - r)^3 = {:.12e} M (r = {:.5}); in units of the cutoff Gamma(chi -> zeta a) = {:.4}, Gamma/m_chi = {:.4}; equivalence: with M_z = 1e-6 m and the same F the width is {:.10e} M, and the eaten phase, coupled by (2/F) chi dG.da, gives {:.10e} M; the decay into two quasi-particles, which closes at m_chi = 2M (the exact HS value), gives {:.2e} M at the computed m_chi = {:.9} M, {:.1e} of the width",
+            g_rel_pol, g_rel, r14, g_rel * delta, g_rel / m, g_small, g_gold, g_qq, m, g_qq / g_rel));
+    lap("ZR14");
+
+    // ============================================================ ZR15 annihilation of the quasi-particles at tree level
+    // Psi Psibar -> zeta zeta and -> zeta a are the channels open at threshold whose amplitudes start in an s wave;
+    // Psi Psibar -> a a, computed here as well, starts in a p wave (the s-wave states of a pair are 0^-+ and 1^--, two
+    // axions in an s wave are 0^++), and every channel with sigma or chi in the final state is closed at threshold
+    // (sigma a opens at sqrt(s) = m_sigma = 2M, the threshold itself).  With both quasi-particles at rest (s = 4 M^2):
+    //   sigma v = p_f |Mbar|^2 S/(32 pi M^3),   |Mbar|^2 = (1/4) Sum|M|^2,   S = 1/2 for two zeugons, 1 for zeta a,
+    // from sigma = (p_f/p_i) Int dOmega |Mbar|^2 S/(64 pi^2 s) and v = 4 p_i/sqrt(s).  The s-channel sigma and chi couple
+    // through Psibar Psi, whose matrix element between a quasi-particle and an antiparticle at rest vanishes, so they do
+    // not enter the threshold value (checked below by moving their masses).
+    let thr = |p: &Par, cth: f64| -> ([f64; 9], [f64; 3]) { (sumsq_ann_zz(p, 4.0, cth, true), sumsq_ann_za(p, 4.0, cth, true)) };
+    // (a) the normalization: a vector boson of mass 1e-3 M with charge QV = 1, QA = 0 and coupling e = 0.3 must give the
+    //     annihilation of a Dirac pair into two photons, sigma v = pi alpha^2/M^2 (Dirac 1930)
+    let pr_qed = Par { m: 1.0, mz: 1e-3, f: 1.0, ms: 3.0, mc: 3.0, g: 0.3, y: 0.0, qv: 1.0, qa: 0.0 };
+    let tq = sumsq_ann_zz(&pr_qed, 4.0, 0.37, true);
+    let a_qed = pr_qed.g * pr_qed.g / (4.0 * PI);
+    let sv_qed = (1.0 - pr_qed.mz * pr_qed.mz).sqrt() * tq.iter().sum::<f64>() / 4.0 * 0.5 / (32.0 * PI);
+    let qed_dev = (sv_qed / (PI * a_qed * a_qed) - 1.0).abs();
+    // (b) current conservation: with QA = 0 (and no sigma coupling) the polarization e1 -> k1 gives zero between
+    //     on-shell spinors, for every e2; (c) the matrix of zeta a equals the crossed conversion matrix; (d) the Ward
+    //     identity of the conversion (ZR03), crossed: e -> -k1/M_z gives the matrix of the eaten phase
+    let pr_v = Par { qa: 0.0, y: 0.0, ..pr };
+    let (mut ward_v, mut cross, mut ward_a, mut deriv) = (0.0f64, 0.0f64, 0.0f64, 0.0f64);
+    for &sq in [4.5, 6.0, 10.0, 40.0].iter() {
+        for &c in [-0.85, -0.2, 0.45, 0.9].iter() {
+            let (p1, p2, k1, k2) = kin_ann(&pr_v, sq, c, pr.mz, pr.mz);
+            let lp = msub(&slash(&p2), &mscale_r(&mid(), pr.m));
+            let rp = madd(&slash(&p1), &mscale_r(&mid(), pr.m));
+            let sand = |g: &M4| mmul(&mmul(&lp, g), &rp);
+            let ek = [k1[0] / pr.mz, k1[1] / pr.mz, k1[2] / pr.mz, k1[3] / pr.mz];
+            let el = pols_xz(&k1, pr.mz)[2];
+            for e2 in pols_xz(&k2, pr.mz).iter() {
+                let w = sand(&gamma_ann_zz(&pr_v, &p1, &k1, &k2, &ek, e2, false));
+                let ph = sand(&gamma_ann_zz(&pr_v, &p1, &k1, &k2, &el, e2, false));
+                ward_v = ward_v.max(mmaxabs(&w) / mmaxabs(&ph));
+            }
+            let (p1, p2, k1, k2) = kin_ann(&pr, sq, c, pr.mz, 0.0);
+            let lp = msub(&slash(&p2), &mscale_r(&mid(), pr.m));
+            let rp = madd(&slash(&p1), &mscale_r(&mid(), pr.m));
+            let sand = |g: &M4| mmul(&mmul(&lp, g), &rp);
+            let mk1 = [-k1[0], -k1[1], -k1[2], -k1[3]];
+            for e in pols_xz(&k1, pr.mz).iter() {
+                let a = sand(&gamma_ann_za(&pr, &p1, &k1, &k2, e, false));
+                let b = sand(&gamma_conv(&pr, &mk1, &p1, &k2, e, false));
+                cross = cross.max(mmaxabs(&msub(&a, &b)) / mmaxabs(&b));
+            }
+            let ep = [mk1[0] / pr.mz, mk1[1] / pr.mz, mk1[2] / pr.mz, mk1[3] / pr.mz];
+            let gz = sand(&gamma_ann_za(&pr, &p1, &k1, &k2, &ep, false));
+            let gg = sand(&gamma_conv_goldstone(&pr, &mk1, &p1, &k2));
+            ward_a = ward_a.max(mmaxabs(&msub(&gz, &gg)) / mmaxabs(&gg));
+            // (i) Psi Psibar -> a a: the pseudoscalar form with its contact vertex equals the derivative form
+            let (p1, p2, k1, k2) = kin_ann(&pr, sq, c, 0.0, 0.0);
+            let lp = msub(&slash(&p2), &mscale_r(&mid(), pr.m));
+            let rp = madd(&slash(&p1), &mscale_r(&mid(), pr.m));
+            let ga = mmul(&mmul(&lp, &gamma_ann_aa(&pr, &p1, &k1, &k2, true)), &rp);
+            let gd = mmul(&mmul(&lp, &gamma_ann_aa_deriv(&pr, &p1, &k1, &k2, true)), &rp);
+            deriv = deriv.max(mmaxabs(&msub(&ga, &gd)) / mmaxabs(&gd));
+        }
+    }
+    // (e) at threshold the summed |M|^2 does not depend on the direction of the final state; (f) nor on the masses of
+    //     sigma and chi (moved from 2M to 3M and 5M)
+    let (tz0, ta0) = thr(&pr, 0.3);
+    let (mut rot, mut sch) = (0.0f64, 0.0f64);
+    let sz0: f64 = tz0.iter().sum();
+    let sa0: f64 = ta0.iter().sum();
+    for &c in [-0.8, 0.1, 0.7].iter() {
+        let (tz, ta) = thr(&pr, c);
+        rot = rot.max((tz.iter().sum::<f64>() / sz0 - 1.0).abs()).max((ta.iter().sum::<f64>() / sa0 - 1.0).abs());
+    }
+    for &mh in [3.0, 5.0].iter() {
+        let (tz, ta) = thr(&Par { ms: mh, mc: mh, ..pr }, 0.3);
+        sch = sch.max((tz.iter().sum::<f64>() / sz0 - 1.0).abs()).max((ta.iter().sum::<f64>() / sa0 - 1.0).abs());
+    }
+    // (g) the threshold values in units of 1/M^2
+    let c_zz = (1.0 - pr.mz * pr.mz).sqrt() * 0.5 / (4.0 * 32.0 * PI); // p_f = sqrt(M^2 - M_z^2), S = 1/2
+    let c_za = (4.0 - pr.mz * pr.mz) / 4.0 / (4.0 * 32.0 * PI); // p_f = (s - M_z^2)/(2 sqrt s), S = 1
+    let sv_zz = c_zz * sz0;
+    let sv_tt = c_zz * (tz0[0] + tz0[1] + tz0[3] + tz0[4]);
+    let sv_tl = c_zz * (tz0[2] + tz0[5] + tz0[6] + tz0[7]);
+    let sv_ll = c_zz * tz0[8];
+    let sv_za = c_za * sa0;
+    let (sv_zat, sv_zal) = (c_za * (ta0[0] + ta0[1]), c_za * ta0[2]);
+    let sv_tree = sv_zz + sv_za;
+    // a a at threshold (p_f = M, S = 1/2), relative to the total; and the zeugons made per annihilation
+    let sv_aa = 0.5 / (4.0 * 32.0 * PI) * sumsq_ann_aa(&pr, 4.0, 0.3, true);
+    let (b_zz, b_za) = (sv_zz / sv_tree, sv_za / sv_tree);
+    let n_zeta = 2.0 * b_zz + b_za;
+    let sv_est = PI * ALPHA_EFF * ALPHA_EFF;
+    let x15 = sv_tree / sv_est;
+    // (h) the quasi-particles alone at the benchmark xi_h = 0.5: the mass that gives Omega h^2 = 0.120 with the estimate
+    //     (must reproduce the benchmark) and with the threshold value of the tree level
+    let m_sv = |fsv: f64| -> Result<f64, String> {
+        let g = |lm: f64| {
+            let mut p = params(lm.exp(), xis[3], &spec, 0.0, 0.0, 0.0);
+            p[P_SVQ] *= fsv;
+            (omegas(&p).0 / OMEGA_C_H2).ln()
+        };
+        root_illinois(g, (0.1 * M_DMDE[3]).ln(), (10.0 * M_DMDE[3]).ln(), 1e-11, 1e-9).map(|(lm, _)| lm.exp())
+    };
+    let mb_est = m_sv(1.0).unwrap_or(f64::NAN);
+    let mb_tree = m_sv(x15).unwrap_or(f64::NAN);
+    rep.check("ZR15", qed_dev < 1e-5 && ward_v < 1e-10 && cross < 1e-12 && ward_a < 1e-11 && deriv < 1e-12 && rot < 1e-12 && sch < 1e-12
+        && sv_aa.abs() < 1e-12 * sv_tree
+        && (mb_est / M_DMDE[3] - 1.0).abs() < 2e-5 && mb_tree.is_finite(),
+        format!("annihilation of the quasi-particles at tree level (units of M): a vector boson of mass 1e-3 M with QV = 1, QA = 0 gives at threshold sigma v = {:.8} pi alpha^2/M^2 (two photons: pi alpha^2/M^2); with QA = 0 the polarization e1 -> k1 gives zero between on-shell spinors to {:.1e}; the matrix of zeta a equals the crossed conversion matrix to {:.1e} and obeys the crossed Ward identity of ZR03 (e -> -k1/M_z gives the eaten phase) to {:.1e}; the amplitude of a a with the pseudoscalar coupling and its contact vertex equals the one with the derivative coupling (d_mu a/(2F)) Psibar gamma^mu gamma5 Psi to {:.1e}; at threshold the summed |M|^2 depends on the direction of the final state by {:.1e} and on the masses of sigma and chi by {:.1e}; threshold sigma v: Psi Psibar -> zeta zeta {:.6}/M^2 (two transverse zeugons {:.6}, one transverse and one longitudinal {:.6}, two longitudinal {:.1e}), Psi Psibar -> zeta a {:.6}/M^2 (transverse zeugon {:.6}, longitudinal {:.1e}), Psi Psibar -> a a {:.1e}/M^2; together {:.6}/M^2 = {:.4} times the estimate pi alpha_eff^2/M^2 = {:.6}/M^2 (alpha_eff = 0.15 pi); in units of the cutoff {:.5}; fractions {:.4} (zeta zeta) and {:.4} (zeta a), so {:.4} zeugons per annihilation at rest; quasi-particles alone at xi_h = 0.5: Omega h^2 = 0.120 at M = {:.5e} GeV with the estimate (benchmark {:.5e}) and at M = {:.5e} GeV with the threshold value of the tree level ({:.4} times)",
+            sv_qed / (PI * a_qed * a_qed), ward_v, cross, ward_a, deriv, rot, sch, sv_zz, sv_tt, sv_tl, sv_ll, sv_za, sv_zat, sv_zal, sv_aa, sv_tree, x15, sv_est,
+            sv_tree / (delta * delta), b_zz, b_za, n_zeta, mb_est, M_DMDE[3], mb_tree, mb_tree / mb_est));
+    lap("ZR15");
 
     rep.note(format!("# freeze-out integrations: {} in all, {} needed a relative tolerance looser than 1e-10", N_SOLVE.load(std::sync::atomic::Ordering::Relaxed), N_LOOSE.load(std::sync::atomic::Ordering::Relaxed)));
     rep.note(format!("# SUMMARY {} PASS, {} FAIL", rep.npass, rep.nfail));
