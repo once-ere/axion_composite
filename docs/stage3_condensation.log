@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 05:25
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 05:41
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1094,13 +1094,12 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 7.66417pt on input line 7.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 5.47441pt on input line 7.
-)
+ [1
+
+])
 \tf@toc=\write4
 \openout4 = `stage3_condensation.toc'.
 
- [1
-
-]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
 (Font)              scaled to size 9.85492pt on input line 52.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
@@ -1212,7 +1211,7 @@ File: ../figures/channels/fig_channel_ranking.pdf Graphic file (type pdf)
 File: ../figures/masschannel/fig_mass_channel_stability.pdf Graphic file (type 
 pdf)
 <use ../figures/masschannel/fig_mass_channel_stability.pdf>
- [21] [22] [23] [24]
+ [21] [22] [23] [24] [25]
 File: ../figures/condensate/fig_recursion.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_recursion.pdf>
 File: ../figures/condensate/fig_gap_vs_kappa.pdf Graphic file (type pdf)
@@ -1220,25 +1219,27 @@ File: ../figures/condensate/fig_gap_vs_kappa.pdf Graphic file (type pdf)
 File: ../figures/masschannel/fig_viable_window.pdf Graphic file (type pdf)
 <use ../figures/masschannel/fig_viable_window.pdf>
 
-ignored: Infinite glue shrinkage found in box being split [25] [26] [27]
-[28] [29] [30] [31]
-ignored: Infinite glue shrinkage found in box being split [32]
-ignored: Infinit
-e glue shrinkage found in box being split [33] [34] (./stage3_condensation.aux)
+ignored: Infinite glue shrinkage found in box being split [26] [27]
+[28] [29] [30] [31] [32]
+ignored: Infinite glue shrinkage found in box being split [33]
+ignored: In
+finite glue shrinkage found in box being split [34]
+ignored: Infinite glue shrinkage foun
+d in box being split [35] [36] (./stage3_condensation.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage3_condensation.out' has not changed.
-(rerunfilecheck)             Checksum: 8EE808B28BBD9DA0E1137174AAD3639D;4964.
+(rerunfilecheck)             Checksum: F7E07A523869879CC08EE4EC22A6CF40;5281.
  ) 
 Here is how much of TeX's memory you used:
- 16785 strings out of 468168
- 311465 string characters out of 5432815
- 942390 words of memory out of 5000000
- 45271 multiletter control sequences out of 15000+600000
+ 16786 strings out of 468168
+ 311472 string characters out of 5432815
+ 948901 words of memory out of 5000000
+ 45272 multiletter control sequences out of 15000+600000
  636251 words of font info for 132 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,11n,107p,2607b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage3_condensation.pdf (34 pages).
+Output written on stage3_condensation.pdf (36 pages).
