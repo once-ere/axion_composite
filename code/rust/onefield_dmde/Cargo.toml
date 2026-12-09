@@ -1,0 +1,8 @@
+[package]
+name = "onefield_dmde"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Stage 4 revision 9 of PROJECT axion_composite: dark matter and dark energy of the one-field superfluid (checks DM01-DM06), standard library only"
+
+[dependencies]

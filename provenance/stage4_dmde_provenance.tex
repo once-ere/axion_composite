@@ -369,6 +369,8 @@ The zeugons made by the annihilation change the two-component masses by less tha
 
 \textbf{A correction made while writing the programs.} [Def] The first version of the hilltop computation integrated the angle itself; near $\pi$ the spacing of double-precision numbers is about $4\times10^{-16}$, so a start closer to the top than that was rounded to the top. The programs now integrate the distance from the top (Python) or that distance divided by $\varepsilon$ (Wolfram Language).
 
-\textbf{Not yet done.} [Def] An independent audit of revision 9; a Rust version of the programs.
+\textbf{Not yet done.} [Def] An independent audit of revision 9.
+
+\textbf{Rust version (2026-12-09).} [Def] \texttt{code/\allowbreak{}rust/\allowbreak{}onefield\_\allowbreak{}dmde/\allowbreak{}src/\allowbreak{}main.\allowbreak{}rs} (standard library only, its own adaptive Dormand-Prince 5(4) integrator and a Lanczos gamma function) repeats DM01 to DM06 independently of the Python program. Command: \texttt{cargo run -{}\allowbreak{}-{}\allowbreak{}release -{}\allowbreak{}-{}\allowbreak{}manifest-{}\allowbreak{}path code/\allowbreak{}rust/\allowbreak{}Cargo.\allowbreak{}toml -{}\allowbreak{}p onefield\_\allowbreak{}dmde}; output \texttt{reports/\allowbreak{}onefield\_\allowbreak{}dmde\_\allowbreak{}rust.\allowbreak{}txt}, 6/6 PASS, run time about one second. It agrees with the Python and Wolfram reports to $2\times10^{-4}$: for example $C(1)=0.40254$, the least start $\theta_i=0.81389$ at the Lyman-alpha bound, and $57.538\le m_a/H_0\le57.616$ for $w_0\le-0.9$ [C:OF-DMDE]. The build has no warnings (rustc 1.100.1).
 
 \end{document}

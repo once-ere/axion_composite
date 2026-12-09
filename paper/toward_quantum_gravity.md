@@ -60,7 +60,8 @@ example. The steps of the argument are:
 7. a discussion of what is computed, what is assumed, and what is classical and what is quantum (Section 8).
 
 **How the statements are checked.** [Def] Every algebraic identity and every numerical result of Sections 3 to 6 has been
-checked by two programs, one in Python and one in the Wolfram Language, which compute the same checks independently;
+checked by two programs, one in Python and one in the Wolfram Language, which compute the same checks independently, and
+those of Section 6 also by a third in Rust;
 those of Section 7 by programs in Rust, Python and the Wolfram Language. Differential equations are integrated with
 adaptive methods with error control: an embedded Dormand-Prince method and the methods of NDSolve for Sections 4 to 6, and
 the implicit, variable-order methods of the SUNDIALS library (CVODE, IDA) for Section 7. The programs, their

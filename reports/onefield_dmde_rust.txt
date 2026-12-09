@@ -1,0 +1,8 @@
+Stage 4 revision 9, one-field set C (CJT, Feynman), Rust
+CHECK DM01 PASS  C(0.01)/0.01^2 = 0.36984, harmonic Gamma(5/4)^2 sqrt2/pi = 0.36983; C(1) = 0.40254
+CHECK DM02 PASS  theta_i = 1, Omega h^2 = 0.120: m_a = 2e-20 eV: f_a = 3.4404e16, Lambda_UV = 1.9530e18, g6 = 8.884e-91, M_zeta = 3.080e17, Delta_L = 3.533e17, Lambda_P = 8.906e19 GeV, M6 = 8.213e17 M_Pl; m_a = 1e-5 eV: f_a = 1.0391e13, Lambda_UV = 5.8987e14, g6 = 2.435e-54, M_zeta = 9.303e13, Delta_L = 1.067e14, Lambda_P = 2.690e16 GeV, M6 = 1.279e7 M_Pl; m_a = 1e0 eV: f_a = 5.8439e11, Lambda_UV = 3.3174e13, g6 = 7.697e-42, M_zeta = 5.232e12, Delta_L = 6.001e12, Lambda_P = 1.513e15 GeV, M6 = 2.275e3 M_Pl; m_a = 1e2 eV: f_a = 1.8480e11, Lambda_UV = 1.0490e13, g6 = 7.697e-37, M_zeta = 1.654e12, Delta_L = 1.898e12, Lambda_P = 4.784e14 GeV, M6 = 7.195e1 M_Pl
+CHECK DM03 PASS  Lambda_UV(theta_i = 1) = 0.8020 M_Pl at the Lyman-alpha bound and smaller above it (lower end 2.0000e-20 eV); Lambda_UV <= M_Pl there needs theta_i >= 0.81389
+CHECK DM04 PASS  zero-point -1.266515e-2 + condensation -1.134209e-4 = -1.277857e-2 Lambda_UV^4 < 0; rho_DE = 2.5191e-47 GeV^4; |rho_vac|/rho_DE = 7.380e117, 6.141e103, 6.143e98, 6.143e96
+CHECK DM05 PASS  Omega_DE = 0.68491; m_a/H0 >= 57.538; |eta| >= 1611.2
+CHECK DM06 PASS  m_a/H0 = 57.6: log10 eps = -22.028, w0 = -0.9205; m_a/H0 = 58: log10 eps = -21.690, w0 = -0.4459; m_a/H0 = 60: log10 eps = -21.794, w0 = 0.9253; m_a/H0 = 100: log10 eps = -20.669, w0 = -0.1052; w0 <= -0.9 needs 57.538 <= m_a/H0 <= 57.616
+6/6 checks PASS

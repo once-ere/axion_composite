@@ -109,7 +109,7 @@ other mass, and $g6=(m_a/\Lambda_{\rm UV})^2/(1.1805\times10^{-4})$ [C:OF-SF]. A
 | $1$ | $5.844\times10^{11}$ | $3.317\times10^{13}$ | $7.70\times10^{-42}$ | $5.232\times10^{12}$ | $6.001\times10^{12}$ | $2.3\times10^{3}$ |
 | $100$ | $1.848\times10^{11}$ | $1.049\times10^{13}$ | $7.70\times10^{-37}$ | $1.654\times10^{12}$ | $1.898\times10^{12}$ | $72$ |
 
-[C:OF-DMDE] The Python and Wolfram programs agree to $2\times10^{-4}$ in every entry [C:OF-DMDE]. The last column is defined in
+[C:OF-DMDE] The Python, Wolfram and Rust programs agree to $2\times10^{-4}$ in every entry [C:OF-DMDE]. The last column is defined in
 Section 3.4. In every row the Preskill bound of Stage 3, $\Lambda_P=45.6\,\Lambda_{\rm UV}$, lies above the cutoff [C:OF-SF].
 
 ## 3.3 The Planck mass and the initial angle

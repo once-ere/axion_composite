@@ -864,4 +864,11 @@ itself; near $\pi$ the spacing of double-precision numbers is about $4\times10^{
 that was rounded to the top. The programs now integrate the distance from the top (Python) or that distance divided by
 $\varepsilon$ (Wolfram Language).
 
-**Not yet done.** [Def] An independent audit of revision 9; a Rust version of the programs.
+**Not yet done.** [Def] An independent audit of revision 9.
+
+**Rust version (2026-12-09).** [Def] `code/rust/onefield_dmde/src/main.rs` (standard library only, its own adaptive
+Dormand-Prince 5(4) integrator and a Lanczos gamma function) repeats DM01 to DM06 independently of the Python program.
+Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p onefield_dmde`; output
+`reports/onefield_dmde_rust.txt`, 6/6 PASS, run time about one second. It agrees with the Python and Wolfram reports to
+$2\times10^{-4}$: for example $C(1)=0.40254$, the least start $\theta_i=0.81389$ at the Lyman-alpha bound, and
+$57.538\le m_a/H_0\le57.616$ for $w_0\le-0.9$ [C:OF-DMDE]. The build has no warnings (rustc 1.100.1).
