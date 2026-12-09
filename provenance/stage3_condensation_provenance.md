@@ -540,3 +540,58 @@ entries, 646 checks PASS; the 6 checks that fail belong to an unfinished program
 repository and which no ledger entry cites). The four records were built with `bash code/scripts/build_docs.sh` at
 23:30 PST on 2026-12-08: 8, 10, 15 and 13 pages (the record of round 2 had 9 pages before the correction), with no
 overfull line and no missing character.
+
+# 14. Revision 7: the full two-loop functional (2026-12-09)
+
+**Why.** Sections 2, 3, 7.2 and 9 of revision 6 said that the parts of the two-loop functional that the CJT potential
+$V_{\rm CJT}$ leaves out (the exchange of one zeugon between the normal components of the fermion propagator, and the
+zeugon's own energy) were NOT COMPUTED, and that they could reverse the order of the vacua [C:CS-CJTSTAT]. Queue item
+3 of the task record computes them. In this section the CJT potential is the functional whose stationary point gives
+the gap equation of the pair amplitude $\Sigma(p)$, and the two-loop functional is the CJT functional of the contact
+interaction and of the exchange of one zeugon, of second order in the couplings [Def].
+
+**Programs, in the order of rule D, and their results.**
+
+* Rust, `code/rust/condensate/src/bin/twoloop.rs`: checks TL01 to TL14, 14 PASS, 0 FAIL, 15.7 s; output
+  `reports/twoloop_rust.txt`, `data/twoloop/energies.csv` and `data/twoloop/profiles.csv`.
+* Python, `code/python/twoloop_check.py`: checks TP01 to TP08, 8 PASS, 0 FAIL, 39.2 s; output
+  `reports/twoloop_python.txt`.
+* Wolfram Language, `code/wolfram/twoloop_kernels.wl`: checks TLW1 to TLW10, 10 PASS, 0 FAIL, 8.7 s; output
+  `reports/twoloop_wolfram.txt`.
+
+The Rust program solves the three coupled gap equations (pair amplitude and the two wave-function factors) by Newton's
+method on 400 momentum nodes and repeats every check on 320 nodes (the grid study TL14). The Python program computes
+every kernel by numerical integration over the angle, on 160 nodes, with damped fixed-point iteration, and compares
+with the Rust values. The Wolfram program derives the identities behind the kernels, the stationary value, the zeugon's
+own energy, the regulator test and the first-order term symbolically [C:TL-KERN] [C:TL-STAT] [C:TL-GAMMAZ] [C:TL-REG]
+[C:TL-HF1].
+
+**A finding about the earlier quadrature.** The kernels have a kink at $k=p$ for a massless zeugon and a peak of width
+about the zeugon mass for a massive one. The plain quadrature rule of revisions 1 to 6 is accurate to $2\times10^{-6}$
+for set A but not for sets with a small zeugon mass: set R in the Landau gauge changes by $2.1$ per cent in $\Sigma(0)$
+and $7.4$ per cent in the energy, and the Dirac-mass phase at $\lambda=0.15$ in the Feynman gauge by $0.7$ and $2.9$
+per cent, when the rows of the kernels are integrated with product integration [C:TL-GRID]. No conclusion of revision
+6 changes; Section 7.3 states the finding, and every comparison in it uses the CJT values recomputed with product
+integration [C:TL-GRID].
+
+**What changed in the document.** A new Section 7.3 defines the functional with wave-function factors, the zeugon's
+own energy and the decomposition of the energy into three terms, and gives the results: set A pairs in both gauges and
+its paired vacuum is the lowest [C:TL-SETA-ORDER]; the condensation energy is $15$ times smaller in the Feynman gauge
+and $12$ per cent larger in the Landau gauge [C:TL-SETA]; sets R and Z remain excluded, for a reason that now depends
+on the gauge [C:TL-RZ]; the sharp cutoff breaks the gauge symmetry by an amount comparable with the zeugon mass
+[C:TL-REG], so the first-order term is not added [C:TL-HF1]; the running of the zeugon coupling is estimated and left
+out [C:TL-QUENCH] [A:AS-QUENCH]; the zeugon of the paired vacuum is held at the mass of the Higgs relation
+[A:AS-MASSONLY]. Section 1 item 3, Section 2, Section 3, Section 7.2 and the tables of Section 9 now point to Section
+7.3 instead of saying NOT COMPUTED. Appendices A and B define the new words and symbols, and the master registry
+records them with the resolution of their collisions. The front matter says revision 7, dated 2026-12-09. The
+documents of Stages 2, 4 and 6, which repeated the statement that these parts were not computed, now state the
+computed result in place.
+
+**Ledger.** Ten computed claims (TL-KERN, TL-STAT, TL-GAMMAZ, TL-SETA, TL-SETA-ORDER, TL-RZ, TL-GRID, TL-REG, TL-HF1,
+TL-QUENCH) and two assumptions (AS-MASSONLY, AS-QUENCH) were added; every computed claim but TL-QUENCH has checks in at
+least two languages. The claims gate passes with 0 problems on the four changed documents (260 ledger entries, 661
+checks PASS, 0 FAIL).
+
+**Commits.** 62a3988 (05:02 PST, programs in progress), dac7546 (05:10, Rust 14 of 14 and the Python check), 3269e5f
+(05:13, Python 8 of 8), 191d344 (05:16, this revision of the document and the ledger), 932154e (05:17, Stages 2, 4 and
+6), all on 2026-12-09 and pushed at once, as the author's rule of 05:13 PST requires.

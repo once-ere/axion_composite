@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 23:31
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 05:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1139,22 +1139,22 @@ Underfull \hbox (badness 1472) in paragraph at lines 232--233
 algebra, Simpson quadrature) and \TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/
  []
 
-[10] [11] [12] [13] [14] (./stage3_condensation_provenance.aux)
+[10] [11] [12] [13] [14] [15] [16] (./stage3_condensation_provenance.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage3_condensation_provenance.out' has not 
 changed.
-(rerunfilecheck)             Checksum: D0A370AF93902B4BABCB84B4003CBD8F;3271.
+(rerunfilecheck)             Checksum: 4DEB5B9D5F02468CC3E032A229FEF7A7;3605.
  ) 
 Here is how much of TeX's memory you used:
  16620 strings out of 468168
  305059 string characters out of 5432815
- 871915 words of memory out of 5000000
+ 872269 words of memory out of 5000000
  45143 multiletter control sequences out of 15000+600000
  634317 words of font info for 104 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,6n,107p,3758b,412s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage3_condensation_provenance.pdf (14 pages).
+Output written on stage3_condensation_provenance.pdf (16 pages).

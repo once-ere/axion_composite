@@ -1,7 +1,7 @@
 ---
 title: "MASTER provenance of the symbols of PROJECT axion_composite"
 subtitle: "Every input file, the symbols it uses, every collision between them, and the one meaning that each symbol has in this project"
-date: "2026-12-08"
+date: "2026-12-09"
 gate: process
 ---
 
@@ -503,6 +503,7 @@ introduced are marked with it.
 | $g_{\rm NDA}$, $\Lambda_{\rm NDA}$ | the coupling and the strong scale of naive dimensional analysis | comparison document (Sections 4.6 and 5.1, Appendix A) | written $g_*$, $\Lambda_*$ in the first draft of the document; renamed before it was published, because $g_*$ is the number of relativistic degrees of freedom of the dark-matter document |
 | $Q_{\rm K}$, $q_{\rm K}$, $N$ | the fermions of the composite-axion model of Kim, in the representations $(N,3)$ and $(N,1)$ of $\mathrm{SU}(N)\times\mathrm{SU}(3)$; the rank of its confining group | comparison document, Section 4.7 only | the label K keeps them apart from the charges $q$, $q_i$, $Q_\zeta$; $N$ appears bare only in Section 4.7, where no number density, domain-wall number or number of neutrino species is written bare |
 | $V_{\rm CJT}$; $S$, $S_0$ | the CJT energy functional; the fermion propagator with and without the pair amplitude | comparison document, Section 4.7 | as in the condensation document (the rows of $V_{\rm CJT}$ and $S$ above) |
+| $A_1(k)$, $A_2(k)$, $\lambda_1$, $\lambda_2$, $\mathcal Y(k)$, $\mathcal T(p,k)$, $\langle\cdot\rangle$, $V_N$, $V_{\rm ex}$, $V_{\rm N2}$, $V_{\rm HF}$, $V_\zeta$, $n$ | wave-function factors of species 1 and 2 in the paired fields; the strengths $2\lambda$ and $\lambda/2$ of the normal part of the zeugon exchange on species 1 and on $\mho_2^c$; $k^2A_1A_2+\Sigma^2$; the angle-averaged kernel of the normal part; the average over the angle between $p$ and $k$ with weight $(2/\pi)\sin^2\vartheta$; the value of the two-loop functional in the normal vacuum; the paired minus the normal vacuum at the same zeugon, the change of the normal vacuum beyond first order when its zeugon becomes massive, and its first-order term; the one-loop energy of the zeugon and its number of massive components (4 Feynman, 3 Landau) | condensation document, Section 7.3 (revision 7, 2026-12-09) | $A_1$, $A_2$ always carry their index, so they do not clash with the benchmark label A or with $\mathcal A_c$; $\lambda_1$, $\lambda_2$ carry numbers while the critical coupling $\lambda_c$ carries a letter and $\lambda_g$ the gauge; $\mathcal Y$ and $\mathcal T$ are calligraphic and do not clash with the yield $Y$ or the time $t$ of the dark-matter document or with $t=\ln k^2$; the energies carry labels; $n$ is local to Section 7.3 and the number density $n$ of the dark-matter document does not appear in the condensation document |
 
 ## 5.10 Short forms and local symbols of the document on Lord's paper
 
