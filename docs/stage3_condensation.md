@@ -1,6 +1,6 @@
 ---
 title: "Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham"
-subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 8, which adds the search for a vacuum with both a pair condensate and a Dirac mass in Section 7.4; revision 7 added the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
+subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 9, which adds the limits on four-fermion terms of one species in Section 7.5; revision 8 added the search for a vacuum with both a pair condensate and a Dirac mass in Section 7.4; revision 7 added the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
 date: "2026-12-09"
 ---
 
@@ -30,7 +30,8 @@ potential of the model) and by the exchange of a zeugon. This document answers f
    its comparison of energies holds within the CJT potential, whose omitted parts Section 3 lists [C:CS-CJTSTAT];
    Section 7.3 computes those parts, and with them the paired vacuum of set A remains the lowest in both gauges
    [C:TL-SETA-ORDER]. Section 7.4 looks for a vacuum with both a pair condensate and a Dirac mass and reaches none
-   [C:CX-NOCOEX].
+   [C:CX-NOCOEX]. Section 7.5 finds how large a four-fermion term of one species may be: set A keeps its
+   superfluid for $-0.776<r_1<0.385$ and $-0.613<r_2<0.576$, one term at a time [C:SS-WINDOW].
 4. **What are the effective Lagrangians?** For each method we write $\mathcal L=\mathcal L_{\rm kin}-V$, a kinetic
    part plus a potential part, and derive the field equations of the condensate, the zeugon and the axion.
 5. **For which couplings do all three methods agree that there is a superfluid?** We adjust the couplings step by
@@ -951,6 +952,65 @@ the order of its vacua [C:TL-SETA-ORDER], and coexistence with those parts is NO
 conclusion of Section 7.2 stands: set A pairs and acquires no mass, and only one symmetry breaking occurs; sets R and
 Z acquire a mass of $\mho_1$ and do not pair [C:CX-SETA] [C:CX-RZ].
 
+## 7.5 How large may a four-fermion term of one species be?
+
+**The question.** [Def] The quartic term of the model is $G_{\rm 4f}J_1\!\cdot\!J_2$ alone [A:AS-NOSAME]. The
+symmetries also allow the terms $G_{11}J_1\!\cdot\!J_1$ and $G_{22}J_2\!\cdot\!J_2$, with two fields of one species,
+and the exchange of any massive vector would produce them. This section finds how large these terms may be before set
+A loses its superfluid. Their size is measured relative to the term of the model by $r_i=-G_{ii}/G_{\rm 4f}$; a
+positive $r_i$ attracts in the Dirac-mass channel of $\mho_i$. Only terms that are products of two vector currents
+are treated.
+
+**The kernels.** [Def] A product of currents $C_{ij}J_i\!\cdot\!J_j$ is the local limit of the exchange of vectors, so
+its ladder kernels follow the rule of the zeugon with the products of charges replaced by the coefficients. The
+Dirac-mass equation of $\mho_i$ then gets the constant kernel $c_i=2r_i\kappa$:
+$$m_i(p)=\int dk^2\,k^2\,\big[c_i+f_i\lambda_k\bar D(p,k;M_\zeta^2)\big]\,S_i(k),\qquad f_1=2,\ f_2=\tfrac12 ,$$
+with $\lambda_k$ and $S_i$ as in Section 7.2. For $r_1=1$, $r_2=\tfrac14$ and $\bar D\to1/M_\zeta^2$ these are the
+mass kernels of the zeugon itself, so this ratio of $r_2$ to $r_1$ is called the *zeugon ratio*. [Def] Each term
+contains the fields of one species only, while the pair amplitude joins a $\mho_1$ to a $\mho_2$; so the pair
+equation and the paired vacuum (whose masses are zero) stay as they are, which the programs confirm [C:SS-NUM]; what changes is the stability of the paired vacuum against a mass and the energy of the competing mass
+phase. In the normal vacuum the same terms act also on the pairs of one species and on the particle-antiparticle
+channels of one species; Section 7.1 computes these channels [C:CH-SAMESP], and here the same operators get the term
+$r_i\kappa A_{\rm contact}$ added.
+
+**Three limits.** Each is found along a ray $(r_1,r_2)=t\,(a,b)$ in both gauges.
+
+1. *The channels of one species in the normal vacuum.* A pair of one species or a particle-antiparticle channel of one
+   species becomes unstable at $-0.7756<r_1<1.7131$ and $-0.6132<r_2<2.0965$ [C:CH-SAMECONTACT]. The lower limits come
+   from the pairs of one species in the channel J0-even, the upper ones from a particle-antiparticle channel J1-odd
+   (channel names of Section 7.1); the Dirac masses, the particle-antiparticle channels J0-even and its $\gamma_5$
+   partner, are left out of this limit because the next two limits treat them in the paired vacuum.
+2. *Stability of the paired vacuum against a Dirac mass.* The largest eigenvalue $\varepsilon_{\rm all}$ of Section
+   7.4 reaches one at $r_1=0.4448$ (Feynman) and $0.4436$ (Landau) for $G_{11}$ alone, and at $r_2=0.6349$ and
+   $0.5983$ for $G_{22}$ alone [C:SS-WINDOW].
+3. *Energy.* The pure mass phase, which has a massless zeugon, reaches the energy of the paired vacuum at
+   $r_1=0.3854$ (Feynman) and $0.4051$ (Landau) for $G_{11}$ alone, and at $r_2=0.6044$ and $0.5761$ for $G_{22}$
+   alone [C:SS-WINDOW]. Along every ray and in both gauges this limit is reached before the stability limit
+   [C:SS-ENFIRST], so the paired vacuum ceases to be the lowest while it is still linearly stable; a linear test alone
+   would place the limit too high.
+
+**Result.** Set A, in both gauges, keeps the paired vacuum as its lowest and linearly stable vacuum for
+$$-0.776<r_1<0.385,\qquad -0.613<r_2<0.576$$
+when one term is present at a time [C:SS-WINDOW]. Along the zeugon ratio the limit is $r_1<0.385$, the same as for
+$G_{11}$ alone, because the mass phase that competes is that of $\mho_1$, on which $G_{22}$ has no effect
+[C:SS-WINDOW]. Terms of one species as large as those the zeugon would give in its local limit ($r_1=1$, $r_2=\tfrac14$)
+are therefore not tolerated; the assumption [A:AS-NOSAME] can be weakened to these limits but not dropped. At $0.98$
+of the smaller limit of each ray, the eight starts of Section 7.4 reach no vacuum with both a pair amplitude and a mass,
+and the paired vacuum is the lowest of the vacua reached [C:SS-NOCOEX].
+
+**Accuracy.** [C:SS-NUM] The limits change by less than $10^{-9}$ (relative) when the grid is coarsened from 400 to 320
+nodes. The Python program finds the stability limit by another route (a closed form for the rank-one change of the
+linear operator, with the operator built from numerical derivatives) and the energy limit with its own grid, angular
+average and zeugon mass; it agrees with Rust to $6\times10^{-5}$ and $2\times10^{-7}$. It finds the limits of the
+channels of one species by bisection on eigenvalues computed directly, where Rust uses a rank formula, and agrees to
+$4\times10^{-15}$ on a common small grid [C:CH-SAMECONTACT].
+
+**What this does not show.** The limits hold for one term at a time and for the zeugon ratio; other directions in the
+plane of $(r_1,r_2)$ are not scanned. The stability test is linear, at fixed zeugon mass, within the three functions
+$\Sigma$, $m_1$, $m_2$, as in Section 7.4. Operators of one species that are not products of vector currents, the
+same question beyond $V_{\rm CJT}$, and the effect of the terms on the zeugon mass of the paired vacuum (none within
+the assumption [A:AS-COEXF]) are NOT COMPUTED.
+
 # 8. The recursion: adjusting the couplings until all three methods admit the superfluid
 
 The three methods do not agree for every coupling, because the constant-gap methods have the higher critical line
@@ -996,6 +1056,7 @@ neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the en
 | other channels | pairs of one species and particle-antiparticle channels other than the Dirac mass are stable in set A, in the normal vacuum | C:CH-SAMESP |
 | competing Dirac mass | stable in set A with the contact term of the model; below the mass phase within $V_{\rm CJT}$ | C:MC-STAB, C:MC-MASSPH, A:AS-NOSAME |
 | pair condensate together with a Dirac mass | no start of eight converges to such a vacuum in any set or gauge; within $V_{\rm CJT}$ set A pairs and has no mass, sets R and Z have a mass of $\mho_1$ and no pairing | C:CX-NOCOEX, C:CX-SETA, C:CX-RZ |
+| four-fermion terms of one species | set A keeps its superfluid, one term at a time, for $-0.776<r_1<0.385$ and $-0.613<r_2<0.576$; the energy limit is met first; the local limit of the zeugon ($r_1=1$) is not tolerated | C:SS-WINDOW, C:SS-ENFIRST, C:CH-SAMECONTACT |
 | full two-loop functional (CJT) | set A pairs in both gauges and is the lowest vacuum; condensation energy $15$ times smaller (Feynman), $12$ per cent larger (Landau) | C:TL-SETA, C:TL-SETA-ORDER |
 | gap (one quasi-particle) | $\sqrt{\Delta^2+m_\mho^2}$ for a constant pair amplitude; the CJT pole mass is NOT COMPUTED | C:CS-BDGS |
 | amplitude mode | $2\Delta$ (HS, frozen $K$) | C:CS-HSAMP |
@@ -1009,7 +1070,7 @@ neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the en
 **Results checked in one language only.** Most results are computed in Rust and checked in Python or in the Wolfram
 Language. The following were computed in one language only: the normalization of the contact operator and the equality
 of each channel with its $\gamma_5$ partner, which Section 7.1 also derives from a symmetry [C:CH-CONTACT] [C:CH-G5],
-the grid convergence of set A [C:CS-GRID], the regulator dependence, the first-order term and the size of the running of Section 7.3 [C:TL-REG] [C:TL-HF1] [C:TL-QUENCH] (in Rust, with the identities behind them derived in the Wolfram Language), the unboundedness of the constant-gap CJT functional [C:CS-KSBOUND], and,
+the grid convergence of set A [C:CS-GRID], the regulator dependence, the first-order term and the size of the running of Section 7.3 [C:TL-REG] [C:TL-HF1] [C:TL-QUENCH] (in Rust, with the identities behind them derived in the Wolfram Language), the unboundedness of the constant-gap CJT functional [C:CS-KSBOUND], the limits along the zeugon ratio in Section 7.5 [C:SS-WINDOW], and,
 among the results of set A in the Feynman gauge [C:CS-SETA], the values of $V_{\rm min}$, of the projected coupling $K$
 and of the KS ratio $m_\sigma/\Delta$, in Rust (the pair amplitudes and the zeugon masses of set A are also computed in
 Python, and the CJT axion mass is computed in Rust and in Python [C:CS-CJTAX]); and the symbolic results of Section 6,
@@ -1047,7 +1108,7 @@ condensation energy of set A larger with them than without them [C:TL-SETA].
 species and against the particle-antiparticle channels other than the Dirac mass, the KS point obtained by inserting
 the Higgs relation before minimizing, the CJT amplitude mode, the effect of the
 $\Delta$-dependence of the projected coupling on the HS amplitude mode, the vertex corrections to the axion mass, the
-corrections beyond the ladder, channels with $J\ge3$, a phase with both a pair condensate and a Dirac mass beyond $V_{\rm CJT}$ (Section 7.4 finds none within it), the vacuum polarization of the dark spinors (the running of the zeugon coupling, whose size Section 7.3 estimates) and a zeugon propagator of the paired vacuum solved together with the fermions, the parts of the two-loop functional for the HS and KS methods, the stability of the paired vacuum when the quartic term also has operators of two fields of one species, the physical value of the cutoff $\Lambda_{\rm UV}$, and the coupling to gravity are NOT
+corrections beyond the ladder, channels with $J\ge3$, a phase with both a pair condensate and a Dirac mass beyond $V_{\rm CJT}$ (Section 7.4 finds none within it), the vacuum polarization of the dark spinors (the running of the zeugon coupling, whose size Section 7.3 estimates) and a zeugon propagator of the paired vacuum solved together with the fermions, the parts of the two-loop functional for the HS and KS methods, the stability of the paired vacuum against operators of one species that are not products of vector currents, and against vector-vector terms of both species in directions other than those of Section 7.5, the physical value of the cutoff $\Lambda_{\rm UV}$, and the coupling to gravity are NOT
 COMPUTED in this document. The identification of the condensate, the axion and the zeugon
 with dark matter or dark energy is also NOT COMPUTED here.
 
@@ -1196,6 +1257,7 @@ with dark matter or dark energy is also NOT COMPUTED here.
 | $m_\mho$ | bare mass of the dark spinor |
 | $m_1,m_2$ | dynamical Dirac masses of the two species (Section 7.2) |
 | $G_{\rm 4f}$ | strength of the four-fermion contact interaction |
+| $G_{11}$, $G_{22}$, $r_i$ | four-fermion couplings of one species, $G_{ii}J_i\!\cdot\!J_i$, which the model omits [A:AS-NOSAME]; their size relative to the term of the model, $r_i=-G_{ii}/G_{\rm 4f}$ (Section 7.5) |
 | $\Lambda_{\rm UV}$ | momentum cutoff, the unit of all numbers |
 | $\kappa$ | $G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$, dimensionless contact coupling (also written $\kappa_{\rm 4f}$, with the label of the four-fermion term) |
 | $\kappa_c$ | critical value of $\kappa$ at given $\lambda$: on the CJT critical line (Section 3) or on the constant-gap line $\kappa_c=1-2\lambda$ (Section 4), Feynman gauge; in the Landau gauge $\lambda$ is replaced by $\tfrac34\lambda$ |

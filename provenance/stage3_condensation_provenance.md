@@ -676,3 +676,31 @@ AS-COEXF were rewritten. After the changes: Rust 7 PASS, 0 FAIL (9.2 s); Python 
 $3.1\times10^{-6}$; the report printed $3.2\times10^{-6}$. *Why it was written:* I copied the number from the report by
 eye and wrote it wrong; it was not computed by any program. *How it was corrected:* the number was replaced by the
 figures of the corrected run ($1.5\times10^{-6}$), copied from the report line CC04 [C:CX-NUM].
+
+# 18. Revision 9: four-fermion terms of one species (2026-12-09)
+
+**Why.** Queue item 4 of the task asks for the largest four-fermion terms of one species that the model tolerates
+(assumption AS-NOSAME). Section 7.5 is new; Sections 1 and 9 and the table of symbols name its result.
+
+**Programs, in the order run.**
+
+1. `code/rust/condensate/src/bin/channels.rs`, check CH10 (11 of 11 checks pass, report `reports/channels_rust.txt`):
+   the channels of one species in the normal vacuum with the term $r_i\kappa A_{\rm contact}$ added; limits by a rank
+   formula, confirmed by direct eigenvalues just inside and outside each limit. Data:
+   `data/channels/same_species_contact.csv`, `data/channels/small_same_species_contact.csv`.
+2. `code/rust/condensate/src/bin/samesp.rs` (6 of 6 pass, `reports/samesp_rust.txt`, 28 s): the equations, quadrature
+   and solvers of `coexist.rs` with the constant mass kernels added; bisection for the stability and energy limits on
+   three rays, both gauges, grids of 400 and 320 nodes; the coexistence search at 0.98 of each limit. Data:
+   `data/samesp/thresholds.csv`.
+3. `code/python/samesp_check.py` (5 of 5 pass, `reports/samesp_python.txt`, 27 s): the channel limits by bisection on
+   eigenvalues computed with the QR solver of `channels_check.py`; the stability limit by the closed rank-one form;
+   the energy limit by regula falsi with the grid and zeugon mass of `coexist_check.py`; the coexistence search.
+
+**Faults found while writing.** The first Python comparison of the channel limits failed because a channel with no
+limit is infinite in Python and about $-5.7\times10^{16}$ in Rust (the rank formula divides by a number that is zero up
+to rounding); both now count as no limit when above $10^6$ in size, which the header of the check states [C:CH-SAMECONTACT]. The first
+draft of Section 7.5 said the transition at the energy limit would be of first order; no program computes that, and
+the sentence was replaced by what is computed: the energy limit is met before the linear one [C:SS-ENFIRST].
+
+**What was not done.** Directions in the plane of $(r_1,r_2)$ other than the three rays; the zeugon ratio in Python;
+operators of one species that are not products of vector currents; the question beyond $V_{\rm CJT}$.

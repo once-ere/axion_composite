@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 05:51
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:01
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1108,10 +1108,10 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 6.89844pt on input line 54.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 4.92746pt on input line 54.
- [2] [3] [4] [5] [6]
+ [2] [3] [4] [5] [6] [7]
 File: ../figures/condensate/fig_cjt_gap_profiles.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_cjt_gap_profiles.pdf>
- [7] [8]
+ [8]
 Underfull \hbox (badness 1205) in paragraph at lines 179--180
 []\TU/DejaVuSerif.ttf(0)/b/n/10.95 A bound on the projected coupling. \TU/DejaV
 uSerif.ttf(0)/m/n/10.95 [Def] The average never exceeds its limit $[]$.
@@ -1129,11 +1129,12 @@ Underfull \hbox (badness 1270) in paragraph at lines 179--180
 $, the double integral of $[][][][] [][][][][] [][][][][] [][][]$ equals
  []
 
+[9]
 File: ../figures/condensate/fig_critical_lines.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_critical_lines.pdf>
 File: ../figures/condensate/fig_naive_hs.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_naive_hs.pdf>
-[9] [10] [11]
+ [10] [11]
 File: ../figures/condensate/fig_hs_ks_potentials.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_hs_ks_potentials.pdf>
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
@@ -1201,17 +1202,17 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
 (Font)              scaled to size 6.89844pt on input line 278.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
 (Font)              scaled to size 4.92746pt on input line 278.
- [15] [16]
+ [15]
 File: ../figures/condensate/fig_axion_potential.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_axion_potential.pdf>
- [17]
+ [16] [17]
 File: ../figures/channels/fig_channel_ranking.pdf Graphic file (type pdf)
 <use ../figures/channels/fig_channel_ranking.pdf>
- [18] [19] [20]
+ [18] [19]
 File: ../figures/masschannel/fig_mass_channel_stability.pdf Graphic file (type 
 pdf)
 <use ../figures/masschannel/fig_mass_channel_stability.pdf>
- [21] [22] [23] [24] [25] [26]
+ [20] [21] [22] [23] [24] [25] [26] [27]
 File: ../figures/condensate/fig_recursion.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_recursion.pdf>
 File: ../figures/condensate/fig_gap_vs_kappa.pdf Graphic file (type pdf)
@@ -1219,26 +1220,26 @@ File: ../figures/condensate/fig_gap_vs_kappa.pdf Graphic file (type pdf)
 File: ../figures/masschannel/fig_viable_window.pdf Graphic file (type pdf)
 <use ../figures/masschannel/fig_viable_window.pdf>
 
-ignored: Infinite glue shrinkage found in box being split [27]
-[28] [29] [30] [31] [32] [33]
-ignored: Infinite glue shrinkage found in box being split [
-34]
-ignored: Infinite glue shrinkage found in box being split [35] [36] (./stage3_condens
-ation.aux)
+ignored: Infinite glue shrinkage found in box being split
+[28] [29] [30] [31] [32] [33] [34] [35]
+ignored: Infinite glue shrinkage found in box bei
+ng split [36]
+ignored: Infinite glue shrinkage found in box being split [37] [38]
+(./stage3_condensation.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage3_condensation.out' has not changed.
-(rerunfilecheck)             Checksum: F7E07A523869879CC08EE4EC22A6CF40;5281.
+(rerunfilecheck)             Checksum: 59979397E43806BCA99FAA389A3C657E;5626.
  ) 
 Here is how much of TeX's memory you used:
  16786 strings out of 468168
  311472 string characters out of 5432815
- 945901 words of memory out of 5000000
+ 945339 words of memory out of 5000000
  45272 multiletter control sequences out of 15000+600000
  636251 words of font info for 132 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,11n,107p,2607b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage3_condensation.pdf (36 pages).
+Output written on stage3_condensation.pdf (38 pages).
