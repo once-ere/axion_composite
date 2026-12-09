@@ -1,0 +1,5 @@
+CHECK OJ01 PASS  J.J -> {'DLdDL': 2.0, 'DRdDR': 2.0, 'PhidPhi': -4.0}, J5.J5 -> {'DLdDL': 2.0, 'DRdDR': 2.0, 'PhidPhi': 4.0}, remainders 0, 0
+CHECK OJ02 PASS  V Phi-only -0.0350782334, V Cooper-only -0.0350782334
+CHECK OJ03 PASS  Phi-only vacuum at all 18 points
+CHECK OJ04 PASS  vacua (M, DL, DR) Feynman, Landau: [(0.0, 0.1533, -0.2726), (0.0, 0.1967, -0.2813)]
+4/4 checks PASS
