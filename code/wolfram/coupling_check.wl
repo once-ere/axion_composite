@@ -30,7 +30,7 @@
    A contortion K[[c, a, b]] = K_c^a_b enters as w_mu^a_b -> w_mu^a_b + E^c_mu K_c^a_b.
 
    CHECKS (each line "CHECK <id>-wl PASS|FAIL <text>"; the identifiers are those of the Python program):
-     CP01 CP02 CP03 CP03b CP04 CP05a CP05b CP06a CP06b CP07a CP07b CP08 CP09 CP10 CP11 CP11b CP12
+     GC01 GC02 GC03 GC03b GC04 GC05a GC05b GC06a GC06b GC07a GC07b GC08 GC09 GC10 GC11 GC11b GC12
    HOW TO RUN:  wolframscript -file code/wolfram/coupling_check.wl        (writes reports/coupling_wolfram.txt)
 *)
 
@@ -65,7 +65,7 @@ cj[e_] := e /. Complex[p_, q_] :> Complex[p, -q];                         (* com
 dbar[psi_] := cj[psi].gam[[1]];
 epsl[a_, b_, c_, d_] := Signature[{a, b, c, d}];                           (* epsilon_(abcd), epsilon_(0123) = +1 *)
 
-(* ================================================================ CP01: Lorentz generators *)
+(* ================================================================ GC01: Lorentz generators *)
 cl = Table[gam[[a]].gam[[b]] + gam[[b]].gam[[a]] - 2 eta[[a, b]] id4, {a, 4}, {b, 4}];
 r1 = Table[comm[g2[[a, b]], gam[[c]]] - 2 (eta[[b, c]] gam[[a]] - eta[[a, c]] gam[[b]]), {a, 4}, {b, 4}, {c, 4}];
 thf[a_, b_] := Which[a < b, th[a, b], a > b, -th[b, a], True, 0];
@@ -83,11 +83,11 @@ lor = Transpose[Lam].eta.Lam - eta;
 rch = Table[comm[g2[[a, b]], gch], {a, 4}, {b, 4}];
 rpair = {Transpose[Sc].sing.Sc - sing, Transpose[Sc].cm.Sc - cm};
 rdag = gam[[1]].ConjugateTranspose[Sc].gam[[1]] - Sci;
-check["CP01", zz[cl] && zz[gch - DiagonalMatrix[{-1, -1, 1, 1}]] && zz[r1] && zz[rinf] && ! zz[rinfw] && zz[rL] &&
+check["GC01", zz[cl] && zz[gch - DiagonalMatrix[{-1, -1, 1, 1}]] && zz[r1] && zz[rinf] && ! zz[rinfw] && zz[rL] &&
    zz[lor] && zz[rch] && zz[rpair] && zz[rdag] && ! zz[Lam - IdentityMatrix[4]],
   "Lorentz generators, exact: Clifford relation, gch = diag(-1,-1,1,1), [gamma^ab, gamma^c] = 2(eta^bc gamma^a - eta^ac gamma^b); with symbolic th_ab and X = (1/4) th_ab gamma^ab, [gamma^c, X] = th^c_d gamma^d (the opposite sign fails), so S^-1 gamma^c S = Lambda^c_d gamma^d to first order with Lambda = 1 + Th; for the Cayley transform S = (1 + X)(1 - X)^-1 of a rational X, S^-1 gamma^a S = Lambda^a_b gamma^b exactly with Lambda^T eta Lambda = eta, gamma^0 S^dagger gamma^0 = S^-1, S^T Sing S = Sing, S^T C S = C; [gamma^ab, gch] = 0"];
 
-(* ================================================================ CP02: dictionary to Lord's notation *)
+(* ================================================================ GC02: dictionary to Lord's notation *)
 omf[a_, b_, c_] := Which[b < c, om[a, b, c], b > c, -om[a, c, b], True, 0];
 psS = {p1, p2, p3, p4}; dpsS = {q1, q2, q3, q4}; vS = {v1, v2, v3, v4};
 rd1 = Table[(dpsS - Sum[gg omf[a, b, c] g2[[b, c]]/4, {b, 4}, {c, 4}].psS) -
@@ -95,10 +95,10 @@ rd1 = Table[(dpsS - Sum[gg omf[a, b, c] g2[[b, c]]/4, {b, 4}, {c, 4}].psS) -
 rd2 = Table[Sum[gg omf[a, e, b] eta[[b, b]] vS[[e]], {e, 4}] - Sum[eta[[b, b]] (-gg omf[a, b, e]) vS[[e]], {e, 4}], {a, 4}, {b, 4}];
 rd3 = Table[-comm[Sum[gg omf[a, b, c] g2[[b, c]]/4, {b, 4}, {c, 4}], gaml[[bb]]] -
      Sum[gg omf[a, bb, e] eta[[e, e]] gaml[[e]], {e, 4}], {a, 4}, {bb, 4}];
-check["CP02", zz[rd1] && zz[rd2] && zz[rd3],
+check["GC02", zz[rd1] && zz[rd2] && zz[rd3],
   "dictionary as identities in the 24 symbols omega_abc (skew in b, c) and the coupling g: Lord's D_a psi = d_a psi - (1/4) g omega_abc gamma^bc psi equals nabla_a psi = d_a psi + (1/4) w_abc gamma^bc psi with w_abc = -g omega_abc; Lord's D_a v^b = d_a v^b + Xi_ea^b v^e with (4.20) Xi_ba^e = g omega_ab^e (constant Dirac matrices) equals nabla_a v^b = d_a v^b + w_a^b_e v^e; (4.19) d_a gamma_b - [Omega^sp_a, gamma_b] - Xi_ba^e gamma_e = 0 holds"];
 
-(* ================================================================ CP03: covariance (exact Cayley data) *)
+(* ================================================================ GC03: covariance (exact Cayley data) *)
 SeedRandom[5103];
 rr[] := RandomInteger[{-7, 7}]/10;
 rc[] := RandomInteger[{-5, 5}]/5 + I RandomInteger[{-5, 5}]/5;
@@ -141,13 +141,13 @@ Jm = Table[If[a == b, 1, 0] + rr[]/2, {a, 4}, {b, 4}]; Jmi = Inverse[Jm];
 D0c = Table[Sum[Jmi[[nu, mu]] D0[[nu]], {nu, 4}], {mu, 4}];
 Eic = Jm.Ei3;                                                                (* E'_a^mu = J^mu_nu E_a^nu *)
 rdiff = kin[psi, D0c, Eic] - kin[psi, D0, Ei3];
-check["CP03", zz[rcov] && ! zz[rcovw] && zz[rkin] && zz[rmassV] && ! zz[rmassA] && zz[rdiff],
+check["GC03", zz[rcov] && ! zz[rcovw] && zz[rkin] && zz[rmassV] && ! zz[rmassA] && zz[rdiff],
   "covariance, exact, at a point: S(x) the Cayley transform of X(x) = (1/2) sum_(a<b) th_ab(x) gamma^ab with rational th and d_mu th, chiral phases alpha_L, alpha_R of the torus cg with rational derivatives, rational fields: with w' = S w S^-1 - (dS) S^-1 and A'_L,R = A_L,R + d alpha_L,R, D'(U psi) = U D psi for U = (e^(-i alpha_L) PL + e^(-i alpha_R) PR) S exactly (with +(dS) S^-1 it fails by " <> fmt[nz[rcovw]] <> "); psibar gamma^mu D_mu psi is invariant when E'^a_mu = Lambda^a_b E^b_mu and under a change of coordinates; psibar psi is invariant under S and a vector phase and changes under an axial phase by " <> fmt[nz[rmassA]]];
-(* CP03b: pure gauge on flat M31, Omega_mu = -(d_mu S) S^-1 = -2 (1 - X)^-1 (d_mu X) (1 + X)^-1 *)
+(* GC03b: pure gauge on flat M31, Omega_mu = -(d_mu S) S^-1 = -2 (1 - X)^-1 (d_mu X) (1 + X)^-1 *)
 Om3 = Table[-2 Am.dX[[nu]].Bm, {nu, 4}];
 dOm3 = Table[-2 (Am.dX[[mu]].Am.dX[[nu]].Bm + Am.ddX[[mu, nu]].Bm - Am.dX[[nu]].Bm.dX[[mu]].Bm), {mu, 4}, {nu, 4}];
 F3 = Table[dOm3[[mu, nu]] - dOm3[[nu, mu]] + Om3[[mu]].Om3[[nu]] - Om3[[nu]].Om3[[mu]], {mu, 4}, {nu, 4}];
-check["CP03b", zz[F3] && ! zz[dOm3] && zz[Table[Om3[[nu]] + dS[[nu]].S0i, {nu, 4}]],
+check["GC03b", zz[F3] && ! zz[dOm3] && zz[Table[Om3[[nu]] + dS[[nu]].S0i, {nu, 4}]],
   "on flat M31 the pure-gauge spinor connection Omega_mu = -(d_mu S) S^-1 = -2 (1 - X)^-1 (d_mu X)(1 + X)^-1 of a Cayley field S(x) with rational first and second derivatives of th_ab has exactly zero curvature d_mu Omega_nu - d_nu Omega_mu + [Omega_mu, Omega_nu], while d_mu Omega_nu reaches " <> fmt[nz[dOm3]]];
 
 (* ================================================================ exact Taylor polynomials of degree 2 *)
@@ -187,7 +187,7 @@ antiK[k_] := Module[{low = Table[k[[c, a, b]] eta[[a, a]], {c, 4}, {a, 4}, {b, 4
    Table[eta[[a, a]] (low[[c, a, b]] + low[[a, b, c]] + low[[b, c, a]] - low[[a, c, b]] - low[[c, b, a]] - low[[b, a, c]])/6, {c, 4}, {a, 4}, {b, 4}]];
 QK[k_] := Sum[k[[a, a, c]] k[[b, c, b]] eta[[b, b]] - k[[b, a, c]] k[[a, c, b]] eta[[b, b]], {a, 4}, {b, 4}, {c, 4}];
 
-(* ================================================================ CP04: current *)
+(* ================================================================ GC04: current *)
 SeedRandom[5104];
 e4 = Table[rpoly[If[a == m, 1, 0] + rr[]/3], {a, 4}, {m, 4}];
 {ei4, g4, gi4, chr4, w4} = geom[e4];
@@ -204,16 +204,16 @@ t4 = Table[Sum[K4[[c, c, a]], {c, 4}], {a, 4}];
 tJ4 = Sum[t4[[a]] (Ja4[[a]] /. at0), {a, 4}];
 dK4 = rhs4[addK[w4, e4, K4]] - base4;
 dA4 = rhs4[addK[w4, e4, Kax[Table[rr[], {4}]]]] - base4;
-check["CP04", zz[div4 - base4] && zz[dK4 - tJ4] && ! zz[dK4 + tJ4] && zz[dA4],
+check["GC04", zz[div4 - base4] && zz[dK4 - tJ4] && ! zz[dK4 + tJ4] && zz[dA4],
   "current, exact Taylor polynomials of degree 2 (rational tetrad, Gaussian-rational spinor): (1/e) d_mu(e psibar gamma^mu psi) = psibar gamma^mu nabla_mu psi + (nabla_mu psi)bar gamma^mu psi with the Levi-Civita connection; a contortion K adds t_a J^a, t_a = K_c^c_a, exactly (the opposite sign fails by " <> fmt[nz[dK4 + tJ4]] <> "); a totally antisymmetric contortion adds nothing"];
 
-(* ================================================================ CP05: curvature conventions, square of the Dirac operator *)
+(* ================================================================ GC05: curvature conventions, square of the Dirac operator *)
 SeedRandom[5105];
 e5 = Table[rpoly[If[a == m, 1, 0] + rr[]/3], {a, 4}, {m, 4}];
 {ei5, g5, gi5, chr5, w5} = geom[e5];
 R5 = scal0[curv0[w5], ei5];
 {ric5, RLL5} = ricLL0[gi5, chr5];
-check["CP05a", zz[R5 - RLL5] && ! zz[RLL5],
+check["GC05a", zz[R5 - RLL5] && ! zz[RLL5],
   "curvature conventions, exact (rational tetrad, Taylor polynomials of degree 2): R = E_a^mu E_b^nu R_(mu nu)^(ab) of the Levi-Civita spin connection equals the scalar of Landau and Lifshitz, R = " <> fmt[RLL5] <> " (an exact rational)"];
 psi5 = Table[rpolyc[], {4}];
 z5 = Table[rpoly[rr[]], {4}];
@@ -228,10 +228,10 @@ zf5 = Table[(D[z5[[nu]], xs[[mu]]] - D[z5[[mu]], xs[[nu]]]) /. at0, {mu, 4}, {nu
 gz5 = Sum[(ei5[[mu, a]] ei5[[nu, b]] /. at0) zf5[[mu, nu]] g2[[a, b]], {mu, 4}, {nu, 4}, {a, 4}, {b, 4}];
 p05 = psi5 /. at0;
 res5[sR_, sZ_] := lhs5 - (-box5 + sR RLL5/4 p05 - sZ I gq5/2 gz5.p05);
-check["CP05b", zz[res5[1, 1]] && ! zz[res5[-1, 1]] && ! zz[res5[1, -1]] && ! zz[res5[-1, -1]],
+check["GC05b", zz[res5[1, 1]] && ! zz[res5[-1, 1]] && ! zz[res5[1, -1]] && ! zz[res5[-1, -1]],
   "square of the Dirac operator, exact (rational tetrad, Gaussian-rational spinor and zeugon field, g q = 61/50): (i gamma^mu D_mu)^2 psi = [-g^(mu nu) D_mu D_nu + R/4 - (i g q/2) gamma^(mu nu) Z_(mu nu)] psi; each of the three other sign choices leaves an exactly non-zero residual (the smallest " <> fmt[Min[nz[res5[-1, 1]], nz[res5[1, -1]], nz[res5[-1, -1]]]] <> ")"];
 
-(* ================================================================ CP06: Einstein-Cartan, Hehl-Datta *)
+(* ================================================================ GC06: Einstein-Cartan, Hehl-Datta *)
 SeedRandom[5106];
 e6 = Table[rpoly[If[a == m, 1, 0] + rr[]/3], {a, 4}, {m, 4}];
 {ei6, g6, gi6, chr6, w6} = geom[e6];
@@ -241,7 +241,7 @@ R60 = scal0[curv0[w6], ei6];
 R6K = scal0[curv0[addK[w6, e6, K6]], ei6];
 V6 = Table[trunc[Sum[ei6[[mu, a]] K6[[b, a, b]] eta[[b, b]], {a, 4}, {b, 4}]], {mu, 4}];
 div6 = (Sum[D[trunc[det6 V6[[mu]]], xs[[mu]]], {mu, 4}] /. at0)/(det6 /. at0);
-check["CP06a", zz[R6K - R60 - 2 div6 - QK[K6]] && ! zz[R6K - R60 - QK[K6]],
+check["GC06a", zz[R6K - R60 - 2 div6 - QK[K6]] && ! zz[R6K - R60 - QK[K6]],
   "Einstein-Cartan curvature, exact (rational tetrad, rational frame-constant contortion with all 24 components): R(w + K) = R(w) + (2/e) d_mu(e E_a^mu K_b^(ab)) + K_a^a_c K_b^(cb) - K_b^a_c K_a^(cb); without the divergence the residual is " <> fmt[nz[R6K - R60 - QK[K6]]]];
 (* (b) symbolic: 24 contortion symbols, two spinors with 16 real symbols *)
 kv = Array[kk, 24];
@@ -263,10 +263,10 @@ Lst = Expand[(kap/2) bS.LinearSolve[Bq, bS]];                                (* 
 rHD = Expand[Lst - 3/16 kap J5S.eta.J5S];
 Kst = kap LinearSolve[Bq, bS];
 rKst = Expand[Flatten[Kfrom[Kst] - Kax[kap c1v/6 J5S]]];
-check["CP06b", detB =!= 0 && sQ === 6 && c1v === -3/2 && rest === 0 && rHD === 0 && AllTrue[rKst, # === 0 &],
+check["GC06b", detB =!= 0 && sQ === 6 && c1v === -3/2 && rest === 0 && rHD === 0 && AllTrue[rKst, # === 0 &],
   "elimination of the contortion as identities in the 24 contortion symbols and the 16 real symbols of two spinors: the quadratic form Q has determinant " <> lin[detB] <> " (non-degenerate); Q(eps a) = " <> lin[sQ] <> " a.a; the symmetrized Dirac Lagrangian couples through c1 a.J5 with c1 = " <> lin[c1v] <> " and the part of the contortion without totally antisymmetric part does not couple (identically zero); the stationary contortion is K*_(cab) = (kappa c1/6) eps_(cabd) J5^d and the remaining interaction is exactly L_HD = +(3/16) kappa J5.J5, J5 the sum of the two axial currents"];
 
-(* ================================================================ CP07: Fierz forms by LinearSolve *)
+(* ================================================================ GC07: Fierz forms by LinearSolve *)
 sgm = Flatten[Table[I/2 (gam[[m]].gam[[n]] - gam[[n]].gam[[m]]), {m, 4}, {n, m + 1, 4}], 1];
 gB = Join[{id4, gch}, gam, Table[gam[[m]].gch, {m, 4}], sgm];
 names = Join[{"C", "C gch"}, Table["C g" <> ToString[m - 1], {m, 4}], Table["C g" <> ToString[m - 1] <> " gch", {m, 4}],
@@ -289,17 +289,17 @@ wantV = Join[{1, 1}, Table[-eta[[m, m]]/2, {m, 4}], Table[-eta[[m, m]]/2, {m, 4}
 wantA = Join[{1, 1}, Table[eta[[m, m]]/2, {m, 4}], Table[eta[[m, m]]/2, {m, 4}], ConstantArray[0, 6]];
 okV = offz[sV] && zz[Diagonal[sV] - wantV] && zz[Normal[rows].solM[[All, 1]] - TV];
 okA = offz[sA] && zz[Diagonal[sA] - wantA] && zz[Normal[rows].solM[[All, 2]] - TA];
-check["CP07a", okV && okA,
+check["GC07a", okV && okA,
   "Fierz form in the particle-particle channels of two species, exact (the 256 x 256 system T_abcd = sum s[Y,X] P_Y[c,a] Q_X[b,d], Q_X = C Gamma_X, P_Y = gamma^0 Q_Y^dagger gamma^0T, solved by LinearSolve): (psibar1 gamma^mu psi1)(psibar2 gamma_mu psi2) has s = 1 for C and C gch, -(1/2) eta_mumu for C gamma^mu and C gamma^mu gch, 0 for C sigma^munu, no off-diagonal terms; (psibar1 gamma^mu gch psi1)(psibar2 gamma_mu gch psi2) has s = " <> lin[Diagonal[sA][[2]]] <> " in the spin-zero channel Sing = C gch, " <> lin[Diagonal[sA][[1]]] <> " for C, +(1/2) eta_mumu for C gamma^mu and C gamma^mu gch, 0 for C sigma^munu, no off-diagonal terms"];
 anti = Select[Range[16], zz[Qm[[#]] + Transpose[Qm[[#]]]] &];
 onlyA[s_] := AllTrue[Flatten[Table[If[MemberQ[anti, x] && MemberQ[anti, y], 0, s[[y, x]]], {y, 16}, {x, 16}]], # === 0 &];
 sameA = AllTrue[Flatten[Table[{sAs[[y, x]] - sA[[y, x]], sVs[[y, x]] - sV[[y, x]]}, {y, anti}, {x, anti}]], # === 0 &];
 cpv = Table[Transpose[Inverse[cm].gam[[m]].cm] + gam[[m]], {m, 4}];
 cpa = Table[Transpose[Inverse[cm].gam[[m]].gch.cm] - gam[[m]].gch, {m, 4}];
-check["CP07b", onlyA[sAs] && onlyA[sVs] && sameA && zz[cpv] && zz[cpa],
+check["GC07b", onlyA[sAs] && onlyA[sVs] && sameA && zz[cpv] && zz[cpa],
   "one Grassmann field, exact: the antisymmetric pair matrices are " <> StringRiffle[names[[anti]], ", "] <> "; the surviving part (1/2)(T_abcd - T_adcb) of the axial and of the vector product expands in these channels only, with the coefficients of the two-species case; C-parity: (C^-1 gamma^mu C)^T = -gamma^mu and (C^-1 gamma^mu gch C)^T = +gamma^mu gch"];
 
-(* ================================================================ CP08: Hartree-Fock *)
+(* ================================================================ GC08: Hartree-Fock *)
 ksl[k_] := Sum[gaml[[m]] k[[m]], {m, 4}];
 kS = {k0, k1, k2, k3}; lS = {l0, l1, l2, l3};
 NA = AA ksl[kS] + BB mm id4;
@@ -316,10 +316,10 @@ nmed = 12 (fp + fa);
 ratio8 = Simplify[exch[Nmed]/nmed^2, pp > 0 && mm > 0 && fp > 0 && fa >= 0];
 form8 = 1/2 ((fp - fa)/(fp + fa))^2 + mm^2/(pp^2 + mm^2);
 lims = {Limit[ratio8 /. fa -> 0, pp -> 0], Limit[ratio8 /. fa -> 0, pp -> Infinity], Limit[ratio8 /. fa -> fp, pp -> Infinity], Limit[ratio8 /. fa -> fp, pp -> 0]};
-check["CP08", zz[r8a] && zz[r8b] && zz[r8d] && zz[ratio8 - form8] && lims === {3/2, 1/2, 0, 1},
+check["GC08", zz[r8a] && zz[r8b] && zz[r8d] && zz[ratio8 - form8] && lims === {3/2, 1/2, 0, 1},
   "Hartree-Fock mean value of J5.J5, identities in symbols: sum_mu eta_mumu gamma^mu gch (A kslash + B m) gamma^mu gch = -2 A kslash - 4 B m; for N = A1 kslash + B1 m + A2 lslash + B2 m (all cross terms) the direct term tr(gamma^mu gch N) vanishes and -tr[gamma^mu gch N gamma_mu gch N] = (1/2) J_V.J_V + n_s^2; for an isotropic medium <J5.J5>/n^2 = (1/2)((n_+ - n_-)/n)^2 + m^2/E^2, with the limits " <> lin[lims] <> " for slow particles, fast particles, a fast and a slow gas with as many antiparticles"];
 
-(* ================================================================ CP09: energy-momentum tensors *)
+(* ================================================================ GC09: energy-momentum tensors *)
 m9 = 4; ka = {5, 1, 2, 2}; kb = {5, 2, 1, 2};                               (* on shell: 25 - 9 = 16 *)
 uspin[k_, xi_] := (ksl[k] + m9 id4).xi;
 ua = uspin[ka, {1 + I, 2, -I, 1/2}]; ub = uspin[kb, {1/3, -1 + 2 I, 1, I}];
@@ -337,10 +337,10 @@ Lsc = Sqrt[-1/Det[gU]] (Zc Sum[gU[[i, j]] cj[dP[[i]]] dP[[j]], {i, 4}, {j, 4}] -
 at9 = Flatten[Table[gu[i, j] -> eta[[i, j]], {i, 4}, {j, i, 4}]];
 Lval = Zc Sum[eta[[i, i]] cj[dP[[i]]] dP[[i]], {i, 4}] - Vc;
 r9s = Table[Simplify[(2 D[Lsc, gu[i, j]] If[i == j, 1, 1/2] /. at9) - (Zc (cj[dP[[i]]] dP[[j]] + cj[dP[[j]]] dP[[i]]) - eta[[i, j]] Lval)], {i, 4}, {j, i, 4}];
-check["CP09", zz[r9a] && zz[r9t] && zz[r9d] && zz[divT] && zz[r9s],
+check["GC09", zz[r9a] && zz[r9t] && zz[r9d] && zz[divT] && zz[r9s],
   "energy-momentum tensors, exact: for the on-shell plane wave k = (5, 1, 2, 2), m = 4, T_mu nu = (i/4)[psibar gamma_mu d_nu psi + psibar gamma_nu d_mu psi - (d_mu psibar) gamma_nu psi - (d_nu psibar) gamma_mu psi] equals (psi^dagger psi) k_mu k_nu/E, its trace is m psibar psi, and for the superposition with k = (5, 2, 1, 2) d^mu T_mu nu = 0; for a complex scalar the Hilbert variation of sqrt(-g)(Z g^(mu nu) dPhi*_mu dPhi_nu - V) with respect to a symbolic symmetric g^(mu nu), at g = eta, is Z(dPhi*_mu dPhi_nu + dPhi*_nu dPhi_mu) - g_mu nu L"];
 
-(* ================================================================ CP10: Dirac operator in flat FLRW, symbolic a *)
+(* ================================================================ GC10: Dirac operator in flat FLRW, symbolic a *)
 xx = {tt0, xx1, xx2, xx3};
 geomS[e_] := Module[{ei, g, gi, chr, w},
    ei = Simplify[Inverse[e]]; g = Simplify[Transpose[e].eta.e]; gi = Simplify[Inverse[g]];
@@ -357,10 +357,10 @@ eC = sa[tt0] id4;
 chC = Table[fchi[i] @@ xx, {i, 4}];
 psC = sa[tt0]^(-3/2) chC;
 r10b = Simplify[(dirS[psC, eiC, wC] - mmass psC) - sa[tt0]^(-5/2) (Sum[I gam[[a]].D[chC, xx[[a]]], {a, 4}] - sa[tt0] mmass chC)];
-check["CP10", zz[r10a] && zz[r10b],
+check["GC10", zz[r10a] && zz[r10b],
   "Dirac operator in the flat FLRW universe, identities with an undetermined scale factor a and undetermined spinor functions: i gamma^mu nabla_mu psi = i gamma^0 (d_t + (3/2) adot/a) psi + (i/a) gamma^j d_j psi; in conformal time with psi = a^(-3/2) chi, (i gamma^mu nabla_mu - m) psi = a^(-5/2)(i gamma^a d_a chi - a m chi)"];
 
-(* ================================================================ CP11: Einstein tensors, symbolic *)
+(* ================================================================ GC11: Einstein tensors, symbolic *)
 einsteinS[gm_, crd_] := Module[{gi, chr, ric, rs},
    gi = Simplify[Inverse[gm]];
    chr = Table[Simplify[Sum[gi[[nu, rho]] (D[gm[[rho, lam]], crd[[mu]]] + D[gm[[rho, mu]], crd[[lam]]] - D[gm[[mu, lam]], crd[[rho]]]), {rho, 4}]/2], {nu, 4}, {mu, 4}, {lam, 4}];
@@ -375,19 +375,19 @@ okF = zz[GF[[1, 1]] - 3 Hs^2] && zz[Table[GF[[i, i]] - (2 addS + Hs^2), {i, 2, 4
 crdS = {tt0, rr0, thv, phv};
 {GS, RS} = einsteinS[DiagonalMatrix[{Exp[2 phif[rr0]], -1/(1 - 2 mf[rr0]/rr0), -rr0^2, -rr0^2 Sin[thv]^2}], crdS];
 okS = zz[GS[[1, 1]] - 2 mf'[rr0]/rr0^2] && zz[GS[[2, 2]] + ((2 phif'[rr0]/rr0) (1 - 2 mf[rr0]/rr0) - 2 mf[rr0]/rr0^3)] && zz[GS[[3, 3]] - GS[[4, 4]]];
-check["CP11", okF && okS,
+check["GC11", okF && okS,
   "Einstein tensor in symbols (Landau-Lifshitz conventions): ds^2 = dt^2 - a(t)^2 dx^2 gives G^0_0 = 3 H^2, G^i_i = 2 addot/a + H^2, no off-diagonal terms, R = -6(addot/a + H^2); ds^2 = e^(2 Phi(r)) dt^2 - dr^2/(1 - 2m(r)/r) - r^2 dOmega^2 gives G^t_t = 2 m'/r^2, G^r_r = -[(2 Phi'/r)(1 - 2m/r) - 2m/r^3] and G^theta_theta = G^phi_phi"];
-(* CP11b: the sign of the Friedmann equation from the minisuperspace action sqrt(-g)[-R/(2 kap) + phidot^2/(2 N^2) - V] *)
+(* GC11b: the sign of the Friedmann equation from the minisuperspace action sqrt(-g)[-R/(2 kap) + phidot^2/(2 N^2) - V] *)
 {GN, RN} = einsteinS[DiagonalMatrix[{nl[tt0]^2, -sa[tt0]^2, -sa[tt0]^2, -sa[tt0]^2}], crdF];
 Lmini = nl[tt0] sa[tt0]^3 (-RN/(2 kap) + phis'[tt0]^2/(2 nl[tt0]^2) - Vp[phis[tt0]]);
 eln = D[Lmini, nl[tt0]] - D[D[Lmini, nl'[tt0]], tt0] + D[D[Lmini, nl''[tt0]], {tt0, 2}];
 fr = Simplify[eln /. {Derivative[k_][nl][tt0] :> 0} /. {nl[tt0] -> 1}];
 rhoS = phis'[tt0]^2/2 + Vp[phis[tt0]];
 sgnF = Which[zz[fr - (sa[tt0]^3/kap) (3 Hs^2 - kap rhoS)], 1, zz[fr + (sa[tt0]^3/kap) (3 Hs^2 - kap rhoS)], -1, True, 0];
-check["CP11b", sgnF != 0 && ! zz[fr - (sa[tt0]^3/kap) (3 Hs^2 + kap rhoS)] && ! zz[fr + (sa[tt0]^3/kap) (3 Hs^2 + kap rhoS)],
+check["GC11b", sgnF != 0 && ! zz[fr - (sa[tt0]^3/kap) (3 Hs^2 + kap rhoS)] && ! zz[fr + (sa[tt0]^3/kap) (3 Hs^2 + kap rhoS)],
   "sign of the coupling: for ds^2 = N(t)^2 dt^2 - a(t)^2 dx^2 the Euler-Lagrange equation of N for the Lagrangian sqrt(-g)[-R/(2 kappa) + phidot^2/(2 N^2) - V], at N = 1, is " <> If[sgnF == 1, "+", "-"] <> "(a^3/kappa)[3 H^2 - kappa(phidot^2/2 + V)] = 0: 3 H^2 = kappa rho with rho = phidot^2/2 + V, as G^mu_nu = +kappa T^mu_nu requires (with +kappa rho replaced by -kappa rho the equation fails)"];
 
-(* ================================================================ CP12: strengths *)
+(* ================================================================ GC12: strengths *)
 MPL = 2435/1000 10^18; kap4 = 9/10; cSA = Diagonal[sA][[2]];
 coef12 = 3 cSA/(32 Pi^2);
 ratio12[L_] := (3/(8 MPL^2)) cSA/(4 Pi^2 kap4/L^2);                       (* G_grav/G_4f, G_4f = 4 pi^2 kappa_4f/Lambda^2 *)
@@ -395,7 +395,7 @@ bench = {{"axion, m_a = 2e-20 eV", 6.1494*^17}, {"axion, m_a = 1e-5 eV", 1.8573*
    {"axion, m_a = 100 eV", 3.3031*^12}, {"quasi-particle, xi_h = 0.8691", 3.3840*^4}, {"quasi-particle, xi_h = 0.5", 4.6789*^4},
    {"quasi-particle, xi_h = 0.3", 6.2055*^4}};
 Lcrit = Sqrt[1/coef12];
-check["CP12", cSA === 1 && Abs[N[ratio12[MPL]] - N[coef12/kap4]] < 10^-15 && Abs[N[Lcrit] - N[Sqrt[32 Pi^2/3]]] < 10^-12,
+check["GC12", cSA === 1 && Abs[N[ratio12[MPL]] - N[coef12/kap4]] < 10^-15 && Abs[N[Lcrit] - N[Sqrt[32 Pi^2/3]]] < 10^-12,
   "strengths: the spin-zero coefficient of J5_1.J5_2 is " <> lin[cSA] <> " (that of V_1.V_2 is 1, same sign), so the inter-species part (3 kappa_E/8) J5_1.J5_2 of L_HD adds kappa_grav = (3/(32 pi^2)) (Lambda_UV/M_Pl)^2 = " <> sci[coef12] <> " (Lambda_UV/M_Pl)^2 to the contact coupling kappa_4f = 0.9 (ratio " <> sci[coef12/kap4] <> " (Lambda_UV/M_Pl)^2); at the benchmarks the ratio is " <> StringRiffle[(#[[1]] <> ": " <> sci[ratio12[#[[2]]]]) & /@ bench, "; "] <> "; gravity alone would need Lambda_UV >= sqrt(32 pi^2/3) M_Pl = " <> fmt[Lcrit] <> " M_Pl to reach kappa_c = 1"];
 
 AppendTo[out, "# SUMMARY " <> ToString[npass] <> " PASS, " <> ToString[nfail] <> " FAIL; run time " <> ToString[Round[AbsoluteTime[] - t0, 0.1]] <> " s"];

@@ -17,11 +17,11 @@ CONVENTIONS (the same as the documents of the project).
   Spin connection w_mu^a_b (array w[mu][a][b], frame indices moved with eta): for a frame vector
   nabla_mu V^a = d_mu V^a + w_mu^a_b V^b; for a Dirac spinor nabla_mu psi = d_mu psi + (1/4) w_(mu ab) gamma^(ab) psi.
   In Lord's notation (the Stage 5 dictionary) D_a psi = d_a psi - Omega^sp_a psi with Omega^sp_a =
-  (1/4) g_gr omega_abc gamma^bc; the two agree with w_(abc) = -g_gr omega_(abc) (check CP02).
+  (1/4) g_gr omega_abc gamma^bc; the two agree with w_(abc) = -g_gr omega_(abc) (check GC02).
   Levi-Civita connection: w_mu^a_b = E^a_nu (d_mu E_b^nu + Gamma^nu_(mu lambda) E_b^lambda) with the Christoffel
   symbols Gamma^nu_(mu lambda) of g.  Curvature: R_(mu nu)^a_b = d_mu w_nu^a_b - d_nu w_mu^a_b + w_mu^a_c w_nu^c_b
   - w_nu^a_c w_mu^c_b, scalar R = E_a^mu E_b^nu R_(mu nu)^(ab).  This is the convention of Landau and Lifshitz:
-  R^rho_(sigma mu nu) = d_mu Gamma^rho_(nu sigma) - ..., R_(sigma nu) = R^rho_(sigma rho nu) (check CP05a), for which
+  R^rho_(sigma mu nu) = d_mu Gamma^rho_(nu sigma) - ..., R_(sigma nu) = R^rho_(sigma rho nu) (check GC05a), for which
   the Einstein-Hilbert Lagrangian is -R/(2 kappa) and Einstein's equations read G_(mu nu) = +kappa T_(mu nu).
   A contortion K is added to the connection as w_mu^a_b -> w_mu^a_b + E^c_mu K_c^a_b (array K[c][a][b] = K_c^a_b,
   c the direction index).
@@ -35,22 +35,22 @@ the zero residual of the right value and a residual above 1e-3 for the wrong one
 Gaussian rationals.
 
 CHECKS (one line each: CHECK <id>-py PASS|FAIL <text>):
-  CP01  Lorentz generators: spinor and vector representations, [gamma^ab, gch] = 0, pair matrices invariant
-  CP02  dictionary to Lord's notation (4.15), (4.17)-(4.20) with constant Dirac matrices
-  CP03  covariance of the full covariant derivative under local SL(2,C), the torus cg = U(1)^4 and coordinate
-        changes; CP03b: a pure-gauge connection on flat M31 has zero curvature
-  CP04  divergence of the current in a curved space-time; the trace of the contortion
-  CP05  (a) R from the spin connection equals the Landau-Lifshitz scalar from the Christoffel symbols;
+  GC01  Lorentz generators: spinor and vector representations, [gamma^ab, gch] = 0, pair matrices invariant
+  GC02  dictionary to Lord's notation (4.15), (4.17)-(4.20) with constant Dirac matrices
+  GC03  covariance of the full covariant derivative under local SL(2,C), the torus cg = U(1)^4 and coordinate
+        changes; GC03b: a pure-gauge connection on flat M31 has zero curvature
+  GC04  divergence of the current in a curved space-time; the trace of the contortion
+  GC05  (a) R from the spin connection equals the Landau-Lifshitz scalar from the Christoffel symbols;
         (b) the square of the Dirac operator (Lichnerowicz formula with the zeugon field strength)
-  CP06  Einstein-Cartan: (a) R(w + K) = R(w) + 2 div + Q(K); (b) the Dirac field couples only to the totally
+  GC06  Einstein-Cartan: (a) R(w + K) = R(w) + 2 div + Q(K); (b) the Dirac field couples only to the totally
         antisymmetric part of the contortion; eliminating the contortion leaves L_HD = +(3 kappa/16) J5.J5
-  CP07  Fierz form of the vector-vector and axial-axial operators in the particle-particle channels (two species and
+  GC07  Fierz form of the vector-vector and axial-axial operators in the particle-particle channels (two species and
         one species); C-parity of the vector and axial currents
-  CP08  Hartree-Fock mean value: <J5.J5> = (1/2) J_V.J_V + n_s^2 for any spin-unpolarized medium; its limits
-  CP09  energy-momentum tensor of the Dirac field: plane waves, trace, conservation; scalar field (Hilbert variation)
-  CP10  Dirac operator in the flat FLRW universe and its conformal rescaling
-  CP11  Einstein tensor of the flat FLRW metric and of the static spherical metric (Friedmann and TOV equations)
-  CP12  strengths: gravity's share of the spin-zero pairing at the benchmarks of the project
+  GC08  Hartree-Fock mean value: <J5.J5> = (1/2) J_V.J_V + n_s^2 for any spin-unpolarized medium; its limits
+  GC09  energy-momentum tensor of the Dirac field: plane waves, trace, conservation; scalar field (Hilbert variation)
+  GC10  Dirac operator in the flat FLRW universe and its conformal rescaling
+  GC11  Einstein tensor of the flat FLRW metric and of the static spherical metric (Friedmann and TOV equations)
+  GC12  strengths: gravity's share of the spin-zero pairing at the benchmarks of the project
 
 Run:    python3 code/python/coupling_check.py
 Report: reports/coupling_python.txt
@@ -558,7 +558,7 @@ def dirac_K_coupling(psi, K):
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP01: Lorentz generators
+# GC01: Lorentz generators
 # ------------------------------------------------------------------------------------------------------------
 def cp01():
     rng = random.Random(501)
@@ -597,7 +597,7 @@ def cp01():
     rpair = max(mmax(msub(mmul(mmul(mT(S), SING), S), SING)), mmax(msub(mmul(mmul(mT(S), CM), S), CM)))
     ok = (cl < 1e-14 and gch_ok < 1e-14 and r1 < 1e-14 and rL < 1e-12 and rLwrong > 1e-3 and lor < 1e-12
           and rch < 1e-14 and rpair < 1e-12)
-    check("CP01", ok,
+    check("GC01", ok,
           f"Lorentz generators: Clifford relation (residual {cl:.1e}), gch = diag(-1,-1,1,1) ({gch_ok:.1e}); "
           f"[gamma^ab, gamma^c] = 2(eta^bc gamma^a - eta^ac gamma^b) ({r1:.1e}); for random th_ab, S = exp((1/4) th_ab gamma^ab) "
           f"gives S^-1 gamma^a S = Lambda^a_b gamma^b with Lambda = exp(Th), Th^a_b = th^a_b (residual {rL:.1e}; with "
@@ -606,7 +606,7 @@ def cp01():
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP02: dictionary to Lord's notation (constant Dirac matrices)
+# GC02: dictionary to Lord's notation (constant Dirac matrices)
 # ------------------------------------------------------------------------------------------------------------
 def cp02():
     rng = random.Random(502)
@@ -639,7 +639,7 @@ def cp02():
             res = msub(msc(comm(Om, GAML[b]), -1), madd(*[msc(GAML[e], Xi[e]) for e in range(4)]))
             worst_419 = max(worst_419, mmax(res))
     ok = worst < 1e-13 and worst_vec < 1e-13 and worst_419 < 1e-13
-    check("CP02", ok,
+    check("GC02", ok,
           f"dictionary (g_gr = 0.73, random omega_abc, constant Dirac matrices): Lord's D_a psi = d_a psi - (1/4) g omega_abc "
           f"gamma^bc psi equals nabla_a psi = d_a psi + (1/4) w_abc gamma^bc psi with w_abc = -g omega_abc (residual "
           f"{worst:.1e}); Lord's D_a v^b = d_a v^b + Xi_ea^b v^e with (4.20) Xi_ba^e = g omega_ab^e equals nabla_a v^b = "
@@ -647,7 +647,7 @@ def cp02():
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP03: covariance of the full covariant derivative
+# GC03: covariance of the full covariant derivative
 # ------------------------------------------------------------------------------------------------------------
 def cp03():
     rng = random.Random(503)
@@ -735,14 +735,14 @@ def cp03():
     Eic = [[sum(Jm[mu][nu] * Ei[nu][a] for nu in range(4)) for a in range(4)] for mu in range(4)]
     rdiff = abs(kin(psi, D0c, Eic) - k1)
     ok = rcov < 1e-12 and rwrong > 1e-3 and rkin < 1e-12 and rmass_axial > 1e-3 and rmass_vec < 1e-12 and rdiff < 1e-12
-    check("CP03", ok,
+    check("GC03", ok,
           f"covariance at a point (random S(x), the product of six exponentials of the generators gamma^ab, random left and "
           f"right phases of the torus cg, random fields): with w' = S w S^-1 - (dS) S^-1 and A'_L,R = A_L,R + d alpha_L,R, "
           f"D'(U psi) = U D psi for U = (e^(-i alpha_L) PL + e^(-i alpha_R) PR) S (residual {rcov:.1e}; with +(dS) S^-1 "
           f"{rwrong:.3f}); psibar gamma^mu D_mu psi with gamma^mu = E_a^mu gamma^a is invariant when the tetrad transforms as "
           f"E'^a_mu = Lambda^a_b E^b_mu ({rkin:.1e}) and under a change of coordinates ({rdiff:.1e}); psibar psi is invariant "
           f"under S and a vector phase ({rmass_vec:.1e}) but not under an axial phase ({rmass_axial:.3f})")
-    # CP03b: pure gauge on flat M31, Omega_mu = -(d_mu S) S^-1 for D = d + Omega; jets of degree 2
+    # GC03b: pure gauge on flat M31, Omega_mu = -(d_mu S) S^-1 for D = d + Omega; jets of degree 2
     rngj = random.Random(5031)
     thj = [jrand(rngj, rngj.uniform(-0.6, 0.6), 0.5, 0.4) for _ in gens]
 
@@ -773,14 +773,14 @@ def cp03():
                     F = Om[nu][i][j].d(mu) - Om[mu][i][j].d(nu) + Fm[i][j] - Fn[i][j]
                     Fmax = max(Fmax, abs(F.val()))
                     Omax = max(Omax, abs(Om[mu][i][j].d(nu).val()))
-    check("CP03b", Fmax < 1e-12 and Omax > 1e-2,
+    check("GC03b", Fmax < 1e-12 and Omax > 1e-2,
           f"on flat M31 a pure-gauge spinor connection Omega_mu = -(d_mu S) S^-1 (S(x) a random field of SL(2,C), jets of "
           f"degree 2) has zero curvature d_mu Omega_nu - d_nu Omega_mu + [Omega_mu, Omega_nu] (residual {Fmax:.1e}, while the "
           f"derivatives of Omega reach {Omax:.3f})")
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP04: divergence of the current
+# GC04: divergence of the current
 # ------------------------------------------------------------------------------------------------------------
 def cp04():
     rng = random.Random(504)
@@ -813,7 +813,7 @@ def cp04():
     Kax = K_axial([rng.uniform(-1, 1) for _ in range(4)])
     r_anti = abs(rhs_of(add_contortion(w, e, Kax)) - rhs)
     ok = r_lc < 1e-10 and r_plus < 1e-10 and r_minus > 1e-3 and r_anti < 1e-10
-    check("CP04", ok,
+    check("GC04", ok,
           f"current in a curved space-time (random tetrad and spinor, jets of degree 2): (1/e) d_mu (e psibar gamma^mu psi) = "
           f"psibar gamma^mu nabla_mu psi + (nabla_mu psi)bar gamma^mu psi for the Levi-Civita connection (residual {r_lc:.1e}); "
           f"when a contortion K is added to the connection the right side grows by t_a J^a with t_a = K_c^c_a, the trace of "
@@ -822,7 +822,7 @@ def cp04():
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP05: curvature conventions and the square of the Dirac operator
+# GC05: curvature conventions and the square of the Dirac operator
 # ------------------------------------------------------------------------------------------------------------
 def cp05():
     rng = random.Random(505)
@@ -831,7 +831,7 @@ def cp05():
     Rw = scalar_R(curvature(w), ei)
     Ric, RLL = ricci_LL(gi, Gam)
     r_conv = abs(Rw - RLL)
-    check("CP05a", r_conv < 1e-10 and abs(RLL) > 1e-2,
+    check("GC05a", r_conv < 1e-10 and abs(RLL) > 1e-2,
           f"curvature conventions (random tetrad): R = E_a^mu E_b^nu R_(mu nu)^(ab) of the Levi-Civita spin connection equals "
           f"the scalar of Landau and Lifshitz from the Christoffel symbols, R = {RLL.real:.6f} (residual {r_conv:.1e})")
     psi = rand_spinor_jet(rng)
@@ -876,14 +876,14 @@ def cp05():
             res[(sR, sZ)] = max(abs(x - y) for x, y in zip(lhs, rhs))
     good = res[(1, 1)]
     bad = min(v for k, v in res.items() if k != (1, 1))
-    check("CP05b", good < 1e-9 and bad > 1e-3,
+    check("GC05b", good < 1e-9 and bad > 1e-3,
           f"square of the Dirac operator (random tetrad, spinor and zeugon field, g q = 1.22): (i gamma^mu D_mu)^2 psi = "
           f"[-g^(mu nu) D_mu D_nu + R/4 - (i g q/2) gamma^(mu nu) Z_(mu nu)] psi with the scalar R of Landau and Lifshitz "
           f"(residual {good:.1e}; the other three sign choices leave at least {bad:.3f})")
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP06: Einstein-Cartan connection, contortion, Hehl-Datta interaction
+# GC06: Einstein-Cartan connection, contortion, Hehl-Datta interaction
 # ------------------------------------------------------------------------------------------------------------
 def solve_real(A, b):
     """Solve A x = b for a real square system by Gauss-Jordan elimination."""
@@ -934,7 +934,7 @@ def cp06():
     q = QK(K)
     ra = abs(RK - R0 - 2 * divV - q)
     rb_without = abs(RK - R0 - q)
-    check("CP06a", ra < 1e-9 and rb_without > 1e-3,
+    check("GC06a", ra < 1e-9 and rb_without > 1e-3,
           f"Einstein-Cartan curvature (random tetrad, random frame-constant contortion with all 24 components): "
           f"R(w + K) = R(w) + (2/e) d_mu(e E_a^mu K_b^(ab)) + K_a^a_c K_b^(cb) - K_b^a_c K_a^(cb) (residual {ra:.1e}; "
           f"without the divergence {rb_without:.3f})")
@@ -972,7 +972,7 @@ def cp06():
     Ksize = max(abs(Kst[c][a][b]) for c in range(4) for a in range(4) for b in range(4))
     ok = (abs(sQ - 6) < 1e-12 and abs(c1.imag) < 1e-12 and abs(abs(c1.real) - 1.5) < 1e-12 and dL_rest < 1e-12
           and bimag < 1e-12 and abs(coef - 3 / 16) < 1e-12 and dB != 0 and Kst_rest < 1e-12 and rK < 1e-12 and Ksize > 1e-3)
-    check("CP06b", ok,
+    check("GC06b", ok,
           f"elimination of the contortion (Lagrangian -R(w+K)/(2 kappa) + symmetrized Dirac Lagrangian of two random spinors, "
           f"kappa = 0.37): the quadratic form Q on the 24 components is non-degenerate (exact determinant {dB}); for "
           f"K_(cab) = eps_(cabd) a^d, Q = {sQ:.12f} a.a and the Dirac term is c1 a.J5 with c1 = {c1.real:+.12f}; a contortion "
@@ -982,7 +982,7 @@ def cp06():
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP07: Fierz form in the particle-particle channels (exact Gaussian rationals)
+# GC07: Fierz form in the particle-particle channels (exact Gaussian rationals)
 # ------------------------------------------------------------------------------------------------------------
 class G:
     """A Gaussian rational a + i b with a, b Fractions."""
@@ -1079,7 +1079,7 @@ def cp07():
     want_A = [GO, GO] + [G(Fr(1, 2) * eta[m]) for m in range(4)] * 2 + [GZ] * 6
     okV = recV and offz(sV) and diag(sV) == want_V
     okA = recA and offz(sA) and diag(sA) == want_A
-    check("CP07a", gram_ok and okV and okA,
+    check("GC07a", gram_ok and okV and okA,
           "Fierz form in the particle-particle channels of two species (exact Gaussian rationals; channel basis Q_X = C Gamma_X, "
           "coefficient s_X of (pair X)^dagger (pair X), orthogonal projection with tr(Q^dagger Q') = 4 delta and exact "
           f"reconstruction of all 256 components: {recV and recA}): the vector product (psibar1 gamma^mu psi1)(psibar2 gamma_mu psi2) "
@@ -1098,7 +1098,7 @@ def cp07():
     cpar_v = max(mmax(madd(mT(mmul(mmul(Cinv, GAM[m]), CM)), GAM[m])) for m in range(4))
     cpar_a = max(mmax(msub(mT(mmul(mmul(Cinv, mmul(GAM[m], GCH)), CM)), mmul(GAM[m], GCH))) for m in range(4))
     okS = recAs and recVs and only_anti and same_as_two and cpar_v < 1e-14 and cpar_a < 1e-14
-    check("CP07b", okS,
+    check("GC07b", okS,
           f"one Grassmann field: the antisymmetric pair matrices are {[names[x] for x in anti]}; the part of "
           f"(psibar Gamma psi)(psibar Gamma psi) that survives the anticommutation, (1/2)(T_abcd - T_adcb), expands in these "
           f"channels only ({only_anti}, exact reconstruction {recAs and recVs}) with the same coefficients as for two species "
@@ -1108,7 +1108,7 @@ def cp07():
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP08: Hartree-Fock mean value of the axial-axial operator
+# GC08: Hartree-Fock mean value of the axial-axial operator
 # ------------------------------------------------------------------------------------------------------------
 def exchange(N):
     """-sum_mu eta_mumu tr[gamma^mu gch N gamma^mu gch N]: the exchange (Fock) term of <J5.J5> in a Gaussian state
@@ -1163,7 +1163,7 @@ def cp08():
     want = [1.5, 0.5, 0.0, 1.0]
     lim_ok = all(abs(c[1] - wv) < 1e-6 and c[2] for c, wv in zip(cases, want))
     ok = worst < 1e-13 and worst_b < 1e-12 and worst_dir < 1e-13 and lim_ok
-    check("CP08", ok,
+    check("GC08", ok,
           f"Hartree-Fock mean value of J5.J5 in a Gaussian (free-particle) state with <psibar_a psi_b> = N_ba: "
           f"sum_mu eta_mumu gamma^mu gch (A kslash + B m) gamma^mu gch = -2 A kslash - 4 B m (residual {worst:.1e}); for any "
           f"spin-unpolarized N = sum_i (A_i kslash_i + B_i m) the direct term tr(gamma^mu gch N) vanishes ({worst_dir:.1e}) and the "
@@ -1174,7 +1174,7 @@ def cp08():
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP09: energy-momentum tensors
+# GC09: energy-momentum tensors
 # ------------------------------------------------------------------------------------------------------------
 def dirac_u(k, m, xi):
     """Positive-energy spinor u = (kslash + m) xi, normalized to u^dagger u = 2E (k on shell)."""
@@ -1254,7 +1254,7 @@ def cp09():
                 - (ETA[mu] if mu == nu else 0) * Lval
             worst_s = max(worst_s, abs(2 * der - Tform))
     ok = worst_pw < 1e-12 and worst_tr < 1e-12 and worst_cons < 1e-12 and worst_s < 1e-8
-    check("CP09", ok,
+    check("GC09", ok,
           f"energy-momentum tensors: for a positive-energy plane wave of the free Dirac field, T_mu nu = (i/4)[psibar gamma_mu "
           f"d_nu psi + psibar gamma_nu d_mu psi - (d_mu psibar) gamma_nu psi - (d_nu psibar) gamma_mu psi] - g_mu nu L equals "
           f"(psi^dagger psi) k_mu k_nu / E (residual {worst_pw:.1e}), its trace is m psibar psi ({worst_tr:.1e}), and for a "
@@ -1264,7 +1264,7 @@ def cp09():
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP10: Dirac operator in the flat FLRW universe
+# GC10: Dirac operator in the flat FLRW universe
 # ------------------------------------------------------------------------------------------------------------
 def scale_jet(a0, a1, a2):
     """a(x^0) = a0 + a1 x^0 + a2 (x^0)^2 as a jet."""
@@ -1317,7 +1317,7 @@ def cp10():
     rhs2 = [x * a0 ** -2.5 for x in rhs2]
     r_conf = max(abs(x - y) for x, y in zip(lhs2, rhs2))
     ok = r_cos < 1e-12 and r_conf < 1e-12
-    check("CP10", ok,
+    check("GC10", ok,
           f"Dirac operator in the flat FLRW universe (a(t) = 1.3 + 0.47 t - 0.21 t^2, random spinor): i gamma^mu nabla_mu psi = "
           f"i gamma^0 (d_t + (3/2) H) psi + (i/a) gamma^j d_j psi with H = adot/a (residual {r_cos:.1e}); in conformal time, with "
           f"psi = a^(-3/2) chi, (i gamma^mu nabla_mu - m) psi = a^(-5/2) (i gamma^a d_a chi - a m chi) ({r_conf:.1e}): for m = 0 "
@@ -1325,7 +1325,7 @@ def cp10():
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP11: Einstein tensor of the two examples
+# GC11: Einstein tensor of the two examples
 # ------------------------------------------------------------------------------------------------------------
 def einstein_from_metric(gj):
     """G^mu_nu (mixed, values at x = 0) and R of a metric of jets, Landau-Lifshitz conventions."""
@@ -1376,7 +1376,7 @@ def cp11():
     rs1 = abs(GmS[0][0] - e_tt)
     rs2 = abs(GmS[1][1] - e_rr)
     okS = rs1 < 1e-12 and rs2 < 1e-12
-    check("CP11", okF and okS,
+    check("GC11", okF and okS,
           f"Einstein tensor (Landau-Lifshitz conventions): flat FLRW, ds^2 = dt^2 - a^2 dx^2 with a = 1.3 + 0.47 t - 0.21 t^2: "
           f"G^0_0 = 3 H^2 ({r1:.1e}), G^i_i = 2 addot/a + H^2 ({r2:.1e}), R = -6(addot/a + H^2) ({r3:.1e}), so G^mu_nu = "
           f"kappa T^mu_nu with T^mu_nu = diag(rho, -p, -p, -p) gives 3 H^2 = kappa rho and 2 addot/a + H^2 = -kappa p; static "
@@ -1386,14 +1386,14 @@ def cp11():
 
 
 # ------------------------------------------------------------------------------------------------------------
-# CP12: strengths at the benchmarks
+# GC12: strengths at the benchmarks
 # ------------------------------------------------------------------------------------------------------------
 def cp12(sA):
     MPL = 2.435e18                       # reduced Planck mass in GeV [CI-PDG]; kappa_E = 1/MPL^2 = 8 pi G
     kap4f = 0.9                          # contact coupling of set A
     DeltaHS = 0.1992                     # pair amplitude of set A in units of the cutoff (HS), M = Delta Lambda_UV
-    cSA = float(sA[1][1].a)              # spin-zero channel Sing = C gch of the axial-axial product (CP07a)
-    cSV = 1.0                            # the same channel of the vector-vector product (CP07a, Stage 2)
+    cSA = float(sA[1][1].a)              # spin-zero channel Sing = C gch of the axial-axial product (GC07a)
+    cSV = 1.0                            # the same channel of the vector-vector product (GC07a, Stage 2)
     # the inter-species term of (3 kappa_E/16)(J5_1 + J5_2)^2 is (3 kappa_E/8) J5_1.J5_2; its spin-zero coefficient is
     # (3 kappa_E/8) cSA, to be compared with G_4f cSV of the contact term; kappa = G Lambda_UV^2/(4 pi^2)
     coef = 3.0 * cSA / (32 * math.pi ** 2)
@@ -1412,7 +1412,7 @@ def cp12(sA):
     hartree = 4 * math.pi ** 2 * kap4f * DeltaHS ** 2
     ok = (abs(ratio(MPL) - coef / kap4f) < 1e-15 and abs(Lcrit / MPL - math.sqrt(32 * math.pi ** 2 / (3 * cSA))) < 1e-12
           and at_planck < 1 and max(ratio(L) for _, L in bench) < 1e-3 and cSA == 1.0)
-    check("CP12", ok,
+    check("GC12", ok,
           f"strength of the torsion interaction in the spin-zero pair channel relative to the contact coupling of set A "
           f"(kappa_4f = 0.9; spin-zero Fierz coefficients {cSA:g} for J5_1.J5_2 and {cSV:g} for V_1.V_2, same sign; reduced "
           f"Planck mass 2.435e18 GeV): ratio = (3/(32 pi^2 kappa_4f)) (Lambda_UV/M_Pl)^2 = {coef / kap4f:.5f} (Lambda_UV/M_Pl)^2; "

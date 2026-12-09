@@ -4,12 +4,12 @@
 //! The algebraic identities of the coupling (covariant derivative, covariance, current, square of the Dirac operator,
 //! Einstein-Cartan torsion and the four-fermion term it leaves, Fierz form, Hartree-Fock mean value, energy-momentum
 //! tensor, the Dirac operator and the Einstein tensor in FLRW) are checked in code/python/coupling_check.py and
-//! code/wolfram/coupling_check.wl (checks CP01 to CP12).  This program solves the equations that follow from them.
+//! code/wolfram/coupling_check.wl (checks GC01 to GC12).  This program solves the equations that follow from them.
 //! Every time integration uses IDA or CVODE (BDF) of the pure-Rust SUNDIALS port (crate `odes`); the Runge-Kutta method of
 //! order 4 is never used.
 //!
 //! PARTS (lines "CHECK <id>-rs PASS|FAIL ..." in reports/coupling_rust.txt; data in data/coupling/*.csv)
-//!   CP13  the FLRW background with the Standard Model and the dark sector, each with its own temperature and its own
+//!   GC13  the FLRW background with the Standard Model and the dark sector, each with its own temperature and its own
 //!         conserved entropy, as a differential-algebraic system (IDA) in N = ln a:
 //!             y = [ln(T/M), ln(T_d/M), ln(H/H_M), ln(t H_M)],  H_M = M^2/Mbar,
 //!             r0 = (3 + gamma_SM) y0' + 3,   r1 = (3 + gamma_d) y1' + 3     (entropy of each sector conserved),
@@ -20,18 +20,18 @@
 //!         mass.  Checks: d ln H/dN = -(3/2)(rho + p)/rho (the second Friedmann equation, which the DAE does not
 //!         impose); the comoving entropies; T(T_d) against the algebraic entropy relation of Stage 4; T_d/T at the
 //!         freeze-out of Stage 4.
-//!   CP14  the torsion of Einstein-Cartan theory in this background: the four-fermion term (3/(16 Mbar^2)) J5.J5 has,
+//!   GC14  the torsion of Einstein-Cartan theory in this background: the four-fermion term (3/(16 Mbar^2)) J5.J5 has,
 //!         in a spin-unpolarized gas with no net charge, the Hartree-Fock energy density u = -(3/(8 Mbar^2)) n_s^2 for
 //!         two Dirac fields of equal scalar density n_s each; with n_s = 4 nu_s T_d^3 (nu_s per degree of freedom),
 //!         u/M^4 = -6 eps nu_s^2 (T_d/M)^6, eps = (M/Mbar)^2.  Checks: nu_s -> r/24 for r = M/T_d -> 0; the largest
 //!         |u|/rho along the solution and the bound by the high-temperature form M^2 T_d^4/(96 Mbar^2).
-//!   CP15  gravitational production of the massive dark spinor in the radiation era (CVODE BDF): Bogoliubov form and
+//!   GC15  gravitational production of the massive dark spinor in the radiation era (CVODE BDF): Bogoliubov form and
 //!         mode equations in tau = eta sqrt(a1 M), kap = k/sqrt(a1 M); unitarity; limits 1/2 (kap -> 0) and 1/(16 kap^4)
 //!         (kap -> oo); C1 = Int kap^2 |beta|^2 dkap from the late-time (adiabatically corrected) values; the relic
 //!         Omega h^2 of gravitational production alone and the mass M for which it is 0.120.
-//!   CP16  a static star of the dark spinor (TOV, CVODE BDF), free degenerate gas of one species with g = 2, in units
+//!   GC16  a static star of the dark spinor (TOV, CVODE BDF), free degenerate gas of one species with g = 2, in units
 //!         M_Pl^3/M^2 and M_Pl/M^2 (G = 1): Lane-Emden limit, surface redshift, the largest mass.
-//!   CP17  the torsion term in the star (Hartree-Fock): d ln M_max/d eps and its size at the benchmark.
+//!   GC17  the torsion term in the star (Hartree-Fock): d ln M_max/d eps and its size at the benchmark.
 //! RUN: cargo run --release --manifest-path code/rust/Cargo.toml -p coupling
 #![allow(non_snake_case)]
 use odes::ida;
@@ -216,7 +216,7 @@ fn read_set_a() -> (f64, f64, f64) {
     (g("HS_Delta"), g("HS_Mzeta"), g("HS_msigma"))
 }
 
-// ------------------------------------------------------------------ CP13: the FLRW background (IDA)
+// ------------------------------------------------------------------ GC13: the FLRW background (IDA)
 // parameters p = [M (GeV), mu_z, mu_s, n_amp]
 /// (rho/M^4, (rho + p)/M^4, gamma_SM, gamma_d) at the state y
 fn sectors(y: &[f64], p: &[f64]) -> (f64, f64, f64, f64) {
@@ -239,7 +239,7 @@ fn flrw_res(_n: f64, y: &[f64], yp: &[f64], r: &mut [f64], p: &[f64]) {
 }
 
 
-// ------------------------------------------------------------------ CP15: gravitational production (CVODE BDF)
+// ------------------------------------------------------------------ GC15: gravitational production (CVODE BDF)
 /// Bogoliubov form for one mode of the massive Dirac field in the radiation era, a = a1 eta, in tau = eta sqrt(a1 M),
 /// kap = k/sqrt(a1 M): alpha' = c beta e^{2i Theta}, beta' = -c alpha e^{-2i Theta}, c = kap/(2 w^2), w^2 = kap^2 + tau^2,
 /// Theta = (1/2)[tau w + kap^2 asinh(tau/kap)].  y = [Re alpha, Im alpha, Re beta, Im beta], p = [kap].
@@ -295,7 +295,7 @@ fn production(kap: f64, touts: &[f64], rtol: f64) -> (Vec<f64>, Vec<f64>, f64, V
     (b1, b2, unit, binf)
 }
 
-// ------------------------------------------------------------------ CP16, CP17: a static star (CVODE BDF)
+// ------------------------------------------------------------------ GC16, GC17: a static star (CVODE BDF)
 /// Binomial series coefficients of (1 + x^2)^a: sum_k b_k x^(2k).
 fn binom_series(a: f64, n: usize) -> Vec<f64> {
     let mut b = vec![1.0; n];
@@ -411,7 +411,7 @@ fn main() {
     rep.note(format!("# benchmark of Stage 4: M = {:.5e} GeV, xi_h = {}, M_zeta/M = {:.5}, m_sigma/M = {:.5}; s_dark/s_SM = 9 xi_h^3/106.75 = {:.6e}", m, xi_h, spec.mu_z, spec.mu_s, ratio));
     let p = [m, spec.mu_z, spec.mu_s, spec.n_amp];
 
-    // ---------------------------------------------------------------- CP13
+    // ---------------------------------------------------------------- GC13
     let x0 = 3.0;
     let tdm0 = 1.0 / x0;
     let (gds0, _, _) = dark_dof(x0, &spec);
@@ -426,7 +426,7 @@ fn main() {
     let nout = 600;
     let touts: Vec<f64> = (1..=nout).map(|i| n_end * i as f64 / nout as f64).collect();
     let (sol, stats) = ida::solve(flrw_res, &p, &y0, &yp0, &[true, true, false, true], true, 0.0, &touts, 1e-10, 1e-12, 200000).expect("IDA");
-    rep.note(format!("# CP13 IDA: {} steps, {} residual evaluations, N from 0 to {:.4} (x = M/T_d from 3 to {:.1}; T from {:.4e} to {:.4e} GeV)", stats.nsteps, stats.nfevals, n_end, 1.0 / sol[sol.len() - 1].0[1].exp(), tm0 * m, sol[sol.len() - 1].0[0].exp() * m));
+    rep.note(format!("# GC13 IDA: {} steps, {} residual evaluations, N from 0 to {:.4} (x = M/T_d from 3 to {:.1}; T from {:.4e} to {:.4e} GeV)", stats.nsteps, stats.nfevals, n_end, 1.0 / sol[sol.len() - 1].0[1].exp(), tm0 * m, sol[sol.len() - 1].0[0].exp() * m));
 
     let mut rows = Vec::new();
     let (mut e_h, mut e_s, mut e_sd, mut e_alg): (f64, f64, f64, f64) = (0.0, 0.0, 0.0, 0.0);
@@ -457,7 +457,7 @@ fn main() {
         e_sd = e_sd.max((gds * tdm.powi(3) * a3 / s_d0 - 1.0).abs());
         let t_alg = t_of_entropy(gds * (tdm * m).powi(3) / ratio) / m;
         e_alg = e_alg.max((tm / t_alg - 1.0).abs());
-        // CP14: torsion energy density (Hartree-Fock) of two Dirac fields of mass M at T_d
+        // GC14: torsion energy density (Hartree-Fock) of two Dirac fields of mass M at T_d
         let nus = fermion_scalar_density(x);
         let u = -6.0 * eps * nus * nus * tdm.powi(6);
         u_max = u_max.max(u.abs() / rho);
@@ -472,18 +472,18 @@ fn main() {
         rows.push(vec![n, x, tm, tdm, y[2].exp(), y[3].exp(), u / rho]);
     }
     csv(&format!("{}/flrw_dae.csv", ddir), "N,x=M/T_d,T/M,T_d/M,H/H_M,tH_M,u_torsion/rho", &rows);
-    rep.check("CP13a-rs", e_h < 1e-4, format!("FLRW DAE: the second Friedmann equation d ln H/dN = -(3/2)(rho + p)/rho, which the system does not impose, holds along the solution to {:.1e} (central difference of the computed ln H on the output grid, step {:.2e}; the difference itself is accurate to the square of the step)", e_h, n_end / nout as f64));
-    rep.check("CP13b-rs", e_s < 1e-7 && e_sd < 1e-7, format!("comoving entropies conserved: Standard Model g_s T^3 a^3 to {:.1e}, dark sector g_ds T_d^3 a^3 to {:.1e}", e_s, e_sd));
-    rep.check("CP13c-rs", e_alg < 1e-7, format!("the temperature of the Standard Model from the DAE agrees with the algebraic entropy relation g_ds T_d^3/(g_s T^3) = 9 xi_h^3/106.75 of Stage 4 to {:.1e}", e_alg));
-    rep.check("CP13d-rs", (tdt_fo / 1.0396 - 1.0).abs() < 5e-4, format!("at the freeze-out of Stage 4 (x = M/T_d = {}) the DAE gives T_d/T = {:.5}; Stage 4 reports 1.0396 (dmde DM13) with the smoothed plateau steps of the Standard Model, which differ from the ideal gases used here by the top-quark deficit (relative difference {:.1e})", x_fo, tdt_fo, (tdt_fo / 1.0396 - 1.0).abs()));
+    rep.check("GC13a-rs", e_h < 1e-4, format!("FLRW DAE: the second Friedmann equation d ln H/dN = -(3/2)(rho + p)/rho, which the system does not impose, holds along the solution to {:.1e} (central difference of the computed ln H on the output grid, step {:.2e}; the difference itself is accurate to the square of the step)", e_h, n_end / nout as f64));
+    rep.check("GC13b-rs", e_s < 1e-7 && e_sd < 1e-7, format!("comoving entropies conserved: Standard Model g_s T^3 a^3 to {:.1e}, dark sector g_ds T_d^3 a^3 to {:.1e}", e_s, e_sd));
+    rep.check("GC13c-rs", e_alg < 1e-7, format!("the temperature of the Standard Model from the DAE agrees with the algebraic entropy relation g_ds T_d^3/(g_s T^3) = 9 xi_h^3/106.75 of Stage 4 to {:.1e}", e_alg));
+    rep.check("GC13d-rs", (tdt_fo / 1.0396 - 1.0).abs() < 5e-4, format!("at the freeze-out of Stage 4 (x = M/T_d = {}) the DAE gives T_d/T = {:.5}; Stage 4 reports 1.0396 (dmde DM13) with the smoothed plateau steps of the Standard Model, which differ from the ideal gases used here by the top-quark deficit (relative difference {:.1e})", x_fo, tdt_fo, (tdt_fo / 1.0396 - 1.0).abs()));
 
-    // ---------------------------------------------------------------- CP14
+    // ---------------------------------------------------------------- GC14
     let nus_small = fermion_scalar_density(1e-4);
-    rep.check("CP14a-rs", (nus_small / (1e-4 / 24.0) - 1.0).abs() < 1e-6, format!("scalar density per fermionic degree of freedom at r = M/T = 1e-4: {:.10e} = (r/24) x {:.8} (the high-temperature limit r/24)", nus_small, nus_small / (1e-4 / 24.0)));
-    rep.check("CP14b-rs", u_bound_ratio <= 1.0 + 1e-9 && u_max < 1e-20, format!("torsion in the FLRW background (eps = (M/Mbar)^2 = {:.4e}): the Hartree-Fock energy density u = -6 eps nu_s^2 T_d^6 of the two Dirac fields is at most {:.3e} of rho along the solution, and never more than the high-temperature form M^2 T_d^4/(96 Mbar^2) (largest ratio {:.6}); it changes H by u/(2 rho), at most {:.3e}", eps, u_max, u_bound_ratio, 0.5 * u_max));
+    rep.check("GC14a-rs", (nus_small / (1e-4 / 24.0) - 1.0).abs() < 1e-6, format!("scalar density per fermionic degree of freedom at r = M/T = 1e-4: {:.10e} = (r/24) x {:.8} (the high-temperature limit r/24)", nus_small, nus_small / (1e-4 / 24.0)));
+    rep.check("GC14b-rs", u_bound_ratio <= 1.0 + 1e-9 && u_max < 1e-20, format!("torsion in the FLRW background (eps = (M/Mbar)^2 = {:.4e}): the Hartree-Fock energy density u = -6 eps nu_s^2 T_d^6 of the two Dirac fields is at most {:.3e} of rho along the solution, and never more than the high-temperature form M^2 T_d^4/(96 Mbar^2) (largest ratio {:.6}); it changes H by u/(2 rho), at most {:.3e}", eps, u_max, u_bound_ratio, 0.5 * u_max));
 
 
-    // ---------------------------------------------------------------- CP15
+    // ---------------------------------------------------------------- GC15
     let tend = [20.0, 30.0, 40.0];
     let (gx, gw) = gauss_legendre(10);
     let npan = 5;
@@ -525,13 +525,13 @@ fn main() {
     csv(&format!("{}/production_beta.csv", ddir), "kappa,beta2_raw_tau40,beta2_late_tau20,beta2_late_tau30,beta2_late_tau40,beta2_modes_raw_tau40", &prow);
     let small: Vec<f64> = [1e-2, 1e-3, 1e-4].iter().map(|&k| production(k, &[40.0], 1e-12).3[0]).collect();
     let large: Vec<f64> = [5.0, 10.0, 20.0].iter().map(|&k: &f64| production(k, &[40.0], 1e-12).3[0] * k.powi(4)).collect();
-    rep.check("CP15a-rs", e_unit < 1e-8 && e_modes < e_modes_coarse, format!("gravitational production of the massive dark spinor in the radiation era (a = a1 eta, conformal vacuum at eta = 0), 50 modes 0 < kappa < 10, CVODE BDF to tau = 20, 30, 40: |alpha|^2 + |beta|^2 = 1 to {:.1e}; the Bogoliubov form and the mode equations give the same |beta|^2 to {:.1e} at rtol = 1e-12 and to {:.1e} at rtol = 1e-10 (the difference shrinks with the tolerance)", e_unit, e_modes, e_modes_coarse));
+    rep.check("GC15a-rs", e_unit < 1e-8 && e_modes < e_modes_coarse, format!("gravitational production of the massive dark spinor in the radiation era (a = a1 eta, conformal vacuum at eta = 0), 50 modes 0 < kappa < 10, CVODE BDF to tau = 20, 30, 40: |alpha|^2 + |beta|^2 = 1 to {:.1e}; the Bogoliubov form and the mode equations give the same |beta|^2 to {:.1e} at rtol = 1e-12 and to {:.1e} at rtol = 1e-10 (the difference shrinks with the tolerance)", e_unit, e_modes, e_modes_coarse));
     let d_small: Vec<f64> = small.iter().map(|b| (0.5 - b).abs()).collect();
     let d_large: Vec<f64> = large.iter().map(|v| (16.0 * v - 1.0).abs()).collect();
     let lin = (d_small[1] / d_small[0], d_small[2] / d_small[1]);
-    rep.check("CP15b-rs", (lin.0 - 0.1).abs() < 1e-3 && (lin.1 - 0.1).abs() < 1e-3 && d_large[2] < d_large[1] && d_large[1] < d_large[0], format!("limits (late-time values): |beta|^2 = {:.7}, {:.7}, {:.7} at kappa = 1e-2, 1e-3, 1e-4, approaching 1/2 linearly in kappa (distance {:.4} kappa; ratios of successive distances {:.5}, {:.5}); kappa^4 |beta|^2 = {:.6}, {:.6}, {:.6} at kappa = 5, 10, 20, approaching 1/16 = 0.0625, the value from the jump of the mass derivative at eta = 0 (relative distances {:.1e}, {:.1e}, {:.1e})", small[0], small[1], small[2], d_small[1] / 1e-3, lin.0, lin.1, large[0], large[1], large[2], d_large[0], d_large[1], d_large[2]));
+    rep.check("GC15b-rs", (lin.0 - 0.1).abs() < 1e-3 && (lin.1 - 0.1).abs() < 1e-3 && d_large[2] < d_large[1] && d_large[1] < d_large[0], format!("limits (late-time values): |beta|^2 = {:.7}, {:.7}, {:.7} at kappa = 1e-2, 1e-3, 1e-4, approaching 1/2 linearly in kappa (distance {:.4} kappa; ratios of successive distances {:.5}, {:.5}); kappa^4 |beta|^2 = {:.6}, {:.6}, {:.6} at kappa = 5, 10, 20, approaching 1/16 = 0.0625, the value from the jump of the mass derivative at eta = 0 (relative distances {:.1e}, {:.1e}, {:.1e})", small[0], small[1], small[2], d_small[1] / 1e-3, lin.0, lin.1, large[0], large[1], large[2], d_large[0], d_large[1], d_large[2]));
     let (d23, d34, dq) = (((c1[1] - c1[0]) / c1[2]).abs(), ((c1[2] - c1[1]) / c1[2]).abs(), ((c1_fine - c1[2]) / c1[2]).abs());
-    rep.check("CP15c-rs", d34 < d23 && dq < 1e-6, format!("C1 = Int kappa^2 |beta|^2 dkappa = {:.8} (tau = 20), {:.8} (30), {:.8} (40): the change from 20 to 30 is {:.1e}, from 30 to 40 {:.1e} (taken as the uncertainty of C1); twice as many quadrature panels change it by {:.1e}", c1[0], c1[1], c1[2], d23, d34, dq));
+    rep.check("GC15c-rs", d34 < d23 && dq < 1e-6, format!("C1 = Int kappa^2 |beta|^2 dkappa = {:.8} (tau = 20), {:.8} (30), {:.8} (40): the change from 20 to 30 is {:.1e}, from 30 to 40 {:.1e} (taken as the uncertainty of C1); twice as many quadrature panels change it by {:.1e}", c1[0], c1[1], c1[2], d23, d34, dq));
     // relic abundance: n per dof = C1 (M H)^(3/2)/(2 pi^2); Y = g_f C1 (45/(4 pi^4 g_s)) (pi^2 g/90)^(3/4) (M/Mbar)^(3/2)
     let gf = 8.0;
     let g_sm = G_SM_HOT;
@@ -546,9 +546,9 @@ fn main() {
         orow.push(vec![mm, yield_of(mm), omega_of(mm), t_hm(mm)]);
     }
     csv(&format!("{}/production_omega.csv", ddir), "M_GeV,Y,Omega_h2,T_at_H_eq_M_GeV", &orow);
-    rep.check("CP15d-rs", (omega_of(m_star) / 0.12 - 1.0).abs() < 1e-12 && t_hm(m_star) > 300.0, format!("relic of gravitational production alone (two Dirac fields, g_f = 8, produced while the Standard Model has g = g_s = 106.75 and the dark sector is not thermally populated): Omega h^2 = {:.4e} at the Stage 4 benchmark M = {:.5e} GeV; Omega h^2 = 0.120 needs M = {:.4e} GeV, for which H = M at T = {:.3e} GeV", om_b, m, m_star, t_hm(m_star)));
+    rep.check("GC15d-rs", (omega_of(m_star) / 0.12 - 1.0).abs() < 1e-12 && t_hm(m_star) > 300.0, format!("relic of gravitational production alone (two Dirac fields, g_f = 8, produced while the Standard Model has g = g_s = 106.75 and the dark sector is not thermally populated): Omega h^2 = {:.4e} at the Stage 4 benchmark M = {:.5e} GeV; Omega h^2 = 0.120 needs M = {:.4e} GeV, for which H = M at T = {:.3e} GeV", om_b, m, m_star, t_hm(m_star)));
 
-    // ---------------------------------------------------------------- CP16
+    // ---------------------------------------------------------------- GC16
     // Lane-Emden n = 3/2 (xi_1 = 3.65375374, -xi_1^2 theta'(xi_1) = 2.71405512): non-relativistic limit
     let le = |xc: f64| {
         let (ml, rl, _) = star(xc, 0.0);
@@ -561,7 +561,7 @@ fn main() {
     };
     let (l1, l2) = (le(0.01), le(0.005));
     let (q_m, q_r) = (l1.4 / l2.4, l1.5 / l2.5);
-    rep.check("CP16a-rs", (q_m - 4.0).abs() < 0.2 && (q_r - 4.0).abs() < 0.2, format!("static star (TOV, CVODE BDF, units M_Pl^3/M^2 and M_Pl/M^2), free degenerate gas of one species, g = 2, non-relativistic limit: at x_c = 0.01 the mass {:.6e} and radius {:.6e} differ from the Lane-Emden polytrope n = 3/2 ({:.6e}, {:.6e}) by {:.2e} and {:.2e}; at x_c = 0.005 by {:.2e} and {:.2e}; the ratios {:.3} and {:.3} show the expected decrease as x_c^2", l1.0, l1.1, l1.2, l1.3, l1.4, l1.5, l2.4, l2.5, q_m, q_r));
+    rep.check("GC16a-rs", (q_m - 4.0).abs() < 0.2 && (q_r - 4.0).abs() < 0.2, format!("static star (TOV, CVODE BDF, units M_Pl^3/M^2 and M_Pl/M^2), free degenerate gas of one species, g = 2, non-relativistic limit: at x_c = 0.01 the mass {:.6e} and radius {:.6e} differ from the Lane-Emden polytrope n = 3/2 ({:.6e}, {:.6e}) by {:.2e} and {:.2e}; at x_c = 0.005 by {:.2e} and {:.2e}; the ratios {:.3} and {:.3} show the expected decrease as x_c^2", l1.0, l1.1, l1.2, l1.3, l1.4, l1.5, l2.4, l2.5, q_m, q_r));
     let mut e_klein: f64 = 0.0;
     for &xc in [0.3, 1.0, 3.0, 10.0].iter() {
         let (_, _, ph) = star(xc, 0.0);
@@ -578,9 +578,9 @@ fn main() {
         mrow.push(vec![xc, mm, rr]);
     }
     let (xm, mmax, rmax) = max_mass(best.0 / 1.5, best.0 * 1.5, 0.0);
-    rep.check("CP16b-rs", e_klein < 1e-8 && mmax > best.1, format!("the redshift of the surface: Phi_s - Phi_c = (1/2) ln(1 + x_c^2) (zero temperature, rho + p = n mu) holds to {:.1e} at x_c = 0.3, 1, 3, 10; the largest mass {:.6} M_Pl^3/M^2 at x_c = {:.5}, radius {:.5} M_Pl/M^2 (scan of 61 stars, then golden section)", e_klein, mmax, xm, rmax));
+    rep.check("GC16b-rs", e_klein < 1e-8 && mmax > best.1, format!("the redshift of the surface: Phi_s - Phi_c = (1/2) ln(1 + x_c^2) (zero temperature, rho + p = n mu) holds to {:.1e} at x_c = 0.3, 1, 3, 10; the largest mass {:.6} M_Pl^3/M^2 at x_c = {:.5}, radius {:.5} M_Pl/M^2 (scan of 61 stars, then golden section)", e_klein, mmax, xm, rmax));
 
-    // ---------------------------------------------------------------- CP17
+    // ---------------------------------------------------------------- GC17
     let epss = [0.005, 0.01, 0.02];
     let mut mm_e = Vec::new();
     for &e in epss.iter() {
@@ -601,9 +601,9 @@ fn main() {
     let (_, _, nk, nsk) = gas(xk);
     let sk = (1.0 + xk * xk).sqrt();
     let mu_eff = sk - 3.0 * ek / 16.0 * (nk + 2.0 * nsk / sk);
-    rep.check("CP17a-rs", (phk - mu_eff.ln()).abs() < 1e-8 && slope.iter().all(|v| *v < 0.0), format!("torsion in the star (Hartree-Fock energy u = -(3 eps/16)((1/2) n^2 + n_s^2), eps = (M/Mbar)^2): with eps = 0.02 the surface redshift equals ln mu_eff(x_c) to {:.1e}; the largest mass is {:.6}, {:.6}, {:.6} for eps = 0.005, 0.01, 0.02, so d ln M_max/d eps = {:.4}, {:.4}, {:.4} (the attraction lowers the largest mass)", (phk - mu_eff.ln()).abs(), mm_e[0].1, mm_e[1].1, mm_e[2].1, slope[0], slope[1], slope[2]));
+    rep.check("GC17a-rs", (phk - mu_eff.ln()).abs() < 1e-8 && slope.iter().all(|v| *v < 0.0), format!("torsion in the star (Hartree-Fock energy u = -(3 eps/16)((1/2) n^2 + n_s^2), eps = (M/Mbar)^2): with eps = 0.02 the surface redshift equals ln mu_eff(x_c) to {:.1e}; the largest mass is {:.6}, {:.6}, {:.6} for eps = 0.005, 0.01, 0.02, so d ln M_max/d eps = {:.4}, {:.4}, {:.4} (the attraction lowers the largest mass)", (phk - mu_eff.ln()).abs(), mm_e[0].1, mm_e[1].1, mm_e[2].1, slope[0], slope[1], slope[2]));
     let rho_b = 144.0 * PI * PI * MPL.powi(4);
-    rep.note(format!("CP17 physical size: at the benchmark M = {:.5e} GeV, eps = {:.4e}, so the largest mass changes by {:.3e} of itself; M_Pl^3/M^2 = {:.4e} g, M_Pl/M^2 = {:.4e} cm; the torsion term would cancel the rest energy only near rho_b = 144 pi^2 Mbar^4 = {:.3e} GeV^4", m, eps, slope[0] * eps, MPL_FULL.powi(3) / (m * m) * GEV_IN_G, MPL_FULL / (m * m) * HBARC, rho_b));
+    rep.note(format!("GC17 physical size: at the benchmark M = {:.5e} GeV, eps = {:.4e}, so the largest mass changes by {:.3e} of itself; M_Pl^3/M^2 = {:.4e} g, M_Pl/M^2 = {:.4e} cm; the torsion term would cancel the rest energy only near rho_b = 144 pi^2 Mbar^4 = {:.3e} GeV^4", m, eps, slope[0] * eps, MPL_FULL.powi(3) / (m * m) * GEV_IN_G, MPL_FULL / (m * m) * HBARC, rho_b));
 
     rep.note(format!("# SUMMARY {} PASS, {} FAIL (every CHECK line of this report); total runtime {:.1} s", rep.npass, rep.nfail, t0.elapsed().as_secs_f64()));
     fs::write(format!("{}/reports/coupling_rust.txt", base), rep.lines.join("\n") + "\n").expect("write report");
