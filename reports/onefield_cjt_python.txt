@@ -1,0 +1,5 @@
+CHECK OC01 PASS  Dirac gap M(0) at kG 1.05: 0.1020, at 0.95: 0.00e+00
+CHECK OC02 PASS  Feynman boundary at kD 1.40, phases MMMMMLLLLLLLL, mixed points higher: True; Landau boundary at kD 1.34, phases MMLLLLLLLLLLL, mixed points higher: True
+CHECK OC03 PASS  Feynman boundary at kD 1.36, phases MMMMMLLLLLLLL, mixed points higher: True; Landau boundary at kD 1.32, phases MMMLLLLLLLLLL, mixed points higher: True
+CHECK OC04 PASS  vacuum M 0.0000 L 0.0000 R 0.1562
+4/4 checks PASS
