@@ -22,7 +22,8 @@ f_1 = 2, f_2 = 1/2 (header of samesp.rs).
 CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/samesp_python.txt):
   SP01  the normal-vacuum windows (r_dn, r_up) of every channel, species and gauge (massless zeugon) on the small grid
         agree with data/channels/small_same_species_contact.csv (relative 1e-6; a limit above 1e6 in size in both
-        programs counts as no limit), and B_i is inside (-1/2, 1/2) at r = 0
+        programs counts as no limit), and B_i is inside the bounds that apply at r = 0
+        (-1/2 for every channel, +1/2 for every channel but the Dirac masses J0-even and J0-even-g5)
   SP02  the stability limits of the paired vacuum for G_11 alone and G_22 alone, both gauges, agree with
         data/samesp/thresholds.csv (relative 1e-3, fixed before the run)
   SP03  the energy limits (the pure mass phase reaches the paired energy) agree with the same file (relative 1e-3)
@@ -347,7 +348,7 @@ def main():
     check("SP01-py", worst < 1e-6 and inside,
           "normal-vacuum windows on the small grid (massless zeugon, both gauges, 12 channels, 2 species) found by "
           "bisection on the QR eigenvalues of B_i(r) agree with the rank formula of Rust: largest relative difference "
-          "%.1e (%s); B_i(0) inside (-1/2, 1/2) everywhere: %s; small-grid windows r_1 in (%.4f, %.4f), r_2 in (%.4f, %.4f)"
+          "%.1e (%s); B_i(0) inside the bounds that apply to each channel (-1/2 for all, +1/2 for all but the Dirac masses J0-even, J0-even-g5) everywhere: %s; small-grid windows r_1 in (%.4f, %.4f), r_2 in (%.4f, %.4f)"
           % (worst, "; ".join(txt) or "none", inside, lo1, up1, lo2, up2))
 
     # SP02, SP03, SP04

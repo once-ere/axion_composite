@@ -685,7 +685,8 @@ figures of the corrected run ($1.5\times10^{-6}$), copied from the report line C
 **Programs, in the order run.**
 
 1. `code/rust/condensate/src/bin/channels.rs`, check CH10 (11 of 11 checks pass, report `reports/channels_rust.txt`):
-   the channels of one species in the normal vacuum with the term $r_i\kappa A_{\rm contact}$ added; limits by a rank
+   the channels of one species in the normal vacuum, whose operators become $\mp2B_i$ with $B_i$ containing
+   $r_i\kappa A_{\rm contact}$ (pairs $-2r_i\kappa A_{\rm contact}$, particle-antiparticle $+2r_i\kappa A_{\rm contact}$); limits by a rank
    formula, confirmed by direct eigenvalues just inside and outside each limit. Data:
    `data/channels/same_species_contact.csv`, `data/channels/small_same_species_contact.csv`.
 2. `code/rust/condensate/src/bin/samesp.rs` (6 of 6 pass, `reports/samesp_rust.txt`, 28 s): the equations, quadrature
@@ -704,3 +705,36 @@ the sentence was replaced by what is computed: the energy limit is met before th
 
 **What was not done.** Directions in the plane of $(r_1,r_2)$ other than the three rays; the zeugon ratio in Python;
 operators of one species that are not products of vector currents; the question beyond $V_{\rm CJT}$.
+
+# 19. The audit of Section 7.5 (2026-12-09)
+
+An independent reviewer, who read the programs, reports, data, ledger and text and ran nothing, made twelve findings.
+The reviewer confirmed every other number digit by digit, and confirmed the kernel $c_i=2r_i\kappa$ by integrating out
+a heavy vector. All twelve are resolved in revision 9 as published.
+
+1. A Landau stability limit was rounded twice (0.44355 to 0.4436); it is now 0.4435, the rounding of 0.4435450.
+2. The text said the channels of one species get $r_i\kappa A_{\rm contact}$; the program adds $\mp2r_i\kappa
+   A_{\rm contact}$. The text now gives the operators $\mp2B_i$ and the eigenvalues $\mp\tfrac12$; §18 likewise.
+3. The window was called the range in which the paired vacuum is the lowest and linearly stable vacuum. The lower ends
+   test only the normal vacuum, and the paired vacuum was tested only for $r_i\ge0$ and only against the scalar mass
+   and the mass phase. The Result, Section 1, Section 9 and the ledger now say what each end means.
+4. The upper ends are energy limits within $V_{\rm CJT}$, which Section 7.3 shows to be the most exposed to the omitted
+   parts; every statement of the window now says "within $V_{\rm CJT}$".
+5. The grid study claimed $10^{-9}$ for all limits, while the energy limits are bisected only to $10^{-6}$; the text
+   now gives both widths and names the difference between the programs as the better measure of the uncertainty.
+6. Limit 1 was worded as if the channels were unstable inside the window; it is reworded, and the origin of the
+   lower limits (zeugon mass squared 0.0064, Landau gauge) and their massless values are given.
+7. The pseudoscalar Dirac mass was said to be treated in the paired vacuum; only the scalar one is. The text says so.
+8. The Python report said every operator is inside $(-\tfrac12,\tfrac12)$ at $r=0$; it is inside the bounds that apply
+   (the scalar Dirac mass of $\mho_1$ is above $+\tfrac12$ in the Feynman gauge, the instability of Section 7.2). The
+   report line was reworded and the program rerun (5 of 5 pass).
+9. A statement cited SS-NUM, which tests only $r=0$; it now cites SS-NOCOEX. The ledger rows SS-NOCOEX and SS-ENFIRST
+   claimed more than their Python checks test; they were narrowed. The factor 2 of $c_i$ is now called a derivation,
+   checked by no program.
+10. Symbols $\lambda_k$ and $S_i$ were undefined; the text now uses $\lambda_g$ and $\tfrac14\partial_{m_i}\mathcal W$ of
+    Section 7.2, and Appendix B lists $c_i$, $f_i$, the zeugon ratio and $B_i$.
+11. The identity with the zeugon's own kernels needed $\kappa=\lambda/M_\zeta^2$; the derivation is now written out,
+    and the text explains that $r_1=1$ describes a further vector with the zeugon's charges, not the zeugon itself.
+    Writing it, I first gave the charges as $q_1q_2=-2$, which contradicts $q_1^2=2$, $q_2^2=\tfrac12$; the published
+    text has $q_1q_2=-1$.
+12. The lower limit $-0.7756$ was rounded outward to $-0.776$; it is now $-0.775$.
