@@ -801,3 +801,12 @@ cross-section that the tree-level value exceeds by a factor of 12.49, so that a 
 **Limits.** At tree level the quasi-particles alone cannot be the dark matter, because the zeugons that they leave add
 more than fifty times the observed density; whether loop corrections or non-perturbative effects change this is NOT
 COMPUTED.
+
+**Gate and build.** `python3 code/scripts/claims_gate.py` on every document of the project passes with 0 problems (232
+ledger entries, 591 checks PASS). `bash code/scripts/build_docs.sh`, run at about 18:35 PST on 2026-12-08 for this
+document, the comparison document, the registry, and the provenance of the three of them and the task record: no LaTeX
+error; this document has 36 pages and no overfull line; the registry keeps the 42 overfull lines of its earlier build,
+all in its tables.
+
+**Commit.** The documents, the ledger, the registry and the provenance of revision 8 were committed at 18:36 PST on
+2026-12-08 as `d36e977` and pushed to the public repository.
