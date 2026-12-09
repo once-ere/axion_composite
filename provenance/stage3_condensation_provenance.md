@@ -847,3 +847,10 @@ energy because, without the six-field term, the phases of $D_{\rm L}$ and $D_{\r
 which HS and KS in both gauges give both gaps) is now also in `code/rust/onefield_superfluid` (12/12 PASS), and OP01 to OP03
 (the mean-field phases) in `code/rust/onefield_checks` (17/17 PASS); both reproduce the Python results exactly, for example
 the same eight points of the window and $16\pi^2V=-0.0446175503$ for both minima of OP03 [C:OF-SFWIN] [C:OF-PHASES].
+
+**Rust version of the CJT phases and the current-current terms (2026-12-09).** [Def] `code/rust/onefield_cjt/src/main.rs`
+repeats OC01 to OC04 of `code/python/onefield_cjt.py` and OJ01 to OJ04 of `code/python/onefield_j5.py`; the Fierz
+identities are recomputed with a Grassmann algebra written in Rust. Every report line agrees with the Python one, for
+example the phase boundaries at $k_D=1.40$ (Feynman) and $1.34$ (Landau) and the degenerate energy $-0.0350782334$ of OJ02
+[C:OF-CJT] [C:OF-J5]. Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p onefield_cjt`; report
+`reports/onefield_cjt_rust.txt`, 8/8 PASS, run time under one second. With this every one-field claim has a Rust version.

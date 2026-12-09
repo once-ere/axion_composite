@@ -1,0 +1,8 @@
+[package]
+name = "onefield_cjt"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Momentum-dependent CJT phases (OC01-OC04) and the current-current Fierz identities with their vacua (OJ01-OJ04) of the one dark spinor field, PROJECT axion_composite; standard library only"
+
+[dependencies]

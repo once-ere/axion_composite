@@ -1,0 +1,10 @@
+One-field CJT phases and current-current terms, Rust
+CHECK OC01 PASS  Dirac gap M(0) at kG 1.05: 0.1020, at 0.95: 0.00e0
+CHECK OC02 PASS  Feynman boundary at kD 1.40, phases MMMMMLLLLLLLL, mixed points higher: true; Landau boundary at kD 1.34, phases MMLLLLLLLLLLL, mixed points higher: true
+CHECK OC03 PASS  Feynman boundary at kD 1.36, phases MMMMMLLLLLLLL, mixed points higher: true; Landau boundary at kD 1.32, phases MMMLLLLLLLLLL, mixed points higher: true
+CHECK OC04 PASS  vacuum M 0.0000 L 0.0000 R -0.1038
+CHECK OJ01 PASS  J.J -> (D_L^dag D_L, D_R^dag D_R, Phi^dag Phi) [2.0, 2.0, -4.0], J5.J5 -> [2.0, 2.0, 4.0], remainders 0, 0
+CHECK OJ02 PASS  V Phi-only -0.0350782334, V Cooper-only -0.0350782334
+CHECK OJ03 PASS  Phi-only vacuum at all 18 points
+CHECK OJ04 PASS  vacua (M, DL, DR) Feynman, Landau: (0.0000, 0.1533, -0.2726), (0.0000, 0.1967, -0.2813)
+8/8 checks PASS
