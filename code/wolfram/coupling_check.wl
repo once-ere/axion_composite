@@ -392,8 +392,9 @@ MPL = 2435/1000 10^18; kap4 = 9/10; cSA = Diagonal[sA][[2]];
 coef12 = 3 cSA/(32 Pi^2);
 ratio12[L_] := (3/(8 MPL^2)) cSA/(4 Pi^2 kap4/L^2);                       (* G_grav/G_4f, G_4f = 4 pi^2 kappa_4f/Lambda^2 *)
 bench = {{"axion, m_a = 2e-20 eV", 6.1494*^17}, {"axion, m_a = 1e-5 eV", 1.8573*^14}, {"axion, m_a = 1 eV", 1.0445*^13},
-   {"axion, m_a = 100 eV", 3.3031*^12}, {"quasi-particle, xi_h = 0.8691", 3.3840*^4}, {"quasi-particle, xi_h = 0.5", 4.6789*^4},
-   {"quasi-particle, xi_h = 0.3", 6.2055*^4}};
+   {"axion, m_a = 100 eV", 3.3031*^12}, {"quasi-particle, xi_h = 0.8691", 1.1747*^5}, {"quasi-particle, xi_h = 0.5", 1.6196*^5},
+   {"quasi-particle, xi_h = 0.3", 2.1441*^5}, {"quasi-particles and zeugons, xi_h = 0.5", 1.9930*^4}};
+(* Lambda_UV = M/Delta_HS from the dark-matter program (dmde DM06, DE06) and the two-component program (zrelic ZR09-rs) *)
 Lcrit = Sqrt[1/coef12];
 check["GC12", cSA === 1 && Abs[N[ratio12[MPL]] - N[coef12/kap4]] < 10^-15 && Abs[N[Lcrit] - N[Sqrt[32 Pi^2/3]]] < 10^-12,
   "strengths: the spin-zero coefficient of J5_1.J5_2 is " <> lin[cSA] <> " (that of V_1.V_2 is 1, same sign), so the inter-species part (3 kappa_E/8) J5_1.J5_2 of L_HD adds kappa_grav = (3/(32 pi^2)) (Lambda_UV/M_Pl)^2 = " <> sci[coef12] <> " (Lambda_UV/M_Pl)^2 to the contact coupling kappa_4f = 0.9 (ratio " <> sci[coef12/kap4] <> " (Lambda_UV/M_Pl)^2); at the benchmarks the ratio is " <> StringRiffle[(#[[1]] <> ": " <> sci[ratio12[#[[2]]]]) & /@ bench, "; "] <> "; gravity alone would need Lambda_UV >= sqrt(32 pi^2/3) M_Pl = " <> fmt[Lcrit] <> " M_Pl to reach kappa_c = 1"];

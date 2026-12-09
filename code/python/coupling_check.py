@@ -1402,12 +1402,14 @@ def cp12(sA):
     def kappa_grav(Lam):
         return (3.0 / (8 * MPL ** 2)) * cSA * Lam ** 2 / (4 * math.pi ** 2)
     bench = [("axion, m_a = 2e-20 eV", 6.1494e17), ("axion, m_a = 1e-5 eV", 1.8573e14), ("axion, m_a = 1 eV", 1.0445e13),
-             ("axion, m_a = 100 eV", 3.3031e12), ("quasi-particle, xi_h = 0.8691", 3.3840e4),
-             ("quasi-particle, xi_h = 0.5", 4.6789e4), ("quasi-particle, xi_h = 0.3", 6.2055e4)]
+             ("axion, m_a = 100 eV", 3.3031e12), ("quasi-particle, xi_h = 0.8691", 1.1747e5),
+             ("quasi-particle, xi_h = 0.5", 1.6196e5), ("quasi-particle, xi_h = 0.3", 2.1441e5),
+             ("quasi-particles and zeugons, xi_h = 0.5", 1.9930e4)]
+    # Lambda_UV = M/Delta_HS from the dark-matter program (dmde DM06, DE06) and the two-component program (zrelic ZR09-rs)
     parts = [f"{nm}: Lambda_UV = {L:.4e} GeV, ratio {ratio(L):.3e}, kappa_grav {kappa_grav(L):.3e}" for nm, L in bench]
     Lcrit = math.sqrt(1.0 / coef) * MPL
     at_planck = kappa_grav(MPL)
-    M = 9.3224e3
+    M = 3.2269e4                         # quasi-particle mass of the benchmark xi_h = 0.5 (dmde DM06)
     NG = (M * M / (2 * math.pi ** 2)) * (3.0 / (8 * MPL ** 2)) * cSA
     hartree = 4 * math.pi ** 2 * kap4f * DeltaHS ** 2
     ok = (abs(ratio(MPL) - coef / kap4f) < 1e-15 and abs(Lcrit / MPL - math.sqrt(32 * math.pi ** 2 / (3 * cSA))) < 1e-12
