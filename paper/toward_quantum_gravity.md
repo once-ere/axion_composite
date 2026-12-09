@@ -510,7 +510,10 @@ $\Delta_{\rm R}/\Delta_{\rm L}=1.54$ times more [C:OF-SF]. The zeugon has no ver
 into three through a virtual amplitude mode, with $\Gamma/M_\zeta$ between $3\times10^{-10}$ and $3\times10^{-8}$ for the
 three methods and two gauges, the two amplitude modes nearly cancelling [C:OF-ZDECAY]. Its lifetime is below $10^{-26}$ s
 at every cutoff of Section 6.1 [C:OF-ZDECAY], so it is not dark matter. The axion scenario therefore assumes a dark sector that was never hot enough to make these
-particles [A:AS-NOTHERM]; their relic densities, from freeze-out or from gravity, are not computed.
+particles [A:AS-NOTHERM]. The isocurvature bound of Section 6.1 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of
+the lighter mass [C:OF-ISOCURV], so gravity makes them during inflation only with a suppression of order
+$e^{-2\pi\Delta_{\rm L}/H_I}$ [Def]; their production by graviton exchange after inflation, which depends on the reheating
+temperature, is not computed.
 
 ## 6.3 Dark energy
 
@@ -647,7 +650,7 @@ dark-fermion number other than the six-field term [A:AS-PQQUAL]; and, for the da
 common initial angle and a dark sector never hot enough to make its heavy particles [A:AS-NOKICK] [A:AS-NOTHERM].
 
 **What is not computed.** [Def] Corrections beyond the ladder; the pole masses of the quasi-particles for the
-momentum-dependent CJT gaps; the relic densities of the heavy particles from gravitational production; the anomalous contraction of the pairs in the torsion energy; pairing in the
+momentum-dependent CJT gaps; the production of the heavy particles by graviton exchange after inflation; the anomalous contraction of the pairs in the torsion energy; pairing in the
 equation of state of a star; and the quantization of the metric.
 
 **Relation to other work.** [Def] Composite axions from fermion condensates go back to Kim [22] and were built since from

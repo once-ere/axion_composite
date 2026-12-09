@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 13:16
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 13:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1155,9 +1155,7 @@ Overfull \hbox (4.79222pt too wide) in paragraph at lines 219--219
 []|\TU/DejaVuSerif.ttf(0)/b/n/10 component|  
  []
 
-
-ignored: Infinite glue shrinkage found in box being split [7] [8] [9] (./stage4_dmde.aux
-)
+[7] [8] [9] (./stage4_dmde.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1172,6 +1170,6 @@ Here is how much of TeX's memory you used:
  45200 multiletter control sequences out of 15000+600000
  636203 words of font info for 126 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,10n,107p,1022b,500s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,10n,107p,1271b,458s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on stage4_dmde.pdf (9 pages).

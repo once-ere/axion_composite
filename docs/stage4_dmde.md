@@ -184,8 +184,13 @@ candidate: any zeugons made in the early universe turn into relativistic axions 
 **What this requires of the early universe.** [A:AS-NOTHERM] At the cutoffs of Section 3 the lighter quasi-particle weighs
 between $1.9\times10^{12}$ and $3.5\times10^{17}$ GeV [C:OF-DMDE] and the other $\Delta_{\rm R}/\Delta_{\rm L}=1.54$ times more [C:OF-SF]. Their relic density after a thermal freeze-out is NOT COMPUTED for this model;
 particles this heavy annihilate too slowly to reach the observed density, so the axion scenario assumes that the dark
-sector was never in thermal equilibrium at a temperature comparable with their masses [A:AS-NOTHERM]. Their production by
-gravity during and after inflation is NOT COMPUTED.
+sector was never in thermal equilibrium at a temperature comparable with their masses [A:AS-NOTHERM]. The gravitational
+production of Stage 5B assumes a radiation era that starts with an expansion rate above the mass. Here the isocurvature
+bound of Section 3.3 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of the lighter mass [C:OF-ISOCURV], so the
+expansion never reaches the masses of these particles. Their production during inflation is then suppressed by a factor of
+order $e^{-2\pi\Delta_{\rm L}/H_I}$, below $e^{-2.4\times10^6}$ [Def]. Their production by graviton exchange in the hot plasma after
+inflation depends on the reheating temperature and is NOT COMPUTED; it is small if that temperature is well below
+$\Delta_{\rm L}$ [Def].
 
 **The other scenario, thermal quasi-particles as the dark matter**, needs quasi-particles of a mass in the region of
 $100$ TeV or below, hence $\Lambda_{\rm UV}$ below about $10^6$ GeV [Def], and therefore an axion with $f_a$ below about
@@ -266,7 +271,7 @@ $\mathrm U(1)_{\rm V}$ beyond the six-field term [A:AS-PQQUAL].
 three axions [C:OF-ZDECAY]; the isocurvature bound on the Hubble rate during inflation [C:OF-ISOCURV].
 
 **NOT COMPUTED**: the decay of the amplitude modes; the
-relic densities of the heavy particles, from freeze-out or from gravity; the thermal scenario of Section 4; the change of
+production of the heavy particles by graviton exchange after inflation; the thermal scenario of Section 4; the change of
 $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
 
 # Appendix A. Definitions
