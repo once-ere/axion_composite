@@ -1,0 +1,8 @@
+[package]
+name = "onefield_thermal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Thermal quasi-particles of the one dark spinor field as dark matter (RT01-RT05), PROJECT axion_composite; standard library only"
+
+[dependencies]

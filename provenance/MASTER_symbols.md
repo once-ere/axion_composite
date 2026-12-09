@@ -1332,3 +1332,6 @@ first column is the bare glyph; the last column says what the project writes.
 | $\rho_\phi$, $\rho_R$, $\Gamma_\phi$ | the energy densities of the inflaton and of the Standard Model radiation after inflation, and the decay rate of the inflaton |
 | $A_X$, $B_X$, $C_X$, $c_X$ | couplings of the amplitude mode $\sigma_X$ to a zeugon and an axion, to two axions and to two zeugons, and the factor $c_X$ with $\theta_X=c_Xa$ in the unitary gauge ($c_{\rm L}=f_a/F_{\rm L}^2$, $c_{\rm R}=-2f_a/F_{\rm R}^2$) |
 | $\Gamma_{aa}$, $\Gamma_{\mathcal Za}$, $\Gamma_{\mathcal Z\mathcal Z}$ | partial widths of an amplitude mode into two axions, a zeugon and an axion, and two zeugons |
+| $\Psi_X$ ($X=\rm L,R$) | in the one-field model, the four-component Majorana field of the quasi-particle of type $X$, built from the Weyl field of channel $X$ and its conjugate |
+| $T'$, $g_d$ | temperature of the dark sector; its number of degrees of freedom at the hot epoch, $5.5$ in the one-field model |
+| `TH`, `RT` checks | checks of `code/python/onefield_thermal.py` and `code/rust/onefield_thermal` (thermal quasi-particles) |

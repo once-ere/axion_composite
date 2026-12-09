@@ -512,7 +512,10 @@ three methods and two gauges, the two amplitude modes nearly cancelling [C:OF-ZD
 at every cutoff of Section 6.1 [C:OF-ZDECAY], so it is not dark matter. The amplitude modes decay into two axions, a
 zeugon and an axion, or two zeugons, with widths between $0.39$ and $1.7$ times their masses: they are broad resonances and
 leave no relic [C:OF-SIGDECAY]. The axion scenario therefore assumes a dark sector that was never hot enough to make these
-particles [A:AS-NOTHERM]. The isocurvature bound of Section 6.1 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of
+particles [A:AS-NOTHERM]. If instead the dark sector was once hot, at a temperature $\xi_h$ times that of the Standard Model
+[A:AS-DARKEQ], the two quasi-particles freeze out by annihilating into axions and zeugons and make all the dark matter at
+$\Lambda_{\rm UV}=4.1\times10^4$ GeV for $\xi_h=1$ and $8.4\times10^4$ GeV for $\xi_h=0.3$, with $\Delta N_{\rm eff}=0.26\,\xi_h^4$
+[C:OF-THERMAL]; the couplings are large, so this lowest-order result fixes the cutoff only to within a factor of a few. The isocurvature bound of Section 6.1 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of
 the lighter mass [C:OF-ISOCURV], so gravity makes them during inflation only with a suppression of order
 $e^{-2\pi\Delta_{\rm L}/H_I}$ [Def]; after inflation the Standard Model plasma makes them through a virtual graviton. For an
 instantaneous reheating at $T_{\rm rh}$ followed by radiation domination [A:AS-INSTRH] the computed yield of each species

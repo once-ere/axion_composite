@@ -261,10 +261,38 @@ fastest decay, and only at $m_a=1$ eV does the 1 per cent limit bite, at $T_{\rm
 [C:OF-REHEAT]. Example: a decay rate $\Gamma_\phi=10^{-3}H_I$ at $m_a=1$ eV gives $T_{\rm rh}=0.011\,M$ and a largest
 temperature of $0.060\,M$, and the yield $Y_\chi=3\times10^{-41}$ is negligible [C:OF-REHEAT].
 
-**The other scenario, thermal quasi-particles as the dark matter**, needs quasi-particles of a mass in the region of
-$100$ TeV or below, hence $\Lambda_{\rm UV}$ below about $10^6$ GeV [Def], and therefore an axion with $f_a$ below about
-$2\times10^4$ GeV that adds no dark matter by misalignment [Def]. Its annihilation rates, its relic density and the radiation
-of its light axions are NOT COMPUTED in this revision.
+**The other scenario, thermal quasi-particles as the dark matter.** [A:AS-DARKEQ] Suppose the dark sector was once in
+equilibrium with itself at a temperature $T'=\xi_hT$, with $\xi_h$ fixed while it still held only the two Weyl fields of
+$\mho$ and the massless zeugon, $g_d=2\times2\times\tfrac78+2=5.5$ degrees of freedom, against $g_s=106.75$ of the Standard
+Model. [Def] After condensation each quasi-particle $\Psi_X$, a Majorana fermion of mass $\Delta_X$, couples to the
+amplitude mode with strength $\Delta_X/F_X$, to the axion through its phase $\theta_X=c_Xa$, and to the zeugon with the
+axial coupling $\tfrac12q_Xg_\zeta$; writing its mass term as
+$-\tfrac12\Delta_X(1+\sigma_X/F_X)\bar\Psi_X(\cos\theta_X+i\gamma^5\sin\theta_X)\Psi_X$ gives all the vertices. The two
+species cannot annihilate into each other, and each annihilates into two axions, a zeugon and an axion, or two zeugons
+through quasi-particle exchange, a contact term and the amplitude mode in the $s$-channel [C:OF-THERMAL]. Two checks fix
+the signs: the derivative form of the axion coupling gives the same squared amplitudes to $10^{-15}$, and at high energy
+the amplitudes for longitudinal zeugons approach those of the eaten phase, as the equivalence theorem requires
+[C:OF-THERMAL]. At threshold only the annihilation into two zeugons has an $s$-wave; the other two vanish as $v^2$, as CP
+requires, but with large coefficients [C:OF-THERMAL].
+
+[Def] The Boltzmann equation for $Y=n/s$, with $T'$ followed through the conservation of the dark entropy and the thermal
+averages of Gondolo and Gelmini, gives $\Omega h^2=0.120$ for the two quasi-particles together at
+
+| $\xi_h$ | $\Lambda_{\rm UV}$ (GeV) | $\Delta_{\rm L}$ (GeV) | $\Delta N_{\rm eff}$ |
+|:--|:--|:--|:--|
+| $1$ | $4.10\times10^4$ | $7.4\times10^3$ | $0.26$ |
+| $0.735$ | $4.98\times10^4$ | $9.0\times10^3$ | $0.076$ |
+| $0.5$ | $6.26\times10^4$ | $1.13\times10^4$ | $0.016$ |
+| $0.3$ | $8.45\times10^4$ | $1.53\times10^4$ | $0.002$ |
+
+[C:OF-THERMAL] The lighter species makes 35 per cent of the density. All the dark entropy ends in the axion, which gives
+$\Delta N_{\rm eff}=\tfrac47(5.5\times10.75/106.75)^{4/3}\xi_h^4=0.260\,\xi_h^4$; the second row is the largest $\xi_h$ that
+keeps $N_{\rm eff}$ within two standard deviations of the ACT value $2.86\pm0.13$ [R:CI-ACTNEFF] [C:OF-THERMAL]. The same
+program gives $\Omega h^2=0.099$ for a standard particle of 100 GeV with $\langle\sigma v\rangle=2.2\times10^{-26}$ cm$^3$/s
+[C:OF-THERMAL]. The axion decay constant is then $f_a=0.017616\,\Lambda_{\rm UV}$, between 720 and 1490 GeV [C:OF-THERMAL].
+These numbers are of lowest order in couplings that are not small: $(\Delta_X/F_X)^2/4\pi=2.3$ and $3.6$ for the two species
+[C:OF-THERMAL], so they fix the scale of the cutoff only to within a factor of a few. Bound states, the Sommerfeld factor and
+final states with an amplitude mode are NOT COMPUTED.
 
 # 5. Dark energy
 
@@ -343,7 +371,7 @@ the heavy particles by graviton exchange after an instantaneous reheating (check
 
 **NOT COMPUTED**: the decay of the amplitude modes beyond the lowest order (their widths are of the order of their
 masses); the production of the heavy particles during preheating or any reheating other than instantaneous thermalization and
-perturbative decay at a constant rate; the thermal scenario of Section 4; the change of
+perturbative decay at a constant rate; the thermal scenario beyond the lowest order; the change of
 $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
 
 # Appendix A. Definitions

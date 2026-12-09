@@ -938,3 +938,14 @@ checks SF06, SF07 and SF11. A first version of SD04 tested that the decay rate e
 which fails at $\Lambda_{\rm UV}=2\times10^{18}$ GeV; the check now reports the temperature at which the two are equal,
 $0.63\,m_\sigma$ there [C:OF-SIGDECAY]. The widths are of the order of the masses, so the lowest order gives the size of the
 effect only [C:OF-SIGDECAY].
+
+**Thermal quasi-particles (2026-12-09).** [Def] `code/python/onefield_thermal.py` (TH01 to TH06) and
+`code/rust/onefield_thermal` (RT01 to RT05) compute the annihilation of each Majorana quasi-particle into two axions, a
+zeugon and an axion, and two zeugons at lowest order, under [A:AS-DARKEQ]. The Python program sums over spins with a trace,
+the Rust program with explicit helicity spinors; both check the field redefinition of the axion coupling and the equivalence
+theorem, and agree on the threshold cross-sections to all printed digits, on the thermal averages to $10^{-3}$ and on the
+cutoffs to $10^{-3}$ [C:OF-THERMAL]. A first version of TH02 compared amplitudes up to $\sqrt s=3000\,m$, where rounding in
+the cancelling longitudinal amplitudes spoils the ratio; the check now stops at $300\,m$ [C:OF-THERMAL]. The Boltzmann solver
+was tested on a standard particle of 100 GeV with $\langle\sigma v\rangle=2.2\times10^{-26}$ cm$^3$/s, which gives
+$\Omega h^2=0.099$ at $g_*=106.75$ [C:OF-THERMAL]. The couplings $(\Delta_X/F_X)^2/4\pi$ are $2.3$ and $3.6$, so the result is
+an order-of-magnitude estimate [C:OF-THERMAL].
