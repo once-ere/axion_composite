@@ -1,0 +1,4 @@
+CHECK OP01 PASS  Dirac gap at kP 0.9: 0.0000, at 1.2: 0.2390
+CHECK OP02 PASS  phase at 1.41 (True, False, False), at 1.42 (False, True, True), points with all three gaps: 0
+CHECK OP03 PASS  V mixed -0.0446175503, V Dirac-only -0.0446175503
+3/3 checks PASS
