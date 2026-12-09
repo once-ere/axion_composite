@@ -1,0 +1,10 @@
+# coupling (pure Rust, SUNDIALS IDA): Stage 5B, the dark spinor coupled to gravity in the flat FLRW universe
+# benchmark of Stage 4: M = 3.22690e4 GeV, xi_h = 0.5, M_zeta/M = 0.41565, m_sigma/M = 2.00000; s_dark/s_SM = 9 xi_h^3/106.75 = 1.053864e-2
+# CP13 IDA: 364 steps, 490 residual evaluations, N from 0 to 5.8091 (x = M/T_d from 3 to 536.0; T from 1.9295e4 to 5.9466e1 GeV)
+CHECK CP13a-rs PASS  FLRW DAE: the second Friedmann equation d ln H/dN = -(3/2)(rho + p)/rho, which the system does not impose, holds along the solution to 4.3e-7 (central difference of the computed ln H on the output grid, step 9.68e-3; the difference itself is accurate to the square of the step)
+CHECK CP13b-rs PASS  comoving entropies conserved: Standard Model g_s T^3 a^3 to 2.8e-8, dark sector g_ds T_d^3 a^3 to 1.1e-8
+CHECK CP13c-rs PASS  the temperature of the Standard Model from the DAE agrees with the algebraic entropy relation g_ds T_d^3/(g_s T^3) = 9 xi_h^3/106.75 of Stage 4 to 1.2e-8
+CHECK CP13d-rs PASS  at the freeze-out of Stage 4 (x = M/T_d = 30.292) the DAE gives T_d/T = 1.03949; Stage 4 reports 1.0396 (dmde DM13) with the smoothed plateau steps of the Standard Model, which differ from the ideal gases used here by the top-quark deficit (relative difference 1.1e-4)
+CHECK CP14a-rs PASS  scalar density per fermionic degree of freedom at r = M/T = 1e-4: 4.1666665885e-6 = (r/24) x 0.99999998 (the high-temperature limit r/24)
+CHECK CP14b-rs PASS  torsion in the FLRW background (eps = (M/Mbar)^2 = 1.7562e-28): the Hartree-Fock energy density u = -6 eps nu_s^2 T_d^6 of the two Dirac fields is at most 1.008e-34 of rho along the solution, and never more than the high-temperature form M^2 T_d^4/(96 Mbar^2) (largest ratio 0.019979); it changes H by u/(2 rho), at most 5.038e-35
+# SUMMARY 6 PASS, 0 FAIL (every CHECK line of this report); total runtime 0.1 s
