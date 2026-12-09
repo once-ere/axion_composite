@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 08:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 09:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1118,22 +1118,34 @@ Underfull \hbox (badness 1472) in paragraph at lines 213--214
 algebra, Simpson quadrature) and \TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/
  []
 
-[9] [10] [11] [12] [13] [14] (./stage2_model_provenance.aux)
+[9] [10] [11] [12] [13] [14]
+Underfull \hbox (badness 2277) in paragraph at lines 292--293
+[]\TU/DejaVuSerif.ttf(0)/b/n/10.95 Why. \TU/DejaVuSerif.ttf(0)/m/n/10.95 [Def] 
+The full momentum-dependent gap equations (code/python/onefield_cjt.py,
+ []
+
+
+Underfull \hbox (badness 2980) in paragraph at lines 294--295
+[]\TU/DejaVuSerif.ttf(0)/b/n/10.95 New checks. \TU/DejaVuSerif.ttf(0)/m/n/10.95
+ [Def] OF10 (claim OF-COOPER) in code/python/onefield_check.py and
+ []
+
+[15] (./stage2_model_provenance.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage2_model_provenance.out' has not changed
 .
-(rerunfilecheck)             Checksum: 3BB381E7BC637C497131F11AE529013B;4219.
+(rerunfilecheck)             Checksum: 905114AF911990D69FC3D53BDB2E9C69;4635.
  ) 
 Here is how much of TeX's memory you used:
  16628 strings out of 468168
  305119 string characters out of 5432815
- 869854 words of memory out of 5000000
+ 870290 words of memory out of 5000000
  45146 multiletter control sequences out of 15000+600000
  634341 words of font info for 107 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,6n,107p,1774b,414s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage2_model_provenance.pdf (14 pages).
+Output written on stage2_model_provenance.pdf (15 pages).

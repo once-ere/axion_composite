@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 08:06
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 09:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1097,7 +1097,7 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
  [1
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 42--42
+Underfull \hbox (badness 10000) in paragraph at lines 43--43
  [] [][]\TU/DejaVuSerif.ttf(0)/b/n/10.95 Symbols of the note on the one dark sp
 inor field and its pairs 
  []
@@ -1404,7 +1404,8 @@ ignored: Infinite glue shrinkage found in box being spli
 t [27]
 ignored: Infinite glue shrinkage found in box being split [28] [29] [30] [31] [32]
  [33] [34] [35]
-Underfull \hbox (badness 10000) in paragraph at lines 804--805
+[36]
+Underfull \hbox (badness 10000) in paragraph at lines 838--839
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Lovelock-4+4-Nash.nb\TU/DejaVuSerif.ttf(0)/m/
 n/10.95 ), I12 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Einstein-Lovelock-7+1-Nash.nb
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 ), I13 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Eins
@@ -1412,49 +1413,47 @@ tein-Lovelock-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 804--805
+Underfull \hbox (badness 10000) in paragraph at lines 838--839
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Eternal.nb\TU/DejaVuSerif.ttf(0)/m/n/10.95 ),
  I15 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Generalized _Kronecker_Delta_4+4.nb\TU/
 DejaVuSerif.ttf(0)/m/n/10.95 ), I30 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 det-g.nb
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 ) and I31
  []
 
-[36]
-Underfull \hbox (badness 1152) in paragraph at lines 815--816
+
+Underfull \hbox (badness 1152) in paragraph at lines 849--850
 \TU/DejaVuSerif.ttf(0)/b/n/10.95 What they are. \TU/DejaVuSerif.ttf(0)/m/n/10.9
 5 I21 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Pair_Creation_of_Universes_WaveFunctio
 nOfUniverse-4+4-Einstein-
  []
 
 
-Underfull \hbox (badness 7030) in paragraph at lines 815--816
+Underfull \hbox (badness 7030) in paragraph at lines 849--850
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Lovelock-Nash.nb\TU/DejaVuSerif.ttf(0)/m/n/10
 .95 ), I24 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 WaveFunctionUniverse-4+4-Einstein
 -Lovelock-Nash.nb\TU/DejaVuSerif.ttf(0)/m/n/10.95 ) and I25
  []
 
-[37]
-ignored: Infinite glue shrinkage found in box being split [38]
-ignored: Infinite glue shrinkag
-e found in box being split [39]
-ignored: Infinite glue shrinkage found in box being split
- [40] [41] [42] [43] [44]
-ignored: Infinite glue shrinkage found in box being split [45] 
-[46] (./MASTER_symbols.aux)
+[37] [38]
+ignored: Infinite glue shrinkage found in box being split [39]
+ignored: Infinite glue shr
+inkage found in box being split [40]
+ignored: Infinite glue shrinkage found in box being 
+split [41] [42] [43] [44] [45] [46] (./MASTER_symbols.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `MASTER_symbols.out' has not changed.
-(rerunfilecheck)             Checksum: 59EA54F91ADB14E06C4C097C8E25B299;12751.
+(rerunfilecheck)             Checksum: 44910219F3DD12C06F9BCE0E90D32800;13192.
  ) 
 Here is how much of TeX's memory you used:
- 16713 strings out of 468168
- 307502 string characters out of 5432815
- 1127295 words of memory out of 5000000
- 45205 multiletter control sequences out of 15000+600000
+ 16714 strings out of 468168
+ 307507 string characters out of 5432815
+ 1127782 words of memory out of 5000000
+ 45206 multiletter control sequences out of 15000+600000
  636307 words of font info for 139 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,11n,107p,2081b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,11n,107p,2053b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on MASTER_symbols.pdf (46 pages).

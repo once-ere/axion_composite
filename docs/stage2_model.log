@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 08:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 09:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1108,58 +1108,65 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
 (Font)              scaled to size 9.85492pt on input line 48.
  [1
 
-]
+] [2]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 9.85492pt on input line 68.
+(Font)              scaled to size 9.85492pt on input line 70.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 6.89844pt on input line 68.
+(Font)              scaled to size 6.89844pt on input line 70.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 4.92746pt on input line 68.
- [2] [3]
+(Font)              scaled to size 4.92746pt on input line 70.
+ [3]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 12.9599pt on input line 99.
+(Font)              scaled to size 12.9599pt on input line 101.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 99.
+(Font)              scaled to size 8.99994pt on input line 101.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 6.29996pt on input line 99.
+(Font)              scaled to size 6.29996pt on input line 101.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 14.40152pt on input line 99.
+(Font)              scaled to size 14.40152pt on input line 101.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 99.
+(Font)              scaled to size 10.00107pt on input line 101.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 99.
+(Font)              scaled to size 7.00075pt on input line 101.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 14.39845pt on input line 99.
+(Font)              scaled to size 14.39845pt on input line 101.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 99.
+(Font)              scaled to size 9.99893pt on input line 101.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 99.
+(Font)              scaled to size 6.99925pt on input line 101.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 12.9599pt on input line 99.
+(Font)              scaled to size 12.9599pt on input line 101.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 99.
+(Font)              scaled to size 8.99994pt on input line 101.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 6.29996pt on input line 99.
+(Font)              scaled to size 6.29996pt on input line 101.
  [4]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 6.89844pt on input line 140.
+(Font)              scaled to size 6.89844pt on input line 141.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 4.92746pt on input line 140.
+(Font)              scaled to size 4.92746pt on input line 141.
+ [5]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/n' will be
-(Font)              scaled to size 8.99994pt on input line 149.
+(Font)              scaled to size 8.99994pt on input line 159.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 152.
+(Font)              scaled to size 8.99994pt on input line 162.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
-(Font)              scaled to size 4.49997pt on input line 155.
+(Font)              scaled to size 4.49997pt on input line 165.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 155.
+(Font)              scaled to size 5.00053pt on input line 165.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 155.
+(Font)              scaled to size 4.99947pt on input line 165.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 4.49997pt on input line 155.
+(Font)              scaled to size 4.49997pt on input line 165.
+
+Underfull \hbox (badness 1509) in paragraph at lines 171--172
+[]\TU/DejaVuSerif.ttf(0)/m/n/10.95 [C:OF-EXCH] [C:OF-J5] The factors are checke
+d in two languages [C:OF-EXCH] [C:OF-
+ []
+
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
-(Font)              scaled to size 10.79993pt on input line 166.
- [5] [6] [7] [8] (./stage2_model.aux)
+(Font)              scaled to size 10.79993pt on input line 176.
+[6] [7] [8] [9] (./stage2_model.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1170,10 +1177,10 @@ Package rerunfilecheck Info: File `stage2_model.out' has not changed.
 Here is how much of TeX's memory you used:
  16713 strings out of 468168
  307846 string characters out of 5432815
- 877639 words of memory out of 5000000
+ 873673 words of memory out of 5000000
  45199 multiletter control sequences out of 15000+600000
  637284 words of font info for 147 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,12n,107p,1183b,417s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,12n,107p,1183b,443s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage2_model.pdf (8 pages).
+Output written on stage2_model.pdf (9 pages).

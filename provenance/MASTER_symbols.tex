@@ -221,7 +221,7 @@ $\mathrm U(1)_{\rm em}$, $Q_{\rm em}$ & electromagnetism of the Standard Model a
 \midrule
 \endhead
 $\mho$ (read ``mho'') & \textbf{the dark spinor}: a four-component quantized fermion field whose components are complex anticommuting (Grassmann) operators; the glyph $\mho$ is used for nothing else \\
-$\mho_1$, $\mho_2$ & the two species of the dark spinor ($\mathrm U(1)_\zeta$ charges $+2$ and $-1$) \\
+$\mho_1$, $\mho_2$ & WITHDRAWN on 2026-12-09: the two species of the earlier two-field model; the model has one field (Section 5.12) \\
 $\bar\mho_i$ & the Dirac adjoint $\mho_i^\dagger\gamma^0_{\rm LL}$ \\
 $\mho_{i,\rm L}$, $\mho_{i,\rm R}$ & the chiral parts ($\gamma^{\rm ch}_{\rm LL}=-1$ and $+1$) \\
 $m_\mho$ & the mass parameter of the dark spinor in the Lagrangian (may be zero) \\
@@ -601,6 +601,40 @@ $O(\cdot)$ & the order symbol, as in $O(\tau^6)$ & the group $O(4)$ does not app
 \end{small}
 While the document was written, the draft letters $x$ and $U$ (the position and the potential of a particle, in the virial theorem), $E_V$ and $\mathcal V$ (the energy in a volume, and the volume), $\hbar$, $c$ and $k_{\rm B}$ (all set to one), and the bare $\nu$ and $f$ of the Bessel substitution were removed or renamed before the first commit, because $x$, $U$, $c$, $\nu$ and $f$ have other meanings in this registry.
 
+\subsection{The one-field model (Stage 2 revisions 8 and 9, Stage 3 revision 11)}
+[Def] From 2026-12-09 the model has one dark spinor field. The symbols below are those of the documents rebuilt on it; where an older symbol of Sections 5.3 to 5.5 has the same role, the equivalence is stated.
+
+\begin{small}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.291\linewidth}>{\raggedright\arraybackslash}p{0.619\linewidth}}
+\toprule
+\textbf{symbol} & \textbf{meaning} \\
+\midrule
+\endhead
+$\mho_{\rm L}$, $\mho_{\rm R}$ & the left- and right-handed parts of the one field, zeugon charges $q_{\rm L}=2$, $q_{\rm R}=1$ \\
+$\mathcal Q$ & the charge matrix $\mathrm{diag}(q_{\rm L}1_2,q_{\rm R}1_2)$ \\
+$\mathrm U(1)_{\rm L}$, $\mathrm U(1)_{\rm R}$, $\mathrm U(1)_{\rm V}$ & phase rotations of the chiral parts; the dark-fermion number (the role of the Peccei-Quinn group) \\
+$\Phi$ & the pair field $\mho_{\rm R}^\dagger\mho_{\rm L}$ (particle-antiparticle, zeugon charge 1); in the documents of the two-field model $\Phi$ meant other things (Section 5.9) \\
+$D_{\rm L}$, $D_{\rm R}$ & the Cooper-pair fields $\mho_{\rm L}^{\mathsf T}\mathsf E\mho_{\rm L}$, $\mho_{\rm R}^{\mathsf T}\mathsf E\mho_{\rm R}$ (zeugon charges 4, 2) \\
+$J^\mu$, $J_5^\mu$ & the vector and axial currents $\bar\mho\gamma^\mu\mho$, $\bar\mho\gamma^\mu\gamma^{\rm ch}\mho$ \\
+$G_V$, $G_D$, $G_6$ & the contact coupling of $G_VJ\!\cdot\!J$, its value $2G_V$ in each Cooper channel, the six-field coupling \\
+$G_\Phi$ & WITHDRAWN (revision 8 only) \\
+$\kappa$ & $G_D\Lambda_{\rm UV}^2/(4\pi^2)$, the role of $\kappa_{\rm 4f}$ for the one field \\
+$\lambda$ & $2\alpha_\zeta/\pi$, the same quantity as $\lambda_\zeta$ \\
+$g6$ & $G_6\Lambda_{\rm UV}^5$ \\
+$\Delta_{\rm L}$, $\Delta_{\rm R}$; $\Sigma_{\rm L}(k)$, $\Sigma_{\rm R}(k)$; $M(k)$ & constant and momentum-dependent Majorana gaps of $\mho_{\rm L}$ and $(\mho_{\rm R})^c$; the Dirac self-energy \\
+$\mathcal M$, $s$ & the $2\times2$ mass matrix of the CJT method and $\mathcal M(k^2+\mathcal M^2)^{-1}$ \\
+$K_X$, $f_X$ & the kernel of channel $X$ and its zeugon factor ($f_{\rm L}=-2$, $f_{\rm R}=-\tfrac12$, $f_\Phi=1$) \\
+$\langle\!\langle\bar D\rangle\!\rangle$ & the projection of the zeugon propagator on constant gaps \\
+$F_{\rm L}$, $F_{\rm R}$, $v_{\rm L}$, $v_{\rm R}$, $Z_X$ & decay constants, condensate sizes, kinetic coefficients of the two Cooper channels \\
+$\phi_X$, $\sigma_X$, $\theta_X$, $\varphi_X$, $m_{\sigma X}$ & pair fields of the effective Lagrangian, amplitude modes, phases, canonical phases, amplitude-mode masses \\
+$a$, $f_a$, $m_a$, $V_a$ & the axion, its decay constant, mass and potential: the same roles as $a_{\rm ax}$, $f_{\rm ax}$, $m_{\rm ax}$ \\
+$\Lambda_P$ & the Preskill bound on the cutoff \\
+$t_X$ & the scale of the CJT family $\Sigma_X=t_X\Sigma^{\rm sol}_X$ \\
+C & the benchmark set $(\kappa,\lambda)=(1.3,0.05)$ of the one-field model \\
+$\mathrm{UNK}$ & for the one-field Cooper vacuum, $\mathbb Z_2\times\mathbb Z_2$ \\
+\bottomrule
+\end{longtable}
+\end{small}
 \section{The inputs, one by one}
 For each file: \textbf{what it is}; \textbf{relevance} to the project; \textbf{notation}; \textbf{collisions}; \textbf{remedy}. The words ``collides with'' always refer to the registry of Section 5 or to another input file.
 

@@ -549,3 +549,20 @@ axion, the massive zeugon and an unbroken custodial U(1) cannot all be had, and 
   six-field term); the choice of the axion's symmetry, the dark-fermion number.
 - The ledger entries of revisions 1 to 7 (MA-*, SP-*, AS-* that concern two fields) describe the withdrawn model; they
   stay in the ledger as a record and are not cited by this revision.
+
+# Revision 9: the contact term J.J and the Cooper vacuum (2026-12-09)
+
+**What changed.** [Def] The potential with independent couplings $G_\Phi$, $G_D$ was replaced by the contact term
+$G_VJ\!\cdot\!J$ and the six-field term; the channel table now gives the contact coefficients $-4G_V$, $2G_V$, $2G_V$
+[C:OF-J5]; Section 7.1 states the vacuum with the Cooper pairs and no $\Phi$, and the unbroken group
+$\mathbb Z_2\times\mathbb Z_2$ [C:OF-COOPER]; Section 7.2 gives the axion decay constant and mass formula; Section 7.4
+adds the bilinears of the scalar and pseudoscalar parts of $D_{\rm L}$.
+
+**Why.** [Def] The full momentum-dependent gap equations (code/python/onefield_cjt.py, code/wolfram/onefield_cjt.wl,
+claim OF-CJT) showed that the zeugon-attracted pair $\Phi$ and the Cooper pairs do not coexist stably. The author asked
+for the attractive four-fermion term of the readings to be recomputed; the Fierz forms of $J_5\!\cdot\!J_5$ and
+$J\!\cdot\!J$ and their vacua (code/python/onefield_j5.py, code/wolfram/onefield_j5.wl, claim OF-J5) were shown to the
+author, who chose $J\!\cdot\!J$ (the option that keeps the axion) on 2026-12-09.
+
+**New checks.** [Def] OF10 (claim OF-COOPER) in code/python/onefield_check.py and code/wolfram/onefield_check.wl,
+10 of 10 checks in each; reports reports/onefield_python.txt, reports/onefield_wolfram.txt.

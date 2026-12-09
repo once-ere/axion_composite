@@ -807,3 +807,29 @@ made for each:
     names its convention and gives the combination in the other one ($\mathrm{PQ}+2\zeta$).
 
 Nothing was recomputed. Every number is unchanged except the rounding in item 1.
+
+# 22. Revision 11: the superfluid of one dark spinor field (2026-12-09)
+
+**What changed.** [Def] The document was rewritten from the beginning on the one-field model of Stage 2, revision 9.
+Nothing of revisions 1 to 10, which described the withdrawn two-field model, is used; they remain in the history of the
+repository.
+
+**Programs and reports.** [Def]
+
+- code/python/onefield_superfluid.py and code/wolfram/onefield_superfluid.wl: checks SF01 to SF08, SF10, SF11, 10 of 10
+  in each (claim OF-SF); reports reports/onefield_superfluid_python.txt, reports/onefield_superfluid_wolfram.txt and the
+  table reports/onefield_superfluid_table.txt.
+- code/python/onefield_window.py and code/wolfram/onefield_window.wl: check SF09, 1 of 1 in each (claim OF-SFWIN);
+  reports reports/onefield_window_python.txt, reports/onefield_window_wolfram.txt.
+- code/python/onefield_cjt.py, code/wolfram/onefield_cjt.wl (OF-CJT) and code/python/onefield_j5.py,
+  code/wolfram/onefield_j5.wl (OF-J5), from the same day.
+- Figures figures/onefield/fig_potentials.pdf, fig_cjt_gaps.pdf, fig_critical_lines.pdf and fig_cjt_hat.pdf, made by
+  code/wolfram/onefield_figures.wl.
+
+**Decisions of the author.** [Def] On 2026-12-09: one dark spinor field; charges $q_{\rm L}=2$, $q_{\rm R}=1$; keep the
+axion and the massive zeugon (no continuous custodial group); the contact term $J\!\cdot\!J$.
+
+**Cited works.** [Def] Cornwall, Jackiw and Tomboulis, Phys. Rev. D 10, 2428 (1974) (LIT-CJT, added to the ledger);
+Pagels and Stokar, Phys. Rev. D 20, 2947 (1979) (LIT-PAGELS); Preskill, Ann. Phys. 210, 323 (1991) (LIT-PRESKILL1991).
+
+**Not yet done.** [Def] An independent audit of revision 11; a Rust version of the programs.
