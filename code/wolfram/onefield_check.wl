@@ -14,4 +14,9 @@ sols = SortBy[Select[Tuples[Range[-8, 8], 2], #[[1]] qL + #[[2]] qR == 0 && Tota
 chk["OF05", Total[Abs[First[sols]]] == 6 && MemberQ[sols, {2, -4}], "smallest number-violating invariant " <> ToString[Take[sols, 2]]];
 op = -2 pairs["Phi"] + pairs["DL"] - pairs["DR"];
 chk["OF06", op == {0, 0}, "charges of conj(Phi)^2 DL conj(DR): " <> ToString[op]];
+chk["OF07", Det[{{2, 1}, {1, 1}}] == 1, "det = " <> ToString[Det[{{2, 1}, {1, 1}}]]];
+V = {1, -1}; tr = {Total[V weyl^2], Total[V^2 weyl], Total[V^3], Total[V]};
+chk["OF08", tr == {3, 1, 0, 0}, "Tr V Q^2, Tr V^2 Q, Tr V^3, Tr V = " <> ToString[tr]];
+keep = Select[Tuples[Range[0, 23], 2], AllTrue[Values[pairs], Function[c, Mod[c.#, 24] == 0]] &];
+chk["OF09", keep == {{0, 0}, {12, 12}}, "unbroken rotations (units of pi/12): " <> ToString[keep]];
 Print[Count[res, True], "/", Length[res], " checks PASS"];

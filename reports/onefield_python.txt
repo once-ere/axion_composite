@@ -4,4 +4,7 @@ CHECK OF03 PASS  rank with Phi alone 1 (eaten by zeta, no physical Goldstone); r
 CHECK OF04 PASS  exchange factors Phi 2, D_L -4, D_R -1
 CHECK OF05 PASS  smallest number-violating invariant has 6 fields: [(-2, 4), (2, -4)]
 CHECK OF06 PASS  charges of conj(Phi)^2 D_L conj(D_R) under (L, R): [0, 0]
-6/6 checks PASS
+CHECK OF07 PASS  det [[2, 1], [1, 1]] = 1
+CHECK OF08 PASS  Tr V Q^2, Tr V^2 Q, Tr V^3, Tr V = (3, 1, 0, 0)
+CHECK OF09 PASS  unbroken rotations (in units of pi/12): [(0, 0), (12, 12)]
+9/9 checks PASS

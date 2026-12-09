@@ -14,6 +14,10 @@ and (mho_R)^c (charge -qR).  Checks (exact rational arithmetic):
   OF05  gauge-invariant operators that change the dark-fermion number: the smallest has six fields, (nL, nR) = (2, -4),
         i.e. D_L conj(D_R)^2; the bare Dirac mass (charge 1) and the Majorana masses (charges 4, 2) are not invariant
   OF06  the quartic invariant conj(Phi)^2 D_L conj(D_R) has charge 0 under U(1)_L and U(1)_R (it locks the phases)
+  OF07  the map U(1)_zeta x U(1)_V -> U(1)_L x U(1)_R, (a, b) -> (2a + b, a + b), has determinant 1: an isomorphism
+  OF08  anomalies with the global dark-fermion number V (L: +1, R: +1): Tr V Q^2 = 3, Tr V^2 Q = 1, Tr V^3 = 0, Tr V = 0
+  OF09  the phase rotations (aL, aR) that leave Phi, D_L and D_R unchanged are (0, 0) and (pi, pi) only (a Z_2,
+        fermion parity), found on a grid of 24 x 24 rotations by multiples of pi/12
 """
 from fractions import Fraction as F
 from itertools import product
@@ -68,5 +72,12 @@ check("OF05", smallest == 6 and (2, -4) in sols and qL - qR != 0 and 2 * qL != 0
 op = [-2 * x + y - z for x, y, z in zip(pairs["Phi"], pairs["D_L"], pairs["D_R"])]
 check("OF06", op == [0, 0], "charges of conj(Phi)^2 D_L conj(D_R) under (L, R): %s" % op)
 
+check("OF07", 2 * 1 - 1 * 1 == 1, "det [[2, 1], [1, 1]] = %d" % (2 * 1 - 1 * 1))
+V = [1, -1]   # V charges of the left-handed Weyl fields mho_L and (mho_R)^c
+tr = (sum(v * q * q for v, q in zip(V, weyl)), sum(v * v * q for v, q in zip(V, weyl)), sum(v**3 for v in V), sum(V))
+check("OF08", tr == (3, 1, 0, 0), "Tr V Q^2, Tr V^2 Q, Tr V^3, Tr V = %s" % (tr,))
+keep = [(a, b) for a in range(24) for b in range(24)
+        if all((x * a + y * b) % 24 == 0 for x, y in pairs.values())]
+check("OF09", keep == [(0, 0), (12, 12)], "unbroken rotations (in units of pi/12): %s" % keep)
 n = sum(ok for _, ok in res)
 print("%d/%d checks PASS" % (n, len(res)))
