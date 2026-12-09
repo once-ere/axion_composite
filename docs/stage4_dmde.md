@@ -194,9 +194,12 @@ quasi-particle, a Majorana fermion of mass $M$, and $\bar M=2.435\times10^{18}$ 
 follows from the energy-momentum tensors of 4 real scalars, 45 Weyl fermions and 12 gauge bosons (the Standard Model above
 the electroweak scale) and of $\chi$, joined by the graviton propagator in de Donder gauge; at high energy it is
 $\sigma=0.0469\,s/\bar M^4$ for a Dirac pair [C:OF-GRAVPROD]. With Boltzmann statistics the number of $\chi$ made per unit
-volume and time is $0.01154\,T^8/\bar M^4$ for $T\gg M$ [C:OF-GRAVPROD]; the published rate with Bose-Einstein and Fermi-Dirac
-statistics is $1.47$ times larger [R:CI-GRAVRATE], which moves the temperature limits below by at most 8 per cent
-[C:OF-GRAVPROD]. For reheating at a temperature $T_{\rm rh}$, followed by radiation domination with $g_*=106.75$
+volume and time is $0.01154\,T^8/\bar M^4$ for $T\gg M$ [C:OF-GRAVPROD]; the published rate is $1.47$ times larger [R:CI-GRAVRATE].
+The squared amplitudes of each initial species agree with the published ones [C:OF-GRAVPROD]; the factor is $1.48$ from
+counting, because the published rate gives each of the 45 Weyl fermions the spin-summed amplitude of a whole Dirac pair while
+we count 22.5 Dirac pairs, each fermion-antifermion pair once, times $0.99$ from Bose-Einstein and Fermi-Dirac statistics
+[C:OF-GRAVPROD]. With both changes our program reproduces the published coefficient exactly [C:OF-GRAVPROD]. We keep our
+counting; scaling the rate to the published one moves the temperature limits below by at most 8 per cent [C:OF-GRAVPROD]. For reheating at a temperature $T_{\rm rh}$, followed by radiation domination with $g_*=106.75$
 [A:AS-INSTRH], the yield of one species is
 $$
 Y_\chi=\frac{n_\chi}{s}=\Big(\frac{M}{\bar M}\Big)^3 J\Big(\frac{T_{\rm rh}}{M}\Big),

@@ -26,8 +26,13 @@ CHECKS (reports/onefield_gravprod_python.txt)
   GP04  the largest reheating temperature that inflation allows, T_max = (90/(pi^2 g*))^(1/4) sqrt(Mbar H_I), with the
         isocurvature bound on H_I, against the masses at the four axion masses of Stage 4; Omega h^2 of the two
         quasi-particles at T_rh = T_max, and the largest T_rh for which they make at most 1 per cent of the dark matter
-  GP05  comparison with the published high-temperature rate (quantum statistics); the T_rh limits barely move when the
-        rate is scaled to it, because near T ~ M the yield is set by the Boltzmann factor exp(-2M/T)
+  GP05  comparison with the published high-temperature rate; the T_rh limits barely move when the rate is scaled to it,
+        because near T ~ M the yield is set by the Boltzmann factor exp(-2M/T)
+  GP06  origin of the difference: the massless cross-section split by species (one real scalar, one Dirac pair, one gauge
+        boson; ratios 1 : 6 : 12) agrees with the published squared amplitudes integrated over angle; the published
+        coefficient is reproduced exactly with Bose-Einstein and Fermi-Dirac distributions AND a weight 45 on the
+        spin-summed Dirac-pair amplitude, whereas this program weights it 22.5 (two Weyl fields make one Dirac pair, and
+        each f fbar pair is counted once); the factor 1.47 is 1.48 from that weight times 0.99 from the statistics
 """
 import math
 import os
@@ -290,7 +295,7 @@ check("GP04", len(HIS) == 4 and len(FAS) == 4,
                 for r in rows))
 
 # ---------------------------------------------------------------- GP05
-# published high-temperature rate for one Majorana fermion with Bose-Einstein and Fermi-Dirac initial states (CI-GRAVRATE):
+# published high-temperature rate for one Majorana fermion (CI-GRAVRATE):
 # R = (1/2) beta_1/2 T^8/Mbar^4 particles per volume per time, beta_1/2 = 11351 pi^3/10368000; ours is 2 gamma_Majorana
 lit = 0.5 * 11351 * math.pi**3 / 10368000
 ours = 2 * betas[1]
@@ -308,9 +313,67 @@ for ma, fa in zip(MAS, FAS):
     shifted.append(math.exp(a))
 moves = [shifted[i] / rows[i][5] for i in range(4)]
 check("GP05", 1 < sc < 2 and all(0.9 < x <= 1.0 for x in moves),
-      f"published (1/2) beta_1/2 = {lit:.5e}, ours 2 gamma_Majorana T^-8 Mbar^4 = {ours:.5e}, ratio {sc:.4f} (Boltzmann "
-      f"statistics here); multiplying the rate by this ratio moves the T_rh limits by the factors "
+      f"published (1/2) beta_1/2 = {lit:.5e}, ours 2 gamma_Majorana T^-8 Mbar^4 = {ours:.5e}, ratio {sc:.4f}; multiplying the rate by this ratio moves the T_rh limits by the factors "
       + ", ".join(f"{x:.4f}" for x in moves))
+
+# ---------------------------------------------------------------- GP06
+def a_species(which):
+    """sigma/(s/Mbar^4) for a massless Dirac final pair from one initial species: 'S' one real scalar (identical, 1/2),
+    'F' one Dirac pair, 'V' one gauge boson (identical, 1/2)."""
+    E = 0.5
+    k1, k2 = [E, 0.0, 0.0, E], [E, 0.0, 0.0, -E]
+    if which == "S":
+        ts = [[k1[m] * k2[n] + k2[m] * k1[n] - (ETA[m] if m == n else 0.0) * dot(k1, k2) for n in range(4)] for m in range(4)]
+        I = [[[[0.5 * x for x in r3] for r3 in r2] for r2 in r1] for r1 in outer(ttilde(ts))]
+    elif which == "F":
+        I = ttilde4(ferm_tensor(k1, k2, 0.0))
+    else:
+        I = None
+        pols = ([0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0])
+        for e1 in pols:
+            for e2 in pols:
+                f1 = [[k1[m] * e1[n] - k1[n] * e1[m] for n in range(4)] for m in range(4)]
+                f2 = [[k2[m] * e2[n] - k2[n] * e2[m] for n in range(4)] for m in range(4)]
+                ff = sum(f1[m][a] * f2[m][a] * ETA[m] * ETA[a] for m in range(4) for a in range(4))
+                t = [[sum((f1[m][a] * f2[n][a] + f2[m][a] * f1[n][a]) * ETA[a] for a in range(4))
+                      - 0.5 * (ETA[m] if m == n else 0.0) * ff for n in range(4)] for m in range(4)]
+                o = outer(ttilde(t))
+                I = o if I is None else add(I, o)
+        I = [[[[0.5 * x for x in r3] for r3 in r2] for r2 in r1] for r1 in I]
+    tot = 0.0
+    for c, w in GL8:
+        sn = math.sqrt(1 - c * c)
+        tot += w * contract4(I, ferm_tensor([E, E * sn, 0.0, E * c], [E, -E * sn, 0.0, -E * c], 0.0))
+    return tot / 2 / (32 * math.pi**2) * 2 * math.pi
+
+
+def ang(f, n=4000):
+    """int dOmega_13 of a published squared amplitude at s = 1, t = (c - 1)/2"""
+    return 2 * math.pi * sum(f(1.0, 0.5 * ((-1 + (i + 0.5) * 2 / n) - 1)) * 2 / n for i in range(n))
+
+
+PUB = {"S": lambda s, t: (-t * (s + t)) * (s + 2 * t) ** 2 / (4 * s * s),
+       "F": lambda s, t: (s**4 + 10 * s**3 * t + 42 * s * s * t * t + 64 * s * t**3 + 32 * t**4) / (8 * s * s),
+       "V": lambda s, t: (-t * (s + t)) * (s * s + 2 * t * (s + t)) / (s * s)}
+AS = {k: a_species(k) for k in "SFV"}
+dev = max(abs(ang(PUB[k]) / (64 * math.pi**2 * AS[k]) - 1) for k in "SFV")
+BEI, FDI, MBI = math.pi**4 / 15, 7 * math.pi**4 / 120, 6.0      # int_0^inf x^3 f(x) dx
+PREF = (128 * math.pi**2 / 3) / (2 * math.pi) ** 6
+
+
+def beta_dirac(nf, quantum):
+    b, f = (BEI, FDI) if quantum else (MBI, MBI)
+    return PREF * (4 * AS["S"] * b * b + nf * AS["F"] * f * f + 12 * AS["V"] * b * b)
+
+
+pub = 11351 * math.pi**3 / 20736000
+b45q, b22q, b45m, b22m = beta_dirac(45, True), beta_dirac(22.5, True), beta_dirac(45, False), beta_dirac(22.5, False)
+check("GP06", dev < 1e-5 and abs(b45q / pub - 1) < 1e-9 and abs(b22m / (24 * (4 * AS["S"] + 22.5 * AS["F"] + 12 * AS["V"]) / math.pi**4) - 1) < 1e-12,
+      f"per species a = {AS['S']:.6e} (real scalar), {AS['F']:.6e} (Dirac pair), {AS['V']:.6e} (gauge boson), ratios 1 : "
+      f"{AS['F'] / AS['S']:.4f} : {AS['V'] / AS['S']:.4f}, published amplitudes agree to {dev:.1e}; reaction rate per Dirac final "
+      f"pair beta = {b22m:.6e} (weight 22.5, Maxwell-Boltzmann, this program), {b22q:.6e} (22.5, quantum), {b45m:.6e} (45, "
+      f"Maxwell-Boltzmann), {b45q:.9e} (45, quantum) = published 11351 pi^3/20736000 = {pub:.9e}; weight factor "
+      f"{b45m / b22m:.4f}, statistics factor {b45q / b45m:.4f}")
 
 with open(os.path.join(ROOT, "reports", "onefield_gravprod_python.txt"), "w") as f:
     f.write("Graviton-exchange production of the heavy quasi-particles, one-field set C, Python\n" + "\n".join(OUT) + "\n")

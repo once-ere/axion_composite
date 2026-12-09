@@ -909,7 +909,11 @@ reheating temperature for which the quasi-particles stay below 1 per cent of the
 (WG01, WG02) recomputes the final spin sum as a Dirac trace with explicit gamma matrices; the cross-sections agree to
 $10^{-6}$ and the high-temperature rates to 0.13 per cent [C:OF-GRAVPROD]. The published coefficient
 $\beta_{1/2}=11351\pi^3/10368000$ [R:CI-GRAVRATE] was taken from web-search text; the full paper was not opened. Our
-Boltzmann rate is 1.47 times below it; GP05 shows that scaling to it moves the temperature limits by at most 8 per cent
+Boltzmann rate is 1.47 times below it. GP06 (added later the same day, after the full text of the 2022 companion paper,
+arXiv:2112.15214, Appendix A, was read) shows that the per-species squared amplitudes agree with the published ones and that
+the factor is 1.477 from counting (published: 45 fermions, each with the spin-summed amplitude of a Dirac pair; here: 22.5
+Dirac pairs) times 0.994 from quantum statistics; an earlier version of this note and of the text ascribed the whole
+factor to quantum statistics, which was wrong [C:OF-GRAVPROD]. GP05 shows that scaling to it moves the temperature limits by at most 8 per cent
 [C:OF-GRAVPROD]. Commands: `python3 code/python/onefield_gravprod.py` (4 s) and
 `wolframscript -file code/wolfram/onefield_gravprod.wl`.
 
