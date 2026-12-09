@@ -242,7 +242,7 @@ $\mathsf S(x)=\mathsf S_{\rm LL}(\mathbf h(x))$.
 
 [Def] Each equation of Lord is an identity that should hold for *all* fields obeying his definitions. The programs
 build such fields at random and test the identity on them. A field is stored by its Taylor series at the point $x=0$,
-truncated at total degree 3 (Python), 4 (Rust) or 4 (Wolfram, for Section 5); products, inverses and derivatives of
+truncated at total degree 3 (code/python/lord_check.py) or 4 (code/python/lord_s5_check.py, Rust and Wolfram); products, inverses and derivatives of
 these truncated series ("jets") are exact up to rounding, except that each derivative makes the coefficients of the
 highest remaining degree unreliable, so a relation with derivatives is compared on the coefficients that are still
 exact. A relation that holds is reported with its largest residual, which is at the level of rounding (about
@@ -263,7 +263,8 @@ together with the form that does. Most of the corrections concern a sign, an ind
 them changes Lord's conclusions. The second column is written in Lord's own symbols, which the table of Section 2.2
 translates; the third is written in the symbols of this document, unless it says otherwise. Each corrected form is
 derived in the section named in the fourth column and confirmed by the checks of the claim in the last column; where
-the printed form is itself a meaningful equation, the same checks confirm that it fails, and where it is not, because a
+the printed form is itself a meaningful equation, the checks of the claim say whether they also test the printed form
+(Section 9), and where it is not, because a
 free index on one side has no partner on the other, as in (2·30), (4·38), (4·50) and (5·26), the correction restores
 the one index that makes the two sides agree [C:LORD-S2POT] [C:LORD-S3] [C:LORD-S4CONN] [C:LORD-S4XI]
 [C:LORD-S4GAUGE] [C:LORD-S4AFF] [C:LORD-S4CURV] [C:LORD-S5GAUGE] [C:LORD-S5LIM] [C:LORD-S5POT] [C:LORD-S5EIN].
@@ -576,7 +577,9 @@ $$\tfrac12\big(\gamma^{\mu}{}_{A}{}^{E}D_\mu\psi^{\rm BW}_{EB}+\gamma^{\mu}{}_{B
 [R:LORD-PAPER] which for free fields ($D_\mu\to\partial_\mu$) is equivalent to (1·18) because
 $(\gamma^\mu\otimes1_4-1_4\otimes\gamma^\mu)(\gamma^\nu\otimes1_4+1_4\otimes\gamma^\nu)\partial_\mu\partial_\nu=0$: the product
 of the two brackets is $\gamma^\mu\gamma^\nu\otimes1_4-1_4\otimes\gamma^\mu\gamma^\nu+\gamma^\mu\otimes\gamma^\nu-\gamma^\nu\otimes\gamma^\mu$,
-and each pair of terms gives zero against the symmetric $\partial_\mu\partial_\nu$ by (1·10) [Def]. For massless fields he
+and each pair of terms gives zero against the symmetric $\partial_\mu\partial_\nu$ by (1·10) [Def]. Applying
+$(\gamma^\mu\otimes1_4-1_4\otimes\gamma^\mu)\partial_\mu$ to (1·25) then gives $m$ times the difference of the two equations
+with one index each, so the equivalence needs $m\neq0$ [Def]. For massless fields he
 uses (1·26), the derivative of the sum of the permuted equations together with (1·19), and notes that it implies the
 BW equation $\gamma^{\mu}{}_{A_1}{}^{E}D_\mu\psi^{\rm BW}_{EA_2\dots A_{2s}}=0$ because $\gamma_\mu\gamma^5=-\gamma^5\gamma_\mu$
 and the indices are symmetric [R:LORD-PAPER]. This is the prescription used in Section 4 with the more general
@@ -840,9 +843,10 @@ g_{\rm gr}\,j^{\rm BW}_{\mu\nu}=\tfrac12\Big(\eta_{\mu\nu}\frac{B^{\rm BW}}6-B^{
 $$A^{\rm BW}_{\mu\nu\rho\sigma}=B^{\rm BW}_{\mu\nu\rho\sigma}+\tfrac12\big(\eta_{\mu\rho}B^{\rm BW}_{\nu\sigma}-\eta_{\mu\sigma}B^{\rm BW}_{\nu\rho}
 +\eta_{\nu\sigma}B^{\rm BW}_{\mu\rho}-\eta_{\nu\rho}B^{\rm BW}_{\mu\sigma}\big)-\tfrac16B^{\rm BW}\big(\eta_{\mu\rho}\eta_{\nu\sigma}-\eta_{\mu\sigma}\eta_{\nu\rho}\big).
 \tag*{(3·22)}$$
-[C:LORD-S3] **Correction.** Lord prints (3·19) to (3·21) without the coupling; as printed they hold only when the
-coupling equals one, and the programs find the printed forms off by $(1-g_{\rm gr})$ times the correct right-hand sides
-[C:LORD-S3]. Equation (3·22) is correct as printed: it holds for every value of the coupling, it gives a traceless
+[C:LORD-S3] **Correction.** Lord prints (3·19) to (3·21) without the coupling. For (3·19) and (3·20) the programs find the
+printed forms off by $(1-g_{\rm gr})$ times the right-hand sides written without the coupling, that is by
+$-(1-g_{\rm gr})/g_{\rm gr}$ times the corrected ones, so they hold only when the coupling equals one [C:LORD-S3]. For
+(3·21) only the corrected form is checked [C:LORD-S3]. Equation (3·22) is correct as printed: it holds for every value of the coupling, it gives a traceless
 tensor when applied to any tensor with the symmetries of a Riemann tensor, and it is the operation that removes the
 traces of such a tensor [C:LORD-S3]. Section 6.6 meets it again: applied to the curvature it gives the Weyl tensor.
 
@@ -851,8 +855,8 @@ traces of such a tensor [C:LORD-S3]. Section 6.6 meets it again: applied to the 
 This section of the paper is its heart. Lord lets the change of representation of Section 3.5 depend on the point of
 space-time, finds the auxiliary fields that keep the free field equations unchanged, and shows that they bring with
 them a vierbein, a metric, an affine connection, its torsion and its curvature [R:LORD-PAPER]. Every equation of the
-section is restated below in the symbols of the project and derived, and every one was checked by the programs in
-Python, Rust and the Wolfram Language; where the printed equation does not follow from Lord's definitions, the
+section is restated below in the symbols of the project and derived, and every one was checked by the programs in at
+least two of the three languages Python, Rust and the Wolfram Language (Section 9 lists which); where the printed equation does not follow from Lord's definitions, the
 corrected form is given, and the programs confirm both that it holds and that the printed form fails
 [C:LORD-S4FRAME] [C:LORD-S4LOR] [C:LORD-S4CONN] [C:LORD-S4XI] [C:LORD-S4GAUGE] [C:LORD-S4AFF] [C:LORD-S4CURV].
 
@@ -1326,7 +1330,8 @@ Lord's last section shows in what sense the generalized Bargmann-Wigner theory o
 his Sections 1 and 2 when the coupling goes to 0, how the auxiliary fields become the potentials of the spin-2 field,
 and how the trace condition of that field becomes Einstein's equations, first in empty space and then with a source
 [R:LORD-PAPER]. Every equation of the section that this document uses is restated below in the symbols of the project
-and derived. The programs check each of them in Python and in the Wolfram Language, and where the printed equation does
+and derived. The programs check in Python and in the Wolfram Language each equation that is tagged with a computed claim (equations
+(5·1), (5·8) and (5·17) to (5·20) are cited, not checked), and where the printed equation does
 not follow from Lord's definitions they confirm the corrected form and that the printed form fails [C:LORD-S5GAUGE]
 [C:LORD-S5LIM] [C:LORD-S5POT] [C:LORD-S5EIN] [C:LORD-SIGN].
 
@@ -1863,8 +1868,7 @@ The programs confirm (a) and (b) for random unit bi-quaternions in Python and Ru
 Language [C:LORD-ASSOC-GRP] [C:LORD-ASSOC-SIG]; (c) with the matrices (1·9), (1·13) and (1·14) and random local
 changes [C:LORD-ASSOC-CHI] [C:LORD-S4XI]; (d) in the three languages [C:LORD-ASSOC-SPIN]; and (e) in Python, with
 random fields $\mathbf h(x)$ and $\mathbf u_a(x)$ and Lord's derivations $d_a$, and in symbols in the Wolfram Language
-[C:LORD-ASSOC-CONN]. Changing the order of the factors in $(d_a\mathbf h)\bar{\mathbf h}$ makes the check fail, as it
-should [C:LORD-ASSOC-CONN].
+[C:LORD-ASSOC-CONN].
 
 [Def] **In words.** Lord's change of representation, the project's turning of the frames of M31, and the action of the
 Lorentz spin group of the project on its Dirac spinors and on the spinor charges of the super-loop are one action of one
@@ -1923,9 +1927,8 @@ orthochronous ones are the maps $\mathbf x\mapsto\mathbf k'\mathbf x\mathbf k'^\
 sign, by Section 2.1. $\blacksquare$
 
 The programs confirm (a), (b) and (c) in Python for random reference vectors, frames and Lorentz rotations, and in the
-Wolfram Language as identities in the sixteen components $E^a{}_\mu$ and the components of $V$ and $U$; with
-$\tilde{\mathbf h}\,\tilde{\mathbf g}_0\,\tilde{\mathbf h}^{-1}$ in place of $\mathbf k$ the check fails, as it should
-[C:LORD-ASSOC-TETRAD].
+Wolfram Language as identities in the sixteen components $E^a{}_\mu$ and the components of $V$ and $U$; the Wolfram
+program does not test the statement $\iota_P(E_b)=\mathbf f_b(P)$ of (a), which Python tests [C:LORD-ASSOC-TETRAD].
 
 [Def] **Flat M31 and curved space-time.** Every tangent space is thus a copy of M31, with its interval, its frames and
 its spinors; the unit bi-quaternions act on each copy separately, and Lord's gauge group is the freedom to turn the
@@ -1955,10 +1958,10 @@ Theorem 7.2(e) [C:LORD-ASSOC-CONN].
 5. **The rest of the group of the project.** The translations of M31, the factor $\mathrm T_4$ of ncg, are the changes
 of coordinates $y^\mu=x^\mu+\Delta^\mu$ with constant $\Delta^\mu$; in Lord's construction the changes (4·40) restricted by
 (4·41) are all the smooth changes of coordinates, which contain them [Def]. The internal phase rotations of cg are not part of Lord's
-group: they commute with the change of representation, because they multiply the left-handed and the right-handed part
-of each field by phases, that is, they act on a Dirac spinor by a matrix
-$\mathrm{diag}(e^{i\alpha_{\rm L}}1_2,e^{i\alpha_{\rm R}}1_2)$ with real $\alpha_{\rm L}$ and $\alpha_{\rm R}$, which
-commutes with the block-diagonal $\mathsf S_{\rm LL}(\mathbf h)$ [Def]. A phase rotation that depends on the point, like
+group. They act on a Dirac spinor by a matrix $\mathrm{diag}(e^{i\alpha_{\rm L}}1_2,e^{i\alpha_{\rm R}}1_2)$ with real
+$\alpha_{\rm L}$ and $\alpha_{\rm R}$; this has Lord's form $\mathrm{diag}(S,(S^\dagger)^{-1})$ with $\det S=1$ only when
+$e^{2i\alpha_{\rm L}}=1$ and $e^{i\alpha_{\rm R}}=e^{i\alpha_{\rm L}}$, that is for the two matrices $\pm1_4$. The phases commute
+with the block-diagonal $\mathsf S_{\rm LL}(\mathbf h)$, so the two groups together form a direct product [Def]. A phase rotation that depends on the point, like
 the gauged factor $\mathrm U(1)_\zeta$ of cg, needs a gauge field of its own, as the phase of a charged field needs the
 electromagnetic potential in Lord's Section 2; adding that gauge field to Lord's connection gives the covariant
 derivative of a charged spinor in a curved space-time, a step that lies beyond Lord's paper [Def].

@@ -175,3 +175,25 @@ The programs were written and run before the document; the document was written 
 * The floating-point checks test each identity on random fields at one point; the Wolfram checks test the findings in
   exact arithmetic, and the algebraic statements and the association as identities in symbols.
 * The document has not yet been audited by an independent reviewer.
+
+# Independent audit (2026-12-09)
+
+[Def] An independent reviewer, working read-only on the document, the ledger rows LORD-*, the five reports and the
+programs, re-derived the theorems and the corrected equations and found them consistent, and matched every number of
+the document to the reports. It reported ten findings; how each was handled:
+
+1. Two sentences said that a wrong variant of a check fails (the order of factors in Theorem 7.2(e), the matrix in
+   place of k in Theorem 7.3); no program runs those variants. The two sentences were deleted.
+2. The ledger row LORD-S4CURV said (4.50) holds as printed; it now says it holds with the summed index alpha on the
+   torsion, which the print lacks, as the document and the Rust report state.
+3. Section 4 claimed all three languages for every equation, and Section 5 claimed a check for every equation; both now
+   say what is checked (at least two languages, Section 9 lists which; equations cited and not checked are named).
+4. The factor by which the printed (3.19) and (3.20) fail was corrected, and the document now says that only the
+   corrected (3.21) is checked.
+5. The degree of the jets is now given per program.
+6. The symbol clashes and the missing symbols of Appendix B, and 7. the terms without a source, were left as they are in
+   this pass; they are recorded here as open.
+8. The argument that the phases of cg lie outside Lord's group now uses the form of his matrices.
+9. The step of the Kemmer equivalence that needs a nonzero mass was added.
+10. The Wolfram check of Theorem 7.3(a) is now described as covering only part of (a); the remaining label mismatches
+    are recorded here as open.
