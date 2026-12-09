@@ -885,3 +885,12 @@ for example $\Gamma/M_\zeta=2.6558\times10^{-10}$ in the CJT Feynman row [C:OF-Z
 `reports/onefield_superfluid_table.txt` and the amplitude-mode masses of Stage 3 (checks SF06, SF07, SF11). The result rests
 on the assumption AS-DERIV, and the near cancellation of the two amplitude modes makes the width uncertain by about two
 orders of magnitude; the conclusion that the lifetime is below $10^{-26}$ s holds for every row [C:OF-ZDECAY].
+
+**Isocurvature bound (2026-12-09).** [Def] The paragraph "Isocurvature" of Section 3.3 replaces the earlier NOT COMPUTED.
+Programs: `code/python/onefield_iso.py` ($C/C'$ by central differences of the Dormand-Prince $C(\theta)$) and
+`code/wolfram/onefield_iso.wl` ($C/C'$ from the derivative of a quintic interpolation of $C(\theta)$ computed with NDSolve);
+reports `reports/onefield_iso_python.txt` and `reports/onefield_iso_wolfram.txt`, 3/3 PASS each, agreeing to six digits
+[C:OF-ISOCURV]. Both read $f_a$ from the DM02 line of `reports/onefield_dmde_python.txt`. The bound $\beta_{\rm iso}<0.038$
+and $A_s$ are the cited claim CI-ISO; the bound was confirmed from search results quoting Planck 2018 X, whose full text was
+not opened in this session [R:CI-ISO]. The result assumes that $\mathrm U(1)_{\rm V}$ is broken during inflation and never
+restored [A:AS-NOTHERM].

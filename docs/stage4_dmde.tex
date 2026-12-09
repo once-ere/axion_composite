@@ -129,7 +129,12 @@ $100$ & $1.848\times10^{11}$ & $1.049\times10^{13}$ & $7.70\times10^{-37}$ & $1.
 \includegraphics[width=0.92\linewidth]{../figures/onefield/fig_dm_cutoff.pdf}
 \caption{The cutoff $\Lambda_{\rm UV}=f_a/0.017616$ that makes the axion all of the dark matter, against the axion mass, for three initial angles; the vertical line is the Lyman-alpha bound and the horizontal line the reduced Planck mass [C:OF-DMDE].}
 \end{figure}
-The isocurvature fluctuations of the axion, which inflation imprints on $\theta_i$ and which the cosmic microwave background limits, are NOT COMPUTED; they bound the expansion rate during inflation in terms of $f_a$.
+\textbf{Isocurvature.} [Def] If $\mathrm U(1)_{\rm V}$ is already broken during inflation and never restored afterwards, the axion angle has quantum fluctuations $\delta\theta=H_I/(2\pi f_a)$, with $H_I$ the Hubble rate during inflation. The density of the axions is proportional to $C(\theta_i)$, so it fluctuates by $S=(C'/C)\,\delta\theta$ independently of the adiabatic fluctuations: an \emph{isocurvature} fluctuation of the dark matter. The cosmic microwave background limits its fraction of the power to $\beta_{\rm iso}<0.038$, against the adiabatic amplitude $A_s=2.099\times10^{-9}$ [R:CI-ISO]. Hence
+
+\begin{equation*}
+H_I<2\pi f_a\sqrt{\frac{0.038\,A_s}{0.962}}\;\frac{C(\theta_i)}{C'(\theta_i)},\qquad \frac{C}{C'}=0.4596\ \text{at}\ \theta_i=1 .
+\end{equation*}
+[C:OF-ISOCURV] For the dark matter at $\theta_i=1$ this gives $H_I<9.05\times10^{11}$, $2.73\times10^8$, $1.54\times10^7$ and $4.86\times10^6$ GeV at $m_a=2\times10^{-20}$ eV, $10^{-5}$ eV, 1 eV and 100 eV, and in single-field slow roll a ratio of tensor to scalar fluctuations $r<1.3\times10^{-5}$ at the lightest mass and far less at the others [C:OF-ISOCURV]. Inflation must therefore have a low scale; primordial gravitational waves would rule out this scenario. The bound is far below the gap, $H_I/\Delta_{\rm L}<2.6\times10^{-6}$, so the condensate survives inflation [C:OF-ISOCURV].
 
 \subsection{The quality of the axion}
 [Def] The axion is light because the phase symmetry of the dark-fermion number, $\mathrm U(1)_{\rm V}$, is broken explicitly only by the six-field term $G_6\big(D_{\rm L}(D_{\rm R}^\dagger)^2+\text{h.c.}\big)$, whose operator has mass dimension 9. If that term came from physics at a scale $M_6$ with a coefficient of natural size, $G_6=M_6^{-5}$ and $M_6=\Lambda_{\rm UV}\,g6^{-1/5}$. The table gives $M_6$ between $72$ and $8.2\times10^{17}$ times the reduced Planck mass [C:OF-DMDE]. No known physics lies above the Planck mass, so the coefficient must instead be small for another reason, and every other source of explicit breaking must be smaller still [A:AS-PQQUAL]. This is the axion quality problem [A:AS-PQQUAL], and this model does not solve it: the six-field term is the source of the axion mass and must be weak, not absent.
@@ -227,9 +232,9 @@ dark energy & an axion at the hilltop & only with a mass and an initial angle tu
 
 \textbf{Assumed}: no coupling to the Standard Model except gravity [A:AS-NOSM]; an initial angle common to our universe and a field at rest [A:AS-NOKICK]; a dark sector never hot enough to make its heavy particles [A:AS-NOTHERM]; a cutoff below the reduced Planck mass [A:AS-SUBPL]; the cutoff counting of the zero-point energy [A:AS-ZPCUT]; no explicit breaking of $\mathrm U(1)_{\rm V}$ beyond the six-field term [A:AS-PQQUAL].
 
-\textbf{Computed later} (Python and Wolfram Language, checks ZD01 to ZD05): the decay of the zeugon into three axions [C:OF-ZDECAY].
+\textbf{Computed later} (Python and Wolfram Language, checks ZD01 to ZD05 and IS01 to IS03): the decay of the zeugon into three axions [C:OF-ZDECAY]; the isocurvature bound on the Hubble rate during inflation [C:OF-ISOCURV].
 
-\textbf{NOT COMPUTED}: the isocurvature bound; the decay of the amplitude modes; the relic densities of the heavy particles, from freeze-out or from gravity; the thermal scenario of Section 4; the change of $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
+\textbf{NOT COMPUTED}: the decay of the amplitude modes; the relic densities of the heavy particles, from freeze-out or from gravity; the thermal scenario of Section 4; the change of $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
 
 \appendix
 \section{Definitions}

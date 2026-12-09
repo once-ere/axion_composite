@@ -122,8 +122,17 @@ larger cutoff; at the Lyman-alpha bound the cutoff stays below $M_{\rm Pl}$ for 
 
 ![The cutoff $\Lambda_{\rm UV}=f_a/0.017616$ that makes the axion all of the dark matter, against the axion mass, for three initial angles; the vertical line is the Lyman-alpha bound and the horizontal line the reduced Planck mass [C:OF-DMDE].](../figures/onefield/fig_dm_cutoff.pdf)
 
-The isocurvature fluctuations of the axion, which inflation imprints on $\theta_i$ and which the cosmic microwave background
-limits, are NOT COMPUTED; they bound the expansion rate during inflation in terms of $f_a$.
+**Isocurvature.** [Def] If $\mathrm U(1)_{\rm V}$ is already broken during inflation and never restored afterwards, the
+axion angle has quantum fluctuations $\delta\theta=H_I/(2\pi f_a)$, with $H_I$ the Hubble rate during inflation. The density of
+the axions is proportional to $C(\theta_i)$, so it fluctuates by $S=(C'/C)\,\delta\theta$ independently of the adiabatic
+fluctuations: an *isocurvature* fluctuation of the dark matter. The cosmic microwave background limits its fraction of
+the power to $\beta_{\rm iso}<0.038$, against the adiabatic amplitude $A_s=2.099\times10^{-9}$ [R:CI-ISO]. Hence
+$$H_I<2\pi f_a\sqrt{\frac{0.038\,A_s}{0.962}}\;\frac{C(\theta_i)}{C'(\theta_i)},\qquad \frac{C}{C'}=0.4596\ \text{at}\ \theta_i=1 .$$
+[C:OF-ISOCURV] For the dark matter at $\theta_i=1$ this gives $H_I<9.05\times10^{11}$, $2.73\times10^8$, $1.54\times10^7$ and
+$4.86\times10^6$ GeV at $m_a=2\times10^{-20}$ eV, $10^{-5}$ eV, 1 eV and 100 eV, and in single-field slow roll a ratio of tensor
+to scalar fluctuations $r<1.3\times10^{-5}$ at the lightest mass and far less at the others [C:OF-ISOCURV]. Inflation must
+therefore have a low scale; primordial gravitational waves would rule out this scenario. The bound is far below the gap,
+$H_I/\Delta_{\rm L}<2.6\times10^{-6}$, so the condensate survives inflation [C:OF-ISOCURV].
 
 ## 3.4 The quality of the axion
 
@@ -253,10 +262,10 @@ field at rest [A:AS-NOKICK]; a dark sector never hot enough to make its heavy pa
 reduced Planck mass [A:AS-SUBPL]; the cutoff counting of the zero-point energy [A:AS-ZPCUT]; no explicit breaking of
 $\mathrm U(1)_{\rm V}$ beyond the six-field term [A:AS-PQQUAL].
 
-**Computed later** (Python and Wolfram Language, checks ZD01 to ZD05): the decay of the zeugon into three axions
-[C:OF-ZDECAY].
+**Computed later** (Python and Wolfram Language, checks ZD01 to ZD05 and IS01 to IS03): the decay of the zeugon into
+three axions [C:OF-ZDECAY]; the isocurvature bound on the Hubble rate during inflation [C:OF-ISOCURV].
 
-**NOT COMPUTED**: the isocurvature bound; the decay of the amplitude modes; the
+**NOT COMPUTED**: the decay of the amplitude modes; the
 relic densities of the heavy particles, from freeze-out or from gravity; the thermal scenario of Section 4; the change of
 $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
 

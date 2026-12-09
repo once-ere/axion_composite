@@ -488,7 +488,10 @@ $\theta''+\tfrac{3}{2x}\theta'+\sin\theta=0$; $C(1)=0.4025$ [C:OF-DMDE]. Requiri
 the cutoff, $\Lambda_{\rm UV}=f_a/0.017616$: at $\theta_i=1$ it is $1.953\times10^{18}$, $5.899\times10^{14}$, $3.317\times10^{13}$ and
 $1.049\times10^{13}$ GeV at $m_a=2\times10^{-20}$ eV, $10^{-5}$ eV, 1 eV and 100 eV [C:OF-DMDE]. At the Lyman-alpha bound [38] it is
 $0.802$ reduced Planck masses, so the whole range is below the Planck mass; at that bound this holds for $\theta_i\ge0.814$
-[C:OF-DMDE]. The isocurvature constraint is not computed.
+[C:OF-DMDE]. If $\mathrm U(1)_{\rm V}$ is broken during inflation, the fluctuation $H_I/(2\pi f_a)$ of the initial angle, $H_I$
+the Hubble rate during inflation, gives the axion density an isocurvature fluctuation; the bound
+$\beta_{\rm iso}<0.038$ [R:CI-ISO] [39] then requires $H_I<9\times10^{11}$ GeV at the lightest mass and $H_I<5\times10^6$ GeV at
+100 eV, a tensor-to-scalar ratio below $1.3\times10^{-5}$ [C:OF-ISOCURV].
 
 ![The cutoff that makes the axion all of the dark matter against the axion mass, for three initial angles; vertical line, the Lyman-alpha bound; horizontal line, the reduced Planck mass.](../figures/onefield/fig_dm_cutoff.pdf)
 
@@ -644,8 +647,7 @@ dark-fermion number other than the six-field term [A:AS-PQQUAL]; and, for the da
 common initial angle and a dark sector never hot enough to make its heavy particles [A:AS-NOKICK] [A:AS-NOTHERM].
 
 **What is not computed.** [Def] Corrections beyond the ladder; the pole masses of the quasi-particles for the
-momentum-dependent CJT gaps; the relic densities of the heavy particles; the
-isocurvature constraint of the axion; the anomalous contraction of the pairs in the torsion energy; pairing in the
+momentum-dependent CJT gaps; the relic densities of the heavy particles from gravitational production; the anomalous contraction of the pairs in the torsion energy; pairing in the
 equation of state of a star; and the quantization of the metric.
 
 **Relation to other work.** [Def] Composite axions from fermion condensates go back to Kim [22] and were built since from
@@ -826,3 +828,4 @@ article are openly available in the public repository axion_composite of the aut
 36. J. Preskill, Gauge anomalies in an effective field theory, Ann. Phys. 210, 323 (1991).
 37. H. Pagels and S. Stokar, Pion decay constant, electromagnetic form factor, and quark electromagnetic self-energy in quantum chromodynamics, Phys. Rev. D 20, 2947 (1979).
 38. K. K. Rogers and H. V. Peiris, Strong bound on canonical ultralight axion dark matter from the Lyman-alpha forest, Phys. Rev. Lett. 126, 071302 (2021).
+39. Planck Collaboration, Y. Akrami et al., Planck 2018 results. X. Constraints on inflation, Astron. Astrophys. 641, A10 (2020).

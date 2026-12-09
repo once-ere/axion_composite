@@ -1,0 +1,5 @@
+Isocurvature bound for the one-field axion dark matter, Python
+CHECK IS01 PASS  C/C' = 0.45959 at theta_i = 1, 0.38513 at 0.814, 0.04996 at 0.1 (harmonic theta/2 = 0.05)
+CHECK IS02 PASS  A_s = 2.0989e-09, P_S < 8.2909e-11; theta_i = 1: m_a = 2e-20 eV, f_a = 3.4404e+16 GeV: H_I < 9.046e+11 GeV, r < 1.33e-05; m_a = 1e-05 eV, f_a = 1.0391e+13 GeV: H_I < 2.732e+08 GeV, r < 1.22e-12; m_a = 1e+00 eV, f_a = 5.8439e+11 GeV: H_I < 1.537e+07 GeV, r < 3.84e-15; m_a = 1e+02 eV, f_a = 1.8480e+11 GeV: H_I < 4.859e+06 GeV, r < 3.84e-16
+CHECK IS03 PASS  H_I/Delta_L < 2.56e-06, 2.56e-06, 2.56e-06, 2.56e-06: the Gibbons-Hawking temperature H_I/(2 pi) is far below the gap, so the condensate and the broken U(1)_V survive inflation
+3/3 checks PASS
