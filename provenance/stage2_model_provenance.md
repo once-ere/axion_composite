@@ -530,3 +530,22 @@ CH-SAMESP). Section 6.2 now reports the limits on terms of one species (claim SS
 check CH10 and samesp_check.py) and the one-chirality vacuum (claims OC-ORDER and OC-STAB, programs onechiral.rs and
 onechiral_check.py). No number was computed for this document; every number is copied from the reports named in the
 ledger rows.
+
+# Revision 8 (2026-12-09): the model rebuilt on one dark spinor field
+
+[Def] The author pointed out on 2026-12-09 that the task has one dark spinor field and that the second field of
+revisions 1 to 7 (first commit b4f633e, 2026-12-07) was added without his permission. He chose a zeugon with different
+charges on the left- and right-handed parts of the one field. He was told, the same day, that with one field the
+axion, the massive zeugon and an unbroken custodial U(1) cannot all be had, and that this revision keeps the first two.
+
+- Document: docs/stage2_model.md, rewritten. The conventions of Section 3 are kept; the pair example now uses the one
+  field. Everything else is new.
+- Checks: code/python/onefield_check.py and code/wolfram/onefield_check.wl, OF01 to OF09, 9 of 9 in each
+  (reports/onefield_python.txt, reports/onefield_wolfram.txt).
+- Ledger: computed OF-ANOM, OF-CHARGES, OF-GOLD, OF-EXCH, OF-NUMVIOL, OF-LOCK, OF-ISO, OF-VANOM, OF-UNBROKEN; assumed
+  AF-VDS, AF-ATTR, AF-CP; cited LIT-PRESKILL1991 (the prefactor as quoted in arXiv:2204.01755, not checked against the
+  original paper).
+- Choices made without the author: the charges 2 and 1; the form of V_ds (a contact term in each pair channel and the
+  six-field term); the choice of the axion's symmetry, the dark-fermion number.
+- The ledger entries of revisions 1 to 7 (MA-*, SP-*, AS-* that concern two fields) describe the withdrawn model; they
+  stay in the ledger as a record and are not cited by this revision.

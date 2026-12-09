@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:13
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 08:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1105,13 +1105,14 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 7.66417pt on input line 81.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 5.47441pt on input line 81.
+ [3]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 9.85492pt on input line 90.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 6.89844pt on input line 90.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 4.92746pt on input line 90.
- [3] [4] [5] [6] [7] [8]
+ [4] [5] [6] [7] [8]
 Underfull \hbox (badness 1472) in paragraph at lines 213--214
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 Gaussian-rational arithmetic, exact Grassmann 
 algebra, Simpson quadrature) and \TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/
@@ -1124,15 +1125,15 @@ L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage2_model_provenance.out' has not changed
 .
-(rerunfilecheck)             Checksum: FD250F471501EEA5FF6C6F70EA0C8388;3803.
+(rerunfilecheck)             Checksum: 3BB381E7BC637C497131F11AE529013B;4219.
  ) 
 Here is how much of TeX's memory you used:
  16628 strings out of 468168
  305119 string characters out of 5432815
- 871418 words of memory out of 5000000
+ 869854 words of memory out of 5000000
  45146 multiletter control sequences out of 15000+600000
  634341 words of font info for 107 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,6n,107p,1774b,412s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,6n,107p,1774b,414s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on stage2_model_provenance.pdf (14 pages).
