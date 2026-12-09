@@ -1,0 +1,15 @@
+# twoloop_check.py: independent check of the full two-loop functional (numerical angular kernels, Picard)
+# grid: t = ln k^2 in [-23, 0], 20 panels of 8 Gauss-Legendre nodes, 160 nodes
+CHECK TP01-py PASS  numerical angular averages against textbook limits (massless Dbar = 1/max, massless Feynman t = -min/max, massless Landau t = 0, Dbar(0,k) = 1/(k^2+M^2)): max deviation 1.2e-15
+CHECK TP02-py PASS  Gamma_Z(M): quadrature against n[ln(1+M^2) - M^2 + M^4 ln(1+1/M^2)]/(64 pi^2): max relative deviation 5.3e-13
+# massless Feynman kernels: 0.2 s
+# Feynman kernels at M^2 = 6.848568e-03: 0.1 s
+CASE set A Feynman: CJT Sigma(0) = 2.3282478e-01 (Rust 2.3282478e-01), V = -5.832609e-05 (Rust -5.832609e-05) | two-loop Sigma(0) = 1.3104660e-01 (Rust 1.3104660e-01), A1 = 1.219521, A2 = 1.059749 at p^2 = 3.2e-10 (Rust p -> 0: 1.219521, 1.059749) | E1 = -5.510804e-06 (Rust -5.510804e-06), V_N2 = 2.8653e-07 (Rust 2.8653e-07), Gamma_Z = 1.3344e-06, paired energy -3.889839e-06 (Rust -3.889839e-06) | Picard 226/631/39 iterations
+CHECK TP03-py PASS  set A, Feynman gauge, against Rust: every Picard iteration converged (True); amplitudes and wave-function factors agree to 3.0e-09 (criterion 1e-4), energies (CJT V, E1, V_N2, paired energy) to 4.6e-08 (criterion 1e-3)
+# Landau kernels at M^2 = 4.842853e-03: 0.3 s
+CASE set A Landau : CJT Sigma(0) = 1.7425467e-01 (Rust 1.7425467e-01), V = -2.308810e-05 (Rust -2.308810e-05) | two-loop Sigma(0) = 1.7975688e-01 (Rust 1.7975688e-01), A1 = 0.975412, A2 = 0.993934 at p^2 = 3.2e-10 (Rust p -> 0: 0.975412, 0.993934) | E1 = -2.655180e-05 (Rust -2.655180e-05), V_N2 = 1.2422e-07 (Rust 1.2422e-07), Gamma_Z = 5.3876e-07, paired energy -2.588883e-05 (Rust -2.588883e-05) | Picard 330/293/45 iterations
+CHECK TP04-py PASS  set A, Landau gauge, against Rust: every Picard iteration converged (True); amplitudes and wave-function factors agree to 1.6e-08 (criterion 1e-4), energies (CJT V, E1, V_N2, paired energy) to 5.8e-08 (criterion 1e-3)
+MASS PHASE lambda = 0.3 Feynman: CJT m(0) = 3.1985847e-01 (Rust 3.1985847e-01), V = -2.917158e-05 (Rust -2.917158e-05) | two-loop m(0) = 1.818e-13 (Rust 0.000e+00) | Picard 189/1150 iterations
+CHECK TP05-py PASS  Dirac-mass phase of mho_1, lambda = 0.3, Feynman gauge, massless zeugon: the CJT mass m(0) and energy agree with Rust (6.0e-10, 3.6e-13); with the wave-function factors the mass disappears in both programs
+CHECK TP06-py PASS  set A: the paired vacuum lies below the normal one with the full two-loop functional in both gauges (paired energy Feynman -3.8898e-06, Landau -2.5889e-05)
+# SUMMARY 6 PASS, 0 FAIL; runtime 5.7 s

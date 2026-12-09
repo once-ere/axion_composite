@@ -30,6 +30,15 @@
 //!              mx = max(p^2,k^2), mn = min(p^2,k^2), dl = mx - mn;  t_L = 0 for a massless zeugon.
 //!   Both forms have no cancellation (every term has one sign), so t/p^2 is accurate down to p^2 = 1e-30; the exact
 //!   derivation is checked in code/wolfram/twoloop_kernels.wl (checks TLW1-TLW10).
+//!
+//! QUADRATURE
+//!   Grid t = ln k^2 in [-40, 0], 50 panels of 8 Gauss-Legendre nodes (400 nodes, the grid of the condensation
+//!   program).  Both kernels have a kink at k = p (massless zeugon) or a peak of width about M there, which the plain
+//!   Nystrom rule does not resolve.  Every row is therefore integrated with product integration on the panel of p and
+//!   its two neighbours (pieces cut at t_p and t_p +- h 2^-m, m = 0..14, the smooth factor carried by the Lagrange
+//!   interpolant of the panel's nodes), and the kernel matrices are then symmetrized.  The plain rule of the document
+//!   is kept only to reproduce its numbers (TL05); every comparison of the two-loop results with the CJT potential uses
+//!   the CJT potential recomputed with the refined rule, so that it measures the new terms, not the quadrature.
 //!   Stationarity gives the gap equations
 //!     Sigma(p) = Int K(p,k) s(k),    A_a(p) = 1 - (lam_a/(4 p^2)) Int t(p,k) v_a(k),
 //!   and the value Vt = Int [-4 ln(W/k^2) + 4 - 2 k^2 (A1 + A2)/W].  With lam_a = 0 (so A = 1) this is the CJT
@@ -76,8 +85,13 @@
 //!   TL11-rs the normal vacuum at D_M against D_0: HF1 and V_N2
 //!   TL12-rs size of the running left out by the quenched treatment: Pi_N(l^2)/l^2 = (5 lambda/6)[ln(1/l^2) + 5/3] at
 //!           the gap scale (Int_0^1 x(1-x) ln(x(1-x)) dx = -5/18 against quadrature)
-//!   TL13-rs the energy order of the vacua with the full two-loop functional against the CJT order
-//! OUTPUT: reports/twoloop_rust.txt, data/twoloop/energies.csv, data/twoloop/profiles.csv
+//!   TL13-rs the energy order of the vacua with the full two-loop functional: every solve converged on both grids and
+//!           the lowest vacuum is resolved (energy margin > 10 times the change of the energies between the grids); the
+//!           order is printed next to the CJT order, and a change of order is a RESULT, not a failure
+//!   TL14-rs grid study: every computed quantity on the production grid against a coarser grid (40 panels, 320
+//!           nodes); relative change below 1e-2 (criterion fixed before the run)
+//! OUTPUT: reports/twoloop_rust.txt (the production grid, then the repeat on the coarser grid), data/twoloop/energies.csv,
+//!         data/twoloop/profiles.csv
 //! RUN: cargo run --release --manifest-path code/rust/Cargo.toml -p condensate --bin twoloop
 #![allow(clippy::needless_range_loop)]
 #[path = "../num.rs"]
@@ -148,9 +162,10 @@ fn rel(a: f64, b: f64) -> f64 {
     (a - b).abs() / b.abs().max(1e-300)
 }
 /// |a - b| / max(|a|, |b|), zero when both vanish
+/// |a - b| / max(|a|, |b|, 1e-14): the floor 1e-14 (in units of Vt) is for the phases that do not form, whose
+/// functional and stationary value are both zero up to rounding
 fn symrel(a: f64, b: f64) -> f64 {
-    let d = a.abs().max(b.abs());
-    if d == 0.0 { 0.0 } else { (a - b).abs() / d }
+    (a - b).abs() / a.abs().max(b.abs()).max(1e-14)
 }
 /// solve A x = b by Gaussian elimination with partial pivoting (dense; A is consumed)
 fn lu_solve(mut a: Mat, mut b: Vec<f64>) -> Option<Vec<f64>> {
@@ -269,7 +284,9 @@ struct Kern {
     gauge: Gauge,
     m2: f64,
 }
-fn kernels(g: &LogGrid, gauge: Gauge, m2: f64) -> Kern {
+/// `refine` = false: the plain Nystrom rule of the condensation document (used only to reproduce its numbers, TL05);
+/// `refine` = true: product integration of the kink or peak at k = p in both kernels, then symmetrization
+fn kernels(g: &LogGrid, gauge: Gauge, m2: f64, refine: bool) -> Kern {
     let n = g.len();
     let mut dk = vec![vec![0.0; n]; n];
     let mut tr = vec![vec![0.0; n]; n];
@@ -277,12 +294,30 @@ fn kernels(g: &LogGrid, gauge: Gauge, m2: f64) -> Kern {
     for i in 0..n {
         for j in 0..n {
             let wk = g.wk2[j] * g.k2[j];
-            // the pairing kernel keeps the plain rule of the condensation document, so that TL05 reproduces its numbers
             dk[i][j] = wk * dav(g.k2[i], g.k2[j], m2);
             tr[i][j] = wk * gauge.t(g.k2[i], g.k2[j], m2);
         }
-        // the new kernel t has a kink at k = p (massless zeugon) or a peak of width about M there: product integration
-        refine_row(g, i, &|k2: f64| gauge.t(g.k2[i], k2, m2), &mut tr[i]);
+        if refine {
+            // both kernels have a kink at k = p (massless zeugon) or a peak of width about M there
+            refine_row(g, i, &|k2: f64| dav(g.k2[i], k2, m2), &mut dk[i]);
+            refine_row(g, i, &|k2: f64| gauge.t(g.k2[i], k2, m2), &mut tr[i]);
+        }
+    }
+    if refine {
+        // the kernels are symmetric in (p, k): symmetrize K_ij = M_ij / (w_j k_j), so that the double integrals of the
+        // functional are symmetric quadratic forms and the gap equations stay its exact stationarity conditions
+        let wk: Vec<f64> = (0..n).map(|j| g.wk2[j] * g.k2[j]).collect();
+        for mtx in [&mut dk, &mut tr] {
+            for i in 0..n {
+                for j in (i + 1)..n {
+                    let ks = 0.5 * (mtx[i][j] / wk[j] + mtx[j][i] / wk[i]);
+                    mtx[i][j] = ks * wk[j];
+                    mtx[j][i] = ks * wk[i];
+                }
+            }
+        }
+    }
+    for i in 0..n {
         for j in 0..n {
             tt[i][j] = tr[i][j] / (4.0 * g.k2[i]);
         }
@@ -793,11 +828,13 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
 
     // ------------------------------------------------ TL06 first-order wave-function factor (Feynman, M = 0)
     {
-        let kr0 = kernels(&g, Gauge::Feynman, 0.0);
+        let kr0 = kernels(&g, Gauge::Feynman, 0.0, true);
         let mut egrid: f64 = 0.0;
         for i in 0..n {
             let p2 = g.k2[i];
-            if p2 > 0.9 {
+            // nodes within e^-15 of the infrared end of the grid miss the part k^2 < e^-40 of the integral (of
+            // relative size (e^-40/p^2)^2/2), which the formula includes: they are left out of the comparison
+            if p2 > 0.9 || p2 < 1e-11 {
                 continue;
             }
             let first: f64 = -4.0 * (0..n).map(|j| kr0.tt[i][j] / g.k2[j]).sum::<f64>();
@@ -820,7 +857,7 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
             eexact = eexact.max(rel(s, 0.5 + (1.0 / p2).ln()));
         }
         rep.check("TL06-rs", eexact < 1e-10 && egrid < 1e-6,
-            format!("Feynman gauge, massless zeugon, first order in lambda_a: (A(p) - 1)/(lambda_a/4) = 1/2 + ln(1/p^2): exact quadrature of the kernel t_F(p,k;0) = -min/max to {:.1e}; on the grid, with the product integration of the kink of the massless kernel at k = p (rows refined on the panel of p and its neighbours), to {:.1e}", eexact, egrid));
+            format!("Feynman gauge, massless zeugon, first order in lambda_a: (A(p) - 1)/(lambda_a/4) = 1/2 + ln(1/p^2): exact quadrature of the kernel t_F(p,k;0) = -min/max to {:.1e}; on the grid, with the product integration of the kink of the massless kernel at k = p (rows refined on the panel of p and its neighbours), to {:.1e} (nodes 1e-11 < p^2 < 0.9)", eexact, egrid));
     }
 
     // ------------------------------------------------ the cases
@@ -831,6 +868,8 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
         lam: f64,
         m2: f64,
         sig0_cjt: f64,
+        sig0_ref: f64,
+        v_ref: f64,
         v_cjt: f64,
         sig0: f64,
         a10: f64,
@@ -866,16 +905,17 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
             let (sig0_cjt, mz, v_cjt) = (row[4], row[5], row[6]);
             let m2 = mz * mz;
             let (l1, l2) = (2.0 * lam, 0.5 * lam);
-            let mut cs = Case { set: sname, gauge, kappa: kap, lam, m2, sig0_cjt, v_cjt, sig0: 0.0, a10: 1.0, a20: 1.0,
+            let mut cs = Case { set: sname, gauge, kappa: kap, lam, m2, sig0_cjt, v_cjt, sig0_ref: 0.0, v_ref: 0.0, sig0: 0.0, a10: 1.0, a20: 1.0,
                 a1n0: 1.0, a2n0: 1.0, e1: 0.0, vn2: 0.0, hf1: 0.0, gz: 0.0, m2loop: 0.0, e1loop: 0.0, ward: 0.0, paired: false };
             if sig0_cjt == 0.0 {
                 rep.note(format!("CASE set {} {:7}: no pair in the CJT potential (M = 0, so t_L = 0 and A = 1: no pair either)", sname, gauge.name()));
                 cases.push(cs);
                 continue;
             }
-            let kr = kernels(&g, gauge, m2);
-            // TL05: lam_a = 0 reproduces the document (start: Sigma = constant, Picard warm-up, then Newton)
-            let p0 = Prob { g: &g, kr: &kr, phase: Phase::Paired, kappa: kap, lg: gf * lam, l1: 0.0, l2: 0.0, sc0: sig0_cjt };
+            let krdoc = kernels(&g, gauge, m2, false);
+            let kr = kernels(&g, gauge, m2, true);
+            // TL05: lam_a = 0 with the plain rule reproduces the document (Sigma = constant, Picard warm-up, then Newton)
+            let p0 = Prob { g: &g, kr: &krdoc, phase: Phase::Paired, kappa: kap, lg: gf * lam, l1: 0.0, l2: 0.0, sc0: sig0_cjt };
             let mut x = vec![sig0_cjt; n];
             x.extend(vec![1.0; 2 * n]);
             let s0 = newton(&p0, x, 400);
@@ -883,9 +923,16 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
             let sig0c = p0.k0_at0(&q0c);
             let vc = p0.stationary(&s0.x) / (16.0 * PI2);
             reg_max = reg_max.max(rel(sig0c, sig0_cjt)).max(rel(vc, v_cjt));
+            // the CJT potential (lam_a = 0) with the refined rule: the reference of every comparison below
+            let p0r = Prob { g: &g, kr: &kr, phase: Phase::Paired, kappa: kap, lg: gf * lam, l1: 0.0, l2: 0.0, sc0: sig0_cjt };
+            let s0r = newton(&p0r, s0.x.clone(), 0);
+            all_conv &= s0r.conv;
+            let (q0r, _, _) = p0r.qs(&s0r.x);
+            cs.sig0_ref = p0r.k0_at0(&q0r);
+            cs.v_ref = if cs.sig0_ref > 1e-10 { p0r.stationary(&s0r.x) / (16.0 * PI2) } else { 0.0 };
             // the two-loop paired vacuum, from the CJT solution
             let pp = Prob { g: &g, kr: &kr, phase: Phase::Paired, kappa: kap, lg: gf * lam, l1, l2, sc0: sig0_cjt };
-            let sp = newton(&pp, s0.x.clone(), 0);
+            let sp = newton(&pp, s0r.x.clone(), 0);
             // the normal vacuum with the same zeugon
             let pn = Prob { g: &g, kr: &kr, phase: Phase::Normal, kappa: 0.0, lg: 0.0, l1, l2, sc0: 1.0 };
             let mut xn0 = vec![0.0; n];
@@ -960,7 +1007,7 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
             cs.ward = meissner(&g, lam, 2f64.sqrt(), 2f64.sqrt(), &q0w, &q1w, &q2w, &ones, &ones);
             // TL10: E1 with the zeugon mass of the sharp loop
             if cs.m2loop > 0.0 {
-                let krl = kernels(&g, gauge, cs.m2loop);
+                let krl = kernels(&g, gauge, cs.m2loop, true);
                 let ppl = Prob { g: &g, kr: &krl, phase: Phase::Paired, kappa: kap, lg: gf * lam, l1, l2, sc0: sig0_cjt };
                 let pnl = Prob { g: &g, kr: &krl, phase: Phase::Normal, kappa: 0.0, lg: 0.0, l1, l2, sc0: 1.0 };
                 let spl = newton(&ppl, sp.x.clone(), 200);
@@ -970,7 +1017,7 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
                 cs.e1loop = if ppl.k0_at0(&sl) > 1e-10 { e1_diff(&ppl, &spl.x, &pnl, &snl.x) / (16.0 * PI2) } else { 0.0 };
             }
             // TL11: the normal vacuum at D_0, HF1 and V_N2
-            let kr0 = kernels(&g, gauge, 0.0);
+            let kr0 = kernels(&g, gauge, 0.0, true);
             let pn0 = Prob { g: &g, kr: &kr0, phase: Phase::Normal, kappa: 0.0, lg: 0.0, l1, l2, sc0: 1.0 };
             let sn0 = newton(&pn0, xn0.clone(), 30);
             all_conv &= sn0.conv;
@@ -991,8 +1038,8 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
             hf1 *= 0.5;
             cs.hf1 = hf1 / (16.0 * PI2);
             cs.vn2 = (fnn - fn0 - hf1) / (16.0 * PI2);
-            rep.note(format!("CASE set {} {:7} (M^2 = {:.6e}): CJT Sigma(0) = {:.7e}, V = {:.6e} | two-loop Sigma(0) = {:.7e}, A1(0) = {:.6}, A2(0) = {:.6} (normal vacuum: {:.6}, {:.6}) | E1 = {:.6e}, V_N2 = {:.3e}, Gamma_Z = {:.4e}, HF1 = {:.4e} | {:.1} s",
-                sname, gauge.name(), m2, sig0_cjt, v_cjt, cs.sig0, cs.a10, cs.a20, cs.a1n0, cs.a2n0, cs.e1, cs.vn2, cs.gz, cs.hf1, tc.elapsed().as_secs_f64()));
+            rep.note(format!("CASE set {} {:7} (M^2 = {:.6e}): CJT (document rule) Sigma(0) = {:.7e}, V = {:.6e}; CJT (refined rule) Sigma(0) = {:.7e}, V = {:.6e} | two-loop Sigma(0) = {:.7e}, A1(0) = {:.6}, A2(0) = {:.6} (normal vacuum: {:.6}, {:.6}) | E1 = {:.6e}, V_N2 = {:.3e}, Gamma_Z = {:.4e}, HF1 = {:.4e} | {:.1} s",
+                sname, gauge.name(), m2, sig0_cjt, v_cjt, cs.sig0_ref, cs.v_ref, cs.sig0, cs.a10, cs.a20, cs.a1n0, cs.a2n0, cs.e1, cs.vn2, cs.gz, cs.hf1, tc.elapsed().as_secs_f64()));
             if sname == "A" {
                 let tag = &gauge.name()[..1];
                 profile_cols.push(s0.x[..n].to_vec());
@@ -1018,6 +1065,8 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
         gauge: Gauge,
         m0_cjt: f64,
         v_cjt: f64,
+        m0_ref: f64,
+        v_ref: f64,
         b0: f64,
         a10: f64,
         v_2l: f64,
@@ -1031,8 +1080,9 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
             let row = mph.iter().find(|r| (r[0] - lam).abs() < 1e-12 && (r[1] - gf).abs() < 1e-12).expect("mass_phase row");
             let (m0_doc, v_doc) = (row[2], row[3]);
             let (l1, l2) = (2.0 * lam, 0.5 * lam);
-            let kr0 = kernels(&g, gauge, 0.0);
-            let mut mc = MassCase { lam, gauge, m0_cjt: 0.0, v_cjt: 0.0, b0: 0.0, a10: 1.0, v_2l: 0.0 };
+            let kr0 = kernels(&g, gauge, 0.0, true);
+            let kr0doc = kernels(&g, gauge, 0.0, false);
+            let mut mc = MassCase { lam, gauge, m0_cjt: 0.0, v_cjt: 0.0, m0_ref: 0.0, v_ref: 0.0, b0: 0.0, a10: 1.0, v_2l: 0.0 };
             // normal vacuum at D_0 (the reference of the mass phase)
             let pn0 = Prob { g: &g, kr: &kr0, phase: Phase::Normal, kappa: 0.0, lg: 0.0, l1, l2, sc0: 1.0 };
             let mut xn0 = vec![0.0; n];
@@ -1040,8 +1090,11 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
             let sn0 = newton(&pn0, xn0, 30);
             let (_, v10, v20) = pn0.qs(&sn0.x);
             let fn0 = pn0.functional(&vec![0.0; n], &v10, &v20);
-            for (k, (la1, la2)) in [(0.0, 0.0), (l1, l2)].iter().enumerate() {
-                let pm = Prob { g: &g, kr: &kr0, phase: Phase::Mass, kappa: 0.0, lg: l1 * gf, l1: *la1, l2: *la2, sc0: 0.1 };
+            // pass 0: lam_a = 0, plain rule (the document, TL05); pass 1: lam_a = 0, refined rule (the reference);
+            // pass 2: the two-loop functional, refined rule
+            for (k, (la1, la2)) in [(0.0, 0.0), (0.0, 0.0), (l1, l2)].iter().enumerate() {
+                let krk = if k == 0 { &kr0doc } else { &kr0 };
+                let pm = Prob { g: &g, kr: krk, phase: Phase::Mass, kappa: 0.0, lg: l1 * gf, l1: *la1, l2: *la2, sc0: 0.1 };
                 let mut x = vec![0.3; n];
                 x.extend(vec![1.0; 2 * n]);
                 let sm = newton(&pm, x, 3000);
@@ -1053,6 +1106,9 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
                     mc.m0_cjt = if has { b0 } else { 0.0 };
                     mc.v_cjt = if has { pm.stationary(&sm.x) / (16.0 * PI2) } else { 0.0 };
                     mreg = mreg.max(if m0_doc > 0.0 { rel(mc.m0_cjt, m0_doc).max(rel(mc.v_cjt, v_doc)) } else { mc.m0_cjt.abs() });
+                } else if k == 1 {
+                    mc.m0_ref = if has { b0 } else { 0.0 };
+                    mc.v_ref = if has { pm.stationary(&sm.x) / (16.0 * PI2) } else { 0.0 };
                 } else {
                     mc.b0 = if has { b0 } else { 0.0 };
                     mc.a10 = pm.a_at0(*la1, &v1);
@@ -1065,8 +1121,8 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
                     mc.v_2l = if has { (fm - fn0) / (16.0 * PI2) } else { 0.0 };
                 }
             }
-            rep.note(format!("MASS PHASE lambda = {:.2} {:7}: document m(0) = {:.6e}, V = {:.6e} | this solver, lambda_a = 0: m(0) = {:.6e}, V = {:.6e} | two-loop: B1(0) = {:.6e}, A1(0) = {:.5}, m(0) = B1(0)/A1(0) = {:.6e}, V = {:.6e}",
-                lam, gauge.name(), m0_doc, v_doc, mc.m0_cjt, mc.v_cjt, mc.b0, mc.a10, mc.b0 / mc.a10, mc.v_2l));
+            rep.note(format!("MASS PHASE lambda = {:.2} {:7}: document m(0) = {:.6e}, V = {:.6e} | this solver, lambda_a = 0, document rule: m(0) = {:.6e}, V = {:.6e}; refined rule: m(0) = {:.6e}, V = {:.6e} | two-loop: B1(0) = {:.6e}, A1(0) = {:.5}, m(0) = B1(0)/A1(0) = {:.6e}, V = {:.6e}",
+                lam, gauge.name(), m0_doc, v_doc, mc.m0_cjt, mc.v_cjt, mc.m0_ref, mc.v_ref, mc.b0, mc.a10, mc.b0 / mc.a10, mc.v_2l));
             mcs.push(mc);
         }
     }
@@ -1131,7 +1187,7 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
     let mut erows = Vec::new();
     for c in &cases {
         let mc = mcs.iter().find(|m| (m.lam - c.lam).abs() < 1e-12 && m.gauge == c.gauge).unwrap();
-        let pair_cjt = c.v_cjt;
+        let pair_cjt = c.v_ref;
         let pair_2l = if c.sig0_cjt > 0.0 && c.paired { c.e1 + c.vn2 + c.gz } else { 0.0 };
         let lowest = |pair: f64, mass: f64| -> &'static str {
             if pair < mass && pair < 0.0 {
@@ -1142,16 +1198,17 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
                 "normal"
             }
         };
-        let o1 = lowest(pair_cjt, mc.v_cjt);
+        let o1 = lowest(pair_cjt, mc.v_ref);
         let o2 = lowest(pair_2l, mc.v_2l);
         order_same &= o1 == o2;
         otext.push(format!("{} {}: CJT paired {:.4e}, mass {:.4e} -> {}; two-loop paired {:.4e} (E1 {:.4e} + V_N2 {:.2e} + Gamma_Z {:.3e}), mass {:.4e} -> {}",
-            c.set, c.gauge.name(), pair_cjt, mc.v_cjt, o1, pair_2l, c.e1, c.vn2, c.gz, mc.v_2l, o2));
+            c.set, c.gauge.name(), pair_cjt, mc.v_ref, o1, pair_2l, c.e1, c.vn2, c.gz, mc.v_2l, o2));
         erows.push(vec![
             ["A", "R", "Z"].iter().position(|&s| s == c.set).unwrap() as f64,
-            c.gauge.gf(), c.kappa, c.lam, c.m2.sqrt(), c.sig0_cjt, c.v_cjt, c.sig0, c.a10, c.a20, c.a1n0, c.a2n0,
+            c.gauge.gf(), c.kappa, c.lam, c.m2.sqrt(), c.sig0_ref, c.v_ref, c.sig0, c.a10, c.a20, c.a1n0, c.a2n0,
             c.e1, c.vn2, c.gz, pair_2l, c.hf1, if c.m2 > 0.0 { c.m2loop / c.m2 } else { 0.0 }, c.e1loop,
-            if c.m2 > 0.0 { c.ward / c.m2 } else { 0.0 }, mc.m0_cjt, mc.v_cjt, mc.b0 / mc.a10, mc.v_2l,
+            if c.m2 > 0.0 { c.ward / c.m2 } else { 0.0 }, mc.m0_ref, mc.v_ref, mc.b0 / mc.a10, mc.v_2l,
+            c.sig0_cjt, c.v_cjt, mc.m0_cjt, mc.v_cjt,
         ]);
     }
     rep.note(format!("ORDER on this grid (two-loop order compared with the CJT order; the resolution test is TL13): {}{}", otext.join("; "), if order_same { " -- the same order as CJT" } else { " -- the order CHANGES" }));
@@ -1160,7 +1217,7 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
         return (rep, erows, all_conv && mconv);
     }
     csv(&format!("{}/energies.csv", ddir),
-        "set_index(0=A;1=R;2=Z),gauge_factor,kappa,lambda,Mzeta,Sigma0_CJT,V_CJT,Sigma0_2L,A1_0,A2_0,A1N_0,A2N_0,E1,V_N2,Gamma_Z,V_paired_2L,HF1,M2loop_over_M2,E1_at_Mloop,Ward_over_M2,m0_mass_CJT,V_mass_CJT,m0_mass_2L,V_mass_2L",
+        "set_index(0=A;1=R;2=Z),gauge_factor,kappa,lambda,Mzeta,Sigma0_CJT_refined,V_CJT_refined,Sigma0_2L,A1_0,A2_0,A1N_0,A2N_0,E1,V_N2,Gamma_Z,V_paired_2L,HF1,M2loop_over_M2,E1_at_Mloop,Ward_over_M2,m0_mass_CJT_refined,V_mass_CJT_refined,m0_mass_2L,V_mass_2L,Sigma0_CJT_document_rule,V_CJT_document_rule,m0_mass_CJT_document_rule,V_mass_CJT_document_rule",
         &erows);
     let prow: Vec<Vec<f64>> = (0..n).map(|i| profile_cols.iter().map(|c| c[i]).collect()).collect();
     csv(&format!("{}/profiles.csv", ddir), &profile_names.join(","), &prow);
@@ -1178,7 +1235,7 @@ fn main() {
     // TL14: the change of every computed quantity between the two grids
     // columns of the rows: 7 Sigma0_2L, 12 E1, 13 V_N2, 15 V_paired_2L, 22 m0_mass_2L, 23 V_mass_2L
     let names = ["A", "R", "Z"];
-    let cols = [(7usize, "Sigma(0)"), (12, "E1"), (13, "V_N2"), (15, "V_paired"), (22, "m(0) mass phase"), (23, "V_mass")];
+    let cols = [(5usize, "CJT Sigma(0)"), (6, "CJT V"), (20, "CJT m(0)"), (21, "CJT V_mass"), (7, "Sigma(0)"), (12, "E1"), (13, "V_N2"), (15, "V_paired"), (22, "m(0) mass phase"), (23, "V_mass")];
     let mut worst: f64 = 0.0;
     let mut gtext = Vec::new();
     for (a, b) in rf.iter().zip(rc.iter()) {
@@ -1186,6 +1243,10 @@ fn main() {
         let mut parts = Vec::new();
         for &(c, nm) in &cols {
             if a[c] == 0.0 && b[c] == 0.0 {
+                continue;
+            }
+            // Sigma(0) and E1 of a case without two-loop pairing are rounding-level zeros (|Sigma(0)| < 1e-10)
+            if (c == 7 || c == 12) && (a[7].abs() < 1e-10 || b[7].abs() < 1e-10) {
                 continue;
             }
             let r = (a[c] - b[c]).abs() / a[c].abs().max(b[c].abs());

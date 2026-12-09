@@ -9,4 +9,4 @@ CHECK TLW7 PASS exact: with s = Sigma/W, v1 = A2/W, v2 = A1/W the gradient of f 
 CHECK TLW8 PASS exact: (2/d-1) Int k^2/(k^2+m^2)^2 = m^2 Int 1/(k^2+m^2)^2 in d dimensions, so the zero-momentum loop is 4 g^2 (q1^2+qbar2^2) S^2 I2 - 8 g^2 q1 qbar2 S^2 I2 = 4 g^2 (q1-qbar2)^2 S^2 I2 (= g^2 F^2 with F^2 = 4 S^2 I2 for a constant gap); with the sharp 4-d cutoff Int [1/k^2 - k^2/(k^2+S^2)^2] = 2 S^2 I2 + S^4 J, an extra term that does not vanish for q1 = qbar2
 CHECK TLW9 PASS exact: Int_0^1 dl^2 l^2 [ln(1+M^2/l^2) - M^2/(l^2+M^2)] = [ln(1+M^2) - M^2 + M^4 ln(1+1/M^2)]/2, so Gamma_Z(M) = n [ln(1+M^2) - M^2 + M^4 ln(1+1/M^2)]/(64 pi^2) for n polarizations (sharp cutoff l^2 <= 1)
 CHECK TLW10 PASS exact: <khat_mu khat_nu> = delta/4 in 4 dimensions, so the normal part of the loop at zero momentum is -2 g^2 Sum_a q_a^2 Int_k k^2 v_a^2; in the normal vacuum (v = 1/k^2) this is -10 g^2 Int_k 1/k^2 = -10 g^2/(16 pi^2): a spurious, tachyonic zeugon mass^2 of the sharp cutoff (zero in a gauge-invariant regularization)
-# SUMMARY 10 PASS, 0 FAIL; 8.5 s
+# SUMMARY 10 PASS, 0 FAIL; 8.7 s
