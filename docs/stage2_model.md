@@ -362,7 +362,9 @@ computation gives:
 
 The stability of set A rests on two computations, the linear stability of the paired vacuum against small masses and
 the comparison with the pure mass phase, and on the assumed form of the contact term [A:AS-NOSAME]. A phase with both a pair condensate and a mass, which could be reached through
-a first-order transition, was not studied; whether it lies lower is NOT COMPUTED. Within these two computations, the
+a first-order transition, was searched for within the CJT functional from eight starting points in each set and gauge
+(Section 7.4 of the condensation document): none is reached, and the paired vacuum of set A is the only local minimum
+reached, also when the pair amplitude and both masses change together [C:CX-NOCOEX] [C:CX-SETA]. Within these computations, the
 condensate of the model, for the couplings of set A, is the spin-zero pair of the two species [C:MC-STAB]
 [C:MC-MASSPH].
 
@@ -427,8 +429,8 @@ the superfluid is the phase of this one breaking. A second condensate that carri
 dynamical Dirac mass $\langle\bar\mho_1\mho_1\rangle$ of species 1, would be a second breaking: it would break A3 as
 well and leave only D3 [C:SP-UNBROKEN], and it would give the zeugon no mass. For the couplings of set A the paired
 vacuum is stable against small Dirac masses and lies far below the pure mass phase (Section 6.2) [C:MC-STAB]
-[C:MC-MASSPH], so within these computations no second breaking occurs; a phase with both condensates is NOT COMPUTED,
-as Section 6.2 states.
+[C:MC-MASSPH], so within these computations no second breaking occurs; a phase with both condensates is not reached within the CJT
+functional from eight starts [C:CX-NOCOEX], as Section 6.2 states.
 
 **A remark on gauge invariance.** A gauge symmetry cannot be broken spontaneously in the strict sense (Elitzur's
 theorem): without a fixed gauge only gauge-invariant operators can have nonzero expectation values [R:LIT-ELITZUR]

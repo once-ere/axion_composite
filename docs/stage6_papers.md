@@ -673,8 +673,9 @@ paired vacuum is unstable against a Dirac mass [C:MC-STAB]. In set A, within the
 in which only $\mho_1$ has a dynamical Dirac mass exists in the Feynman gauge and not in the Landau gauge, and lies far
 above the paired vacuum; at the zeugon coupling $\lambda_\zeta=0.3$ of the sets R and Z it lies below the paired vacua
 in both gauges [C:MC-MASSPH]. With the terms that this functional omits, the order of these vacua is NOT COMPUTED
-(Section 4.7). A vacuum with both the pair and Dirac masses is NOT COMPUTED, and so is a vacuum in which only one
-chirality pairs, $\Delta_{\rm LL}\ne0$ with $\Delta_{\rm RR}=0$. From the charges of $\Delta_{\rm LL}$ [C:MA-BREAK2],
+(Section 4.7). A vacuum with both the pair and Dirac masses is reached from none of eight starts within this functional (Section 7.4 of the condensation
+document) [C:CX-NOCOEX]; a vacuum in which only one
+chirality pairs, $\Delta_{\rm LL}\ne0$ with $\Delta_{\rm RR}=0$, is NOT COMPUTED. From the charges of $\Delta_{\rm LL}$ [C:MA-BREAK2],
 such a vacuum would break parity, which exchanges $\Delta_{\rm LL}$ and $\Delta_{\rm RR}$; it would leave the
 combination $\mathrm{PQ}-2\zeta$ unbroken, since its charge on $\Delta_{\rm LL}$ is $2-2\times1=0$; and its one
 complex field would have one phase, charged under $\mathrm U(1)_\zeta$ and so eaten by the zeugon, leaving no axion
