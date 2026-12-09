@@ -894,3 +894,10 @@ reports `reports/onefield_iso_python.txt` and `reports/onefield_iso_wolfram.txt`
 and $A_s$ are the cited claim CI-ISO; the bound was confirmed from search results quoting Planck 2018 X, whose full text was
 not opened in this session [R:CI-ISO]. The result assumes that $\mathrm U(1)_{\rm V}$ is broken during inflation and never
 restored [A:AS-NOTHERM].
+
+**Rust versions of the zeugon decay, the isocurvature bound and the torsion fractions (2026-12-09).** [Def]
+`code/rust/onefield_checks/src/main.rs` (standard library only) repeats ZD01 to ZD05 (width in the rest frame with explicit
+polarization vectors, midpoint rule on 300 and 600 points per side), IS01 to IS03 ($C/C'$ by a five-point derivative) and
+TO01 to TO03. Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p onefield_checks`; report
+`reports/onefield_checks_rust.txt`, 11/11 PASS, agreeing with the Python and Wolfram reports to four or more digits, for
+example $\Gamma/M_\zeta=2.6558\times10^{-10}$ and $H_I<9.046\times10^{11}$ GeV [C:OF-ZDECAY] [C:OF-ISOCURV]. No build warnings.

@@ -1,0 +1,13 @@
+One-field checks TO, IS, ZD, Rust
+CHECK TO01 PASS  G_V = 0.7, c = 0.3: channel couplings [2.0, 2.0, -1.5999999999999999] = (2(G_V+c), 2(G_V+c), -4(G_V-c))
+CHECK TO02 PASS  r_tor = 0.0073068 (Lambda/Mbar)^2 at kappa = 1.3; 0.00470 at Lambda = 0.80214 Mbar
+CHECK TO03 PASS  Phi attracted above Lambda = 11.6987 Mbar; torsion alone binds a Cooper pair at 10.2604 Mbar
+CHECK IS01 PASS  C/C' = 0.45959 at theta_i = 1, 0.38513 at 0.814, 0.04996 at 0.1 (harmonic 0.05)
+CHECK IS02 PASS  A_s = 2.0989e-9; theta_i = 1: m_a = 2e-20 eV: H_I < 9.046e11 GeV, r < 1.33e-5; m_a = 1e-5 eV: H_I < 2.732e8 GeV, r < 1.22e-12; m_a = 1e0 eV: H_I < 1.537e7 GeV, r < 3.84e-15; m_a = 1e2 eV: H_I < 4.859e6 GeV, r < 3.84e-16
+CHECK IS03 PASS  H_I/Delta_L = 2.560e-6
+CHECK ZD01 PASS  g = 0.993459; CJT Feynman: norm 1.000035, M_z 0.157710 vs 0.157709; HS Feynman: norm 0.999965, M_z 0.157211 vs 0.157211; KS Feynman: norm 0.999983, M_z 0.160680 vs 0.160682; CJT Landau: norm 1.000005, M_z 0.168832 vs 0.168830
+CHECK ZD02 PASS  the kinetic term is quadratic in (da, Z), so it has no Z a a term; CJT Feynman: Z.da 0.0e0; HS Feynman: Z.da 0.0e0; KS Feynman: Z.da 0.0e0; CJT Landau: Z.da 0.0e0
+CHECK ZD03 PASS  M_z below both amplitude modes and 2 Delta_L in every row
+CHECK ZD04 PASS  CJT Feynman: Gamma/M_z = 2.6558e-10, sigma_L alone 7.2563e-8, sigma_R alone 8.1476e-8; HS Feynman: Gamma/M_z = 1.4629e-9, sigma_L alone 4.9319e-8, sigma_R alone 3.3815e-8; KS Feynman: Gamma/M_z = 3.8591e-10, sigma_L alone 8.5726e-8, sigma_R alone 9.7391e-8; CJT Landau: Gamma/M_z = 2.5628e-8, sigma_L alone 4.0378e-8, sigma_R alone 1.3033e-7
+CHECK ZD05 PASS  smallest width 4.1884e-11 Lambda_UV: Lambda_UV = 1e13 GeV: lifetime 1.572e-27 s; Lambda_UV = 2e18 GeV: lifetime 7.858e-33 s
+11/11 checks PASS

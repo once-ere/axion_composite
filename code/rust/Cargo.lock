@@ -61,6 +61,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "onefield_checks"
+version = "0.1.0"
+
+[[package]]
 name = "onefield_dmde"
 version = "0.1.0"
 
