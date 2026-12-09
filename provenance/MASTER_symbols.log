@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 06:36
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 07:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1438,13 +1438,13 @@ LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `MASTER_symbols.out' has not changed.
-(rerunfilecheck)             Checksum: 32BBF852319696422662C7F9F9E6306F;12142.
+(rerunfilecheck)             Checksum: 00B177ADE765C15D6367A45DF1758265;12583.
  ) 
 Here is how much of TeX's memory you used:
- 16712 strings out of 468168
- 307496 string characters out of 5432815
- 1126628 words of memory out of 5000000
- 45204 multiletter control sequences out of 15000+600000
+ 16713 strings out of 468168
+ 307502 string characters out of 5432815
+ 1127126 words of memory out of 5000000
+ 45205 multiletter control sequences out of 15000+600000
  636307 words of font info for 139 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,11n,107p,2081b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s

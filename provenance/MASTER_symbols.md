@@ -1283,3 +1283,12 @@ first column is the bare glyph; the last column says what the project writes.
   average and an average over time. Section 5.1 now gives $i$, and gives $\langle\cdot\rangle$ one meaning, an average,
   whose kind each document states; Section 6.8 refers to it. Section 5.11 lists what the document on misalignment uses,
   and its row for $\mathbf x$ no longer says that the point $x$ does not appear there.
+
+# Symbols of the note on the two species (docs/two_species.md, 2026-12-09)
+
+| symbol | meaning |
+|:--|:--|
+| $\hat c_i(\mathbf p,s)$, $\hat c_i^{\,\dagger}(\mathbf p,s)$ | annihilation and creation operators of a particle of species $i$ with momentum $\mathbf p$ and spin label $s$ |
+| $\hat d_i(\mathbf p,s)$, $\hat d_i^{\,\dagger}(\mathbf p,s)$ | the same for the antiparticle of species $i$ |
+| $u(\mathbf p,s)$, $v(\mathbf p,s)$ | spinor solutions of positive and negative energy of the free Dirac equation |
+| $E_p$ | $\sqrt{\mathbf p^2+m_\mho^2}$ |
