@@ -551,3 +551,33 @@ dark matter and the zeugons were assumed to leave no relic (assumption AS-ZEQ, n
 
 **Gate and build.** `bash code/scripts/build_docs.sh docs/stage6_papers.md`: gate 0 problems, 23 pages. Committed
 with revision 6 of the dark-matter document (commit 713271a).
+
+# 12. Changes after revision 8 of the dark-matter document
+
+**Why.** Revision 8 of the dark-matter document (Stage 4) computes the annihilation of the quasi-particles at tree level
+in the effective theory of the condensed phase, $8.716548/M^2$ for particles at rest, 12.49 times the estimate used
+before (QP-ANN), and adds the zeugons that the annihilation makes to the Boltzmann equations (ZR-FULL). The masses of
+the scenarios of quasi-particles changed: the quasi-particles alone would need $2.1\times10^4$ to $4.3\times10^4$ GeV,
+and quasi-particles and zeugons together give the observed density at $2.6\times10^3$ to $5.3\times10^3$ GeV, the
+zeugons about 98 per cent of it (DD-QP, ZR-TWOCOMP). Every statement of this document that rested on the estimate or on
+the earlier masses was changed on 2026-12-08, between 18:25 and 18:35 PST.
+
+**Changes.**
+
+* Section 2: the cutoffs of the two-component solutions are now $1.4\times10^4$ to $2.7\times10^4$ GeV (DD-LAMRANGE),
+  and the zeugons that the quasi-particles alone would leave add more than fifty times the observed density
+  (ZR-QPONLY).
+* Section 4.4 (item CJO-OM4): at the bound of the ACT DR6 values of $N_{\rm eff}$ the two-component mass is
+  $3.488\times10^3$ GeV and the mass of the quasi-particles alone $2.850\times10^4$ GeV (ZR-ACT).
+* Section 4.5 (item CGN-O3): the annihilation cross-section is computed at tree level, $8.716548/M^2$ at rest, of which
+  $7.73/M^2$ comes from the two terms proportional to the square of the Yukawa coupling (QP-ANN); the corrections beyond
+  tree level are NOT COMPUTED (AS-TREE). Section 5.1 says the same in short. The quasi-particle mass $M$ is new in this
+  document and has a row in Appendix B.
+* Section 8: the rows of the items CJO-PE2, CJO-OM4 and CGN-O3.
+* Section 9: item 6 now names what remains open about the annihilation of the quasi-particles (its terms of higher order
+  in the relative velocity, its corrections beyond tree level and its Sommerfeld factor); item 7 names the zeugons made
+  by the annihilation as computed (ZR-FULL), gives the Sommerfeld estimate as 6.75 per cent (ZR-SOMMEST), and no longer
+  lists those zeugons as open.
+* Section 10: the row of the two-component result gives the zeugon fraction and cites ZR-FULL.
+
+No statement about the seven papers changed.

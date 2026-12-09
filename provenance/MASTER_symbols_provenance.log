@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:46
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 18:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1082,13 +1082,12 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 (./MASTER_symbols_provenance.toc
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/b/n' will be
 (Font)              scaled to size 9.85492pt on input line 1.
-)
+ [1
+
+])
 \tf@toc=\write4
 \openout4 = `MASTER_symbols_provenance.toc'.
 
- [1
-
-]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
 (Font)              scaled to size 9.85492pt on input line 48.
 LaTeX Font Info:    Font shape `TU/DejaVuSansMono.ttf(0)/m/n' will be
@@ -1140,28 +1139,28 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 6.89844pt on input line 144.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 4.92746pt on input line 144.
-
+ [6]
 Underfull \hbox (badness 1221) in paragraph at lines 149--150
 \TU/DejaVuSerif.ttf(0)/b/n/10.95 Build. \TU/DejaVuSansMono.ttf(0)/m/n/10.95 bas
 h code/scripts/build_docs.sh provenance/MASTER_symbols.md provenance/MASTER_
  []
 
-[6] [7] [8] [9] [10] [11] (./MASTER_symbols_provenance.aux)
+[7] [8] [9] [10] [11] [12] (./MASTER_symbols_provenance.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `MASTER_symbols_provenance.out' has not chang
 ed.
-(rerunfilecheck)             Checksum: BBA62AF46F47BBF36FF8F1EFFB60BA7F;4529.
+(rerunfilecheck)             Checksum: 424CEF96750213723B81E1FC2E89FAAA;5047.
  ) 
 Here is how much of TeX's memory you used:
  16634 strings out of 468168
  305416 string characters out of 5432815
- 876234 words of memory out of 5000000
+ 876772 words of memory out of 5000000
  45149 multiletter control sequences out of 15000+600000
  634365 words of font info for 110 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,6n,107p,1401b,420s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on MASTER_symbols_provenance.pdf (11 pages).
+Output written on MASTER_symbols_provenance.pdf (12 pages).

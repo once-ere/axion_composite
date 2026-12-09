@@ -1386,7 +1386,7 @@ fn main() {
     let r = root();
     fs::create_dir_all(format!("{}/data/zrelic", r)).expect("mkdir");
     let mut rep = Report {
-        lines: vec!["# zrelic (pure Rust, CVODE BDF of the SUNDIALS 7.8.0 port) -- revision 6 of Stage 4: relic density of the stable zeugon".into()],
+        lines: vec!["# zrelic (pure Rust, CVODE BDF of the SUNDIALS 7.8.0 port) -- revision 8 of Stage 4: relic densities of the quasi-particles and of the stable zeugon".into()],
         nfail: 0,
         npass: 0,
     };

@@ -118,9 +118,9 @@ $m_{\rm ax}=2\times10^{-20}$ eV, $10^{-5}$ eV, 1 eV and 100 eV [C:DD-LAMRANGE]. 
 the cutoff, $m_\mho/\Lambda_{\rm UV}=1.660\times10^{-47}$ to $1.546\times10^{-20}$ [C:DD-MRATIO]; the bare mass is a
 parameter of the Lagrangian, so this ratio is an input of the model, not a prediction [Def]. The alternative, in which
 the massive fermionic quasi-particles of the condensate and the stable zeugons are the dark matter together, needs
-cutoffs between $1.9\times10^4$ and $3.6\times10^4$ GeV [C:DD-LAMRANGE]; at tree level the quasi-particles alone cannot
-be the dark matter, because the stable zeugons that the same hot dark sector leaves add more than the observed density
-[C:ZR-QPONLY].
+cutoffs between $1.4\times10^4$ and $2.7\times10^4$ GeV [C:DD-LAMRANGE]; at tree level the quasi-particles alone cannot
+be the dark matter, because the stable zeugons that the same hot dark sector leaves add more than fifty times the
+observed density [C:ZR-QPONLY].
 
 # 3. How the comparison was made
 
@@ -309,8 +309,8 @@ unequal bare masses $m_{\mho1}$, $m_{\mho2}$ the axion mass tends to $2\sqrt{m_{
 (CJO-PE4). The quality of PQ (CJO-OM2) and the same-species terms (CJO-OM3) are as in Sections 6 and 4.3. A newer
 measurement, $N_{\rm eff}=2.86\pm0.13$ from the Atacama Cosmology Telescope [R:CI-ACTNEFF], lowers the largest allowed
 ratio of the dark to the visible temperature at the hot epoch from $0.8691$ to $0.6240$ [C:SP-ACTXI]; at the new bound
-quasi-particles and zeugons together give the observed density with quasi-particles of mass $4.739\times10^3$ GeV, while
-the quasi-particles alone would need $8.225\times10^3$ GeV [C:ZR-ACT] (CJO-OM4). The thermal population of axions in the
+quasi-particles and zeugons together give the observed density with quasi-particles of mass $3.488\times10^3$ GeV, while
+the quasi-particles alone would need $2.850\times10^4$ GeV [C:ZR-ACT] (CJO-OM4). The thermal population of axions in the
 axion scenario is NOT COMPUTED (CJO-OM5). The tenth item, that the symbol registry misdescribes this paper (CJO-PE5),
 was refuted: the registry attributes the description to the author's list.
 
@@ -349,9 +349,14 @@ mass from the condensate whose phase is the axion, so their coupling to the axio
 ratio of the pair amplitude to the decay constant, which is 4.04 to 4.84 at set A [C:SP-NDA]. In the effective theory of
 the condensed phase that coupling is the ratio itself: the Yukawa coupling of the quasi-particles to the axion is their
 mass divided by $F$, $4.1398$ in HS, and its square divided by $4\pi$ is $1.36$, larger than one [C:ZR-LAG]
-[C:ZR-COUPL]. The annihilation cross-section of the quasi-particles that follows from it is NOT COMPUTED, so the
-cross-section that Stage 4 assumes for them remains an estimate [A:AS-SVFORM] (CGN-O3). The item that the scale of the
-condensate is an input (CGN-O2) was refuted as an error; Section 5.3 gives the number behind it.
+[C:ZR-COUPL]. The annihilation cross-section of the quasi-particles, which follows from this coupling and the zeugon
+coupling, is computed at tree level in the same effective theory: for a quasi-particle and its antiparticle at rest it
+is $8.716548/M^2$, with
+$M$ the mass of the quasi-particles, $12.49$ times the cross-section $\pi(2\alpha_\zeta)^2/M^2$ of a fermion pair into
+two massless vector bosons, and two of its three terms, which make $7.73/M^2$ of it, are proportional to the square of
+the Yukawa coupling [C:QP-ANN]. The corrections beyond tree level, which a coupling this large does not suppress, are NOT
+COMPUTED [A:AS-TREE] (CGN-O3). The item that the scale of the condensate is an input (CGN-O2) was refuted as an error;
+Section 5.3 gives the number behind it.
 
 ## 4.6 Cox, Gherghetta and Paul (2023): a composite axion from a chiral SU(5)
 
@@ -558,8 +563,10 @@ $\Delta/F=4.140$ in HS and $4.037$ in KS, each between 1 and $4\pi$, and the clo
 values [C:SP-NDA]. The coupling of the model therefore lies inside the range that Cox, Gherghetta and Paul take for the
 coupling of their bound states [R:LIT-CGP2023] [C:SP-NDA]. The quasi-particles get their mass from the condensate whose
 phase is the axion, so their coupling to the axion is expected to be of the order of this ratio; in the effective theory
-of the condensed phase it equals the ratio, $4.1398$ in HS [C:ZR-LAG] [C:ZR-COUPL], and its size is why the annihilation
-cross-section of the quasi-particles in Stage 4 is only an estimate [A:AS-SVFORM] (Section 4.5).
+of the condensed phase it equals the ratio, $4.1398$ in HS [C:ZR-LAG] [C:ZR-COUPL]. Its size is why the tree-level
+annihilation cross-section of the quasi-particles is more than ten times the cross-section of a fermion pair into two
+massless vector bosons [C:QP-ANN], and why the corrections beyond tree level, NOT COMPUTED, need not be small
+[A:AS-TREE] (Section 4.5).
 
 ## 5.2 The Landau pole of the zeugon coupling
 
@@ -698,14 +705,14 @@ confirmed item is one of which the reviewer confirmed one part and refuted anoth
 | AKLR-O3 | no large number makes the corrections beyond the ladder small | confirmed | revision 5 (Stage 3, Sections 2 and 9); another regulator open |
 | AKLR-O4 | the critical coupling was not cited to its origin | confirmed | revision 5: [R:LIT-NJL] [R:LIT-BHL] |
 | CJO-PE1 | the axion field was assumed to start at rest without saying so | confirmed | revision 5: [A:AS-NOKICK]; kinetic misalignment open |
-| CJO-PE2 | the fate of the zeugon was open | confirmed | revision 5: [C:SP-ZSTABLE] [C:SP-ZRELIC]; revision 6: the zeugon relic of a hot dark sector computed at tree level [C:ZR-QPONLY] [C:ZR-TWOCOMP]; zeugon annihilation in the axion scenario open |
+| CJO-PE2 | the fate of the zeugon was open | confirmed | revision 5: [C:SP-ZSTABLE] [C:SP-ZRELIC]; revision 6: the zeugon relic of a hot dark sector computed at tree level [C:ZR-QPONLY] [C:ZR-TWOCOMP]; revision 8: with the computed annihilation of the quasi-particles and the zeugons that it makes [C:QP-ANN] [C:ZR-FULL]; zeugon annihilation in the axion scenario open |
 | CJO-PE3 | the analogy with the quark masses of the QCD axion | confirmed | revision 5: [C:SP-MASSTERM] [C:CS-AXMASS] |
 | CJO-PE4 | equal masses of the two species written as a fact | confirmed | revision 5: [A:AS-EQMASS] [C:SP-MASSPROD] |
 | CJO-PE5 | the registry misdescribes the paper | refuted | no error |
 | CJO-OM1 | as CJO-PE1 | confirmed | revision 5: [A:AS-NOKICK] |
 | CJO-OM2 | the quality of PQ | confirmed | revision 5; Section 6 |
 | CJO-OM3 | the contact term cannot come from vector exchange alone | confirmed | revision 5: [C:SP-VECBOUND] [A:AS-NOSAME] |
-| CJO-OM4 | newer measurements of $N_{\rm eff}$ | confirmed | revision 5: [R:CI-ACTNEFF] [C:SP-ACTXI]; revision 6: the masses at the new bound [C:ZR-ACT] |
+| CJO-OM4 | newer measurements of $N_{\rm eff}$ | confirmed | revision 5: [R:CI-ACTNEFF] [C:SP-ACTXI]; revision 6: the masses at the new bound [C:ZR-ACT]; revision 8: the same with the computed annihilation of the quasi-particles [C:QP-ANN] |
 | CJO-OM5 | thermal axions in the axion scenario | confirmed | open |
 | CGN-PE1 | PQ and A3 are exact at $m_\mho=0$ only without other explicit breaking | confirmed | revision 5: [A:AS-PQQUAL] |
 | CGN-PE2 | the dark-matter conclusion needs a PQ of high quality | confirmed | revision 5: [C:SP-QUALITY]; the dipole bound open |
@@ -713,7 +720,7 @@ confirmed item is one of which the reviewer confirmed one part and refuted anoth
 | CGN-PE4 | the list gives a wrong title for the paper | confirmed | correct title used [R:LIT-CGN2022]; the author was told |
 | CGN-O1 | no analysis of the quality of PQ | confirmed | revision 5; Section 6; a protecting mechanism is the author's choice |
 | CGN-O2 | the scale of the condensate is an input | refuted | no error; Section 5.3 [C:SP-TUNE] |
-| CGN-O3 | the quasi-particles couple strongly to the axion | confirmed | revision 5 says the cross-section is an estimate [C:SP-NDA]; revision 6 derives the coupling [C:ZR-LAG] [C:ZR-COUPL]; the cross-section open |
+| CGN-O3 | the quasi-particles couple strongly to the axion | confirmed | revision 5 says the cross-section is an estimate [C:SP-NDA]; revision 6 derives the coupling [C:ZR-LAG] [C:ZR-COUPL]; revision 8 computes the cross-section at tree level [C:QP-ANN]; the corrections beyond tree level open [A:AS-TREE] |
 | CGP-E1 | the quality of PQ | confirmed | revision 5: [C:SP-QUALITY] [A:AS-PQQUAL] |
 | CGP-E2 | PQ is imposed, not accidental | refuted | merged into CGP-E1 |
 | CGP-E3 | the analogy with the quark masses | confirmed | revision 5: [C:SP-MASSTERM] |
@@ -740,19 +747,20 @@ stated in Stages 2 to 4 as computed; each limits what those results mean.
 3. **A vacuum with both the pair and Dirac masses** of the two species (Section 7).
 4. **Kinetic misalignment**: an axion field that starts with a velocity [A:AS-NOKICK].
 5. **Thermal axions** in the axion scenario, if the dark sector was ever hot.
-6. **The annihilation cross-section of the quasi-particles** derived from their couplings to the axion, the zeugon and
-   the amplitude modes in the effective theory of the condensed phase [C:ZR-LAG] (Section 5.1), in place of the
-   assumed s-wave form [A:AS-SVFORM]; with the assumed form the masses at the new bound on the dark temperature are
-   computed [C:SP-ACTXI] [C:ZR-ACT].
-7. **The zeugons beyond tree level.** Revision 6 of Stage 4 computes, at tree level, the annihilation of zeugons into
-   axions and their conversion into axions on the quasi-particles: the zeugons that a hot dark sector leaves exceed
+6. **The annihilation cross-section of the quasi-particles beyond its tree-level value at rest.** Its tree-level
+   value for particles at rest, from their couplings to the axion and the zeugon in the effective theory of the
+   condensed phase [C:ZR-LAG] (Section 5.1), is computed [C:QP-ANN], and with it the masses at the new bound on the
+   dark temperature [C:SP-ACTXI] [C:ZR-ACT]. Open are its terms of higher order in the relative velocity
+   [A:AS-SVFORM], its corrections beyond tree level and its Sommerfeld factor [A:AS-TREE].
+7. **The zeugons beyond tree level.** Revisions 6 and 8 of Stage 4 compute, at tree level, the annihilation of zeugons
+   into axions, their conversion into axions on the quasi-particles, and the zeugons that the annihilation of the
+   quasi-particles makes [C:ZR-FULL]: the zeugons that a hot dark sector leaves exceed
    the observed density at every mass at which the quasi-particles alone would give it, so the quasi-particles alone
    cannot be the dark matter, and quasi-particles and zeugons together can be [C:ZR-QPONLY] [C:ZR-TWOCOMP]; the rough
    estimate made during the comparison pointed the same way. Open are the corrections beyond tree level, which the
    strong Yukawa coupling of the quasi-particles does not suppress [A:AS-TREE] [C:ZR-COUPL], the Sommerfeld factors at
-   nonzero velocity (at zero velocity they raise the benchmark mass by $20$ per cent [C:ZR-SOMMEST]), and the zeugons
-   made by annihilations of quasi-particles after the zeugons have left equilibrium, which can only lower the masses
-   [Def].
+   nonzero velocity (at zero velocity they raise the benchmark mass by 6.75 per cent [C:ZR-SOMMEST]), and the Sommerfeld
+   factor of the annihilation of the quasi-particles [A:AS-TREE].
 8. **The largest same-species four-fermion terms** that set A tolerates [A:AS-NOSAME], and the dependence of the
    results on the regulator.
 9. **Gravity**: whether the four-fermion term that gravity with torsion produces [R:LIT-XUE2022] attracts pairs of one
@@ -794,7 +802,7 @@ stated in Stages 2 to 4 as computed; each limits what those results mean.
 | at one loop, from the coupling of set A, the zeugon coupling has a Landau pole at 54.6 times the cutoff | [C:SP-LANDAU] |
 | a condensate far below the cutoff needs a tuned coupling, $K-1\simeq u\ln(1/u)$ | [C:SP-TUNE] |
 | if charge conjugation is exact, the zeugon of set A is stable; a stable zeugon tightens the thermal history of the axion scenario | [C:SP-ZSTABLE] [A:AS-DERIV] [C:SP-ZRELIC] |
-| at tree level the stable zeugons of a hot dark sector exceed the observed density wherever the quasi-particles alone would give it; quasi-particles and zeugons together can be the dark matter | [C:ZR-QPONLY] [C:ZR-TWOCOMP] [A:AS-TREE] |
+| at tree level the stable zeugons of a hot dark sector exceed the observed density wherever the quasi-particles alone would give it; quasi-particles and zeugons together can be the dark matter, the zeugons about 98 per cent of it | [C:ZR-QPONLY] [C:ZR-TWOCOMP] [C:ZR-FULL] [A:AS-TREE] |
 | the vacuum has one minimum: no domain walls | [C:SP-NDW] |
 | the unbroken D3 and A3 have no anomalies among themselves or with gravity, so a gapped spectrum matches these; how the paired vacuum reproduces the anomalies of A3 with the zeugon is not computed | [C:MA-ANOM2] [R:LIT-THOOFT] |
 | within the CJT functional the paired vacuum of set A lies below the normal vacuum and the phase in which only $\mho_1$ has a Dirac mass, which at $\lambda_\zeta=0.3$ lies below the paired vacua; the terms that the functional omits are not computed | [C:CS-CJTSTAT] [C:CS-SETA] [C:MC-MASSPH] |
@@ -861,6 +869,7 @@ stated in Stages 2 to 4 as computed; each limits what those results mean.
 | $\mho_{i\rm L}$, $\mho_{i\rm R}$, $\mho_{i\rm R}^c$ | chiral parts; the charge conjugate of a right-handed field |
 | $\mathrm U(1)_\zeta$, $\zeta$ | the gauge group of the dark sector and its charge |
 | $\mathcal Z_\mu$, $M_\zeta$ | the zeugon and its mass |
+| $M$ | the mass of the fermionic quasi-particles of the condensed phase (Section 4.5) |
 | $g_\zeta$, $\alpha_\zeta$, $\lambda_\zeta$ | the zeugon coupling, $g_\zeta^2/(4\pi)$, and $2\alpha_\zeta/\pi$ |
 | PQ, A3, D3 | the three global U(1) groups of the dark sector |
 | $G_{\rm 4f}$, $\kappa_{\rm 4f}$ | the four-fermion coupling and $G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$ |

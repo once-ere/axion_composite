@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:46
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 18:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1141,23 +1141,38 @@ Underfull \hbox (badness 1472) in paragraph at lines 172--173
 algebra, Simpson quadrature) and \TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/
  []
 
-[8] [9] [10] [11] [12] [13] [14] [15] [16] [17] [18]
-(./stage4_dmde_provenance.aux)
+[8] [9] [10] [11] [12] [13] [14] [15] [16] [17]
+Underfull \hbox (badness 3954) in paragraph at lines 305--306
+[]\TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/rust/zrelic/src/main.rs \TU/DejaVuSe
+rif.ttf(0)/m/n/10.95 (Rust; CVODE backward-differentiation solver of the
+ []
+
+
+Underfull \hbox (badness 1163) in paragraph at lines 308--309
+[]\TU/DejaVuSerif.ttf(0)/m/n/10.95 The dark-matter programs \TU/DejaVuSansMono.
+ttf(0)/m/n/10.95 code/rust/dmde/src/main.rs\TU/DejaVuSerif.ttf(0)/m/n/10.95 , \
+TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/python/dmde_check.py \TU/DejaVuSerif.tt
+f(0)/m/n/10.95 and
+ []
+
+[18]
+ignored: Infinite glue shrinkage found in box being split [19] [20] (./stage4_dmde_p
+rovenance.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage4_dmde_provenance.out' has not changed.
 
-(rerunfilecheck)             Checksum: D121DB8B8C59284343A0C57ACC941D4E;2834.
+(rerunfilecheck)             Checksum: 2B13A13AFCE662EFD01DA048E58F4009;3200.
  ) 
 Here is how much of TeX's memory you used:
- 16660 strings out of 468168
- 306282 string characters out of 5432815
- 875505 words of memory out of 5000000
- 45169 multiletter control sequences out of 15000+600000
+ 16661 strings out of 468168
+ 306287 string characters out of 5432815
+ 880960 words of memory out of 5000000
+ 45170 multiletter control sequences out of 15000+600000
  636187 words of font info for 124 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,8n,107p,1980b,501s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage4_dmde_provenance.pdf (18 pages).
+Output written on stage4_dmde_provenance.pdf (20 pages).

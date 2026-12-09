@@ -677,3 +677,127 @@ $J_{1/4}$ (the O(4) spin of Section 2 is named in words), and $M$ only as the qu
 **Gate and build.** `python3 code/scripts/claims_gate.py docs/stage4_dmde.md` passes with 0 problems (229 ledger
 entries, 585 checks PASS). `bash code/scripts/build_docs.sh docs/stage4_dmde.md`, run at 16:45 PST on 2026-12-08: 33
 pages, no overfull line.
+
+# 14. Revision 8: the computed annihilation of the quasi-particles
+
+**Why.** Two questions that revision 6 had found remained open. The width of the odd amplitude mode $s_{\rm rel}$ had
+not been computed. And the annihilation of a quasi-particle with its antiparticle entered the Boltzmann equations with
+the estimate $\langle\sigma_{\rm ann}v_{\rm rel}\rangle=\pi\alpha_{\rm eff}^2/M^2$, $\alpha_{\rm eff}=0.15\pi=2\alpha_\zeta$,
+the cross-section of a fermion and its antiparticle at rest into two massless vector bosons with that coupling
+(assumption AS-SVFORM). The zeugon couples to the quasi-particles through the charge matrix
+$q_{\rm V}-q_{\rm A}\gamma^{\rm ch}$, with $q_{\rm V}=\tfrac32$ and $q_{\rm A}=\tfrac12$, and the quasi-particles couple
+to the axion and, through the eaten phase, to the longitudinal zeugon with the strong Yukawa coupling $y_{\rm qp}$; the
+estimate contains none of this, and every mass of the scenarios of quasi-particles in revisions 4 to 7 rested on it.
+Revision 8 computes the annihilation at tree level in the effective theory of the condensed phase that Section 7 of
+the document uses for the zeugons, adds the zeugons that the annihilation makes to the Boltzmann equations, and
+computes the width of $s_{\rm rel}$. The work was done on 2026-12-08, after the commit of revision 7.1 at 16:46 PST.
+
+**Programs.** All checks pass in all three languages.
+
+* `code/rust/zrelic/src/main.rs` (Rust; CVODE backward-differentiation solver of the project's pure-Rust SUNDIALS
+  port). New check ZR14-rs: the width $\Gamma_{\rm rel}$ of $s_{\rm rel}\to\zeta a_{\rm ax}$ from explicit polarization
+  vectors, its limit of a light zeugon against the decay into the eaten phase (equivalence theorem), and the decay into
+  two quasi-particles at the computed $m_{\rm rel}$. New check ZR15-rs: the amplitudes of
+  $\Psi_{\rm qp}\bar\Psi_{\rm qp}\to\zeta\zeta$, $\zeta a_{\rm ax}$ and $a_{\rm ax}a_{\rm ax}$ from the Feynman rules of
+  the effective theory, with explicit spinors and polarization vectors; their values for particles at rest; the limit
+  of a vector boson of mass $10^{-3}M$ with $q_{\rm V}=1$, $q_{\rm A}=0$; current conservation; crossing into the
+  conversion; the Ward identity of the longitudinal zeugon; and the equality of the pseudoscalar and derivative
+  couplings of the axion. The Boltzmann equations now contain the annihilation of the quasi-particles with
+  $c_{\rm ann}/M^2$, the zeugons that it makes and the inverse reactions (check ZR07-rs, the full system). Command:
+  `cargo run --release --manifest-path code/rust/Cargo.toml -p zrelic`. Output: `reports/zrelic_rust.txt` (14 of 14
+  checks PASS) and the tables of `data/zrelic/`. Last run at 18:19 PST, 24.6 seconds, after the first line of its report
+  was changed to name revision 8; every other line of the report and every table came out unchanged, byte for byte.
+* `code/wolfram/zrelic_check.wl` (Wolfram Language; IDA solver of NDSolve). New checks ZR14-wl (the width in closed
+  form) and ZR15-wl (the three cross-sections for particles at rest in closed form, from traces; the drop-out of the
+  s-channel exchanges; the two-photon limit; the values of set A against the Rust report); in ZR07-wl and ZR09-wl the
+  full system with IDA, its bookkeeping in exact algebra, and the size of the inverse reactions beyond $x=200$.
+  Command: `wolframscript -file code/wolfram/zrelic_check.wl`. Output: `reports/zrelic_wolfram.txt` (15 of 15 checks
+  PASS, 39.7 seconds) and the figure `figures/dmde/fig_zeugon_yields.pdf`.
+* `code/python/zrelic_check.py` (Python, standard library only). New checks ZR14-py and ZR15-py with explicit Dirac
+  spinors and covariant polarization sums. Command: `python3 code/python/zrelic_check.py`. Output:
+  `reports/zrelic_python.txt` (8 of 8 checks PASS, 3.5 seconds).
+* The dark-matter programs `code/rust/dmde/src/main.rs`, `code/python/dmde_check.py` and `code/wolfram/dmde_check.wl`
+  now use $\langle\sigma_{\rm ann}v_{\rm rel}\rangle=c_{\rm ann}/M^2$ from the closed forms ($8.716548$ with the HS ratios,
+  $12.080049$ with the CJT ratios) and the Born estimate of the self-interaction with $\alpha_{\rm V}$. Outputs:
+  `reports/dmde_rust.txt` (31 of 31 PASS), `reports/dmde_python.txt` (19 of 19) and `reports/dmde_wolfram.txt` (16 of
+  16).
+
+The programs were committed before any text: ZR14 and ZR15 as `ce10cb8` at 17:15 PST, the dark-matter programs as
+`7838d61` at 17:26 PST, and the full system as `e252a7e` at 17:40 PST.
+
+**Errors found and corrected.** Five checks failed in the first runs of revision 8, and no other. Each failure was
+traced; two tolerances were loosened, and the reasons are given here.
+
+1. ZR15-rs, current conservation: with $q_{\rm A}=0$, replacing the polarization of one zeugon by its momentum divided
+   by $M_\zeta$ must give zero between on-shell spinors. Over 16 points ($\hat s$ from $4.5M^2$ to $40M^2$, four
+   angles) the largest deviation was $8.7\times10^{-12}$, above the tolerance $10^{-12}$ chosen before the first run.
+   The tolerance is now $10^{-10}$. The source of the deviation was not isolated; a wrong relative sign or factor of
+   the exchanges in the t- and u-channels would give a deviation of order one. In the same step the report was changed
+   to print values near zero in exponential form ($-2.7\times10^{-33}$ in place of $-0.000000$).
+2. ZR15-wl, two-photon limit: the first form set $q_{\rm A}=0$ but left $q_{\rm V}$ as a symbol, so it compared
+   $\pi\alpha_\zeta^2q_{\rm V}^4/M^2$ with $\pi\alpha_\zeta^2/M^2$ and returned False. It now also sets $q_{\rm V}=1$.
+3. ZR07-rs, bookkeeping along the solutions: with the removal of zeugons switched off, $4Y_{\rm qp}+Y_\zeta$
+   ($b_{\zeta\zeta}=1$) and $2Y_{\rm qp}+Y_\zeta$ ($b_{\zeta\zeta}=0$) changed along the CVODE solutions by
+   $1.6\times10^{-6}$ and $3.6\times10^{-6}$, above the tolerance $10^{-6}$ chosen before the first run. The right sides
+   of the equations conserve the two combinations to $3.5\times10^{-14}$ and $2.1\times10^{-14}$ of the size of their
+   terms at 200 states, and the Wolfram program shows the same in exact algebra, so the change is the error of the
+   integration, whose relative tolerance is $10^{-10}$ per step on the logarithms of the yields. The tolerance of this
+   part of the check is now $10^{-5}$.
+4. ZR07-wl, the same bookkeeping in exact algebra, first returned False: the function that builds the right sides made
+   new local symbols at each call, so the two right sides that the identity combines did not share one rate symbol.
+   Each right side is now built once.
+5. DM15: the check of the spread between the CJT and HS ratios required the CJT cutoff to lie below the HS cutoff,
+   which held with the estimate ($(\Lambda_{\rm CJT}/\Lambda_{\rm HS})^4=0.539$). With the computed cross-sections,
+   $c_{\rm ann}=12.080049$ for the CJT ratios against $8.716548$ for the HS ratios, the CJT cutoff lies 0.5 per cent
+   above ($(\Lambda_{\rm CJT}/\Lambda_{\rm HS})^4=1.022$). The condition described the old result and tested nothing in
+   the program; the check now tests that the root was found ($\Omega h^2$ within $10^{-3}$ of $0.120$ at a finite mass).
+
+**Results (the checks first and the text later, rule E6).** At tree level a quasi-particle and its antiparticle at
+rest annihilate with $\sigma_{\rm ann}v_{\rm rel}=c_{\rm ann}/M^2$, $c_{\rm ann}=8.716548$ (HS vacuum of set A), $12.494$
+times the estimate; half of the annihilations (the fraction $b_{\zeta\zeta}=0.501341$) make two zeugons and the rest a
+zeugon and an axion. The changes against revision 7 are these.
+
+| quantity | revision 7 (the estimate) | revision 8 (tree level at rest) | claim |
+|:--|:--|:--|:--|
+| quasi-particles alone give 0.120 at $M$ ($\xi_h=1$ to $0.3$) | $6.1422\times10^3$ to $1.2364\times10^4$ GeV | $2.1339\times10^4$ to $4.2720\times10^4$ GeV | DD-QP |
+| zeugons left at those masses, $\Omega_\zeta h^2$ | $0.2202$ to $0.2353$ | $6.862$ to $7.141$ | ZR-QPONLY |
+| quasi-particles and zeugons together give 0.120 at $M$ | $3.51588\times10^3$ to $7.23901\times10^3$ GeV | $2.59313\times10^3$ to $5.31547\times10^3$ GeV | ZR-TWOCOMP |
+| zeugon fraction of the two-component dark matter | $0.650$ to $0.664$ | $0.9833$ to $0.9839$ | ZR-TWOCOMP |
+| vacuum energy against $\rho_{\rm DE}$, both scenarios | $2.133\times10^{62}$ to $2.16\times10^{116}$ | $6.310\times10^{61}$ to $2.16\times10^{116}$ | DD-LAMRANGE |
+| CJT cutoff against HS cutoff at $\xi_h=0.5$ | 14 per cent lower | 0.5 per cent higher | DD-QPCJT |
+
+The zeugons made by the annihilation change the two-component masses by less than 0.1 per cent, because the zeugons are
+still in equilibrium when the quasi-particles freeze out [ZR-TWOCOMP]. The width of the odd amplitude mode is
+$\Gamma_{\rm rel}=2.389211224279\,M$, 1.1946 times its mass [ZR-RELW]. The Born estimate of the self-interaction now
+uses the vector charges, $\alpha_{\rm V}=\alpha_\zeta q_{\rm V}^2=0.530144$ [ZR-BENCH].
+
+**Document.** Every section that contained a number or a statement resting on the estimate was rewritten: the subtitle
+and Sections 1, 2, 3, 4, 6, 7, 8 and 9 and both appendices. Section 7 has a new paragraph on the annihilation of the
+quasi-particles and the full Boltzmann system with the zeugons made by the annihilation; the figure of the yields was
+redrawn by the Wolfram program. Before the build, one sentence of the draft was removed: it compared the numbers of
+quasi-particles and zeugons at the freeze-out of the zeugons, and no report prints the yields at that point (rule E6).
+
+**Ledger.** 21 claims have new statements: DD-QP, DD-MULT, DD-QPCJT (which now also cites DP15, the Python check,
+so that it is checked in three languages), DD-XIEVOL, DD-SOLVER, DD-HEAVYQP, DD-LAMRANGE, DD-OVERSHOOT, AS-SVFORM,
+AS-TREE, ZR-NOCONV, ZR-CONV, ZR-QPONLY, ZR-SENS, ZR-TWOCOMP, ZR-TWOLAM, ZR-ACT, ZR-BENCH, ZR-UNIT, ZR-SOMMEST and
+ZR-RELENT. Three claims are new: QP-ANN (the annihilation of the quasi-particles; checks ZR15 in three languages),
+ZR-RELW (the width of $s_{\rm rel}$; ZR14 in three languages) and ZR-FULL (the full system; ZR07-rs, ZR07-wl,
+ZR09-wl). The notes of AS-SVFORM and AS-TREE name the sections of this document and of the comparison document
+that now cite them. The ledger has 232 claims.
+
+**Symbols.** The registry gained rows for $q_{\rm V}$, $q_{\rm A}$, $\alpha_{\rm V}$, $c_{\rm ann}$,
+$b_{\zeta\zeta}$, $\mathcal Q_{\zeta\zeta}$, $\mathcal Q_{\zeta a}$ and $\Gamma_{\rm rel}$, and for the names that the
+programs give them. The document no longer uses $\alpha_{\rm eff}$; the strength of the Yukawa potential between two
+quasi-particles is $\alpha_{\rm V}$.
+
+**Decisions.** (a) The annihilation enters the Boltzmann equations with its value for particles at rest at every
+temperature (AS-SVFORM). The terms of higher order in the relative velocity, of relative order $T_{\rm d}/M$, were not
+computed: two quasi-particles in motion collide at $\sqrt{\hat s}>2M$, above the energies, at most $2M$, for which the
+effective theory is meant. (b) All rates stay at tree level (AS-TREE), although $y_{\rm qp}^2/(4\pi)=1.36$; loop corrections, the
+Sommerfeld factor of the annihilation of the quasi-particles and the channels through the anomaly are NOT COMPUTED, and
+the document says so wherever a result depends on them. (c) The estimate is still named in the document, once, as the
+cross-section that the tree-level value exceeds by a factor of 12.49, so that a reader can see how large the change is.
+
+**Limits.** At tree level the quasi-particles alone cannot be the dark matter, because the zeugons that they leave add
+more than fifty times the observed density; whether loop corrections or non-perturbative effects change this is NOT
+COMPUTED.

@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:45
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 18:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1133,7 +1133,8 @@ LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 6.99925pt on input line 95.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
 (Font)              scaled to size 4.99947pt on input line 95.
- [5] [6]
+
+ignored: Infinite glue shrinkage found in box being split [5] [6]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
 (Font)              scaled to size 9.85492pt on input line 120.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
@@ -1157,21 +1158,20 @@ File: ../figures/dmde/fig_freezeout.pdf Graphic file (type pdf)
 <use ../figures/dmde/fig_freezeout.pdf>
 File: ../figures/dmde/fig_delta_neff.pdf Graphic file (type pdf)
 <use ../figures/dmde/fig_delta_neff.pdf>
- [18] [19] [20] [21] [22] [23]
+ [18] [19] [20] [21] [22] [23] [24] [25]
 File: ../figures/dmde/fig_zeugon_yields.pdf Graphic file (type pdf)
 <use ../figures/dmde/fig_zeugon_yields.pdf>
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 8.99994pt on input line 371.
+(Font)              scaled to size 8.99994pt on input line 390.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 6.29996pt on input line 371.
+(Font)              scaled to size 6.29996pt on input line 390.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
-(Font)              scaled to size 4.49997pt on input line 371.
-
-ignored: Infinite glue shrinkage found in box being split [24] [25] [26] [27] [28]
-[29] [30]
-ignored: Infinite glue shrinkage found in box being split [31]
-ignored: Infinite glue shr
-inkage found in box being split [32] [33] (./stage4_dmde.aux)
+(Font)              scaled to size 4.49997pt on input line 390.
+ [26] [27] [28]
+[29] [30] [31] [32] [33]
+ignored: Infinite glue shrinkage found in box being split [34]
+ignored: In
+finite glue shrinkage found in box being split [35] [36] (./stage4_dmde.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1182,10 +1182,10 @@ Package rerunfilecheck Info: File `stage4_dmde.out' has not changed.
 Here is how much of TeX's memory you used:
  16742 strings out of 468168
  309167 string characters out of 5432815
- 932606 words of memory out of 5000000
+ 943748 words of memory out of 5000000
  45238 multiletter control sequences out of 15000+600000
  636227 words of font info for 129 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  73i,11n,107p,2942b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on stage4_dmde.pdf (33 pages).
+Output written on stage4_dmde.pdf (36 pages).

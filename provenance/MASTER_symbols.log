@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 16:46
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  8 DEC 2026 18:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1362,14 +1362,12 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/b/n' will be
  [8]
 ignored: Infinite glue shrinkage found in box being split [9]
 ignored: Infinite glue shrinkage
- found in box being split [10]
-ignored: Infinite glue shrinkage found in box being split 
-[11]
+ found in box being split [10] [11]
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(0)/m/it' will be
-(Font)              scaled to size 8.99994pt on input line 418.
+(Font)              scaled to size 8.99994pt on input line 421.
 
-Overfull \hbox (2.67642pt too wide) in paragraph at lines 465--465
-[]|$[][][][][][]$\TU/DejaVuSerif.ttf(0)/m/n/10 , 
+Overfull \hbox (2.67642pt too wide) in paragraph at lines 468--468
+[][][][][][]$\TU/DejaVuSerif.ttf(0)/m/n/10 , 
  []
 
 
@@ -1388,11 +1386,14 @@ ignored: Infinite glue shrinkage
 found in box being split [19]
 ignored: Infinite glue shrinkage found in box being split [
 20]
-ignored: Infinite glue shrinkage found in box being split [21] [22]
-ignored: Infinite glue shri
-nkage found in box being split [23] [24] [25] [26]
+ignored: Infinite glue shrinkage found in box being split [21]
+ignored: Infinite glue shrinkage
+ found in box being split [22]
+ignored: Infinite glue shrinkage found in box being split 
+[23]
+ignored: Infinite glue shrinkage found in box being split [24] [25] [26]
 [27] [28] [29] [30]
-Underfull \hbox (badness 10000) in paragraph at lines 743--744
+Underfull \hbox (badness 10000) in paragraph at lines 750--751
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Lovelock-4+4-Nash.nb\TU/DejaVuSerif.ttf(0)/m/
 n/10.95 ), I12 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Einstein-Lovelock-7+1-Nash.nb
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 ), I13 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Eins
@@ -1400,33 +1401,32 @@ tein-Lovelock-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 743--744
+Underfull \hbox (badness 10000) in paragraph at lines 750--751
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Eternal.nb\TU/DejaVuSerif.ttf(0)/m/n/10.95 ),
  I15 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Generalized _Kronecker_Delta_4+4.nb\TU/
 DejaVuSerif.ttf(0)/m/n/10.95 ), I30 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 det-g.nb
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 ) and I31
  []
 
-
-Underfull \hbox (badness 1152) in paragraph at lines 754--755
+[31]
+Underfull \hbox (badness 1152) in paragraph at lines 761--762
 \TU/DejaVuSerif.ttf(0)/b/n/10.95 What they are. \TU/DejaVuSerif.ttf(0)/m/n/10.9
 5 I21 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 Pair_Creation_of_Universes_WaveFunctio
 nOfUniverse-4+4-Einstein-
  []
 
 
-Underfull \hbox (badness 7030) in paragraph at lines 754--755
+Underfull \hbox (badness 7030) in paragraph at lines 761--762
 \TU/DejaVuSerif.ttf(0)/m/it/10.95 Lovelock-Nash.nb\TU/DejaVuSerif.ttf(0)/m/n/10
 .95 ), I24 (\TU/DejaVuSerif.ttf(0)/m/it/10.95 WaveFunctionUniverse-4+4-Einstein
 -Lovelock-Nash.nb\TU/DejaVuSerif.ttf(0)/m/n/10.95 ) and I25
  []
 
-[31] [32]
-ignored: Infinite glue shrinkage found in box being split [33]
+[32] [33]
+ignored: Infinite glue shrinkage found in box being split [34]
 ignored: Infinite glue shr
-inkage found in box being split [34]
-ignored: Infinite glue shrinkage found in box being 
-split [35] [36] [37] [38] [39] (./MASTER_symbols.aux)
+inkage found in box being split [35] [36] [37] [38] [39] [40] (./MASTER_symbols
+.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1437,10 +1437,10 @@ Package rerunfilecheck Info: File `MASTER_symbols.out' has not changed.
 Here is how much of TeX's memory you used:
  16711 strings out of 468168
  307489 string characters out of 5432815
- 1072176 words of memory out of 5000000
+ 1087173 words of memory out of 5000000
  45203 multiletter control sequences out of 15000+600000
  636307 words of font info for 139 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 73i,11n,107p,2021b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 73i,11n,107p,2081b,502s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on MASTER_symbols.pdf (39 pages).
+Output written on MASTER_symbols.pdf (40 pages).

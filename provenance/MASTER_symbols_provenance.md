@@ -416,3 +416,34 @@ the dark-matter document, and $\kappa$, $\lambda$ are the short forms of $\kappa
 
 **Gate.** `python3 code/scripts/claims_gate.py provenance/MASTER_symbols.md` passes with 0 problems.
 
+# 19. Revision 8 of the dark-matter document: the computed annihilation of the quasi-particles
+
+**Why.** Revision 8 of the dark-matter document computes the annihilation of the quasi-particles at tree level, with
+the vector and axial charges of the quasi-particles under the zeugon, adds the zeugons that it makes to the Boltzmann
+equations, and computes the width of the odd amplitude mode. It needs new symbols, and it removes $\alpha_{\rm eff}$
+from that document.
+
+**Changes of the registry** (2026-12-08, between 18:20 and 18:30 PST).
+
+1. Section 5.8: the row of `QV`, `QA` now covers the dark-matter programs as well and names the symbols
+   $q_{\rm V}$, $q_{\rm A}$; three new rows name `qv`, `qa`, `qvs`, `qas`; `c_ann`, `b_zz`, `bZZ`, `bz`; and `alpha_v`.
+2. Section 5.9, row of $m_\sigma$ and the widths: $\Gamma_{\rm rel}$, the width of $s_{\rm rel}$ into a zeugon and an
+   axion, is added; the row of $\Gamma(\cdot)$ names it among the labelled widths.
+3. Section 5.9, row of the cross-sections: $\sigma_{\rm ann}$ itself is added beside its thermal average.
+4. Section 5.9, row of $U(r)$: the Yukawa potential acts between the vector charges, with a note of the strength
+   $\alpha_{\rm eff}$ used before revision 8.
+5. Section 5.9, four new rows: $q_{\rm V}$ and $q_{\rm A}$; $\alpha_{\rm V}$; $c_{\rm ann}$ and $b_{\zeta\zeta}$;
+   $\mathcal Q_{\zeta\zeta}$ and $\mathcal Q_{\zeta a}$; and the row of the Sommerfeld symbols names $\alpha_{\rm V}$ and
+   $b_{\zeta\zeta}$ among the other symbols.
+6. Section 7, collision row of $\sigma$: $\sigma_{\rm ann}$ is added to the labelled cross-sections.
+7. Section 9 records the three choices of notation and their reasons.
+
+**Checks of the notation.** Before the rows were written the dark-matter document was searched. It contains no
+$\alpha_{\rm eff}$; the label eff appears there only in $N_{\rm eff}$ and $\Delta N_{\rm eff}$. Its formulas write $b$
+and $c$ only with labels: $b_{\zeta\zeta}$ (11 times), $b_{\rm Som}$ (4), $c_{\rm ann}$ (10) and $c_{\rm PQ}$ (4), and
+$c$ once more as the label of $\Omega_c$. A first draft of two new rows called $Q_{\rm K}$ a charge; the comparison
+document defines $Q_{\rm K}$ and $q_{\rm K}$ as the fermions of the composite-axion model of Kim, and the rows were
+corrected before the gate was run.
+
+**Gate.** `python3 code/scripts/claims_gate.py provenance/MASTER_symbols.md`: 0 problems (232 ledger entries, 591
+checks PASS).
