@@ -1,0 +1,4 @@
+CHECK OP01 PASS  Dirac gap {0., 0.238974}
+CHECK OP02 PASS  phases at 1.41, 1.42: {{True, False, False}, {False, True, True}}, points with all three: 0
+CHECK OP03 PASS  V {-0.0446176, -0.0446176}
+3/3 checks PASS
