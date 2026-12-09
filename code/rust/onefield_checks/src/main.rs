@@ -473,13 +473,23 @@ fn reheat(m: f64, hi: f64, gam: f64, rtol: f64, gd: &dyn Fn(f64) -> f64, jf: &dy
             .map(|j| (y5[j] - y4[j]).abs() / (1e-300 + rtol * y[j].abs().max(y5[j].abs())))
             .fold(0.0f64, f64::max);
         if err <= 1.0 {
+            let (n0, y0) = (n, y);
             n += h;
             y = y5;
             let a = n.exp();
             let tn = (y[1] / a.powi(4) / cr).powf(0.25);
             tpk = tpk.max(tn);
             if trh < 0.0 && y[1] / a >= y[0] {
-                trh = tn;
+                // interpolate ln(rho_R/rho_phi) and ln T linearly in N to the crossing
+                let a0 = n0.exp();
+                if y0[1] > 0.0 {
+                    let t0 = (y0[1] / a0.powi(4) / cr).powf(0.25);
+                    let (g0, g1) = ((y0[1] / a0 / y0[0]).ln(), (y[1] / a / y[0]).ln());
+                    let w = g0 / (g0 - g1);
+                    trh = (t0.ln() + w * (tn.ln() - t0.ln())).exp();
+                } else {
+                    trh = tn;
+                }
             }
         }
         h = 0.02f64.min(h * 5.0f64.min(0.2f64.max(0.9 * (err + 1e-300).powf(-0.2))));
@@ -787,11 +797,9 @@ fn main() {
             parts.push(format!("{}: {}", name, txt.join(", ")));
         }
         check("SG01", okf && sumcf_ok, format!("closed widths = explicit polarization sums (aa, Z a, Z Z), sum_X C_X F_X = M_zeta^2 in every row, pair channel closed; {}", parts.join("; ")));
-        let tdec = |lam: f64| -> f64 {
-            let m = 0.345993 * lam;
-            (gmin * m / ((PI * PI * 106.75 / 90.0).sqrt() * m * m / 2.435e18)).sqrt()
-        };
-        check("SG02", gmin > 0.1 && tdec(2e18) > 0.1, format!("Gamma/m between {:.4} and {:.4}; Gamma = H at T = {:.3e} m_sigma (Lambda_UV = 1e13 GeV) and {:.4} m_sigma (2e18 GeV) for the slowest mode", gmin, gmax, tdec(1e13), tdec(2e18)));
+        // the Hubble rate after inflation never exceeds H_I < 2.6e-6 Delta_L (isocurvature bound); slowest mode: KS sigma_L
+        let ratio_hi = gmin * 0.345993 / (2.6e-6 * 0.206256);
+        check("SG02", gmin > 0.1 && ratio_hi > 1e4, format!("Gamma/m between {:.4} and {:.4}; the smallest width exceeds the largest Hubble rate after inflation, 2.6e-6 Delta_L, by {:.3e}: no relic", gmin, gmax, ratio_hi));
     }
 
 

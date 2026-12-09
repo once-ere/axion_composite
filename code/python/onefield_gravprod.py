@@ -34,7 +34,7 @@ CHECKS (reports/onefield_gravprod_python.txt)
         spin-summed Dirac-pair amplitude, whereas this program weights it 22.5 (two Weyl fields make one Dirac pair, and
         each f fbar pair is counted once); the factor 1.47 is 1.48 from that weight times 0.99 from the statistics
   GP07  reheating by the decay of the inflaton (non-instantaneous): rho_phi = 3 Mbar^2 H_I^2 at the end of inflation decays
-        at the rate Gamma_phi into radiation; T_rh is defined by H = Gamma_phi in a radiation universe at T_rh.
+        at the rate Gamma_phi into radiation; T_rh is the temperature at which rho_R = rho_phi (interpolated in N).
         In N = ln a: dPhi/dN = -(Gamma/H) Phi, dR/dN = (Gamma/H) Phi a, dX/dN = a^3 gamma_D(T)/H, with Phi = rho_phi a^3,
         R = rho_R a^4, X = n_chi a^3 (adaptive Dormand-Prince 5(4)); after Gamma/H > 60 the radiation-era J finishes it.
         Error control on Phi and R; X follows with the same steps, at most 0.02 in N. Checks: two tolerances agree; for
@@ -382,7 +382,8 @@ check("GP06", dev < 1e-5 and abs(b45q / pub - 1) < 1e-9 and abs(b22m / (24 * (4 
       f"{AS['F'] / AS['S']:.4f} : {AS['V'] / AS['S']:.4f}, published amplitudes agree to {dev:.1e}; reaction rate per Dirac final "
       f"pair beta = {b22m:.6e} (weight 22.5, Maxwell-Boltzmann, this program), {b22q:.6e} (22.5, quantum), {b45m:.6e} (45, "
       f"Maxwell-Boltzmann), {b45q:.9e} (45, quantum) = published 11351 pi^3/20736000 = {pub:.9e}; weight factor "
-      f"{b45m / b22m:.4f}, statistics factor {b45q / b45m:.4f}")
+      f"{b45m / b22m:.4f}, statistics factor {b45q / b45m:.4f} with weight 45 and {b22q / b22m:.4f} with weight 22.5; "
+      f"published / ours with quantum statistics = {b45q / b22q:.4f}")
 
 # ---------------------------------------------------------------- GP07, GP08: reheating by inflaton decay (units Mbar = 1)
 DP_C = [0.0, 1 / 5, 3 / 10, 4 / 5, 8 / 9, 1.0, 1.0]
@@ -408,7 +409,7 @@ def gam_d(t):
     return math.exp(LFT[k] + w * (LFT[k + 1] - LFT[k])) * CH * t**5
 
 
-def reheat(m, hi, gam, rtol=1e-9):
+def reheat(m, hi, gam, rtol=1e-9, hmax=0.02):
     """one Majorana species of mass m, inflaton decay rate gam (units Mbar); returns (Y = n/s, T_peak, T_rh) with T_rh
     the temperature when rho_R first equals rho_phi"""
     c_r = math.pi**2 * GS / 30
@@ -437,13 +438,20 @@ def reheat(m, hi, gam, rtol=1e-9):
         # error control on the background (Phi, R) only; X follows it with the same fifth-order steps, at most 0.02 in N
         err = max(abs(y5[j] - y4[j]) / (1e-300 + rtol * max(abs(y[j]), abs(y5[j]))) for j in range(2) if y5[j] != 0 or y[j] != 0)
         if err <= 1.0:
+            n0, y0 = n, y
             n, y = n + h, y5
             a = math.exp(n)
             tnow = (y[1] / a**4 / c_r) ** 0.25
             tpk = max(tpk, tnow)
             if trh is None and y[1] / a >= y[0]:
-                trh = tnow
-        h = min(0.02, h * min(5.0, max(0.2, 0.9 * (err + 1e-300) ** -0.2)))
+                # interpolate ln(rho_R/rho_phi) and ln T linearly in N to the crossing
+                a0 = math.exp(n0)
+                t0 = (y0[1] / a0**4 / c_r) ** 0.25
+                g0 = math.log(y0[1] / a0 / y0[0]) if y0[1] > 0 else -1e300
+                g1 = math.log(y[1] / a / y[0])
+                w = g0 / (g0 - g1) if y0[1] > 0 else 1.0
+                trh = math.exp(math.log(t0) + w * (math.log(tnow) - math.log(t0))) if y0[1] > 0 else tnow
+        h = min(hmax, h * min(5.0, max(0.2, 0.9 * (err + 1e-300) ** -0.2)))
     a = math.exp(n)
     tend = (y[1] / a**4 / c_r) ** 0.25
     s_end = (2 * math.pi**2 / 45) * GS * tend**3
@@ -467,14 +475,15 @@ hi1 = HIS[2] / MPL
 g_test = 1e-3 * hi1
 ya, tpa, tra = reheat(m1, hi1, g_test, 1e-8)
 yb, tpb, trb = reheat(m1, hi1, g_test, 1e-10)
+yc = reheat(m1, hi1, g_test, 1e-10, 0.005)[0]
 # analytic peak for Gamma << H_I: rho_R = (2/5)(Gamma/H_I) 3 H_I^2 (a^-3/2 - a^-4), largest at a^(5/2) = 8/3
 rho_pk = 0.4 * 3 * g_test * hi1 * ((3 / 8) ** 0.6 - (3 / 8) ** 1.6)
 tpk_an = (rho_pk / (math.pi**2 * GS / 30)) ** 0.25
 yi, tpi, tri = reheat(m1, hi1, hi1, 1e-9)
 tmax1 = rows[2][2] / MPL
 yinst = m1**3 * J(tmax1 / m1)
-check("GP07", abs(ya / yb - 1) < 1e-3 and abs(tpa / tpk_an - 1) < 0.01 and tpi < tmax1,
-      f"m_a = 1 eV, lighter species, Gamma_phi = 1e-3 H_I: Y = {ya:.6e} (rtol 1e-8), {yb:.6e} (1e-10); T_rh = "
+check("GP07", abs(ya / yb - 1) < 1e-3 and abs(yc / yb - 1) < 1e-2 and abs(tpa / tpk_an - 1) < 0.01 and tpi < tmax1,
+      f"m_a = 1 eV, lighter species, Gamma_phi = 1e-3 H_I: Y = {ya:.6e} (rtol 1e-8), {yb:.6e} (1e-10), {yc:.6e} (1e-10, steps of at most 0.005 instead of 0.02 in N); T_rh = "
       f"{tra / m1:.4f} M, largest temperature {tpa / m1:.5f} M, analytic {tpk_an / m1:.5f} M; Gamma_phi = H_I: largest "
       f"temperature {tpi / tmax1:.4f} T_max, Y = {yi:.4e}, {yi / yinst:.3f} of instantaneous thermalization at T_max")
 

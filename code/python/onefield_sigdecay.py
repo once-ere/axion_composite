@@ -17,7 +17,7 @@ CHECKS (reports/onefield_sigdecay_python.txt)
         sum_X C_X F_X = M_zeta^2 of the table
   SD02  the three closed forms against explicit polarization vectors and two-body phase space, all rows and modes
   SD03  widths for the four rows; which channels are open; decay into quasi-particle pairs closed (HS at threshold)
-  SD04  lifetimes at Lambda_UV = 1e13 and 2e18 GeV, and the temperature at which the decay rate equals the expansion rate
+  SD04  lifetimes at Lambda_UV = 1e13 and 2e18 GeV, and the smallest width against the largest Hubble rate after inflation
 """
 import math
 import os
@@ -142,13 +142,13 @@ HBAR = 6.582119569e-25
 MPL, GSTAR = 2.435e18, 106.75
 lt = [HBAR / (gmin * smin[2] * lam) for lam in (1e13, 2e18)]
 ratio = [gmin * smin[2] * lam / (math.sqrt(math.pi**2 * GSTAR / 90) * (smin[2] * lam) ** 2 / MPL) for lam in (1e13, 2e18)]
-# Gamma/H grows like 1/T^2 in radiation domination, so Gamma = H at T_d = m_sigma sqrt(Gamma/H at T = m_sigma)
-tdec = [math.sqrt(x) for x in ratio]
-check("SD04", gmin > 0.1 and all(t > 0.1 for t in tdec),
-      f"slowest: {smin[0]} sigma_{smin[1]}, Gamma/m = {gmin:.4e} (every mode is a broad resonance, Gamma/m between "
-      f"{gmin:.2f} and the largest of SD03); lifetime {lt[0]:.3e} s at Lambda_UV = 1e13 GeV and {lt[1]:.3e} s at 2e18 GeV; "
-      f"Gamma/H at T = m_sigma (g* = 106.75) = {ratio[0]:.3e} and {ratio[1]:.3e}, so Gamma = H at T = {tdec[0]:.3e} m_sigma "
-      f"and {tdec[1]:.4f} m_sigma: the modes decay while still about as abundant as radiation and leave no relic")
+# the Hubble rate after inflation never exceeds H_I < 2.6e-6 Delta_L (isocurvature bound, check IS of Stage 4)
+dl_slow = next(r["dl"] for n, r, _ in ROWS if n == smin[0])
+ratio_hi = gmin * smin[2] / (2.6e-6 * dl_slow)
+check("SD04", gmin > 0.1 and ratio_hi > 1e4,
+      f"slowest: {smin[0]} sigma_{smin[1]}, Gamma/m = {gmin:.4e} (every mode is a broad resonance); lifetime {lt[0]:.3e} s at "
+      f"Lambda_UV = 1e13 GeV and {lt[1]:.3e} s at 2e18 GeV; Gamma exceeds the largest Hubble rate after inflation, "
+      f"2.6e-6 Delta_L, by {ratio_hi:.3e}, so the modes decay at once and leave no relic")
 
 with open(os.path.join(ROOT, "reports", "onefield_sigdecay_python.txt"), "w") as f:
     f.write("Decays of the amplitude modes, one-field set C, Python\n" + "\n".join(OUT) + "\n")

@@ -38,14 +38,15 @@ to 8 is used.
    expansion rate and its field started within about $10^{-22}$ of the top of its potential (Section 5) [C:OF-DMDE].
 
 The reader is assumed to know the Friedmann equation and the Lagrangian of a scalar field. Every other notion is defined
-where it is first used and again in Appendix A; every symbol is listed in Appendix B.
+where it is first used and again in Appendix A; every symbol is defined where it first appears and listed in Appendix B.
 
 **How the statements are checked.** [Def] Every statement of physics carries a tag: C:ID for a statement computed by the
 programs of the project (ID names the claim in ledger/claims.csv, which lists its checks, languages and programs, all of
 which pass), A:ID for an assumption, R:ID for a cited result and Def for a definition or a step shown in the text. Cited
 constants are tagged CI-PDG (Particle Data Group), CI-PLANCK (Planck satellite), CI-LYA (Lyman-alpha forest) and CI-GSTAR
-(numbers of relativistic species). The claims of this revision are checked by code/python/onefield_dmde.py and
-code/wolfram/onefield_dmde.wl, with the same checks DM01 to DM06 in both [C:OF-DMDE].
+(numbers of relativistic species). The claims of the first revision are checked by code/python/onefield_dmde.py and
+code/wolfram/onefield_dmde.wl, with the same checks DM01 to DM06 in both [C:OF-DMDE]; the programs of the later sections are
+listed in Section 7.
 
 # 2. The dark sector in one page
 
@@ -64,7 +65,7 @@ benchmark set C (contact coupling $\kappa=1.3$, zeugon coupling $\lambda=0.05$) 
 [C:OF-SF] The quasi-particle masses are the CJT gaps at the smallest momentum, the amplitude-mode masses those of the
 scaled CJT family, and the axion mass is to first order in $g6=G_6\Lambda_{\rm UV}^5$, the coupling of the six-field term
 [C:OF-SF]. The axion decay constant is $f_a=0.017616\,\Lambda_{\rm UV}$ [C:OF-SF]. The amplitude modes are heavier than
-two zeugons and decay into them, which is not computed here.
+two zeugons and decay at once into axions and zeugons (Section 4) [C:OF-SIGDECAY].
 
 # 3. The axion as dark matter
 
@@ -185,8 +186,12 @@ candidate: any zeugons made in the early universe turn into relativistic axions 
 $B_X\sigma_X(\partial a)^2+A_X\sigma_X\mathcal Z\!\cdot\!\partial a+C_X\sigma_X\mathcal Z\!\cdot\!\mathcal Z$, with
 $c_{\rm L}=f_a/F_{\rm L}^2$, $c_{\rm R}=-2f_a/F_{\rm R}^2$, $B_X=F_Xc_X^2$, $A_X=4F_Xc_Xq_Xg_\zeta$ and $C_X=4F_Xq_X^2g_\zeta^2$;
 the last coefficients add up to the zeugon mass, $\sum_XC_XF_X=M_\zeta^2$ [C:OF-SIGDECAY]. Each amplitude mode is heavier
-than two zeugons and, in every method, no heavier than two of its own quasi-particles (HS sits exactly at that threshold),
-so it decays into two axions, a zeugon and an axion, or two zeugons, with the widths, for $m=m_{\sigma X}$ and
+than two zeugons and, in every method, no heavier than two of its own quasi-particles (HS sits exactly at that threshold;
+for CJT in the Feynman gauge $\sigma_{\rm L}$ lies only 0.4 per cent below it, within the uncertainty of the CJT gaps, which
+are not pole masses) [C:OF-SIGDECAY]. The heavier mode $\sigma_{\rm R}$ lies above $2\Delta_{\rm L}$ in every row, and
+$\sigma_{\rm R}\to\Psi_{\rm L}\Psi_{\rm L}$ is closed here only because the mixing of $\sigma_{\rm L}$ and $\sigma_{\rm R}$ is
+NOT COMPUTED (Stage 3); with couplings this large that mixing need not be small [C:OF-SIGDECAY]. With the vertices above,
+which rest on the common kinetic coefficient [A:AS-DERIV], each mode decays into two axions, a zeugon and an axion, or two zeugons, with the widths, for $m=m_{\sigma X}$ and
 $M=M_\zeta$ [C:OF-SIGDECAY]:
 $$\Gamma_{aa}=\frac{B_X^2m^3}{32\pi},\qquad \Gamma_{\mathcal Za}=\frac{A_X^2(m^2-M^2)^3}{64\pi m^3M^2},\qquad
 \Gamma_{\mathcal Z\mathcal Z}=\frac{C_X^2}{8\pi m}\sqrt{1-\frac{4M^2}{m^2}}\Big[2+\frac{(m^2-2M^2)^2}{4M^4}\Big].$$
@@ -202,18 +207,21 @@ $10^{-15}$. The total widths are
 
 [C:OF-SIGDECAY] The amplitude modes are therefore broad resonances, with widths of the order of their masses, and not
 particles in any useful sense; a width this large also means that the lowest order of perturbation theory used here gives
-only the size of the effect [C:OF-SIGDECAY]. For the slowest mode the decay rate equals the expansion rate at
-$T=283\,m_\sigma$ for $\Lambda_{\rm UV}=10^{13}$ GeV and at $T=0.63\,m_\sigma$ for $2\times10^{18}$ GeV, so they leave no relic
-[C:OF-SIGDECAY].
+only the size of the effect [C:OF-SIGDECAY]. Every width is at least $0.39\,m_{\sigma X}$, while the Hubble rate after
+inflation never exceeds $H_I<2.6\times10^{-6}\Delta_{\rm L}$ (Section 3.3) [C:OF-ISOCURV], so any amplitude mode decays at
+once and none is left [C:OF-SIGDECAY].
 
 **What this requires of the early universe.** [A:AS-NOTHERM] At the cutoffs of Section 3 the lighter quasi-particle weighs
-between $1.9\times10^{12}$ and $3.5\times10^{17}$ GeV [C:OF-DMDE] and the other $\Delta_{\rm R}/\Delta_{\rm L}=1.54$ times more [C:OF-SF]. Their relic density after a thermal freeze-out is NOT COMPUTED for this model;
-particles this heavy annihilate too slowly to reach the observed density, so the axion scenario assumes that the dark
-sector was never in thermal equilibrium at a temperature comparable with their masses [A:AS-NOTHERM]. The gravitational
+between $1.9\times10^{12}$ and $3.5\times10^{17}$ GeV [C:OF-DMDE] and the other $\Delta_{\rm R}/\Delta_{\rm L}=1.54$ times more [C:OF-SF]. A thermal freeze-out gives the observed density only at
+$\Lambda_{\rm UV}$ near $10^5$ GeV (end of this section) [C:OF-THERMAL]; since the annihilation rate falls as the square of
+the mass, particles this heavy would leave far more, so the axion scenario assumes that the dark sector was never in
+thermal equilibrium at a temperature comparable with their masses [A:AS-NOTHERM]. The gravitational
 production of Stage 5B assumes a radiation era that starts with an expansion rate above the mass. Here the isocurvature
 bound of Section 3.3 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of the lighter mass [C:OF-ISOCURV], so the
 expansion never reaches the masses of these particles. Their production during inflation is then suppressed by a factor of
-order $e^{-2\pi\Delta_{\rm L}/H_I}$, below $e^{-2.4\times10^6}$ [Def]. **Production by graviton exchange after inflation.** [Def] After inflation the hot Standard Model plasma, of temperature
+order $e^{-2\pi\Delta_{\rm L}/H_I}$, below $e^{-2.4\times10^6}$ [Def].
+
+**Production by graviton exchange after inflation.** [Def] After inflation the hot Standard Model plasma, of temperature
 $T$, makes the quasi-particles through a virtual graviton, SM SM $\to$ graviton $\to\chi\chi$. Here $\chi$ is either
 quasi-particle, a Majorana fermion of mass $M$, and $\bar M=2.435\times10^{18}$ GeV is the reduced Planck mass [Def]. The cross-section
 follows from the energy-momentum tensors of 4 real scalars, 45 Weyl fermions and 12 gauge bosons (the Standard Model above
@@ -223,8 +231,13 @@ volume and time is $0.01154\,T^8/\bar M^4$ for $T\gg M$ [C:OF-GRAVPROD]; the pub
 The squared amplitudes of each initial species agree with the published ones [C:OF-GRAVPROD]; the factor is $1.48$ from
 counting, because the published rate gives each of the 45 Weyl fermions the spin-summed amplitude of a whole Dirac pair while
 we count 22.5 Dirac pairs, each fermion-antifermion pair once, times $0.99$ from Bose-Einstein and Fermi-Dirac statistics
-[C:OF-GRAVPROD]. With both changes our program reproduces the published coefficient exactly [C:OF-GRAVPROD]. We keep our
-counting; scaling the rate to the published one moves the temperature limits below by at most 8 per cent [C:OF-GRAVPROD]. For reheating at a temperature $T_{\rm rh}$, followed by radiation domination with $g_*=106.75$
+with the published counting [C:OF-GRAVPROD]. In our counting the relative weights of scalar, fermion and vector are
+$1:6:12$ per real scalar, Dirac fermion and gauge boson, the coefficients of the trace anomaly, so the Standard Model counts
+$4+22.5\times6+12\times12=283$ against the published $418$ [Def]. With our counting quantum statistics raises our rate by
+4 per cent, and the published rate is $1.41$ times ours with quantum statistics included [C:OF-GRAVPROD]. With both changes our program reproduces the published coefficient exactly [C:OF-GRAVPROD]. We keep our
+counting; scaling the rate to the published one moves the temperature limits below by at most 8 per cent [C:OF-GRAVPROD].
+
+For reheating at a temperature $T_{\rm rh}$, followed by radiation domination with $g_*=106.75$
 [A:AS-INSTRH], the yield of one species is
 $$
 Y_\chi=\frac{n_\chi}{s}=\Big(\frac{M}{\bar M}\Big)^3 J\Big(\frac{T_{\rm rh}}{M}\Big),
@@ -254,7 +267,7 @@ gradually. We solve $\dot\rho_\phi=-3H\rho_\phi-\Gamma_\phi\rho_\phi$, $\dot\rho
 $\dot n_\chi=-3Hn_\chi+\gamma_\chi(T)$ together, with $\gamma_\chi$ the production rate of the section above, and define
 $T_{\rm rh}$ as the temperature at which $\rho_R=\rho_\phi$ [C:OF-REHEAT]. For $\Gamma_\phi\ll H_I$ the largest temperature
 follows from $\rho_R^{\rm max}=\frac65\big[(\tfrac38)^{3/5}-(\tfrac38)^{8/5}\big]\Gamma_\phi H_I\bar M^2$, which the program
-reproduces to $10^{-4}$ [C:OF-REHEAT]. Even with $\Gamma_\phi=H_I$ the plasma reaches only $0.58\,T_{\rm max}$, and the yield
+reproduces to $10^{-3}$ in the density, the size of the correction of order $\Gamma_\phi/H_I$ [C:OF-REHEAT]. Even with $\Gamma_\phi=H_I$ the plasma reaches only $0.58\,T_{\rm max}$, and the yield
 is $0.047$ of the instantaneous one at $m_a=1$ eV [C:OF-REHEAT]. With $H_I$ at the isocurvature bound the quasi-particles
 then give $\Omega h^2=1.8\times10^{-7}$, $1.8\times10^{-3}$ and $6.6\times10^{-4}$ at $m_a=10^{-5}$, $1$ and $100$ eV for the
 fastest decay, and only at $m_a=1$ eV does the 1 per cent limit bite, at $T_{\rm rh}\le1.7\times10^{12}$ GeV $=0.28\,\Delta_{\rm L}$
@@ -347,7 +360,7 @@ Such an axion cannot also be the dark matter, which needs a mass above $2\times1
 | component | candidate | status |
 |:--|:--|:--|
 | dark matter | the axion, by misalignment | works for $2\times10^{-20}$ to $100$ eV with $\Lambda_{\rm UV}<M_{\rm Pl}$ [C:OF-DMDE]; needs a tiny $g6$ [C:OF-DMDE] |
-| dark matter | the quasi-particles | stable [C:OF-COOPER]; relic density NOT COMPUTED |
+| dark matter | the quasi-particles | stable [C:OF-COOPER]; graviton exchange makes at most 43 per cent of it [C:OF-GRAVPROD]; a thermal freeze-out gives all of it at $\Lambda_{\rm UV}=4.1\times10^4$ to $8.4\times10^4$ GeV [C:OF-THERMAL] |
 | dark matter | the zeugon | decays into three axions [C:OF-ZDECAY] |
 | dark energy | the vacuum energy | wrong sign and $10^{97}$ to $10^{118}$ times too large [C:OF-DMDE] |
 | dark energy | an axion at the hilltop | only with a mass and an initial angle tuned finely [C:OF-DMDE] |
@@ -364,13 +377,16 @@ field at rest [A:AS-NOKICK]; a dark sector never hot enough to make its heavy pa
 reduced Planck mass [A:AS-SUBPL]; the cutoff counting of the zero-point energy [A:AS-ZPCUT]; no explicit breaking of
 $\mathrm U(1)_{\rm V}$ beyond the six-field term [A:AS-PQQUAL].
 
-**Computed later** (Python and Wolfram Language, checks ZD01 to ZD05 and IS01 to IS03): the decay of the zeugon into
+**Computed later** (Python with the Wolfram Language or Rust; checks ZD01 to ZD05 and IS01 to IS03): the decay of the zeugon into
 three axions [C:OF-ZDECAY]; the isocurvature bound on the Hubble rate during inflation [C:OF-ISOCURV]; the production of
 the heavy particles by graviton exchange after an instantaneous reheating (checks GP01 to GP06, WG01, WG02, RG01 to RG03)
-[C:OF-GRAVPROD] and during reheating by inflaton decay (GP07, GP08, RG04) [C:OF-REHEAT].
+[C:OF-GRAVPROD] and during reheating by inflaton decay (GP07, GP08, RG04) [C:OF-REHEAT]; the decays of the amplitude
+modes (SD01 to SD04, SG01, SG02) [C:OF-SIGDECAY]; the thermal quasi-particles (TH01 to TH06, RT01 to RT05) [C:OF-THERMAL].
 
 **NOT COMPUTED**: the decay of the amplitude modes beyond the lowest order (their widths are of the order of their
-masses); the production of the heavy particles during preheating or any reheating other than instantaneous thermalization and
+masses); the mixing of $\sigma_{\rm L}$ and $\sigma_{\rm R}$, and with it $\sigma_{\rm R}\to\Psi_{\rm L}\Psi_{\rm L}$; the pole masses
+of the quasi-particles; the Sommerfeld factor, bound states and final states with an amplitude mode in the thermal
+scenario; the production of the heavy particles during preheating or any reheating other than instantaneous thermalization and
 perturbative decay at a constant rate; the thermal scenario beyond the lowest order; the change of
 $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
 
@@ -404,3 +420,13 @@ $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond 
 | $\Delta_{\rm L}$, $M_\zeta$, $\sigma_{\rm L}$, $\sigma_{\rm R}$ | quasi-particle L mass, zeugon mass, amplitude modes |
 | $\kappa$, $\lambda$ | couplings of Stage 3 |
 | $\varepsilon$, $w_0$ | distance of the start from the hilltop, equation of state today |
+| $\Delta_{\rm R}$, $\Delta_X$ ($X=\rm L,R$) | quasi-particle R mass; mass of the quasi-particle of type $X$ |
+| $\phi_X$, $\theta_X$, $Z_X$, $F_X$, $q_X$, $g_\zeta$ | pair field of channel $X$, its phase, kinetic coefficient, decay constant $F_X^2=2Z_X\Delta_X^2$, zeugon charge of the Weyl field of channel $X$ ($q_{\rm L}=2$, $q_{\rm R}=1$), zeugon gauge coupling |
+| $m_{\sigma X}$, $c_X$, $A_X$, $B_X$, $C_X$ | mass of the amplitude mode $\sigma_X$; $\theta_X=c_Xa$ in the unitary gauge; its couplings to a zeugon and an axion, to two axions, to two zeugons |
+| $\Gamma$, $\Gamma_{aa}$, $\Gamma_{\mathcal Za}$, $\Gamma_{\mathcal Z\mathcal Z}$ | decay width; partial widths of an amplitude mode |
+| $\chi$, $M$, $\bar M$ | either quasi-particle in the graviton-exchange section, its mass, reduced Planck mass $2.435\times10^{18}$ GeV |
+| $H_I$, $T_{\rm rh}$, $T_{\rm max}$ | Hubble rate during inflation; reheating temperature; its largest value allowed by the isocurvature bound |
+| $J$, $Y_\chi$ | yield integral; number density of one species divided by the entropy density |
+| $\rho_\phi$, $\rho_R$, $\Gamma_\phi$ | energy densities of inflaton and radiation after inflation; decay rate of the inflaton |
+| $\Psi_X$, $T'$, $\xi_h$, $g_d$ | Majorana field of quasi-particle $X$; dark temperature; $T'/T$ at the hot epoch; dark degrees of freedom then ($5.5$) |
+| $\langle\sigma v\rangle$, $\Delta N_{\rm eff}$ | thermally averaged annihilation rate; extra effective number of neutrino species |

@@ -511,7 +511,8 @@ into three through a virtual amplitude mode, with $\Gamma/M_\zeta$ between $3\ti
 three methods and two gauges, the two amplitude modes nearly cancelling [C:OF-ZDECAY]. Its lifetime is below $10^{-26}$ s
 at every cutoff of Section 6.1 [C:OF-ZDECAY], so it is not dark matter. The amplitude modes decay into two axions, a
 zeugon and an axion, or two zeugons, with widths between $0.39$ and $1.7$ times their masses: they are broad resonances and
-leave no relic [C:OF-SIGDECAY]. The axion scenario therefore assumes a dark sector that was never hot enough to make these
+leave no relic [C:OF-SIGDECAY]. The mixing of the two modes, which would open $\sigma_{\rm R}\to\Psi_{\rm L}\Psi_{\rm L}$,
+is not computed. The axion scenario therefore assumes a dark sector that was never hot enough to make these
 particles [A:AS-NOTHERM]. If instead the dark sector was once hot, at a temperature $\xi_h$ times that of the Standard Model
 [A:AS-DARKEQ], the two quasi-particles freeze out by annihilating into axions and zeugons and make all the dark matter at
 $\Lambda_{\rm UV}=4.1\times10^4$ GeV for $\xi_h=1$ and $8.4\times10^4$ GeV for $\xi_h=0.3$, with $\Delta N_{\rm eff}=0.26\,\xi_h^4$
@@ -521,7 +522,8 @@ $e^{-2\pi\Delta_{\rm L}/H_I}$ [Def]; after inflation the Standard Model plasma m
 instantaneous reheating at $T_{\rm rh}$ followed by radiation domination [A:AS-INSTRH] the computed yield of each species
 is $Y=(M/\bar M)^3J(T_{\rm rh}/M)$, with $J=1.7\times10^{-5}$ at $T_{\rm rh}=M$ [C:OF-GRAVPROD]; our rate is $1.47$
 times below the published one [40], a factor $1.48$ from the published count of 45 fermions, each with the amplitude of a
-Dirac pair (we count 22.5 Dirac pairs), and $0.99$ from quantum statistics; with both our program gives the published
+Dirac pair (we count 22.5 Dirac pairs), and $0.99$ from quantum statistics with that counting (with ours, quantum
+statistics raises our rate by 4 per cent, so the published rate is 1.41 times ours); with both our program gives the published
 coefficient exactly, and scaling to it moves the limits below by at most 8 per cent [C:OF-GRAVPROD]. The isocurvature bound caps the reheating temperature at $T_{\rm max}=(90/\pi^2g_*)^{1/4}(\bar MH_I)^{1/2}$
 [Def]; at $T_{\rm rh}=T_{\rm max}$ the two quasi-particles give $\Omega h^2=0.0099$, $0.051$ and $0.0075$ at
 $m_a=10^{-5}$, $1$ and $100$ eV and nothing at the lightest mass [C:OF-GRAVPROD]. They never exceed the observed density,

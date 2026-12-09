@@ -927,7 +927,7 @@ in `code/rust/onefield_checks` integrate the inflaton, radiation and quasi-parti
 adaptive Dormand-Prince 5(4) step under [A:AS-PERTDECAY]. A first version controlled the error of the quasi-particle number
 too; because that number starts at zero and its source rises like $e^{-2M/T}$, the step size collapsed and the run stalled.
 The final version controls the error of the two energy densities only and caps the step at 0.02 e-folds; two tolerances then
-agree to $10^{-6}$ [C:OF-REHEAT]. Python and Rust agree on the limit $T_{\rm rh}\le1.681\times10^{12}$ GeV at $m_a=1$ eV
+agree to $10^{-6}$ [C:OF-REHEAT]. Python and Rust agree on the limit $T_{\rm rh}\le1.692\times10^{12}$ GeV at $m_a=1$ eV
 [C:OF-REHEAT].
 
 **Decays of the amplitude modes (2026-12-09).** [Def] `code/python/onefield_sigdecay.py` (SD01 to SD04) and SG01, SG02 in
@@ -949,3 +949,19 @@ the cancelling longitudinal amplitudes spoils the ratio; the check now stops at 
 was tested on a standard particle of 100 GeV with $\langle\sigma v\rangle=2.2\times10^{-26}$ cm$^3$/s, which gives
 $\Omega h^2=0.099$ at $g_*=106.75$ [C:OF-THERMAL]. The couplings $(\Delta_X/F_X)^2/4\pi$ are $2.3$ and $3.6$, so the result is
 an order-of-magnitude estimate [C:OF-THERMAL].
+
+**Independent audit of 5e5ef30 to 4992258 (2026-12-09).** [Def] Two independent reviewers re-derived the results of these
+commits. No computed number changed by more than its quoted precision; the corrections were these. (1) $T_{\rm rh}$ was
+taken at the first step after $\rho_R$ passed $\rho_\phi$; it is now interpolated in the number of e-folds, which moves
+the limit at $m_a=1$ eV from $1.681$ to $1.692\times10^{12}$ GeV in both languages [C:OF-REHEAT]. (2) The program
+reproduces the analytic peak density to $10^{-3}$, not $10^{-4}$ as first written [C:OF-REHEAT]; GP07 now also halves the
+largest step of the quasi-particle number, which the tolerance check did not test [C:OF-REHEAT]. (3) The factor $0.99$ from
+quantum statistics holds with the published counting; with ours, quantum statistics raises the rate by 4 per cent, and the
+published rate is $1.41$ times ours, as the text now states [C:OF-GRAVPROD]. (4) The amplitude-mode paragraph now says that
+$\sigma_{\rm R}$ lies above $2\Delta_{\rm L}$ and that the decay $\sigma_{\rm R}\to\Psi_{\rm L}\Psi_{\rm L}$ is closed only
+because the mixing of the two modes is not computed, and it replaces the temperatures at which the decay rate equals the
+expansion rate, which lie outside the range of the model, by the comparison of the smallest width with the largest Hubble
+rate after inflation [C:OF-SIGDECAY]. (5) Statements left stale by the later sections (the decay of the amplitude modes and
+the thermal relic density called not computed) were corrected, and the list of what is not computed was completed [Def].
+(6) The Rust report of the one-field checks had a corrupted line because the shell redirect and the program wrote the same
+file at once; the program now runs without the redirect [Def].
