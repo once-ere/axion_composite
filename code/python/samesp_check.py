@@ -27,6 +27,8 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/samesp_python.txt):
         data/samesp/thresholds.csv (relative 1e-3, fixed before the run)
   SP03  the energy limits (the pure mass phase reaches the paired energy) agree with the same file (relative 1e-3)
   SP04  for every ray and gauge the energy limit lies below the stability limit (the first limit met is the energy)
+  SP05  at 0.98 of the smaller limit the eight starts of the coexistence check reach no vacuum with both a pair
+        amplitude and a mass, and the paired vacuum is the lowest (the Rust check SS05 in a second language)
 RUN: python3 code/python/samesp_check.py   (a few minutes; uses the cores of the machine)
 """
 import csv
@@ -251,6 +253,33 @@ def limit_job(args):
     return gi, ray, t_stab, t_en
 
 
+def coexist_job(args):
+    """the eight starts of the coexistence check at strength t of one ray: (kinds reached, energies)"""
+    gi, ray, t, m2, dk_m, dk_0 = args
+    lk = GAUGES[gi][1] * LAM
+    cm = (2.0 * KAP * t * RAYS[ray][1], 2.0 * KAP * t * RAYS[ray][2])
+    out = []
+    for st, (d, a, b) in enumerate(cxc.STARTS):
+        x = [[d] * N, [a] * N, [b] * N]
+        dk, mm = (dk_m, m2) if d > 0.0 else (dk_0, 0.0)
+        x, ok = picard_c(dk, KAP, lk, cm, x)
+        a0 = at0_c(KAP, lk, mm, cm, x)
+        if cxc.kind_of(a0) in (0, 2) and mm > 0.0:
+            x, ok = picard_c(dk_0, KAP, lk, cm, x)
+            mm = 0.0
+            a0 = at0_c(KAP, lk, mm, cm, x)
+        out.append((st, cxc.kind_of(a0), cxc.energy(x), ok))
+    return gi, ray, t, out
+
+
+def at0_c(kappa, lk, m2, cm, x):
+    a0 = cxc.at0(kappa, lk, m2, x)
+    s = cxc.svec(x)
+    for c in (1, 2):
+        a0[c] += cm[c - 1] * sum(WK[j] * s[j][c] for j in range(N))
+    return a0
+
+
 def main():
     t_start = time.time()
     lines = []
@@ -290,6 +319,12 @@ def main():
             for ray in range(2):
                 ljobs.append((gi, ray, m2, x, v, dkm, dk0))
         lres = pool.map(limit_job, ljobs)
+        pmap = {gi: (m2, dkm, dk0) for gi, m2, x, v, dkm, dk0 in pres}
+        cjobs = []
+        for gi, ray, ts, te in lres:
+            m2, dkm, dk0 = pmap[gi]
+            cjobs.append((gi, ray, 0.98 * min(ts, te), m2, dkm, dk0))
+        cres = pool.map(coexist_job, cjobs)
 
     # SP01
     worst, inside, txt = 0.0, True, []
@@ -331,6 +366,16 @@ def main():
     check("SP03-py", e3 < 1e-3, "energy limit (the pure Dirac-mass phase reaches the energy of the paired vacuum): %s; "
           "largest relative difference %.1e" % ("; ".join(t3), e3))
     check("SP04-py", ok4, "the energy limit is met first: %s" % "; ".join(t4))
+    ok5, t5 = True, []
+    for gi, ray, t, out in sorted(cres, key=lambda r: (r[0], r[1])):
+        kinds = [k for _, k, _, _ in out]
+        vmin = min(out, key=lambda o: o[2])
+        ok5 &= 3 not in kinds and vmin[1] == 1 and all(o[3] for o in out)
+        t5.append("%s %s at t = %.4f: kinds %s, lowest %s" % (GAUGES[gi][0], RAYS[ray][0], t,
+                                                           ",".join(cxc.KINDS[k] for k in kinds), cxc.KINDS[vmin[1]]))
+    check("SP05-py", ok5, "at 0.98 of the smaller limit of each ray and gauge the eight starts of the coexistence check "
+          "end in the paired vacuum, a mass phase or the normal vacuum, never in a vacuum with both a pair amplitude and "
+          "a mass, and the paired vacuum is the lowest (all iterations converged): %s" % "; ".join(t5))
     lines.append("# SUMMARY %d PASS, %d FAIL (every CHECK line of this report); runtime %.1f s" %
                  (npass, nfail, time.time() - t_start))
     print(lines[-1])
