@@ -1,0 +1,9 @@
+# prd_examples_check.wl (Wolfram Language): worked examples of the manuscript Toward Quantum Gravity, exact and symbolic.
+CHECK PX01-wl PASS the three Moufang identities and both alternative laws hold identically for symbolic bi-octonions (24 complex symbols)
+CHECK PX02-wl PASS (e1 e2) e4 = e3 e4, e1 (e2 e4) = -e3 e4; the associator of symbolic bi-octonions is not identically zero; bi-quaternions are associative
+CHECK PX03-wl PASS N(xy) = N(x) N(y) and x xbar = xbar x = N(x) e0, identically: the bi-octonions of complex norm 1 form a Moufang loop
+CHECK PX04-wl PASS the eight spinor charges e_p e4, i e_p e4 have real rank 8; phi_g(a + b e4) = g a gbar + (b gbar) e4 keeps the product modulo N(g) = 1
+CHECK PX05-wl PASS psi'(b gbar) = M(g) psi'(b) modulo N(g) = 1; psi'(v b) = psi'(b) M(v)^T identically; det M(g) = N(g)
+CHECK PX06-wl PASS R(v)^T R(v) = N(v)^2 and det R(v) = N(v)^3 identically, so R(v) is in SO(3) when N(v) = 1; R(-v) = R(v)
+CHECK PX07-wl PASS Delta_S = -(m1_1 m2_2 - m1_2 m2_1) - (m1_3 m2_4 - m1_4 m2_3) as a bilinear form; Sing antisymmetric; S^T Sing S = Sing exactly for the boost g = (5/3, 4i/3, 0, 0), N(g) = 1
+SUMMARY 7/7 PASS

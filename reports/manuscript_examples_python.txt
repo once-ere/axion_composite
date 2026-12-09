@@ -1,0 +1,10 @@
+# prd_examples_check.py (Python): worked examples of the manuscript Toward Quantum Gravity.
+# Random complex numbers with a fixed seed; standard library only; independent of code/wolfram/prd_examples_check.wl.
+CHECK PX01-py PASS Moufang identities z(x(zy)) = ((zx)z)y (1.1e-13), ((xz)y)z = x(z(yz)) (1.2e-13), (zx)(yz) = (z(xy))z (9.2e-14) and the alternative laws (xx)y = x(xy), (yx)x = y(xx) (2.2e-14) for 200 random triples of bi-octonions
+CHECK PX02-py PASS (e1 e2) e4 = e3 e4 and e1 (e2 e4) = -e3 e4; associator of a random triple of bi-octonions 45.978; associator of bi-quaternions 4.0e-15
+CHECK PX03-py PASS N(xy) = N(x) N(y) (1.2e-13); x (xbar/N(x)) = (xbar/N(x)) x = e0 (2.0e-15); 200 random pairs
+CHECK PX04-py PASS the eight spinor charges e_p e4, i e_p e4 (p = 0..3) have real rank 8; phi_g(a + b e4) = g a gbar + (b gbar) e4 keeps the product for a random unit bi-quaternion g (7.9e-15); N(g) = 1.000000000000+0.000000000000j
+CHECK PX05-py PASS psi'(b gbar) = M(g) psi'(b) (3.1e-16); psi'(v b) = psi'(b) M(v)^T (1.1e-16) with M(v) unitary (0.0e+00) and det M(g) = 1 (3.3e-16)
+CHECK PX06-py PASS R(v)^T R(v) = 1 (2.2e-16), det R(v) = 1.000000000000000, R(-v) = R(v) (0.0e+00)
+CHECK PX07-py PASS Delta_S = -(m1_1 m2_2 - m1_2 m2_1) - (m1_3 m2_4 - m1_4 m2_3) from Sing = diag(-E,-E); Sing antisymmetric; S^T Sing S = Sing for a random unit bi-quaternion (1.6e-15)
+SUMMARY 7/7 PASS

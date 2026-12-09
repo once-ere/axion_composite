@@ -8,7 +8,7 @@ components of the two dark spinor species.  This program checks each of them num
 (fixed seed) using only the Python standard library.  The Wolfram Language program
 code/wolfram/prd_examples_check.wl checks the same statements exactly and symbolically.
 
-Output: reports/prd_examples_python.txt, one line "CHECK PXnn-py PASS|FAIL ..." per check.
+Output: reports/manuscript_examples_python.txt, one line "CHECK PXnn-py PASS|FAIL ..." per check.
 Run:    python3 code/python/prd_examples_check.py
 """
 import cmath
@@ -179,7 +179,7 @@ report("PX07-py", okc and anti and rl < 1e-12,
        f"Delta_S = -(m1_1 m2_2 - m1_2 m2_1) - (m1_3 m2_4 - m1_4 m2_3) from Sing = diag(-E,-E); Sing antisymmetric; "
        f"S^T Sing S = Sing for a random unit bi-quaternion ({rl:.1e})")
 
-out = os.path.join(ROOT, "reports", "prd_examples_python.txt")
+out = os.path.join(ROOT, "reports", "manuscript_examples_python.txt")
 with open(out, "w", encoding="utf-8") as f:
     f.write("# prd_examples_check.py (Python): worked examples of the manuscript Toward Quantum Gravity.\n")
     f.write("# Random complex numbers with a fixed seed; standard library only; independent of code/wolfram/prd_examples_check.wl.\n")

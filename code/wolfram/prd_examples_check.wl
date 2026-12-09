@@ -2,7 +2,7 @@
    Independent of code/python/prd_examples_check.py, which checks the same statements with random numbers.
    Bi-quaternions are lists {x0,x1,x2,x3} of symbols; bi-octonions are pairs {a,b} meaning a + b e4 with the
    Cayley-Dickson product (a + b e4)(c + d e4) = (a c - dbar b) + (d a + b cbar) e4.
-   Output: reports/prd_examples_wolfram.txt, one line "CHECK PXnn-wl PASS|FAIL ..." per check.
+   Output: reports/manuscript_examples_wolfram.txt, one line "CHECK PXnn-wl PASS|FAIL ..." per check.
    Run: wolframscript -file code/wolfram/prd_examples_check.wl *)
 root = DirectoryName[DirectoryName[DirectoryName[ExpandFileName[$InputFileName]]]];
 qmul[{a0_,a1_,a2_,a3_},{b0_,b1_,b2_,b3_}] := {a0 b0-a1 b1-a2 b2-a3 b3, a0 b1+a1 b0+a2 b3-a3 b2,
@@ -82,7 +82,7 @@ lor = Simplify[Transpose[Smat] . Sing . Smat - Sing];
 report["PX07-wl", form === want && Sing === -Transpose[Sing] && g0n == 1 && lor === ConstantArray[0, {4,4}],
   "Delta_S = -(m1_1 m2_2 - m1_2 m2_1) - (m1_3 m2_4 - m1_4 m2_3) as a bilinear form; Sing antisymmetric; S^T Sing S = Sing exactly for the boost g = (5/3, 4i/3, 0, 0), N(g) = 1"];
 
-out = FileNameJoin[{root, "reports", "prd_examples_wolfram.txt"}];
+out = FileNameJoin[{root, "reports", "manuscript_examples_wolfram.txt"}];
 Export[out, StringRiffle[Join[{"# prd_examples_check.wl (Wolfram Language): worked examples of the manuscript Toward Quantum Gravity, exact and symbolic."},
    lines, {"SUMMARY " <> ToString[Count[lines, _?(StringContainsQ[#, " PASS "] &)]] <> "/" <> ToString[Length[lines]] <> " PASS"}], "\n"] <> "\n", "Text"];
 Print /@ lines;
