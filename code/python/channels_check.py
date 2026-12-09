@@ -34,6 +34,8 @@ WHAT IS CHECKED
   small (every instability threshold is at least 1 in size).
   CHP6: with these Python eigenvalues, (a), (b) and (c) are stable at the couplings of set A (kappa 0.9, lambda 0.15) in
   both gauges with a massless zeugon on the small grid.
+  CHP7: every structure list is closed under the ladder kernel (the completeness that Rust checks in CH01), with this
+  program's own structures, kernel and three-sphere quadrature (function closure_residuals).
 
 NAMES: M2 -> M_zeta^2 (zeugon mass squared, cutoff units); xi -> gauge parameter; gE[m] -> Euclidean Dirac matrices
   gamma^E_{m+1} built from the chiral basis gamma^mu_LL (gamma^E_4 = gamma^0_LL, gamma^E_j = -i gamma^j_LL);
@@ -461,6 +463,88 @@ def leading_power(A):
     return mu
 
 
+def closure_residuals(names, samples, npsi=8, nth=6, nph=12, drop=None):
+    """CHP7: is each structure list closed under the ladder kernel?  (Rust check CH01; audit round 4, finding B3.)
+
+    For p = |p| e_4 and every input structure T_j of a channel, the kernel output integrated over the full three-sphere
+    of directions khat of k,
+        R_j = < sum_mu gamma_mu Y gamma_mu - (1 - xi) qslash Y qslash / q^2 > / (q^2 + M^2),  Y = khat T_j(khat) khat,
+    (q = p - |k| khat; the weight sin^2 psi dpsi d(cos theta) dphi / (2 pi^2)) is projected on the structures T_l(e_4)
+    with their Gram matrix, and the residual R_j - sum_l c_l T_l(e_4) is measured relative to the integrated size of
+    the integrand (the larger of the size of the full integrand and of 4 |Y|, as in Rust, so that an input whose image
+    vanishes identically is not judged by rounding noise).  The quadrature is a product rule independent of the Rust
+    one (Rust: 40 x 10 x 20 points; here Gauss-Legendre in psi with npsi nodes, Gauss-Legendre in cos theta with nth
+    nodes, the trapezoidal rule in phi with nph points).  For fixed psi the integrand is a polynomial of degree at
+    most 6 in the components of the unit three-vector (sin theta cos phi, sin theta sin phi, cos theta), which these
+    rules in theta and phi integrate exactly; so a complete list gives a residual at the level of rounding for any npsi.
+    `drop` (channel name, index of a base structure) removes one structure, as a control that the test can fail.
+    Returns {name: (worst residual, largest relative output size)}."""
+    xps, wps = gauss_legendre(npsi)
+    xts, wts = gauss_legendre(nth)
+    out = {}
+    for name in names:
+        tp = structures(name, [0.0, 0.0, 0.0, 1.0])
+        keep = list(range(len(tp)))
+        if drop is not None and drop[0] == name:
+            keep.remove(drop[1])
+        tp_k = [tp[i] for i in keep]
+        n, ncomp = len(tp), len(tp[0])
+        G = [[sum(trdag(tp_k[i][c], tp_k[l][c]) for c in range(ncomp)).real for l in range(len(keep))] for i in range(len(keep))]
+        Gi = inverse(G)
+        ns = len(samples)
+        acc = [[[Z() for _ in range(ncomp)] for _ in range(n)] for _ in range(ns)]
+        aref = [[0.0] * n for _ in range(ns)]
+        aref2 = [[0.0] * n for _ in range(ns)]
+        wsum = 0.0
+        for xp, wp in zip(xps, wps):
+            psi = 0.5 * math.pi * (xp + 1.0)
+            for xt, wt in zip(xts, wts):
+                st = math.sqrt(1.0 - xt * xt)
+                for c in range(nph):
+                    ph = 2.0 * math.pi * c / nph
+                    w = 0.5 * math.pi * wp * math.sin(psi) ** 2 * wt * (2.0 * math.pi / nph) / (2.0 * math.pi ** 2)
+                    wsum += w
+                    kh = [math.sin(psi) * st * math.cos(ph), math.sin(psi) * st * math.sin(ph), math.sin(psi) * xt, math.cos(psi)]
+                    tk = structures(name, kh)
+                    khs = slash(kh)
+                    qd = []
+                    for (pm, km, m2, xi) in samples:
+                        q = [-km * kh[0], -km * kh[1], -km * kh[2], pm - km * kh[3]]
+                        q2 = sum(x * x for x in q)
+                        qd.append((slash(q), q2, m2, xi))
+                    for j in range(n):
+                        for cc in range(ncomp):
+                            Y = mul(mul(khs, tk[j][cc]), khs)
+                            Sg = add(*[mul(mul(gE[m], Y), gE[m]) for m in range(4)])
+                            ny = math.sqrt(trdag(Y, Y).real)
+                            for si, (qs, q2, m2, xi) in enumerate(qd):
+                                L = add(Sg, sc(mul(mul(qs, Y), qs), -(1.0 - xi) / q2))
+                                f = w / (q2 + m2)
+                                acc[si][j][cc] = add(acc[si][j][cc], sc(L, f))
+                                aref[si][j] += f * math.sqrt(trdag(L, L).real)
+                                aref2[si][j] += f * 4.0 * ny
+        # Gauss-Legendre in psi does not integrate sin^2 psi exactly: with 8 nodes the weights sum to 1 - 9e-11; the
+        # normalization cancels in the relative residual.
+        assert abs(wsum - 1.0) < 1e-8, wsum
+        worst, osize = 0.0, 0.0
+        for si in range(ns):
+            for j in range(n):
+                R = acc[si][j]
+                b = [sum(trdag(tp_k[i][cc], R[cc]) for cc in range(ncomp)).real for i in range(len(keep))]
+                coef = [sum(Gi[i][l] * b[l] for l in range(len(keep))) for i in range(len(keep))]
+                res = nrm = 0.0
+                for cc in range(ncomp):
+                    proj = add(*[sc(tp_k[i][cc], coef[i]) for i in range(len(keep))])
+                    d = add(R[cc], sc(proj, -1.0))
+                    res += trdag(d, d).real
+                    nrm += trdag(R[cc], R[cc]).real
+                den = max(aref[si][j], aref2[si][j])
+                worst = max(worst, math.sqrt(res) / den)
+                osize = max(osize, math.sqrt(nrm) / den)
+        out[name] = (worst, osize)
+    return out
+
+
 def main():
     note("# channels_check (Python 3): independent kernel of the channel competition on the small grid")
     with open(os.path.join(DDIR, 'small_grid.csv')) as f:
@@ -565,6 +649,21 @@ def main():
           f"small grid, massless zeugon, both gauges, set A (kappa 0.9, lambda 0.15): (a) a pair of one species needs "
           f"lambda >= {l11:.4f} ({l11w}); (b) the lowest eigenvalue of 0.15 A + 0.9 A_contact is {pa:.4e} > -1 ({paw}); "
           f"(c) a particle-antiparticle channel of one species other than the Dirac mass needs lambda >= {0.5 * lpa:.4f} ({lpaw})")
+    # ---- CHP7: closure of every structure list under the kernel (Rust CH01), in a second language (docstring of
+    # closure_residuals); samples (|p|, |k|, M2, xi) different from the three of Rust; a control with one structure
+    # removed from the J1-odd list must fail.
+    samples = [(0.5, 0.25, 0.02, 1.0), (0.15, 0.8, 0.0064, 0.0), (0.4, 0.42, 0.04, 0.3)]
+    clo = closure_residuals(list(CHANNELS), samples)
+    for name, (r, o) in clo.items():
+        note(f"  closure {name:12} residual {r:.1e} (largest output size {o:.2e} relative to the integrated integrand)")
+    cworst_name = max(clo, key=lambda k: clo[k][0])
+    ctrl = closure_residuals(['J1-odd'], samples, drop=('J1-odd', 1))['J1-odd'][0]
+    note(f"  control: J1-odd without its second structure (phat_nu phat-slash): residual {ctrl:.2e}")
+    check('CHP7', clo[cworst_name][0] < 1e-9 and ctrl > 1e-3,
+          f"every structure list of the twelve channels is closed under the kernel: worst residual {clo[cworst_name][0]:.1e} "
+          f"({cworst_name}) relative to the integrated size of the integrand, for 3 samples of (|p|, |k|, M2, xi) other than those of "
+          f"Rust and a product rule of 8 x 6 x 12 points on the three-sphere that is exact in the two polar angles; the control "
+          f"without the second structure of J1-odd has the residual {ctrl:.2e}")
     note(f"# {npass} PASS, {nfail} FAIL")
     with open(os.path.join(ROOT, 'reports', 'channels_python.txt'), 'w') as f:
         f.write('\n'.join(lines) + '\n')

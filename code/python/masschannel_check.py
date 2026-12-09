@@ -21,6 +21,8 @@ CJT solver (Newton with dense Jacobian; Rust Picard), Higgs root (bisection + se
 (power iteration with deflation-free shift; Rust Jacobi for the symmetric normal-vacuum operator), and the Nambu check
 (exact Gaussian rationals; Rust floating-point diagonalization).
 Also (MP09) the axion mass of the momentum-dependent CJT gap, m_ax^2 = 16 m^2 J/F^2, by finite differences of V(theta).
+Also (MP10, MP11) the window of couplings of the Rust scan MC09: the excluded point (0.8, 0.10) and the eleven viable points,
+with all four requirements recomputed by the Python solvers (the negative parts need a second language).
 Writes reports/masschannel_python.txt.  Run: python3 code/python/masschannel_check.py   (standard library only)
 """
 import math, os, csv, time
@@ -505,6 +507,54 @@ for gf in (1.0, 0.75):
 check("MP10", max(g10[0.75]) <= 1e-6 and g10[1.0][0] > 1e-6,
       f"(kappa, lambda) = (0.8, 0.10): Landau gauge: no gap in CJT, HS or KS ({g10[0.75][0]:.2e}, {g10[0.75][1]:.2e}, {g10[0.75][2]:.2e}); "
       f"Feynman gauge: CJT Sigma(0) = {g10[1.0][0]:.4e}, HS Delta = {g10[1.0][1]:.3e}, KS Delta = {g10[1.0][2]:.3e} (Rust MC09b: 3.50e-2, 1.74e-3, 1.48e-3)")
+
+# ---------------------------------------------------------------- MP11 the viable window in a second language
+# The Rust scan (MC09) finds every point of the grid kappa in {0.8, 0.9, 0.95}, lambda in {0.10, 0.15, 0.20, 0.25} except
+# (0.8, 0.10) viable.  Its statement contains negative parts (no instability towards a Dirac mass, no mass phase below the
+# paired vacuum), which need a second language (rule E4; audit round 4, finding B3).  Here the eleven viable points are
+# recomputed with the independent Python solvers on the Python grid, with the requirements of MC09 at each point:
+#   (a) kappa < 1, so the contact term alone does not pair (its scalar channel is critical at kappa = 1);
+#   (b) CJT, HS and KS paired in both gauges (gap above 1e-6);
+#   (c) every one of these paired vacua stable against Dirac masses: largest eigenvalue mu of the mass operator below 1;
+#   (d) the paired CJT vacuum below the pure mho_1 mass phase in both gauges.
+# The verdicts are compared with the Rust file data/masschannel/viable_window.csv, and the largest mu with its column
+# max_mu_mass (different grids: 120 nodes here, 400 in Rust, so the values agree only approximately).
+rust_win = {}
+with open(os.path.join(ROOT, 'data', 'masschannel', 'viable_window.csv')) as fh:
+    for r in csv.DictReader(fh):
+        rust_win[(round(float(r['kappa']), 2), round(float(r['lambda']), 2))] = (float(r['max_mu_mass']), float(r['viable']))
+win_ok, win_dev, win_list, win_mumax, win_gmin = True, 0.0, [], 0.0, float('inf')
+for kap in (0.8, 0.9, 0.95):
+    for lam in (0.10, 0.15, 0.20, 0.25):
+        if (kap, lam) == (0.8, 0.10):
+            continue  # the excluded point: MP10
+        ok_b, ok_d, mu_max, gmin = True, True, 0.0, float('inf')
+        for gf in (1.0, 0.75):
+            lk = gf * lam
+            S, s0, m2c, vc, okc = cjt(kap, lk, lam)
+            dh, mh, vh = const_gap(hs_at, kap, lk, lam)
+            dk, mk, vk = const_gap(ks_at, kap, lk, lam)
+            gmin = min(gmin, s0, dh, dk)
+            if s0 <= 1e-6 or dh <= 1e-6 or dk <= 1e-6:
+                ok_b = False
+                continue
+            for gap, m2z in ((S, m2c), ([dh] * N, mh), ([dk] * N, mk)):
+                mu_max = max(mu_max, top_eig(mass_operator(lk, m2z, gap)))
+            if mass_phase(2 * lk)[1] < vc:
+                ok_d = False
+        viable = kap < 1 and ok_b and mu_max < 1 and ok_d
+        rmu, rviable = rust_win[(kap, lam)]
+        win_dev = max(win_dev, abs(mu_max - rmu) / rmu)
+        win_ok = win_ok and viable and rviable == 1.0
+        win_mumax, win_gmin = max(win_mumax, mu_max), min(win_gmin, gmin)
+        if viable:
+            win_list.append(f"({kap}, {lam})")
+        note(f"WINDOW kappa = {kap:.2f} lambda = {lam:.2f}: min gap over methods and gauges = {gmin:.4e}; max mass-channel mu = "
+             f"{mu_max:.4f} (Rust {rmu:.4f}); paired below mass phase: {ok_d} -> {'VIABLE' if viable else 'excluded'}")
+check("MP11", win_ok and len(win_list) == 11 and win_dev < 0.05,
+      f"every one of the eleven points of the window that Rust finds viable is viable here too: [{', '.join(win_list)}]; "
+      f"smallest gap over the points, methods and gauges {win_gmin:.4e}; largest mass-channel mu {win_mumax:.4f} < 1; "
+      f"largest relative difference of mu from Rust {win_dev:.1e} (different grids)")
 
 # ---------------------------------------------------------------- MP09 CJT axion mass from the momentum-dependent gap of set A
 # V(theta) = -2 Int dmu sum_pm ln(1 + M_pm^2/k^2), M_pm^2 = Sigma^2 + m^2 -/+ 2 Sigma m cos(theta) (Sigma(k) frozen, leading

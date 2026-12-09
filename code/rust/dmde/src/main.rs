@@ -32,6 +32,9 @@
 //!        the correct count, the self-interaction (Born), the spread between the CJT and HS conventions, and the
 //!        thermal relic that heavy quasi-particles would have in the axion scenario.
 //!   AMP  width of the amplitude mode, Gamma(sigma -> a a) = m_sigma^3/(32 pi F^2): it is not a particle.
+//!   (round 4) DE11: when an axion of the masses that a sub-Planckian cutoff needs for dark energy starts to
+//!        oscillate (H = m_a, 3H = m_a, first passage through the minimum); DE12: the specification of the CPL fit and
+//!        the dependence of the diagonal chi2 on the range of the fit.
 //!   EXT  (revision 4) ranges over the scenarios: the cutoff, m_mho/Lambda_UV and the vacuum-energy overshoot on the
 //!        whole computed range of axion masses and temperature ratios; the smallest initial angle that keeps F below
 //!        the Planck mass; the largest F/Lambda_UV of a constant pair amplitude and the axion masses that a
@@ -391,6 +394,22 @@ fn q_rhs(n: f64, y: &[f64], yd: &mut [f64], p: &[f64]) {
     yd[0] = y[1];
     yd[1] = -(3.0 + dlnh) * y[1] - dv / h2;
 }
+/// (Round 4, finding A3.) Squared Hubble rate of the flat LambdaCDM universe in units of H0^2 at N = ln a, with
+/// Omega_DE = 1 - Omega_m - Omega_r.
+fn lcdm_h2(n: f64, om: f64, or: f64) -> f64 {
+    or * (-4.0 * n).exp() + om * (-3.0 * n).exp() + (1.0 - om - or)
+}
+/// (Round 4, finding A3.) An axion of small amplitude in that background, with the potential m_a^2 phi^2/2 (the
+/// leading term of the axion potential near its minimum) and no effect of its own on H: in N = ln a,
+///     phi'' + (3 + d ln H/dN) phi' + (m_a/H)^2 phi = 0,
+/// y = [phi, dphi/dN], p = [m_a/H0, Omega_m, Omega_r].
+fn osc_rhs(n: f64, y: &[f64], yd: &mut [f64], p: &[f64]) {
+    let (mu, om, or) = (p[0], p[1], p[2]);
+    let h2 = lcdm_h2(n, om, or);
+    let dlnh = -(4.0 * or * (-4.0 * n).exp() + 3.0 * om * (-3.0 * n).exp()) / (2.0 * h2);
+    yd[0] = y[1];
+    yd[1] = -(3.0 + dlnh) * y[1] - mu * mu / h2 * y[0];
+}
 /// Integrate from a = 1e-6 to a = 1 with the field frozen at psi_i (phi = f (psi_i)); returns H^2(a=1) and w(a).
 fn q_run(mu: f64, f: f64, psi_i: f64, ns: &[f64]) -> Result<(f64, Vec<f64>, Vec<f64>), String> {
     let p = [mu, f, OMEGA_M, omega_r()];
@@ -723,6 +742,12 @@ fn main() {
     let mut best_sub_planck_pull = f64::INFINITY;
     let mut nsol = 0;
     let mut min_f_solution = f64::INFINITY;
+    // round 4 (D2): the smallest diagonal chi2 (all, F <= M_Pl) and where it lies, for the fit ranges a >= 1/2, 1/3, 1/4
+    let fit_ranges = [0.5f64, 1.0 / 3.0, 0.25];
+    let mut fit_np = [0usize; 3];
+    let mut fit_best = [(f64::INFINITY, f64::NAN, f64::NAN); 3];
+    let mut fit_best_sub = [(f64::INFINITY, f64::NAN, f64::NAN); 3];
+    let mut fit_at22 = [(f64::NAN, f64::NAN); 3];
     // revision 4: lowest equation of state today among the solutions with m_a/H0 >= 4, and where it occurs
     let mut min_w_heavy = f64::INFINITY;
     let mut min_w_heavy_at = (f64::NAN, f64::NAN);
@@ -743,18 +768,35 @@ fn main() {
             }
             let ps = 0.5 * (lo + hi);
             let (_, w, od) = q_run(mu, f, ps, &ns).expect("cvode");
-            // CPL fit w = w0 + wa (1 - a) on a in [1/3, 1] (least squares)
-            let (mut s1, mut sx, mut sxx, mut sy, mut sxy) = (0.0, 0.0, 0.0, 0.0, 0.0);
-            for k in 0..nq {
-                let a = ns[k].exp();
-                if a >= 1.0 / 3.0 {
-                    let x = 1.0 - a;
-                    s1 += 1.0; sx += x; sxx += x * x; sy += w[k]; sxy += x * w[k];
+            // CPL fit w = w0 + wa (1 - a): unweighted least squares on the output points of the integration (equally
+            // spaced in ln a, spacing ln(1e6)/400) with a >= amin; the production fit uses amin = 1/3, and (round 4,
+            // finding D2) the fits with amin = 1/2 and 1/4 show how the indicator depends on that choice.
+            let cpl = |amin: f64| -> (f64, f64, usize) {
+                let (mut s1, mut sx, mut sxx, mut sy, mut sxy) = (0.0, 0.0, 0.0, 0.0, 0.0);
+                let mut np = 0;
+                for k in 0..nq {
+                    let a = ns[k].exp();
+                    if a >= amin {
+                        let x = 1.0 - a;
+                        s1 += 1.0; sx += x; sxx += x * x; sy += w[k]; sxy += x * w[k];
+                        np += 1;
+                    }
                 }
+                let wa = (s1 * sxy - sx * sy) / (s1 * sxx - sx * sx);
+                ((sy - wa * sx) / s1, wa, np)
+            };
+            // diagonal chi2; the error of wa is asymmetric: the upper error when the fitted wa lies above the DESI value
+            let chi2 = |w0: f64, wa: f64| ((w0 - DESI_W0) / DESI_W0_ERR).powi(2) + ((wa - DESI_WA) / if wa > DESI_WA { DESI_WA_ERR_UP } else { DESI_WA_ERR_DN }).powi(2);
+            let (w0, wa, _) = cpl(1.0 / 3.0);
+            let pull = chi2(w0, wa);
+            for (ir, &amin) in fit_ranges.iter().enumerate() {
+                let (u0, ua, npr) = cpl(amin);
+                let c2 = chi2(u0, ua);
+                fit_np[ir] = npr;
+                if c2 < fit_best[ir].0 { fit_best[ir] = (c2, f, mu); }
+                if f <= 1.0 && c2 < fit_best_sub[ir].0 { fit_best_sub[ir] = (c2, f, mu); }
+                if f == 2.0 && mu == 2.0 { fit_at22[ir] = (u0, ua); }
             }
-            let wa = (s1 * sxy - sx * sy) / (s1 * sxx - sx * sx);
-            let w0 = (sy - wa * sx) / s1;
-            let pull = ((w0 - DESI_W0) / DESI_W0_ERR).powi(2) + ((wa - DESI_WA) / if wa > DESI_WA { DESI_WA_ERR_UP } else { DESI_WA_ERR_DN }).powi(2);
             if pull < best_pull {
                 best_pull = pull;
                 best_at = (f, mu);
@@ -786,6 +828,13 @@ fn main() {
     rep.check("DE10", min_w_heavy > -0.23 && min_f_solution == fvals[0],
         format!("every quintessence solution with m_a/H0 >= 4 has w(today) >= {:.4} > -0.23 (lowest at F = {} M_Pl, m_a = {} H0); the smallest scanned F that admits a solution is {} M_Pl, the lower edge of the scan",
             min_w_heavy, min_w_heavy_at.0, min_w_heavy_at.1, min_f_solution));
+    // round 4 (D2): the specification of the fit and the dependence of the indicator on its range
+    rep.check("DE12", fit_np.iter().all(|&k| k > 10) && (fit_best[1].0 - best_pull).abs() < 1e-12 && fit_best.iter().all(|b| b.0.is_finite()),
+        format!("CPL fit w = w0 + wa (1 - a), unweighted least squares on the output points of the integration (equally spaced in ln a) with a >= a_min; diagonal chi2 with the upper error of wa when the fitted wa lies above the DESI value: a_min = 1/2: {} points, smallest chi2 {:.2} at F = {} M_Pl, m_a = {} H0 ({:.2} at F = {} M_Pl, m_a = {} H0 for F <= M_Pl); a_min = 1/3 (production): {} points, {:.2} at F = {} M_Pl, m_a = {} H0 ({:.2} at F = {} M_Pl, m_a = {} H0); a_min = 1/4: {} points, {:.2} at F = {} M_Pl, m_a = {} H0 ({:.2} at F = {} M_Pl, m_a = {} H0); at F = 2 M_Pl, m_a = 2 H0 the fits give (w0, wa) = ({:.4}, {:.4}), ({:.4}, {:.4}), ({:.4}, {:.4})",
+            fit_np[0], fit_best[0].0, fit_best[0].1, fit_best[0].2, fit_best_sub[0].0, fit_best_sub[0].1, fit_best_sub[0].2,
+            fit_np[1], fit_best[1].0, fit_best[1].1, fit_best[1].2, fit_best_sub[1].0, fit_best_sub[1].1, fit_best_sub[1].2,
+            fit_np[2], fit_best[2].0, fit_best[2].1, fit_best[2].2, fit_best_sub[2].0, fit_best_sub[2].1, fit_best_sub[2].2,
+            fit_at22[0].0, fit_at22[0].1, fit_at22[1].0, fit_at22[1].1, fit_at22[2].0, fit_at22[2].1));
     let lam_needed = 1.0 / c.cjt_f; // F = M_Pl -> Lambda_UV / M_Pl
     rep.check("DE05", lam_needed > 1.0 && min_f_solution * lam_needed > 1.0,
         format!("with F = F_CJT Lambda_UV (set A, F_CJT = {:.4e}), F >= M_Pl means Lambda_UV >= {:.2} M_Pl, and the smallest scanned F that admits dark energy, {} M_Pl, means Lambda_UV >= {:.2} M_Pl: the cutoff of the dark sector would lie above the Planck mass", c.cjt_f, lam_needed, min_f_solution, min_f_solution * lam_needed));
@@ -962,6 +1011,43 @@ fn main() {
     rep.check("DE09", (fmax - 0.0740).abs() < 5e-4 && need / fmax > 27.0,
         format!("for a constant pair amplitude Delta (in units of Lambda_UV) F/Lambda_UV = Delta sqrt(I2til(Delta^2))/(2 pi) is largest, {:.5}, at Delta = {:.4}; with Lambda_UV <= M_Pl the dark-energy condition (m_a/H0)(F/M_Pl) >= {:.4} needs m_a >= {:.2} H0 ({:.2} H0 with the set A value F = {:.5} Lambda_UV)",
             fmax, dstar, need, need / fmax, need / c.cjt_f, c.cjt_f));
+
+    // ============================================================ A3 (round 4): when an axion of these masses oscillates
+    // For m_a = 27.39 H0 and 42.15 H0 (the two masses of DE09, used as computed): the redshift at which the Hubble rate
+    // of flat LambdaCDM equals m_a and m_a/3 (bisection in ln(1+z)); and, for an axion of small amplitude released at
+    // rest at a = 1e-4 (H = 1.1e6 H0), the redshift of its first passage through the minimum of the potential and the
+    // number of such passages by today (CVODE, output on 20000 points equally spaced in ln a, the zeros located by
+    // linear interpolation between them).
+    let zcross = |target: f64| -> f64 {
+        let (mut lo, mut hi) = (0.0f64, 20.0f64); // ln(1 + z)
+        for _ in 0..200 {
+            let mid = 0.5 * (lo + hi);
+            if lcdm_h2(-mid, OMEGA_M, om_r).sqrt() > target { hi = mid } else { lo = mid }
+        }
+        (0.5 * (lo + hi)).exp()
+    };
+    let nosc = 20000;
+    let n_start = (1e-4f64).ln();
+    let nsg: Vec<f64> = (1..=nosc).map(|i| n_start * (1.0 - i as f64 / nosc as f64)).collect();
+    let mut osc = Vec::new();
+    for &mu in &[need / fmax, need / c.cjt_f] {
+        let (ys, _) = cv::solve(osc_rhs, &[mu, OMEGA_M, om_r], &[1.0, 0.0], n_start, &nsg, 1e-10, 1e-13, 2_000_000).expect("cvode");
+        let (mut n_first, mut zeros, mut prev) = (f64::NAN, 0usize, (n_start, 1.0f64));
+        for (k, y) in ys.iter().enumerate() {
+            if y[0] * prev.1 < 0.0 {
+                zeros += 1;
+                if n_first.is_nan() {
+                    n_first = prev.0 + (nsg[k] - prev.0) * prev.1 / (prev.1 - y[0]);
+                }
+            }
+            prev = (nsg[k], y[0]);
+        }
+        osc.push((mu, zcross(mu), zcross(mu / 3.0), (-n_first).exp(), zeros));
+    }
+    let osc_ok = osc.iter().all(|o| o.1 > 10.0 && o.1 < 20.0 && o.3 < o.2 && o.2 < o.1 && o.4 >= 4);
+    rep.check("DE11", osc_ok,
+        format!("flat LambdaCDM (Omega_m = {}, Omega_r = {:.4e}): for m_a = {:.2} H0, H = m_a at 1 + z = {:.3} and 3H = m_a at 1 + z = {:.3}; an axion of small amplitude released at rest at a = 1e-4 first passes through the minimum at 1 + z = {:.3} and passes it {} times by today; for m_a = {:.2} H0: {:.3}, {:.3}, {:.3}, {} times",
+            OMEGA_M, om_r, osc[0].0, osc[0].1, osc[0].2, osc[0].3, osc[0].4, osc[1].0, osc[1].1, osc[1].2, osc[1].3, osc[1].4));
 
     // ============================================================ AMP: amplitude mode width
     let gam = c.hs_msig.powi(3) / (32.0 * PI * c.hs_f * c.hs_f);
