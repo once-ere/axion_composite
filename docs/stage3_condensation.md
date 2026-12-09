@@ -1,7 +1,7 @@
 ---
 title: "Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham"
-subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 6, which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
-date: "2026-12-08"
+subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 7, which adds the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
+date: "2026-12-09"
 ---
 
 # 1. What this document does, and how to read it
@@ -27,7 +27,9 @@ potential of the model) and by the exchange of a zeugon. This document answers f
    7.2) [C:MC-STAB].
 3. **Does the pairing beat the competing dynamical Dirac mass?** The same zeugon also attracts a dark spinor and its
    own antiparticle, which would give the dark spinor a mass instead of pairing it. We compute this competition;
-   its comparison of energies holds within the CJT potential, whose omitted parts Section 3 lists [C:CS-CJTSTAT].
+   its comparison of energies holds within the CJT potential, whose omitted parts Section 3 lists [C:CS-CJTSTAT];
+   Section 7.3 computes those parts, and with them the paired vacuum of set A remains the lowest in both gauges
+   [C:TL-SETA-ORDER].
 4. **What are the effective Lagrangians?** For each method we write $\mathcal L=\mathcal L_{\rm kin}-V$, a kinetic
    part plus a potential part, and derive the field equations of the condensate, the zeugon and the axion.
 5. **For which couplings do all three methods agree that there is a superfluid?** We adjust the couplings step by
@@ -135,7 +137,9 @@ A the pair amplitude is $0.2328$ (CJT, $\Sigma(0)$), $0.1992$ (HS) and $0.1869$ 
 [C:CS-SETA] and $0.1743$, $0.1506$ and $0.1417$ in the Landau gauge [C:MC-SETA-L], in units of the cutoff, so the
 methods differ by up to a quarter and the gauges by up to a third [Def]. The energies have a further uncertainty that
 this spread does not measure: all three potentials keep only the pairing part of the interaction and leave out other
-parts of the two-loop functional (Section 3), whose size is NOT COMPUTED [C:CS-CJTSTAT].
+parts of the two-loop functional (Section 3) [C:CS-CJTSTAT]. Section 7.3 computes them for the CJT method: in set A they
+reduce the condensation energy by a factor of $15$ in the Feynman gauge and raise it by $12$ per cent in the Landau
+gauge [C:TL-SETA].
 
 **How the gauge enters.** [Def] The Euclidean Dirac matrices are $\gamma_4=\gamma^0$ and $\gamma_j=i\gamma^j$
 ($j=1,2,3$); they obey $\{\gamma_\mu,\gamma_\nu\}=2\delta_{\mu\nu}$, and in Euclidean formulas the chirality matrix
@@ -227,12 +231,13 @@ coupling as the pairing part, because both come from the exchange of one zeugon.
 the zeugon itself, which would make the zeugon propagator a variable to be determined together with that of the
 fermions; here the zeugon propagator is held at the mass that the Higgs relation of Section 6 gives. The HS potential
 of Section 4 keeps the zeugon only through its pairing part, projected onto a constant pair amplitude, and the KS
-potential of Section 5 is $V_{\rm CJT}$ evaluated on a constant pair amplitude, so both leave out the same parts. The
-size of the parts left out is NOT COMPUTED. The stationarity of $V_{\rm CJT}$ on the gap equation and its value at a
+potential of Section 5 is $V_{\rm CJT}$ evaluated on a constant pair amplitude, so both leave out the same parts.
+Section 7.3 computes the parts left out for the CJT method, with the zeugon of the paired vacuum held at the mass of the
+Higgs relation [A:AS-MASSONLY] and without the vacuum polarization of the dark spinors [A:AS-QUENCH]. The stationarity of $V_{\rm CJT}$ on the gap equation and its value at a
 stationary point, derived below, are exact statements about the functional as defined here [C:CS-CJTSTAT]. Every
 comparison of energies in this document, of the paired vacuum with the normal vacuum below and with the phase with a
 Dirac mass in Section 7.2, therefore holds within $V_{\rm CJT}$, and the parts left out could reverse it
-[C:CS-CJTSTAT].
+[C:CS-CJTSTAT]; for set A, Section 7.3 shows that they do not reverse it [C:TL-SETA-ORDER].
 
 **Worked example 2 (stationarity and the value at the stationary point).** Vary $\Sigma$ at one momentum $k$. The
 derivative of the first term is $-8s$; that of the second is $16\Sigma k^2/(k^2+\Sigma^2)^2$; the kernel of the third
@@ -728,12 +733,123 @@ energy $-2.89\times10^{-12}$, far above the paired vacuum at $-5.833\times10^{-5
 no mass phase at all [C:MC-MASSPH]. For $\lambda=0.3$ the mass phase has $m_1(0)=0.320$ and energy $-2.930\times10^{-5}$ in the
 Feynman gauge, below the paired vacua of sets R and Z [C:MC-MASSPH]. Within $V_{\rm CJT}$, and with the contact term
 of the model [A:AS-NOSAME], the dark spinor of sets R and Z would therefore acquire a mass instead of pairing, and that
-of set A pairs [C:MC-MASSPH]. The parts of the two-loop functional that $V_{\rm CJT}$ leaves out (Section 3) could
-change the energies of both phases; their size is NOT COMPUTED. A phase with both a pair condensate and a Dirac mass, which a
+of set A pairs [C:MC-MASSPH]. Section 7.3 adds the parts of the two-loop functional that $V_{\rm CJT}$ leaves out
+(Section 3): set A still pairs, and its paired vacuum is still the lowest in both gauges [C:TL-SETA-ORDER]. A phase with both a pair condensate and a Dirac mass, which a
 first-order transition could reach, was not studied: the linear stability of the paired vacuum and the comparison with
 the pure mass phase do not exclude it, and its energy is NOT COMPUTED.
 
 ![Largest eigenvalue $\varepsilon_m$ of the Dirac-mass operator in each paired vacuum (set, gauge F or L, method). Solid bars: stable ($\varepsilon_m<1$); hatched bars: unstable towards a dynamical mass. Only set A is stable [C:MC-STAB].](../figures/masschannel/fig_mass_channel_stability.pdf)
+
+## 7.3 The full two-loop functional: the normal part of the exchange and the zeugon's own energy
+
+The earlier sections use the CJT potential, which keeps of the exchange of one zeugon only its pairing part (Section
+3) [C:CS-CJTSTAT]. This section computes the two parts that it leaves out, for the CJT method, in both gauges, for the
+three benchmark sets, and redoes the comparison of the vacua [Def].
+
+**The functional.** [Def] Let the inverse propagator of the paired fields $(\mho_1,\mho_2^c)$ at Euclidean momentum $k$
+have, besides the pair amplitude $\Sigma(k)$, a *wave-function factor* $A_1(k)$ for species 1 and $A_2(k)$ for species 2:
+the diagonal blocks are $i\gamma_\mu k_\mu A_1(k)$ and $i\gamma_\mu k_\mu A_2(k)$ instead of $i\gamma_\mu k_\mu$. Write
+$\mathcal Y(k)=k^2A_1(k)A_2(k)+\Sigma(k)^2$. The two-loop functional of the exchange of one zeugon has, besides the
+pairing part of Section 3, the *normal part*: the zeugon is exchanged between two normal components of the propagator.
+Its kernel is the angle average of the vertex structure of the exchange,
+$$\mathcal T(p,k)=\big\langle(2k_\mu p_\nu-\delta_{\mu\nu}\,k\!\cdot\!p)\,D_{\mu\nu}(p-k)\big\rangle ,$$
+where the angle average $\langle\cdot\rangle$ is taken over the angle $\vartheta$ between $p$ and $k$ with the weight
+$(2/\pi)\sin^2\vartheta$ of four dimensions [Def]. Each species meets the kernel with its own strength,
+$\lambda_1=2\lambda$ and $\lambda_2=\lambda/2$, because the strength is $\lambda q^2/2$ with the charges $2$ and $1$ of
+$\mho_1$ and $\mho_2^c$ [Def]. In the Feynman gauge the kernel is $\mathcal T=-p^2k^2\bar D^2$, never positive; in the
+Landau gauge it is positive and is identically zero for a massless zeugon; for a massless zeugon in the Feynman gauge it
+is $-\min(p^2,k^2)/\max(p^2,k^2)$ [C:TL-KERN]. Varying the functional with respect to $\Sigma$, $A_1$ and $A_2$ gives
+three coupled equations,
+$$\Sigma(p)=\int_0^{\Lambda_{\rm UV}^2}\!dk^2\,k^2\,[\kappa+\lambda_g\bar D(p,k)]\,\frac{\Sigma(k)}{\mathcal Y(k)},\qquad
+A_{1,2}(p)=1-\frac{\lambda_{1,2}}{4p^2}\int_0^{\Lambda_{\rm UV}^2}\!dk^2\,k^2\,\mathcal T(p,k)\,\frac{A_{2,1}(k)}{\mathcal Y(k)},$$
+and at their solution the functional has the value
+$$V=\frac1{16\pi^2}\int_0^{\Lambda_{\rm UV}^2}\!dk^2\,k^2\Big[-4\ln\frac{\mathcal Y(k)}{k^2}+4-\frac{2k^2\,(A_1(k)+A_2(k))}{\mathcal Y(k)}\Big]$$
+[C:TL-STAT]. With $A_1=A_2=1$ the first equation is the gap equation of Section 3 and the value is that of Section 3.
+The normal vacuum ($\Sigma=0$) now has wave-function factors too, and its value $V_N$ is the same expression with
+$\Sigma=0$; it is the exchange energy of the filled Dirac sea and is nearly the same in both vacua, so only the
+difference of the two vacua matters [Def].
+
+**The zeugon's own terms.** [Def] The second part left out is the energy of the zeugon itself. In the paired vacuum the
+zeugon has the mass $M_\zeta$ of the Higgs relation of Section 6, in the normal vacuum it is massless. Its one-loop energy
+per unit volume is
+$$V_\zeta(M_\zeta)=\frac{n}{64\pi^2}\Big[\ln(1+M_\zeta^2)-M_\zeta^2+M_\zeta^4\ln\big(1+M_\zeta^{-2}\big)\Big],$$
+with $n=4$ in the Feynman gauge (every component of the propagator $\delta_{\mu\nu}/(\ell^2+M_\zeta^2)$ is massive) and
+$n=3$ in the Landau gauge, in units of the cutoff [C:TL-GAMMAZ]. The energy of the paired vacuum relative to the normal
+vacuum is then the sum of three terms [Def]: $V_{\rm ex}$, the difference of the two vacua computed with the *same*
+massive zeugon, both with wave-function factors; $V_{\rm N2}$, the change of the normal vacuum when its zeugon goes
+from massless to massive, beyond first order in the change of the propagator; and $V_\zeta$. The first-order term of
+that change, $V_{\rm HF}$, cancels against the first order of the zeugon's own energy when the zeugon of the normal
+vacuum is itself stationary [Def]. Two approximations remain: the zeugon of the paired vacuum is held at the mass of the
+Higgs relation instead of being solved together with the fermions [A:AS-MASSONLY], and the vacuum polarization of the
+dark spinors (the running of the zeugon coupling) is left out [A:AS-QUENCH].
+
+**How it is computed.** The kernels $\bar D$ and $\mathcal T$ have a kink at $k=p$ for a massless zeugon and a peak of
+width about $M_\zeta$ there for a massive one. The momentum grid of the earlier sections does not resolve this peak
+when $M_\zeta$ is small, so every row of both kernels is integrated with *product integration* (the interval around
+$k=p$ is cut into pieces that shrink geometrically towards $p$, and the smooth factor of the integrand is interpolated
+between the grid points) [Def]. For set A the earlier rule is accurate to $2\times10^{-6}$; for the sets with a
+small zeugon mass it is not: in set R in the Landau gauge the CJT values with product integration differ from those of
+Section 7.2 by $2.1$ per cent in $\Sigma(0)$ and by $7.4$ per cent in the energy, and the Dirac-mass phase of
+$\lambda=0.15$ in the Feynman gauge by $0.7$ per cent in $m_1(0)$ and $2.9$ per cent in its energy [C:TL-GRID]. No
+conclusion of the earlier sections changes, but every comparison below uses the CJT values recomputed with product
+integration, so that it measures the new terms and not the quadrature [C:TL-GRID]. The equations are solved by Newton's
+method in Rust and checked by a Python program that computes every kernel by numerical integration over the angle, on
+a different grid, with a different solver; the two agree to $10^{-7}$ for set A, and a grid study changes no quantity
+of set A by more than $10^{-6}$ [C:TL-SETA] [C:TL-GRID].
+
+**Results for set A.**
+
+| set A, gauge | $\Sigma(0)$, CJT | $\Sigma(0)$, two-loop | $A_1(0)$ | $A_2(0)$ |
+|:--|:--|:--|:--|:--|
+| Feynman | $0.2328$ | $0.1310$ | $1.220$ | $1.060$ |
+| Landau | $0.1743$ | $0.1798$ | $0.975$ | $0.994$ |
+
+| set A, energies in units of $10^{-6}$ | $V_{\rm ex}$ | $V_{\rm N2}$ | $V_\zeta$ | paired $-$ normal, two-loop | paired $-$ normal, CJT |
+|:--|:--|:--|:--|:--|:--|
+| Feynman | $-5.511$ | $0.287$ | $1.334$ | $-3.890$ | $-58.33$ |
+| Landau | $-26.55$ | $0.124$ | $0.539$ | $-25.89$ | $-23.09$ |
+
+The first table lists the pair amplitude at zero momentum and the wave-function factors at zero momentum in the paired
+vacuum; the second lists the three terms of the energy and the energy of the paired vacuum relative to the normal one,
+with the full two-loop functional and with $V_{\rm CJT}$; all quantities are in units of the cutoff [C:TL-SETA]. Set A pairs in both gauges with the full
+two-loop functional, its paired vacuum lies below the normal vacuum, and the Dirac-mass phase of $\mho_1$ does not form
+in either gauge, so the paired vacuum is the lowest of the three [C:TL-SETA-ORDER]. The conclusion of Section 7.2 for
+set A therefore survives the parts that $V_{\rm CJT}$ leaves out [C:TL-SETA-ORDER].
+
+**The gauge dependence is large.** [Def] In the Feynman gauge the normal part of the exchange makes the wave-function
+factors larger than one, which weakens the attraction: the pair amplitude falls by $44$ per cent and the condensation
+energy by a factor of $15$, and the zeugon's own energy cancels a quarter of $V_{\rm ex}$ [C:TL-SETA]. In the Landau gauge the wave-function factors stay close to one, the pair amplitude rises by $3$ per cent
+and the condensation energy by $12$ per cent [C:TL-SETA]. In the Landau gauge a massless zeugon gives no normal part
+at all, which is why the ladder with wave-function factor one is self-consistent there (Section 2); with the massive
+zeugon of the paired vacuum the normal part is of order $M_\zeta^2$ and stays small [C:TL-KERN]. The results of the two
+gauges are therefore not two estimates of one number: the Feynman gauge with a fixed wave-function factor is the
+poorer truncation, and the difference between the gauges measures what the truncation still omits (Section 9).
+
+**Sets R and Z.** [Def] In the Feynman gauge the massless zeugon of the normal vacuum gives the wave-function factor
+$A_1$ a logarithm of the momentum in the infrared, $A_1(0)$ is $2.6$ for $\lambda=0.15$ and $3.6$ for $\lambda=0.3$, and
+with it both the pairing of sets R and Z and the Dirac-mass phase disappear: the normal vacuum is the lowest
+[C:TL-RZ]. In the Landau gauge a massless zeugon gives no normal part, so the Dirac-mass phase (which has a massless
+zeugon) is the same as without the normal part, and it remains the lowest vacuum of sets R and Z; the paired vacuum of set R in
+the Landau gauge now lies above the normal one, by $2.5\times10^{-12}$ [C:TL-RZ]. Sets R and Z stay excluded; the
+reason is now gauge dependent (no condensate in the Feynman gauge, a Dirac mass in the Landau gauge), while within
+$V_{\rm CJT}$ it was a Dirac mass in both gauges [C:TL-RZ] [C:MC-MASSPH].
+
+**Regulator dependence.** [Def] The sharp cutoff is not gauge invariant. Computed with the sharp cutoff, the zeugon
+mass squared of the loop of the paired vacuum is $0.38$ (set A, Feynman), $2.27$ (set A, Landau) and $3.11$ (set R,
+Landau) times the value of the Higgs relation, and for two species of equal charge, where any gauge-invariant
+regularization gives zero, the sharp cutoff gives $0.96$, $0.80$ and $0.62$ times that value [C:TL-REG]. Using the
+mass of the sharp loop instead of the Higgs value changes $V_{\rm ex}$ by $2.8$ per cent (set A, Feynman), $2.3$ per
+cent (set A, Landau) and $13$ per cent (set R, Landau) [C:TL-REG]. The Higgs value is kept. For the same reason the
+first-order term $V_{\rm HF}$ must not be added: with the sharp cutoff it carries a spurious zeugon mass of the cutoff,
+and it would add $4.4\times10^{-5}$ (set A, Feynman) and $2.6\times10^{-5}$ (set A, Landau), more than the whole
+condensation energy [C:TL-HF1].
+
+**What is still left out.** The vacuum polarization of the two species would make the zeugon coupling run between the
+cutoff and the pair amplitude. Its size at the scale of the pair amplitude, in a gauge-invariant regularization, is a
+coupling $0.58$ (Feynman) and $0.61$ (Landau) times its value at the cutoff for set A, and $0.03$ to $0.25$ times for
+sets R and Z [C:TL-QUENCH]. This is not small; it is NOT COMPUTED here beyond this estimate [A:AS-QUENCH]. In set A
+the contact interaction does most of the binding: with the zeugon alone (set Z) the pair amplitude is about $65$ times
+smaller [C:CS-SETZ].
 
 # 8. The recursion: adjusting the couplings until all three methods admit the superfluid
 
@@ -779,6 +895,7 @@ neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the en
 | pair that condenses | $J=0$ doublet among the mixed-species pair channels; $0^+$, spin zero, selected by $m_\mho$ | C:CH-COMB, C:CS-SELS |
 | other channels | pairs of one species and particle-antiparticle channels other than the Dirac mass are stable in set A, in the normal vacuum | C:CH-SAMESP |
 | competing Dirac mass | stable in set A with the contact term of the model; below the mass phase within $V_{\rm CJT}$ | C:MC-STAB, C:MC-MASSPH, A:AS-NOSAME |
+| full two-loop functional (CJT) | set A pairs in both gauges and is the lowest vacuum; condensation energy $15$ times smaller (Feynman), $12$ per cent larger (Landau) | C:TL-SETA, C:TL-SETA-ORDER |
 | gap (one quasi-particle) | $\sqrt{\Delta^2+m_\mho^2}$ for a constant pair amplitude; the CJT pole mass is NOT COMPUTED | C:CS-BDGS |
 | amplitude mode | $2\Delta$ (HS, frozen $K$) | C:CS-HSAMP |
 | axion mass | $2m_\mho$ (constant pair amplitude, limit $m_\mho\to0$), $1.959\,m_\mho$ (CJT, set A) | C:CS-AXMASS, C:CS-CJTAX |
@@ -791,7 +908,7 @@ neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the en
 **Results checked in one language only.** Most results are computed in Rust and checked in Python or in the Wolfram
 Language. The following were computed in one language only: the normalization of the contact operator and the equality
 of each channel with its $\gamma_5$ partner, which Section 7.1 also derives from a symmetry [C:CH-CONTACT] [C:CH-G5],
-the grid convergence of set A [C:CS-GRID], the unboundedness of the constant-gap CJT functional [C:CS-KSBOUND], and,
+the grid convergence of set A [C:CS-GRID], the regulator dependence, the first-order term and the size of the running of Section 7.3 [C:TL-REG] [C:TL-HF1] [C:TL-QUENCH] (in Rust, with the identities behind them derived in the Wolfram Language), the unboundedness of the constant-gap CJT functional [C:CS-KSBOUND], and,
 among the results of set A in the Feynman gauge [C:CS-SETA], the values of $V_{\rm min}$, of the projected coupling $K$
 and of the KS ratio $m_\sigma/\Delta$, in Rust (the pair amplitudes and the zeugon masses of set A are also computed in
 Python, and the CJT axion mass is computed in Rust and in Python [C:CS-CJTAX]); and the symbolic results of Section 6,
@@ -822,13 +939,14 @@ the ladder are NOT COMPUTED, and this document does not tell whether they would 
 loop sums one pair of species, so no large number of internal states suppresses them [Def]; the spread of up to a
 quarter between the methods and up to a third between the gauges in set A (Section 2) [C:CS-SETA] [C:MC-SETA-L] is
 the only measure of their size here. It does not measure the parts of the two-loop functional that all three
-potentials leave out (Section 3).
+potentials leave out (Section 3); Section 7.3 computes them for the CJT method and finds the gauge dependence of the
+condensation energy of set A larger with them than without them [C:TL-SETA].
 
 **Not computed.** The pole mass of the CJT quasi-particle, the stability of the paired vacuum against pairs of one
 species and against the particle-antiparticle channels other than the Dirac mass, the KS point obtained by inserting
 the Higgs relation before minimizing, the CJT amplitude mode, the effect of the
 $\Delta$-dependence of the projected coupling on the HS amplitude mode, the vertex corrections to the axion mass, the
-corrections beyond the ladder, channels with $J\ge3$, a phase with both a pair condensate and a Dirac mass, the parts of the two-loop functional that $V_{\rm CJT}$ leaves out (the exchange of one zeugon between normal components and the terms of the zeugon itself) and with them the energy differences beyond $V_{\rm CJT}$, the stability of the paired vacuum when the quartic term also has operators of two fields of one species, the physical value of the cutoff $\Lambda_{\rm UV}$, and the coupling to gravity are NOT
+corrections beyond the ladder, channels with $J\ge3$, a phase with both a pair condensate and a Dirac mass, the vacuum polarization of the dark spinors (the running of the zeugon coupling, whose size Section 7.3 estimates) and a zeugon propagator of the paired vacuum solved together with the fermions, the parts of the two-loop functional for the HS and KS methods, the stability of the paired vacuum when the quartic term also has operators of two fields of one species, the physical value of the cutoff $\Lambda_{\rm UV}$, and the coupling to gravity are NOT
 COMPUTED in this document. The identification of the condensate, the axion and the zeugon
 with dark matter or dark energy is also NOT COMPUTED here.
 
@@ -845,6 +963,17 @@ with dark matter or dark energy is also NOT COMPUTED here.
   $(0.9,0.15)$, R $(0.45,0.3)$, Z $(0,0.3)$; only A survives every requirement.
 * **Charge-conjugate field**: the field $\mho^c$ that describes the antiparticle of $\mho$ as a particle; it carries
   the opposite charges. A pair $\mho_1\mho_2$ is described as a self-energy between $\mho_1$ and $\mho_2^c$.
+* **Full two-loop functional**: the two-loop two-particle-irreducible functional of the contact interaction and of the
+  exchange of one zeugon with all its components: the pairing part kept by $V_{\rm CJT}$, the normal part, and the
+  zeugon's own one-loop energy (Section 7.3).
+* **Normal part of the exchange**: the exchange of one zeugon between two normal components of the fermion propagator,
+  the components that do not change the number of particles; it gives the wave-function factors $A_1$, $A_2$.
+* **Product integration**: a quadrature rule for an integrand with one non-smooth factor: the non-smooth factor is
+  integrated exactly enough on pieces that shrink towards its kink, and the smooth factor is interpolated between the
+  grid points.
+* **Quenched**: without the vacuum polarization of the dark spinors, so that the zeugon coupling does not run.
+* **Regulator dependence**: the change of a result when the cutoff is imposed in another way; the sharp cutoff is not
+  gauge invariant and gives the zeugon a spurious mass.
 * **CJT potential**: the effective potential of Cornwall, Jackiw and Tomboulis, a functional of the full propagator
   that is stationary at the physical propagator. In this document its two-loop part is truncated to the exchange
   between pairing components (Section 3).
@@ -1025,4 +1154,12 @@ with dark matter or dark energy is also NOT COMPUTED here.
 | $\varepsilon_m$ | largest eigenvalue of the linearized mass operator; $\varepsilon_m>1$ means instability (Section 7.2) |
 | $E_\pm$ | Nambu quasi-particle masses with two Dirac masses |
 | $\tau_m$, $\delta_m$ | $m_1^2+m_2^2$ and $m_1^2-m_2^2$ |
+| $A_1(k)$, $A_2(k)$ | wave-function factors of species 1 and 2 in the paired fields (Section 7.3); set A is a label, not this letter |
+| $\lambda_1$, $\lambda_2$ | strengths $2\lambda$ and $\lambda/2$ with which the normal part of the exchange acts on species 1 and on $\mho_2^c$ |
+| $\mathcal Y(k)$ | $k^2A_1A_2+\Sigma^2$ |
+| $\mathcal T(p,k)$ | angle-averaged kernel of the normal part of the exchange |
+| $\langle\cdot\rangle$ | average over the angle between $p$ and $k$ with the weight $(2/\pi)\sin^2\vartheta$ |
+| $V_N$ | value of the functional in the normal vacuum |
+| $V_{\rm ex}$, $V_{\rm N2}$, $V_{\rm HF}$ | paired minus normal vacuum at the same zeugon; the change of the normal vacuum beyond first order when its zeugon becomes massive; the first-order term of that change |
+| $V_\zeta$, $n$ | one-loop energy of the zeugon of mass $M_\zeta$; number of its massive components, $4$ (Feynman) or $3$ (Landau) |
 | $\mathcal P$, $\mathcal W$, $\Omega_k$ | fermion determinant per momentum, $2\ln\mathcal P$, and $k^2+\Delta^2$ |
