@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 07:10
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 07:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1218,22 +1218,23 @@ VuSerif.ttf(0)/m/n/10.95 : two-component spinors that a unit bi-
  []
 
 [51] [52] [53]
+ignored: Infinite glue shrinkage found in box being split [54]
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/b/n' will be
-(Font)              scaled to size 10.00107pt on input line 1516.
+(Font)              scaled to size 10.00107pt on input line 1517.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/b/n' will be
-(Font)              scaled to size 7.00075pt on input line 1516.
+(Font)              scaled to size 7.00075pt on input line 1517.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/b/n' will be
-(Font)              scaled to size 5.00053pt on input line 1516.
+(Font)              scaled to size 5.00053pt on input line 1517.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/b/n' will be
-(Font)              scaled to size 9.99893pt on input line 1516.
+(Font)              scaled to size 9.99893pt on input line 1517.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/b/n' will be
-(Font)              scaled to size 6.99925pt on input line 1516.
+(Font)              scaled to size 6.99925pt on input line 1517.
 LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/b/n' will be
-(Font)              scaled to size 4.99947pt on input line 1516.
- [54]
+(Font)              scaled to size 4.99947pt on input line 1517.
+
 ignored: Infinite glue shrinkage found in box being split [55]
-ignored: Infinite glue shrinka
-ge found in box being split [56] [57] (./stage5_lord.aux)
+ignored: Infinite glue shrinkage fo
+und in box being split [56] [57] (./stage5_lord.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1248,7 +1249,7 @@ Package rerunfilecheck Info: File `stage5_lord.out' has not changed.
 Here is how much of TeX's memory you used:
  16741 strings out of 468168
  308209 string characters out of 5432815
- 962339 words of memory out of 5000000
+ 959336 words of memory out of 5000000
  45230 multiletter control sequences out of 15000+600000
  638433 words of font info for 145 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191

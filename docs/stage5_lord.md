@@ -2274,6 +2274,7 @@ below. A small $\delta$ in front of a symbol, as in $\delta g_{\rm gr}$, denotes
 
 | symbol | meaning | introduced in |
 |:--|:--|:--|
+| $A,B,C,D,E$ as indices | spinor indices, running over 1 to 4; as indices they never stand for the matrix $C$, the derivative $D_a$ or the frame $E_a{}^\mu$, which are always written as full symbols | Section 3.6 |
 | $\mu,\nu,\rho,\sigma,\tau,\alpha,\beta$ (as indices) | space-time indices, 0 to 3; Lord's index $\lambda$ is written $\tau$ | Section 2.1 |
 | $a,b,c,d,e,f$ (as indices) | frame indices, 0 to 3, moved with $\eta$ | Section 2.1 |
 | $j,k,l$ (as indices) | spatial indices, 1 to 3 | Section 2.1 |

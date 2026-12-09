@@ -193,7 +193,8 @@ the document to the reports. It reported ten findings; how each was handled:
 5. The degree of the jets is now given per program.
 6. Appendix B now lists the local symbols $a_{\sigma\tau}$, $a_\nu$, $c_{ab}{}^e$, $M$, $M_a{}^f$ and $\xi^\mu$ with the meaning
    they have where they occur, and gives Section 7.5 for $\mathbf k$. The spinor-index letters C, D, E are still shared
-   with the matrix $C$ and the derivative $D_a$; this clash is recorded here as open.
+   with the matrix $C$ and the derivative $D_a$; Appendix B now lists them as indices and states that as indices they
+   never stand for those symbols.
 7. The group cg of the project now cites docs/stage2_model.md, Section 4; "the author defines" now reads "the project's
    author defines"; the rotation of isospin is defined where it is used.
 8. The argument that the phases of cg lie outside Lord's group now uses the form of his matrices.
