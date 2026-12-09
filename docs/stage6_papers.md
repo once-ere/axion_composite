@@ -675,7 +675,9 @@ above the paired vacuum; at the zeugon coupling $\lambda_\zeta=0.3$ of the sets 
 in both gauges [C:MC-MASSPH]. With the terms that this functional omits, the order of these vacua is NOT COMPUTED
 (Section 4.7). A vacuum with both the pair and Dirac masses is reached from none of eight starts within this functional (Section 7.4 of the condensation
 document) [C:CX-NOCOEX]; a vacuum in which only one
-chirality pairs, $\Delta_{\rm LL}\ne0$ with $\Delta_{\rm RR}=0$, is NOT COMPUTED. From the charges of $\Delta_{\rm LL}$ [C:MA-BREAK2],
+chirality pairs, $\Delta_{\rm LL}\ne0$ with $\Delta_{\rm RR}=0$, has since been computed within this functional (Section 7.6 of the
+condensation document): it lies above the parity-symmetric paired vacuum in both gauges and is unstable towards
+pairing the other chirality [C:OC-ORDER] [C:OC-STAB]. From the charges of $\Delta_{\rm LL}$ [C:MA-BREAK2],
 such a vacuum would break parity, which exchanges $\Delta_{\rm LL}$ and $\Delta_{\rm RR}$; it would leave the
 combination $\mathrm{PQ}-2\zeta$ unbroken, since its charge on $\Delta_{\rm LL}$ is $2-2\times1=0$; and its one
 complex field would have one phase, charged under $\mathrm U(1)_\zeta$ and so eaten by the zeugon, leaving no axion
@@ -778,7 +780,10 @@ stated in Stages 2 to 4 as computed; each limits what those results mean.
     potential, which no combination of the U(1) symmetries removes [C:SP-RRMIX] [A:AS-NOINST].
 12. **A vacuum in which only one chirality pairs** (Section 7): whether it lies above the parity-symmetric vacuum. A
     rough calculation made during the comparison suggested that it lies higher; that calculation is not a check of the
-    project, and the answer is NOT COMPUTED.
+    project. *Computed since (2026-12-09), within $V_{\rm CJT}$ and with zero Dirac masses:* it lies above the
+    parity-symmetric vacuum of set A in both gauges, with $0.530$ (Feynman) and $0.531$ (Landau) of its condensation
+    energy, and it is unstable towards pairing the other chirality [C:OC-ORDER] [C:OC-STAB]; beyond $V_{\rm CJT}$ the
+    answer is NOT COMPUTED.
 13. **Isocurvature**: the bound that the fluctuations of the axion field during inflation set on the expansion rate of
     inflation, in the axion scenario.
 14. **Gravitational production** of the stable heavy states, zeugons and quasi-particles, during and after inflation,

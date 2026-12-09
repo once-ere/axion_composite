@@ -1,6 +1,6 @@
 ---
 title: "Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham"
-subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 9, which adds the limits on four-fermion terms of one species in Section 7.5; revision 8 added the search for a vacuum with both a pair condensate and a Dirac mass in Section 7.4; revision 7 added the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
+subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 10, which adds the vacuum in which one chirality pairs in Section 7.6; revision 9 added the limits on four-fermion terms of one species in Section 7.5; revision 8 added the search for a vacuum with both a pair condensate and a Dirac mass in Section 7.4; revision 7 added the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
 date: "2026-12-09"
 ---
 
@@ -32,7 +32,8 @@ potential of the model) and by the exchange of a zeugon. This document answers f
    [C:TL-SETA-ORDER]. Section 7.4 looks for a vacuum with both a pair condensate and a Dirac mass and reaches none
    [C:CX-NOCOEX]. Section 7.5 asks how large a four-fermion term of one species may be: within $V_{\rm CJT}$
    and one term at a time, the paired vacuum stays below the mass phase up to $r_1=0.385$ and $r_2=0.576$, and the
-   normal vacuum keeps its channels of one species stable down to $r_1=-0.775$ and $r_2=-0.613$ [C:SS-WINDOW].
+   normal vacuum keeps its channels of one species stable down to $r_1=-0.775$ and $r_2=-0.613$ [C:SS-WINDOW]. Section 7.6 shows that a vacuum in which only one chirality pairs lies above the paired vacuum and is unstable
+   [C:OC-ORDER] [C:OC-STAB].
 4. **What are the effective Lagrangians?** For each method we write $\mathcal L=\mathcal L_{\rm kin}-V$, a kinetic
    part plus a potential part, and derive the field equations of the condensate, the zeugon and the axion.
 5. **For which couplings do all three methods agree that there is a superfluid?** We adjust the couplings step by
@@ -1040,6 +1041,56 @@ of vector currents, the same question beyond $V_{\rm CJT}$ (Section 7.3 shows th
 condensation energy of set A by large factors, so the energy limits are the numbers most exposed to them), and the
 effect of the terms on the zeugon mass of the paired vacuum (none within the assumption [A:AS-COEXF]) are NOT COMPUTED.
 
+## 7.6 A vacuum in which only one chirality pairs
+
+**The question.** [Def] The pair field has a left-handed part $\Delta_{LL}$ (two left-handed Weyl fields, one of each
+species) and a right-handed part $\Delta_{RR}$ (Section 6.3). The paired vacuum of set A has both, with equal moduli:
+it is the Lorentz-scalar pair $0^+$, and parity, which exchanges the two, is unbroken. A vacuum with $\Delta_{LL}\neq0$
+and $\Delta_{RR}=0$ would break parity, and its one complex field would have one phase, which the zeugon absorbs, so it
+would have no axion. This section asks whether such a vacuum competes with the paired vacuum, within $V_{\rm CJT}$ and
+with zero Dirac masses.
+
+**Why the two chiralities separate.** With zero Dirac masses, the propagator of a massless fermion and the vertices of
+the zeugon and of the contact term (both products of vector currents) keep the chirality of every line. The fermion
+determinant with the pair matrix $\Delta_LCP_L+\Delta_RCP_R$ is then the product of a left-handed and a right-handed
+factor, $\big((k^2+\Delta_L^2)/k^2\big)^2\big((k^2+\Delta_R^2)/k^2\big)^2$ relative to the massless value, and the
+ladder kernel maps a left-handed pair matrix to a left-handed one [C:OC-SECTORS]. So each chirality carries half of
+$\mathcal W$ of Section 7.2 at equal amplitudes, and the gap equation of $\Delta_{LL}$ does not contain
+$\Delta_{RR}$. [Def] The two sectors are coupled only through the zeugon mass: the Higgs relation
+$M_\zeta^2=2\pi^2\lambda F^2$ sums the decay constants of the condensates the zeugon couples to, both of charge one
+[C:MA-BREAK2], so the one-chirality vacuum has half the $F^2$ of the two-sector formula at the same profile. Its
+gap equation is that of the paired vacuum with this smaller zeugon mass, and its energy is half the two-sector
+formula; the unpaired sector adds nothing.
+
+**Result.** In both gauges a one-chirality vacuum exists, and it lies above the parity-symmetric paired vacuum
+[C:OC-ORDER]:
+
+| vacuum, gauge | $\Sigma(0)$ | $M_\zeta$ | $V$ |
+|:--|:--|:--|:--|
+| both chiralities, Feynman | $0.2328$ | $0.08276$ | $-5.833\times10^{-5}$ |
+| one chirality, Feynman | $0.2389$ | $0.05910$ | $-3.093\times10^{-5}$ |
+| both chiralities, Landau | $0.1743$ | $0.06959$ | $-2.309\times10^{-5}$ |
+| one chirality, Landau | $0.1787$ | $0.04974$ | $-1.225\times10^{-5}$ |
+
+The one-chirality vacuum has a lighter zeugon, $0.714$ (Feynman) and $0.715$ (Landau) of the paired one, close to
+the $1/\sqrt2$ that half the $F^2$ would give at equal profiles, and therefore a slightly stronger attraction and a
+slightly larger pair amplitude [C:OC-ORDER]; but it gains the condensation energy of one sector only, $0.530$ (Feynman) and $0.531$
+(Landau) of that of the paired vacuum [C:OC-ORDER]. It is also unstable: a small $\Delta_{RR}$ grows, since the
+largest eigenvalue of the pair operator of the unpaired sector at its zeugon mass is $1.205$ (Feynman) and $1.129$
+(Landau), above one [C:OC-STAB]. The paired vacuum, in turn, is linearly stable against making the two moduli unequal:
+that change leaves $F^2$, and hence the zeugon mass, unchanged at first order, and its eigenvalue is that of the pair
+equation, $0.776$ (Feynman) and $0.846$ (Landau) [C:OC-STAB]. So within $V_{\rm CJT}$ the one-chirality vacuum is a
+saddle point between the normal vacuum and the paired vacuum, and parity stays unbroken.
+
+**Accuracy.** The values change by at most $7\times10^{-7}$ when the grid is coarsened from 400 to 320 nodes, and the
+Python program, with its own grid, angular average and zeugon mass, agrees with Rust to $1.2\times10^{-6}$ in the
+values, zeugon masses and energies, and to five figures in the eigenvalue of the unpaired sector [C:OC-NUM].
+
+**What this does not show.** The stability of the one-chirality vacuum against a Dirac mass, which joins the two
+chiralities; the same question with a bare mass $m_\mho\ne0$, which also joins them; and the question beyond
+$V_{\rm CJT}$ (in particular the energy of the zeugon itself, whose mass differs between the two vacua) are NOT
+COMPUTED.
+
 # 8. The recursion: adjusting the couplings until all three methods admit the superfluid
 
 The three methods do not agree for every coupling, because the constant-gap methods have the higher critical line
@@ -1086,6 +1137,7 @@ neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the en
 | competing Dirac mass | stable in set A with the contact term of the model; below the mass phase within $V_{\rm CJT}$ | C:MC-STAB, C:MC-MASSPH, A:AS-NOSAME |
 | pair condensate together with a Dirac mass | no start of eight converges to such a vacuum in any set or gauge; within $V_{\rm CJT}$ set A pairs and has no mass, sets R and Z have a mass of $\mho_1$ and no pairing | C:CX-NOCOEX, C:CX-SETA, C:CX-RZ |
 | four-fermion terms of one species | within $V_{\rm CJT}$, one term at a time: upper limits $r_1<0.385$, $r_2<0.576$ (the mass phase reaches the paired energy, before the linear instability); lower limits $r_1>-0.775$, $r_2>-0.613$ (pairs of one species in the normal vacuum); a further vector with the charges of the zeugon ($r_1=1$) is not tolerated | C:SS-WINDOW, C:SS-ENFIRST, C:CH-SAMECONTACT |
+| one chirality paired ($\Delta_{LL}\ne0$, $\Delta_{RR}=0$) | exists; above the paired vacuum (energy ratio $0.530$, $0.531$) and unstable towards pairing the other chirality, within $V_{\rm CJT}$ | C:OC-ORDER, C:OC-STAB |
 | full two-loop functional (CJT) | set A pairs in both gauges and is the lowest vacuum; condensation energy $15$ times smaller (Feynman), $12$ per cent larger (Landau) | C:TL-SETA, C:TL-SETA-ORDER |
 | gap (one quasi-particle) | $\sqrt{\Delta^2+m_\mho^2}$ for a constant pair amplitude; the CJT pole mass is NOT COMPUTED | C:CS-BDGS |
 | amplitude mode | $2\Delta$ (HS, frozen $K$) | C:CS-HSAMP |

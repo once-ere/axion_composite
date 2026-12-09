@@ -738,3 +738,29 @@ a heavy vector. All twelve are resolved in revision 9 as published.
     Writing it, I first gave the charges as $q_1q_2=-2$, which contradicts $q_1^2=2$, $q_2^2=\tfrac12$; the published
     text has $q_1q_2=-1$.
 12. The lower limit $-0.7756$ was rounded outward to $-0.776$; it is now $-0.775$.
+
+# 20. Revision 10: the vacuum in which one chirality pairs (2026-12-09)
+
+**Why.** Queue item 4 of the task asks for the one-chirality vacuum; the comparison document (Stage 6, open item 12)
+listed it as NOT COMPUTED. Section 7.6 is new; Sections 1 and 9 name its result, and Stage 6 now reports it.
+
+**Programs, in the order run.**
+
+1. `code/rust/condensate/src/bin/onechiral.rs` (5 of 5 checks pass, `reports/onechiral_rust.txt`, 0.5 s): the
+   functions of the coexistence program with zero masses; the zeugon mass from the Higgs relation with the factor
+   $h=1$ (both chiralities) or $h=\tfrac12$ (one); energies, eigenvalues of the pair block, grid study. Data:
+   `data/onechiral/vacua.csv`.
+2. `code/python/onechiral_check.py` (4 of 4 pass, `reports/onechiral_python.txt`, 5 s): the separation of the sectors
+   with explicit Dirac matrices, and the two vacua and the eigenvalue of the unpaired sector with the grid of
+   `coexist_check.py`.
+
+**A fault found while writing.** The first run of the Python check failed its check OP01: the quadratic form used
+$\Phi^\dagger$ for the conjugate pair term, which in Euclidean space must be $\gamma_4\Phi^\dagger\gamma_4^T$ (because
+$\bar\psi=\psi^\dagger\gamma_4$). With the wrong form a left-handed pair dropped out of the determinant altogether. The
+form was corrected in the program (its comment states it), and the check passes; the commit message records the
+failed run. A draft of Section 7.6 also said the zeugon of the one-chirality vacuum is $1/\sqrt2$ of the paired one
+"to within one per cent"; the ratios are $0.714$ and $0.715$, 1.0 and 1.1 per cent above $1/\sqrt2$, and the text now
+gives them.
+
+**What was not done.** The stability of the one-chirality vacuum against a Dirac mass; a bare mass; the question
+beyond $V_{\rm CJT}$.
