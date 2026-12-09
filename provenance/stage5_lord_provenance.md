@@ -191,9 +191,12 @@ the document to the reports. It reported ten findings; how each was handled:
 4. The factor by which the printed (3.19) and (3.20) fail was corrected, and the document now says that only the
    corrected (3.21) is checked.
 5. The degree of the jets is now given per program.
-6. The symbol clashes and the missing symbols of Appendix B, and 7. the terms without a source, were left as they are in
-   this pass; they are recorded here as open.
+6. Appendix B now lists the local symbols $a_{\sigma\tau}$, $a_\nu$, $c_{ab}{}^e$, $M$, $M_a{}^f$ and $\xi^\mu$ with the meaning
+   they have where they occur, and gives Section 7.5 for $\mathbf k$. The spinor-index letters C, D, E are still shared
+   with the matrix $C$ and the derivative $D_a$; this clash is recorded here as open.
+7. The group cg of the project now cites docs/stage2_model.md, Section 4; "the author defines" now reads "the project's
+   author defines"; the rotation of isospin is defined where it is used.
 8. The argument that the phases of cg lie outside Lord's group now uses the form of his matrices.
 9. The step of the Kemmer equivalence that needs a nonzero mass was added.
 10. The Wolfram check of Theorem 7.3(a) is now described as covering only part of (a); the remaining label mismatches
-    are recorded here as open.
+    were aligned (Section 9 gives LORD-S5EIN as (5·21) to (5·30), as the ledger does).

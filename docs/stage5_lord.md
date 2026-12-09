@@ -1674,7 +1674,7 @@ fields $S(x)$ of unimodular matrices with the product taken point by point, acti
 and the spinors and by (4·30) to (4·32) on the auxiliary fields; this is Lord's gauge group [R:LORD-PAPER].
 
 [Def] **The SL(2,C) of the project.** The project describes the symmetries of its dark sector by a group written
-$\mathrm{cg}\rtimes\mathrm{ncg}$. Here cg is a compact group of internal phase rotations of the fields: a torus $\mathrm U(1)^4$ whose elements
+$\mathrm{cg}\rtimes\mathrm{ncg}$ (defined in docs/stage2_model.md, Section 4). Here cg is a compact group of internal phase rotations of the fields: a torus $\mathrm U(1)^4$ whose elements
 multiply the left-handed and the right-handed part of each field of the dark sector by phases. The factor
 $\mathrm{ncg}=\mathrm{SL}(2,\mathbb C)\ltimes\mathrm T_4$ is the Poincare group of M31, built from the Lorentz spin group
 $\mathrm{SL}(2,\mathbb C)$ and the group $\mathrm T_4$ of the translations of M31, which is a normal subgroup. Splitting
@@ -1694,7 +1694,7 @@ project calls the bi-octonions of complex norm 1, with this product, the *Lorent
 bi-quaternions (those with $\mathbf b=0$), whose products are the products of Section 2.1. The elements
 $\mathbf b\,\mathbf e_4$, one for each bi-quaternion $\mathbf b$, are the *spinor charges*: they are the directions at
 the unit element $\mathbf e_0$ that are not bi-quaternions. For a unit bi-quaternion $\mathbf g$ and a unit real
-quaternion $\mathbf v$ (a quaternion with real coefficients and norm 1) the author defines the map
+quaternion $\mathbf v$ (a quaternion with real coefficients and norm 1) the project's author defines the map
 $$\varphi^{\rm LL}_{\mathbf g,\mathbf v}(\mathbf a+\mathbf b\,\mathbf e_4)=\mathbf g\mathbf a\bar{\mathbf g}+(\mathbf v\mathbf b\bar{\mathbf g})\,\mathbf e_4 .$$
 [Def] It keeps the product. To see this, write the images of two bi-octonions as $\mathbf a'+\mathbf b'\mathbf e_4$ and
 $\mathbf c'+\mathbf d'\mathbf e_4$ with $\mathbf a'=\mathbf g\mathbf a\bar{\mathbf g}$, $\mathbf b'=\mathbf v\mathbf b\bar{\mathbf g}$,
@@ -1708,7 +1708,7 @@ also keeps the complex norm, because $N_{\rm LL}$ is multiplicative on bi-quater
 $N_{\rm LL}(\mathbf g)=N_{\rm LL}(\mathbf v)=1$ [Def]. With $\mathbf v=\mathbf e_0$ the map is the action of the unit
 bi-quaternion $\mathbf g$ on the super-loop: on the bi-quaternions it is the conjugation
 $\mathbf a\mapsto\mathbf g\mathbf a\mathbf g^{-1}$, and it changes the spinor charges by
-$\mathbf b\,\mathbf e_4\mapsto(\mathbf b\bar{\mathbf g})\,\mathbf e_4$; the factor $\mathbf v$ is a rotation of isospin and plays
+$\mathbf b\,\mathbf e_4\mapsto(\mathbf b\bar{\mathbf g})\,\mathbf e_4$; the factor $\mathbf v$ is a rotation of isospin (it mixes the two columns of the Weyl isodoublet by the $\mathrm{SU}(2)$ matrix $M(\mathbf v)$, and acts on no index of space-time) and plays
 no part in what follows [Def]. The author's *Weyl isodoublet* of a spinor charge is the complex $2\times2$ matrix
 $$\psi'(\mathbf b)=\mathsf E_{\rm LL}^{-1}M_{\rm LL}(\mathbf b)^{\mathsf T},$$
 [Def] whose two columns are two-component spinors (Theorem 7.2(d) shows of which kind).
@@ -2142,7 +2142,7 @@ the sections that derive what they test; every check of every claim passes [C:LO
 | LORD-S5LIM | the limit of a weak coupling, (5·3) to (5·7) | Python, Wolfram Language | 6.2 |
 | LORD-S5CYC | the cyclic derivative and the curl with and without torsion, (5·9), (5·10) | Python, Wolfram Language | 6.3, 8.3 |
 | LORD-S5POT | the potentials of the spin-2 field from the connection, (5·11) to (5·16) | Python, Wolfram Language | 6.3 |
-| LORD-S5EIN | the source, Einstein's equations and the Weyl tensor, (5·20) to (5·30) | Python, Wolfram Language | 6.5, 6.6 |
+| LORD-S5EIN | the source, Einstein's equations and the Weyl tensor, (5·21) to (5·30) | Python, Wolfram Language | 6.5, 6.6 |
 | LORD-SIGN | Lord's Ricci tensor is minus the Ricci tensor of Landau and Lifshitz | Python, Wolfram Language | 6.4, 6.5 |
 | LORD-ASSOC-GRP | Lord's group of changes of representation is the group of unit bi-quaternions | Python, Rust, Wolfram Language | 3.2, 5.1, 7.3, 7.4 |
 | LORD-ASSOC-SIG | the Pauli matrices are the matrices of the canonical frame of M31, and the change turns the frame | Python, Rust, Wolfram Language | 3.5, 7.4 |
@@ -2315,7 +2315,7 @@ below. A small $\delta$ in front of a symbol, as in $\delta g_{\rm gr}$, denotes
 | $N(X,Y)$ | polarized determinant of two $2\times2$ matrices | Section 2.1 |
 | $M_{\rm LL}(\mathbf b)$ | the $2\times2$ matrix of a bi-quaternion, $\xi_0\sigma_0-i\xi_j\sigma_j$ | Section 2.1 |
 | $\mathbf g$, $\mathbf h$ | unit bi-quaternions; $\mathbf g(x)$, $\mathbf h(x)$ fields of them | Section 2.1 |
-| $\mathbf k$ | a unit bi-quaternion; in Theorem 7.3 the one by which a Lorentz rotation of the reference vectors turns the identification | Section 7.3 |
+| $\mathbf k$ | a unit bi-quaternion; in Theorem 7.3 the one by which a Lorentz rotation of the reference vectors turns the identification | Section 7.5 |
 | $\mathbf g_0$ | a constant unit bi-quaternion, the Lorentz transformation of Lord's Section 4 | Section 5 |
 | $\mathbf h'$ | a second field of unit bi-quaternions, a further change of representation | Section 7.4 |
 | $\mathbf k'$ | the unit bi-quaternion that relates two identifications | Section 7.5 |
@@ -2432,3 +2432,7 @@ below. A small $\delta$ in front of a symbol, as in $\delta g_{\rm gr}$, denotes
 | $T_{\mu\nu}$, $T$ | the energy-momentum tensor of the matter fields and its trace | Section 6.5 |
 | $W_{\mu\nu\rho\sigma}$ | the Weyl tensor, Lord's $C_{\mu\nu\rho\sigma}$ | Section 6.6 |
 | $\mathcal X_{\rho\sigma}$ | a product of the curvature with the Weyl tensor, in the proof of (5·30) | Section 6.6 |
+| $a_{\sigma\tau}$, $a_\nu$ | local gauge functions of the spin-2 potentials, unrelated to Lord's $a_{abc}$ and to $a^{\rm BW}$ | Sections 4.4, 4.5 |
+| $c_{ab}{}^e$ | local expansion coefficients of a product of Pauli matrices | Section 5.5 |
+| $M$, $M_a{}^f$ | local matrices in the derivations of Sections 5.5 and 6.1 (not the matrix $M(\mathbf b)$ of a bi-quaternion) | Sections 5.5, 6.1 |
+| $\xi^\mu$ | the shift of the coordinates in Section 6.2 (not the coefficients $\xi_p$ of a bi-quaternion) | Section 6.2 |
