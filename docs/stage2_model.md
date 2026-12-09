@@ -363,8 +363,9 @@ computation gives:
 The stability of set A rests on two computations, the linear stability of the paired vacuum against small masses and
 the comparison with the pure mass phase, and on the assumed form of the contact term [A:AS-NOSAME]. A phase with both a pair condensate and a mass, which could be reached through
 a first-order transition, was searched for within the CJT functional from eight starting points in each set and gauge
-(Section 7.4 of the condensation document): none is reached, and the paired vacuum of set A is the only local minimum
-reached, also when the pair amplitude and both masses change together [C:CX-NOCOEX] [C:CX-SETA]. Within these computations, the
+(Section 7.4 of the condensation document): no start converges to one, and the paired vacuum of set A is the only
+linearly stable vacuum reached, also against small changes of the pair amplitude and both masses together
+[C:CX-NOCOEX] [C:CX-SETA]. Within these computations, the
 condensate of the model, for the couplings of set A, is the spin-zero pair of the two species [C:MC-STAB]
 [C:MC-MASSPH].
 

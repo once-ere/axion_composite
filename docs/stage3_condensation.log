@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 05:41
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 05:51
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1211,7 +1211,7 @@ File: ../figures/channels/fig_channel_ranking.pdf Graphic file (type pdf)
 File: ../figures/masschannel/fig_mass_channel_stability.pdf Graphic file (type 
 pdf)
 <use ../figures/masschannel/fig_mass_channel_stability.pdf>
- [21] [22] [23] [24] [25]
+ [21] [22] [23] [24] [25] [26]
 File: ../figures/condensate/fig_recursion.pdf Graphic file (type pdf)
 <use ../figures/condensate/fig_recursion.pdf>
 File: ../figures/condensate/fig_gap_vs_kappa.pdf Graphic file (type pdf)
@@ -1219,13 +1219,12 @@ File: ../figures/condensate/fig_gap_vs_kappa.pdf Graphic file (type pdf)
 File: ../figures/masschannel/fig_viable_window.pdf Graphic file (type pdf)
 <use ../figures/masschannel/fig_viable_window.pdf>
 
-ignored: Infinite glue shrinkage found in box being split [26] [27]
-[28] [29] [30] [31] [32]
-ignored: Infinite glue shrinkage found in box being split [33]
-ignored: In
-finite glue shrinkage found in box being split [34]
-ignored: Infinite glue shrinkage foun
-d in box being split [35] [36] (./stage3_condensation.aux)
+ignored: Infinite glue shrinkage found in box being split [27]
+[28] [29] [30] [31] [32] [33]
+ignored: Infinite glue shrinkage found in box being split [
+34]
+ignored: Infinite glue shrinkage found in box being split [35] [36] (./stage3_condens
+ation.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -1236,7 +1235,7 @@ Package rerunfilecheck Info: File `stage3_condensation.out' has not changed.
 Here is how much of TeX's memory you used:
  16786 strings out of 468168
  311472 string characters out of 5432815
- 948901 words of memory out of 5000000
+ 945901 words of memory out of 5000000
  45272 multiletter control sequences out of 15000+600000
  636251 words of font info for 132 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191

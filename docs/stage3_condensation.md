@@ -865,62 +865,91 @@ smaller [C:CS-SETZ].
 
 ## 7.4 Can a pair condensate and a Dirac mass coexist?
 
-**The question.** [Def] A vacuum in which a finite pair amplitude $\Delta(p)$ and finite Dirac masses $m_1(p)$,
-$m_2(p)$ are present together is called here a *coexistence vacuum*. Section 7.2 tests the paired vacuum only against
-*small* masses (a linear test) and compares it only with the *pure* mass phase. A coexistence vacuum could lie lower
-than both and be reached by a first-order transition, which no linear test sees. This section solves the three coupled
-gap equations at finite size and looks for such a vacuum.
+**The question.** [Def] A vacuum in which a finite pair amplitude and finite Dirac masses $m_1(p)$, $m_2(p)$ are
+present together is called here a *coexistence vacuum*. Section 7.2 tests the paired vacuum only against *small*
+masses (a linear test) and compares it only with the *pure* mass phase. A coexistence vacuum could lie lower than both
+and be reached by a first-order transition, which no linear test sees. This section solves the three coupled gap
+equations at finite size and looks for such a vacuum.
 
 **The equations.** [Def] The setting is $V_{\rm CJT}$ of Section 3 in the ladder truncation, with the contact term of
 the model [A:AS-NOSAME]. The equations are the three gap equations of Section 7.2 for $\Sigma(p)$, $m_1(p)$ and
-$m_2(p)$, now solved at finite size instead of linearized in the masses. The contact term enters only the pair
+$m_2(p)$, now solved at finite size instead of linearized in the masses; as in Section 7.2, $\Delta$ in $\mathcal P$
+and $\mathcal W$ stands for the pair amplitude $\Sigma(k)$ at the momentum $k$. The contact term enters only the pair
 equation [C:MA-FIERZPA]. For the program the fermion determinant is written as
 $$\mathcal P=k^4+k^2\,(2\Delta^2+\tau_m)+(\Delta^2+m_1m_2)^2 ,$$
-which equals the form of Section 7.2 identically and needs no cancellation when $k^2$ is much smaller than the masses,
-where the form of Section 7.2 loses all its digits. The value of $V_{\rm CJT}$ at a solution is
+which equals the form of Section 7.2 identically. The form of Section 7.2 subtracts terms of the size of the fourth
+power of the masses, and it loses its digits when $k^2$ and $\Delta^2+m_1m_2$ are both small compared with the squared
+masses, as in a pure mass phase at small $k$; the form above has no subtraction. The value of $V_{\rm CJT}$ at a
+solution, in units of the fourth power of the cutoff, is
 $\int dk^2k^2\,[-\mathcal W+\tfrac12(\Delta\partial_\Delta\mathcal W+m_1\partial_{m_1}\mathcal W+m_2\partial_{m_2}\mathcal W)]/(16\pi^2)$,
 with $\mathcal W$ taken relative to its massless value $2\ln k^4$. The zeugon mass follows from the Higgs relation with
 the decay constant of the pair amplitude alone [A:AS-COEXF]; a vacuum without a pair amplitude has a massless zeugon.
-A solution is a local minimum when the largest eigenvalue $\varepsilon_{\rm all}$ of the linear operator of all three
-equations together, at the solution, is below one; at a paired solution it is the larger of the eigenvalue of the pair
-equation alone and $\varepsilon_m$ of Section 7.2.
+A solution is called *linearly stable* when the largest eigenvalue $\varepsilon_{\rm all}$ of the linear operator of
+all three equations together, at the solution, is below one, the criterion of Section 7.2 applied to all three
+amplitudes. It is a test against small changes, made at fixed zeugon mass and within the three functions
+$\Sigma$, $m_1$, $m_2$. At a paired solution the operator does not mix the pair amplitude with the masses, so
+$\varepsilon_{\rm all}$ is the larger of the eigenvalue of the pair equation alone and $\varepsilon_m$ of Section 7.2;
+the new information there is the eigenvalue of the pair equation. The reports of the programs write mu for
+$\varepsilon_{\rm all}$.
 
-**The search.** [Def] Each of the three sets and two gauges is solved from eight starting points: a pair amplitude
-with small masses of both species; a mass of $\mho_1$ with a small pair amplitude; two points with a pair amplitude
-and masses of similar size; a mass of $\mho_2$ with a small pair amplitude; the pure pair amplitude; the pure mass of
-$\mho_1$; and zero. The Rust
-program iterates and then applies Newton's method with closed-form derivatives. The Python program uses a different
-grid, a numerically integrated angular average and numerical derivatives of $L$, and iterates only.
+**The search.** [Def] Each of the three sets and two gauges is solved from eight starting points, each constant in
+momentum, with the values $(\Sigma,m_1,m_2)$: $(0.3,10^{-3},10^{-3})$, a pair amplitude with small masses;
+$(10^{-3},0.3,0)$, a mass of $\mho_1$ with a small pair amplitude; $(0.1,0.1,0.03)$ and $(0.1,0.3,0.1)$, a pair
+amplitude with masses of similar or larger size; $(10^{-3},0,0.3)$, a mass of $\mho_2$ with a small pair amplitude;
+$(0.3,0,0)$, the pure pair amplitude; $(0,0.3,0)$, the pure mass of $\mho_1$; and zero. No start has masses of
+opposite sign. The Rust program iterates with damping and then applies Newton's method with closed-form derivatives.
+The Python program uses a different grid, a numerically integrated angular average and numerical derivatives of
+$\mathcal W$, finds the zeugon mass of each paired vacuum from the Higgs relation itself, and iterates only. A damped
+iteration converges only to a linearly stable solution, unless the start lies in a set that the equations keep, such
+as zero masses or zero pair amplitude; the saddle points in the table below were reached from such starts. A
+coexistence vacuum that is a saddle point could therefore not be found by this search.
 
-**Result.** No start reaches a coexistence vacuum, in any set or gauge, in either program [C:CX-NOCOEX]. Every start
+**Result.** No start converges to a coexistence vacuum, in any set or gauge, in either program [C:CX-NOCOEX]. Every start
 ends in a vacuum with only a pair amplitude, only a mass of $\mho_1$ ($m_2=0$), or neither; starts with both amplitudes
 lose one of them [C:CX-NOCOEX]. The vacua reached, with their energies and stability, are:
 
 | set, gauge | lowest vacuum | $V$ | $\varepsilon_{\rm all}$ | other vacua reached ($\varepsilon_{\rm all}$) |
 |:--|:--|:--|:--|:--|
-| A, Feynman | paired | $-5.833\times10^{-5}$ | $0.776$ | mass $-2.81\times10^{-12}$ ($1.224$); normal ($1.225$) |
-| A, Landau | paired | $-2.309\times10^{-5}$ | $0.846$ | normal ($1.139$) |
-| R, Feynman | mass | $-2.917\times10^{-5}$ | $0.868$ | paired $-3.85\times10^{-6}$ ($1.133$); normal ($2.352$) |
-| R, Landau | mass | $-1.592\times10^{-6}$ | $0.881$ | paired $-1.14\times10^{-11}$ ($1.449$); normal ($1.764$) |
-| Z, Feynman | mass | $-2.917\times10^{-5}$ | $0.712$ | paired $-2.55\times10^{-12}$ ($1.977$); normal ($2.352$) |
-| Z, Landau | mass | $-1.592\times10^{-6}$ | $0.845$ | normal ($1.764$) |
+| A, Feynman | paired | $-5.833\times10^{-5}$ | $0.776$ | mass $-2.81\times10^{-12}$ ($1.224$); normal ($1.2$) |
+| A, Landau | paired | $-2.309\times10^{-5}$ | $0.846$ | normal ($1.1$) |
+| R, Feynman | mass | $-2.917\times10^{-5}$ | $0.868$ | paired $-3.85\times10^{-6}$ ($1.133$); normal ($2.3$) |
+| R, Landau | mass | $-1.592\times10^{-6}$ | $0.881$ | paired $-1.14\times10^{-11}$ ($1.449$); normal ($1.7$) |
+| Z, Feynman | mass | $-2.917\times10^{-5}$ | $0.712$ | paired $-2.55\times10^{-12}$ ($1.977$); normal ($2.3$) |
+| Z, Landau | mass | $-1.592\times10^{-6}$ | $0.845$ | normal ($1.7$) |
 
-In each set and gauge exactly one vacuum has $\varepsilon_{\rm all}<1$, and it is the lowest [C:CX-SETA] [C:CX-RZ]. The paired vacuum
-of set A is therefore a local minimum also when both masses and the pair amplitude may change together, not only
-against small masses [C:CX-SETA]. In sets R and Z the mass phase is a local minimum that is stable also against a
-small pair amplitude, so a mass, once formed, does not turn into a coexistence vacuum, and the paired vacua of these
-sets are saddle points [C:CX-RZ]. The mass phases of sets R and Z have equal energies, because the contact
-term acts only in the pair equation [C:MA-FIERZPA]. The values at zero momentum and the energies change by at most
-$2.6\times10^{-6}$ (relative) when the grid is coarsened from 400 to 320 nodes, the two programs agree to
-$3.1\times10^{-6}$, and the Higgs relation holds in Python with its own pair amplitude to $4\times10^{-6}$
-[C:CX-NUM].
+The eigenvalues of the normal vacuum (massless fermions and zeugon) depend on the infrared end of the grid: the two
+programs, whose grids end at $k^2=e^{-40}$ and $e^{-23}$, give $2.35$ and $2.28$ (sets R and Z, Feynman) and $1.76$
+and $1.71$ (Landau), so they are given to two figures; all are above one [C:CX-RZ].
 
-**What this does and does not show.** Eight starts do not prove that no coexistence vacuum exists. They show that
-none is reached from starts that cover both amplitudes, and that the lowest vacuum reached is the only local minimum
-reached [C:CX-NOCOEX]. The computation is within $V_{\rm CJT}$; Section 7.3 shows that the parts it omits change the
-energies of set A by large factors but not the order of its vacua [C:TL-SETA-ORDER], and coexistence with those parts
-is NOT COMPUTED. Within $V_{\rm CJT}$ the conclusion of Section 7.2 stands: set A pairs and acquires no mass, and only
-one symmetry breaking occurs; sets R and Z acquire a mass of $\mho_1$ and do not pair [C:CX-SETA] [C:CX-RZ].
+In each set and gauge exactly one vacuum reached is linearly stable, and it is the lowest [C:CX-SETA] [C:CX-RZ]. The
+paired vacuum of set A is linearly stable also when the pair amplitude and both masses change together; and every
+start of set A, among them finite combinations of a pair amplitude and masses, ends in it or in a vacuum above it
+[C:CX-SETA]. In sets R and Z the mass phase is linearly stable, also
+against a small pair amplitude, and the paired vacua of these sets are saddle points [C:CX-RZ]. Sets R and Z have the
+same $\lambda$ and differ only in $\kappa$, which enters only the pair equation [C:MA-FIERZPA]; so their mass phases
+are the same, while their eigenvalues differ, because $\kappa$ enters the linear operator through the pair equation.
+
+**Accuracy.** The values at zero momentum and the energies change by at most $2.6\times10^{-6}$ (relative) when the
+grid is coarsened from 400 to 320 nodes; both grids end at $k^2=e^{-40}$ and use the same quadrature rule
+[C:CX-NUM]. The Python
+program, with its own grid, angular average and zeugon mass, agrees with Rust to $1.4\times10^{-6}$ in the values,
+$1.5\times10^{-6}$ in the energies and $1.5\times10^{-6}$ in the zeugon mass [C:CX-NUM]. The numbers of Section 7.2 were
+computed with a simpler quadrature of the kernel near $k=p$; with it this program reproduces them to
+$3\times10^{-10}$ [C:CX-NUM]. The quadrature of this section, which both programs use and which agrees between them,
+is the more accurate one. The two differ by up to five per cent in the energies of the smallest condensates: the mass
+phase of set A in the Feynman gauge, $-2.81\times10^{-12}$ here and $-2.89\times10^{-12}$ in Section 7.2; the paired
+vacuum of set R in the Landau gauge, $-1.14\times10^{-11}$ and $-1.20\times10^{-11}$; the mass phases of $\lambda=0.3$,
+$-2.917\times10^{-5}$ and $-2.930\times10^{-5}$ (Feynman), $-1.592\times10^{-6}$ and $-1.603\times10^{-6}$ (Landau)
+[C:CX-NUM]. No conclusion of Section 7.2 depends on this difference.
+
+**What this does and does not show.** Eight starts do not prove that no coexistence vacuum exists. They show that no
+start converges to a linearly stable coexistence vacuum, that starts with both amplitudes lose one of them, and that
+the lowest vacuum reached is the only linearly stable one reached [C:CX-NOCOEX]. A coexistence vacuum with its own
+zeugon mass, different from the mass the assumption [A:AS-COEXF] gives it, is not excluded either. The computation is
+within $V_{\rm CJT}$; Section 7.3 shows that the parts it omits change the energies of set A by large factors but not
+the order of its vacua [C:TL-SETA-ORDER], and coexistence with those parts is NOT COMPUTED. Within these limits the
+conclusion of Section 7.2 stands: set A pairs and acquires no mass, and only one symmetry breaking occurs; sets R and
+Z acquire a mass of $\mho_1$ and do not pair [C:CX-SETA] [C:CX-RZ].
 
 # 8. The recursion: adjusting the couplings until all three methods admit the superfluid
 
@@ -966,7 +995,7 @@ neighbours on the grid also satisfy all requirements [C:MC-WINDOW]. It is the en
 | pair that condenses | $J=0$ doublet among the mixed-species pair channels; $0^+$, spin zero, selected by $m_\mho$ | C:CH-COMB, C:CS-SELS |
 | other channels | pairs of one species and particle-antiparticle channels other than the Dirac mass are stable in set A, in the normal vacuum | C:CH-SAMESP |
 | competing Dirac mass | stable in set A with the contact term of the model; below the mass phase within $V_{\rm CJT}$ | C:MC-STAB, C:MC-MASSPH, A:AS-NOSAME |
-| pair condensate together with a Dirac mass | no such vacuum is reached from eight starts in any set or gauge; within $V_{\rm CJT}$ set A pairs and has no mass, sets R and Z have a mass of $\mho_1$ and no pairing | C:CX-NOCOEX, C:CX-SETA, C:CX-RZ |
+| pair condensate together with a Dirac mass | no start of eight converges to such a vacuum in any set or gauge; within $V_{\rm CJT}$ set A pairs and has no mass, sets R and Z have a mass of $\mho_1$ and no pairing | C:CX-NOCOEX, C:CX-SETA, C:CX-RZ |
 | full two-loop functional (CJT) | set A pairs in both gauges and is the lowest vacuum; condensation energy $15$ times smaller (Feynman), $12$ per cent larger (Landau) | C:TL-SETA, C:TL-SETA-ORDER |
 | gap (one quasi-particle) | $\sqrt{\Delta^2+m_\mho^2}$ for a constant pair amplitude; the CJT pole mass is NOT COMPUTED | C:CS-BDGS |
 | amplitude mode | $2\Delta$ (HS, frozen $K$) | C:CS-HSAMP |

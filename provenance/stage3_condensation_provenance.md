@@ -636,13 +636,14 @@ Section 7.2 at finite size from eight starting points for each set and gauge [De
   `reports/coexist_python.txt` [C:CX-NOCOEX] [C:CX-NUM].
 
 No C or Wolfram Language program was written for this section: the Python program is the second language that rule E
-requires for the negative claim, and it uses a different route (numerical angular kernel, numerical derivatives,
-another grid).
+requires for the negative claim. It uses a different grid, a numerical angular kernel and numerical derivatives, and
+(after the audit, Section 17) finds the zeugon mass from the Higgs relation itself; it shares with Rust the eight
+starts, the form of the product integration near $k=p$ and the damping of the iteration.
 
 **Faults found while writing the programs, and their correction.** Both were found before any sentence was written.
 (1) The first run of the Rust program stopped with an error: a start produced values that were not numbers. The cause
-was the form $a^2-d^2/4-\Delta^2(m_1-m_2)^2$ of the fermion determinant, which loses all its digits when $k^2$ is far
-below the masses, so that its logarithm was taken of zero or of a negative number. The program now uses the equal form
+was the form $a^2-d^2/4-\Delta^2(m_1-m_2)^2$ of the fermion determinant, which loses its digits when $k^2$ and
+$\Delta^2+m_1m_2$ are both far below the squared masses, so that its logarithm was taken of zero or of a negative number. The program now uses the equal form
 $k^4+k^2(2\Delta^2+\tau_m)+(\Delta^2+m_1m_2)^2$, which has no cancellation, and CX01 checks that the two forms agree
 where both are accurate. (2) Two vacua of set Z in the Feynman gauge were listed as distinct although they were the same
 mass phase: the test of equality compared a mass of $10^{-35}$ with one of $10^{-15}$ relative to themselves. The test
@@ -651,10 +652,27 @@ the slowly converging paired saddle) unconverged after 8000 iterations; with a l
 and the check reports convergence of every start.
 
 **New assumption.** The zeugon mass of a vacuum with Dirac masses is taken from the pair amplitude alone
-[A:AS-COEXF]; at the vacua found it does not matter, because none has both amplitudes.
+[A:AS-COEXF]; it affects the search for a coexistence vacuum, not the vacua found, none of which has both
+amplitudes.
 
 **Documents changed.** Stage 3: Section 7.4 (new), the sentence of Section 7.2 that said the phase was not studied, the
 list of the questions in Section 1, the table, the assumptions and the list of what is not computed in Section 9, the
 definition of a coexistence vacuum in Appendix A and the symbol $\varepsilon_{\rm all}$ in Appendix B. Stage 2: the two
 passages that said NOT COMPUTED. Stage 6: the passage on vacua with both condensates. The symbol registry has a new
 row; the ledger has the entries CX-NOCOEX, CX-SETA, CX-RZ, CX-NUM and AS-COEXF.
+
+# 17. The audit of Section 7.4, and a misread number (2026-12-09)
+
+**The audit.** One reviewer read Section 7.4, the ledger rows, both programs and their reports, and edited nothing; its
+twelve findings and their resolution are in `audit/stage3_coexist_audit.md` (with its .tex and .pdf). None reverses a
+conclusion. The changes: the section was rewritten (linear stability named as such, the starts listed exactly, the
+limits of a damped iteration, the paragraph *Accuracy* on the quadrature of Section 7.2); the Python program now finds
+the zeugon mass itself; the Rust program marks the starts that reuse an earlier solution and orders the vacua with a
+comparison that does not fail on a value that is not a number; the ledger rows CX-NOCOEX, CX-SETA, CX-RZ, CX-NUM and
+AS-COEXF were rewritten. After the changes: Rust 7 PASS, 0 FAIL (9.2 s); Python 5 PASS, 0 FAIL (42.7 s)
+[C:CX-NOCOEX] [C:CX-NUM].
+
+**A misread number (rule B1).** Revision 8 as first pushed said that the two programs agree in the energies to
+$3.1\times10^{-6}$; the report printed $3.2\times10^{-6}$. *Why it was written:* I copied the number from the report by
+eye and wrote it wrong; it was not computed by any program. *How it was corrected:* the number was replaced by the
+figures of the corrected run ($1.5\times10^{-6}$), copied from the report line CC04 [C:CX-NUM].
