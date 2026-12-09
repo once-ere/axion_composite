@@ -55,7 +55,7 @@ torsion coefficients by hand; all agreed. Its fourteen findings were acted on as
 
 1. The torsion mean value holds for a normal gas; the paired phase adds an anomalous term, now stated and estimated
    (Section 3), not computed.
-2. The sentence that R/4 makes a massive spinor feel the expansion was wrong (R is zero in the radiation era); it now
+2. The sentence that R/4 makes a massive spinor feel the expansion was wrong (R equals 0 in the radiation era); it now
    says that R/4 is the conformal coupling and the mass term couples the spinor to the expansion.
 3. The field equation in curved space-time is now written with the contact term and the cubic term of Hehl and Datta;
    the source of Einstein's equations now names the zeugon and the torsion term.
