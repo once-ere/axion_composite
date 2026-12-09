@@ -6,22 +6,23 @@ date: "2026-12-09"
 
 # Abstract
 
-[Def] We study a massive, self-interacting, quantized four-component fermion field, the dark spinor, which carries no
-charge of the Standard Model of particle physics and interacts with ordinary matter only through gravity. Two species
-of the dark spinor carry charges of a new gauge interaction whose spin-one boson, the zeugon, attracts them into pairs
-of spin zero. We derive the pairing with three methods, the effective action for composite operators of Cornwall,
-Jackiw and Tomboulis, the Hubbard-Stratonovich transformation and the Kohn-Sham method, and find in all three, and in
-two gauges, a superfluid ground state whose pair condensate gives the zeugon a mass and breaks a Peccei-Quinn symmetry
-once. The broken symmetry leaves a light composite pseudoscalar, an axion-like particle whose mass is set by the bare
-mass of the dark spinor. We examine the condensate, the axion and the zeugon as dark matter and dark energy. The
-axion can be all of the dark matter by vacuum misalignment, and the fermionic quasi-particles together with the
-zeugons can be all of it as thermal relics; none of the candidates is a viable dark energy on the computed range. We
-then couple the dark spinor to gravity through Lord's gauge theory, whose group of local changes of representation of
-the Dirac matrices we prove to be the Lorentz spin group of the model. Torsion leaves an attractive four-fermion
-interaction that is far too weak to drive the pairing, and in an expanding universe and in a static star the coupling
-gives the gravitational production of dark spinors and an upper mass of dark-spinor stars. Every algebraic statement
-is checked in two programming languages, and every prediction is shown in a figure made by a program of the public
-repository.
+[Def] We study a self-interacting, quantized four-component fermion field, the dark spinor, which carries no charge of
+the Standard Model of particle physics and interacts with ordinary matter only through gravity. Its left- and
+right-handed parts carry the charges 2 and 1 of a new abelian gauge interaction, whose spin-one boson we call the zeugon,
+and it has a contact interaction of its vector current with itself. The contact interaction binds pairs of spin zero of
+each chirality; the zeugon repels them and is given its mass by them. We derive the pairing with three methods, the
+effective action for composite operators of Cornwall, Jackiw and Tomboulis, the Hubbard-Stratonovich transformation and
+the Kohn-Sham method, and find in all three, and in two gauges, a superfluid ground state in which both pairs condense
+and the particle-antiparticle pair does not. The two condensates break the gauge symmetry and the number of dark fermions
+together; one of their phases becomes the longitudinal zeugon, and the other is a light composite pseudoscalar, an axion
+whose mass comes from a six-fermion term. We give the effective Lagrangians of the three methods, their Mexican-hat
+potentials, the expansion about the vacuum, the masses and the unbroken group. The axion can be all of the dark matter
+by vacuum misalignment, which fixes the cutoff of the dark sector between $10^{13}$ and $2\times10^{18}$ GeV, below the Planck
+mass, at the price of a very weak six-fermion term [C:OF-DMDE]; nothing in the model is a viable dark energy without fine tuning. We
+then couple the dark spinor to gravity through Lord's gauge theory, whose group of local changes of representation of the
+Dirac matrices we prove to be the Lorentz spin group of the model. Torsion strengthens the pairing by a fraction below
+half a per cent. Every algebraic statement and every numerical result is checked in two programming languages, and the
+figures are made by programs of the public repository.
 
 # 1. Introduction
 
@@ -48,7 +49,7 @@ example. The steps of the argument are:
 
 1. the mathematical objects: the space-time M31, the bi-quaternions, the Lorentz spin group, Dirac spinors, Moufang
    loops, the Lorentz super-loop and its spinor charges (Section 2);
-2. the model: two species of dark spinor, their charges, the symmetry group, the Lagrangian and the
+2. the model: one dark spinor field, its chiral charges, the symmetry group, the Lagrangian and the
    self-interaction potential (Section 3);
 3. the pairing, derived with three methods, and the ground state, the excited states and the gap (Section 4);
 4. the breaking of the symmetry, the particles of the superfluid, among them the composite axion, and their
@@ -58,10 +59,11 @@ example. The steps of the argument are:
    star (Section 7);
 7. a discussion of what is computed, what is assumed, and what is classical and what is quantum (Section 8).
 
-**How the statements are checked.** [Def] Every algebraic identity of the paper has been checked by two programs in
-different languages (Rust, Python or the Wolfram Language), and every numerical result by at least one solver and an
-independent check. Differential equations are integrated with the implicit, variable-order methods of the SUNDIALS
-library (CVODE for ordinary differential equations, IDA for differential-algebraic ones). The programs, their
+**How the statements are checked.** [Def] Every algebraic identity and every numerical result of Sections 3 to 6 has been
+checked by two programs, one in Python and one in the Wolfram Language, which compute the same checks independently;
+those of Section 7 by programs in Rust, Python and the Wolfram Language. Differential equations are integrated with
+adaptive methods with error control: an embedded Dormand-Prince method and the methods of NDSolve for Sections 4 to 6, and
+the implicit, variable-order methods of the SUNDIALS library (CVODE, IDA) for Section 7. The programs, their
 reports and the figures are public (Data Availability).
 
 **Units.** [Def] We use natural units, $\hbar=c=k_B=1$. The metric has the signature $(+,-,-,-)$. The reduced Planck
@@ -224,15 +226,16 @@ components of the dark spinor field.
 
 [Def] The *dark spinor* $\mho$ (read "mho") is a quantized Dirac field on M31: four complex components $\mho_n(x)$ that
 are anticommuting operators, with
-$\{\mho_n(t,\mathbf x),\mho_{n'}^\dagger(t,\mathbf y)\}=\delta_{nn'}\delta^3(\mathbf x-\mathbf y)$. It is massive and
-self-interacting. It carries no electric charge, no weak isospin or hypercharge, no colour and no lepton or quark
-number, and it is unrelated to the neutrinos: no term of the model contains a field of the Standard Model, and the dark
-spinor meets ordinary matter only through gravity [A:AS-NOSM]. The charges that it does carry belong to the new
-interaction defined below, and have nothing to do with electric or magnetic charge.
+$\{\mho_n(t,\mathbf x),\mho_{n'}^\dagger(t,\mathbf y)\}=\delta_{nn'}\delta^3(\mathbf x-\mathbf y)$. It carries no electric charge,
+no weak isospin or hypercharge, no colour and no lepton or quark number, and it is unrelated to the neutrinos: no term of
+the model contains a field of the Standard Model, and the dark spinor meets ordinary matter only through gravity
+[A:AS-NOSM]. The charges that it does carry belong to the new interaction defined below, and have nothing to do with
+electric or magnetic charge.
 
-[Def] There are two species, $\mho_1$ and $\mho_2$, with the same Lorentz transformation and a common mass parameter
-$m_\mho$, which may be zero [A:AS-EQMASS]. Their Dirac adjoint is $\bar\mho=\mho^\dagger\gamma^0$, and
-$J_i^\mu=\bar\mho_i\gamma^\mu\mho_i$ is the current of species $i$.
+[Def] In the chiral basis the chirality matrix is $\gamma^{\rm ch}=i\gamma^0\gamma^1\gamma^2\gamma^3=\mathrm{diag}(-1,-1,1,1)$.
+The upper two components form the left-handed part $\mho_{\rm L}$ ($\gamma^{\rm ch}=-1$) and the lower two the
+right-handed part $\mho_{\rm R}$; for example $\mho=(a,b,c,d)^{\mathsf T}$ has $\mho_{\rm L}=(a,b)$ and $\mho_{\rm R}=(c,d)$. The
+Dirac adjoint is $\bar\mho=\mho^\dagger\gamma^0$ and $J^\mu=\bar\mho\gamma^\mu\mho$ is the vector current.
 
 ## 3.2 The symmetry group
 
@@ -242,336 +245,268 @@ $D_\mu=\partial_\mu+ig\,q\,A_\mu$ of a field of charge $q$. A *compact group* is
 bounded closed set, such as the angle of a phase; the Lorentz group, whose boosts have unbounded rapidities, is not
 compact.
 
-[Def] The four chiral fields $\mho_{1\rm L},\mho_{1\rm R},\mho_{2\rm L},\mho_{2\rm R}$ can be rotated by four
-independent phases when $m_\mho=0$. We choose four generators of these rotations; a field of charge $q$ changes by
-$e^{-iq\alpha}$:
-
-| group | $\mho_{1\rm L}$ | $\mho_{1\rm R}$ | $\mho_{2\rm L}$ | $\mho_{2\rm R}$ |
-|:--|:--|:--|:--|:--|
-| $\mathrm U(1)_\zeta$ (gauged) | $2$ | $2$ | $-1$ | $-1$ |
-| $\mathrm U(1)_{\rm D3}$ | $1$ | $1$ | $-1$ | $-1$ |
-| $\mathrm U(1)_{\rm PQ}$ | $1$ | $-1$ | $1$ | $-1$ |
-| $\mathrm U(1)_{\rm A3}$ | $1$ | $-1$ | $-1$ | $1$ |
-
-[Def] Only $\mathrm U(1)_\zeta$ is gauged; its gauge boson is the *zeugon* $\mathcal Z_\mu$ (from the Greek for
-"yoke"). D3 counts the difference of the numbers of the two species; PQ, the *Peccei-Quinn* rotation [4], turns the two
-chiralities of both species in opposite directions; A3 does the same with opposite signs for the two species. The
-charge matrix of the four generators has determinant $-8$, so they generate all the chiral phase rotations, the torus
-$\mathrm{cg}=\mathrm U(1)^4$, up to a finite group of order eight [C:MA-GROUP2]. The gauged charges $+2$ and $-1$ are
-the same on both chiralities, which makes $\mathrm U(1)_\zeta$ free of gauge and gravitational anomalies, while PQ has
-the anomaly coefficients $\mathrm{Tr}\,\mathrm{PQ}\,Q_\zeta^2=10$ and $\mathrm{Tr}\,\mathrm{PQ}=4$ [C:MA-ANOM].
+[Def] Without a mass term the two chiral parts can be rotated by independent phases, $\mho_{\rm L}\to e^{-i\alpha_{\rm L}}\mho_{\rm L}$
+and $\mho_{\rm R}\to e^{-i\alpha_{\rm R}}\mho_{\rm R}$: the torus $\mathrm{cg}=\mathrm U(1)_{\rm L}\times\mathrm U(1)_{\rm R}$. We
+gauge the combination with the charges $q_{\rm L}=2$, $q_{\rm R}=1$, the group $\mathrm U(1)_\zeta$, whose gauge boson is the
+*zeugon* $\mathcal Z_\mu$ (from the Greek for "yoke"). The *dark-fermion number* $\mathrm U(1)_{\rm V}$, with charge 1 on both
+parts, is global; it plays the role of the Peccei-Quinn symmetry [4]. The map
+$(\alpha,\beta)\mapsto(2\alpha+\beta,\alpha+\beta)$ from $\mathrm U(1)_\zeta\times\mathrm U(1)_{\rm V}$ to cg has determinant one, so the
+two groups together are exactly cg [C:OF-ISO]. Because the charges differ on the two chiralities, $\mathrm U(1)_\zeta$ has the
+anomalies $\mathrm{Tr}\,Q^3=7$ and $\mathrm{Tr}\,Q=1$, summed over the left-handed Weyl fields $\mho_{\rm L}$ and $(\mho_{\rm R})^c$
+[C:OF-ANOM]. An abelian gauge theory with an anomaly and a massive gauge boson is a consistent effective theory below a
+cutoff of order $64\pi^3M_\zeta/(g_\zeta^3\lvert\mathrm{Tr}\,Q^3\rvert)$ [R:LIT-PRESKILL1991] [36]; Section 5 shows that this bound lies
+far above the cutoff of the model.
 
 [Def] The full symmetry group is
 $$\mathrm{cg}\rtimes\mathrm{ncg}=\mathrm{SL}(2,\mathbb C)\ltimes\mathrm{XXX},\qquad \mathrm{XXX}=\mathrm{cg}\times\mathrm T_4 ,$$
-[C:MA-GROUP2] where ncg is the Poincare group $\mathrm{SL}(2,\mathbb C)\ltimes\mathrm T_4$, $\mathrm T_4$ is the group of
-translations of M31, and $\ltimes$ marks a semidirect product, in which the group on the side of the open bracket acts
-on the normal subgroup on the other side. The internal phases commute with the Poincare group.
-
-**Why two species.** [Def] One Dirac field with one $\mathrm U(1)$ cannot at the same time be free of anomalies, have
-its pair attracted by the exchange of its own gauge boson, and have a condensate that carries the gauge charge, so
-that the gauge boson becomes massive [C:MA-SINGLE]. Two species with the charges $+2$ and $-1$ satisfy all three requirements [C:MA-SINGLE].
+[Def] where ncg is the Poincare group $\mathrm{SL}(2,\mathbb C)\ltimes\mathrm T_4$, $\mathrm T_4$ is the group of translations of M31,
+and $\ltimes$ marks a semidirect product, in which the group on the side of the open bracket acts on the normal subgroup on
+the other side. The internal phases commute with the Poincare group.
 
 ## 3.3 The Lagrangian and the self-interaction potential
 
 [Def] The Lagrangian density is
-$$\begin{aligned}\mathcal L&=\sum_{i=1,2}\bar\mho_i\big(i\gamma^\mu D_\mu-m_\mho\big)\mho_i-\tfrac14\mathcal Z_{\mu\nu}\mathcal Z^{\mu\nu}
-+G_{\rm 4f}\,J_1\!\cdot\!J_2,\\ D_\mu\mho_i&=(\partial_\mu+ig_\zeta q_i\mathcal Z_\mu)\mho_i ,\end{aligned}$$
-[Def] with $q_1=2$, $q_2=-1$, $\mathcal Z_{\mu\nu}=\partial_\mu\mathcal Z_\nu-\partial_\nu\mathcal Z_\mu$ and
-$\alpha_\zeta=g_\zeta^2/4\pi$. The *self-interaction potential* of the dark spinor is
-$V_{\rm ds}=m_\mho\sum_i\bar\mho_i\mho_i-G_{\rm 4f}J_1\!\cdot\!J_2$: a quadratic part, the mass term, and a quartic
-part, a contact interaction of the currents of the two species. The quartic part is invariant under all of cg; the
-mass term breaks PQ and A3 explicitly [C:MA-BREAK2]. That the quartic term contains only the product of the two
-species, with no term of one species, is an assumption of the model [A:AS-NOSAME], and so is its attractive sign,
-$G_{\rm 4f}>0$ [A:AS-ATTR]. The model is used below a momentum cutoff $\Lambda_{\rm UV}$, and the couplings are measured
-by the dimensionless numbers $\kappa_{\rm 4f}=G_{\rm 4f}\Lambda_{\rm UV}^2/(4\pi^2)$ and $\lambda=2\alpha_\zeta/\pi$
-[Def].
-
-**Fierz rearrangement.** [Def] A *Fierz rearrangement* rewrites a product of two bilinears of fermion fields as a sum
-of products of other bilinears, with the four fields in another order. Applied to $J_1\!\cdot\!J_2$ it gives products
-of *pair operators* $\mho_1^{\mathsf T}\Gamma\mho_2$. The two spin-zero pair channels, the scalar and the pseudoscalar,
-have equal positive coefficients and no cross term [C:MA-FIERZSP]. So the contact term attracts two dark spinors of
-different species into a pair of spin zero.
+$$\begin{aligned}\mathcal L&=\bar\mho\,i\gamma^\mu D_\mu\mho-\tfrac14\mathcal Z_{\mu\nu}\mathcal Z^{\mu\nu}-V_{\rm ds},\\
+V_{\rm ds}&=-G_V\,J_\mu J^\mu-G_6\big(D_{\rm L}(D_{\rm R}^\dagger)^2+\text{h.c.}\big),\end{aligned}$$
+[A:AF-VDS] with $D_\mu=\partial_\mu+ig_\zeta\mathcal Q\mathcal Z_\mu$, $\mathcal Q=\mathrm{diag}(2,2,1,1)$,
+$\mathcal Z_{\mu\nu}=\partial_\mu\mathcal Z_\nu-\partial_\nu\mathcal Z_\mu$ and $\alpha_\zeta=g_\zeta^2/4\pi$. Every mass term of the dark spinor
+carries zeugon charge, so the gauge symmetry excludes it; the smallest gauge-invariant term that changes the
+dark-fermion number has six fields, the term of $G_6$ [C:OF-NUMVIOL]. The *self-interaction potential* $V_{\rm ds}$ is
+therefore a quartic contact term of the vector currents and this six-field term; its signs, $G_V>0$, and the reality of
+$G_6$ are assumptions [A:AF-ATTR] [A:AF-CP]. The model is used below a momentum cutoff $\Lambda_{\rm UV}$, and the couplings
+are measured by $\kappa=G_V\Lambda_{\rm UV}^2/(2\pi^2)$, $\lambda=2\alpha_\zeta/\pi$ and $g6=G_6\Lambda_{\rm UV}^5$ [Def].
 
 ## 3.4 Pairs of spin zero
 
 [Def] A *Cooper pair* is a bound pair of fermions in a many-body state, named after the pairs of electrons that carry
-the current in a superconductor. A pair of spin zero ($S=0$) is a *singlet*: it has one state, which no rotation
-changes. With the charge-conjugation matrix $C=i\gamma^2\gamma^0$ and the pair matrix
-$\mathsf{Sing}=C\gamma^{\rm ch}$, the scalar pair operator of the two species is
-$$\Delta_S=\mho_1^{\mathsf T}\mathsf{Sing}\,\mho_2 ,$$
-[C:MA-PARITY] and the pseudoscalar one is $\Delta_P=\mho_1^{\mathsf T}C\mho_2$. $\Delta_S$ is a Lorentz scalar of even
-parity ($0^+$) and $\Delta_P$ a pseudoscalar ($0^-$) [C:MA-PARITY].
+the current in a superconductor. With $\mathsf E=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ the three Lorentz-scalar pair fields of one
+Dirac field are
+$$D_{\rm L}=\mho_{\rm L}^{\mathsf T}\mathsf E\mho_{\rm L},\qquad D_{\rm R}=\mho_{\rm R}^{\mathsf T}\mathsf E\mho_{\rm R},\qquad \Phi=\mho_{\rm R}^\dagger\mho_{\rm L},$$
+[C:OF-CHARGES] with zeugon charges 4, 2 and 1 [C:OF-CHARGES]. $D_{\rm L}$ and $D_{\rm R}$ join two fermions (Cooper pairs);
+$\Phi$ joins a fermion and an antifermion, and its condensate would be a Dirac mass.
 
-**Worked example 7 (the spin-zero pair in components).** [Def] The two species together have eight complex field
-components, $\mho_{1,n}$ and $\mho_{2,n}$ with $n=1,\dots,4$. In the chiral basis $\mathsf{Sing}=\mathrm{diag}(-\mathsf E,-\mathsf E)$, and
-$$\Delta_S=-\big(\mho_{1,1}\mho_{2,2}-\mho_{1,2}\mho_{2,1}\big)-\big(\mho_{1,3}\mho_{2,4}-\mho_{1,4}\mho_{2,3}\big) .$$
-[C:PX-PAIRCOMP] The first bracket joins the left-handed components of the two species and the second the right-handed
-ones; each bracket is antisymmetric in the two spin states, which is what makes the pair a singlet of spin. The matrix
-$\mathsf{Sing}$ is antisymmetric and keeps its form under every Lorentz transformation, $\mathsf S^{\mathsf T}\mathsf{Sing}\,\mathsf S=\mathsf{Sing}$
-[C:PX-PAIRCOMP]. The *spin-zero superfluid* of the model is the state in which this operator has a nonzero expectation
-value, $\langle\Delta_S\rangle\neq0$ [Def].
+**Worked example 7 (the Cooper pairs in components).** [Def] With $\mho_{\rm L}=(\mho_1,\mho_2)$,
+$D_{\rm L}=\mho_1\mho_2-\mho_2\mho_1=2\mho_1\mho_2$, which is not zero because the components anticommute; likewise
+$D_{\rm R}=2\mho_3\mho_4$. Each is antisymmetric in the two spin states, which makes the pair a singlet of spin.
 
-**Charges of the pair.** [Def] A product of fields carries the sum of their charges. The left pair
-$\Delta_{\rm LL}=\mho_{1\rm L}^{\mathsf T}\mathsf E\mho_{2\rm L}$ has the charges $(\zeta,\mathrm{D3},\mathrm{PQ},\mathrm{A3})=(1,0,2,0)$ and
-the right pair $\Delta_{\rm RR}$ has $(1,0,-2,0)$ [C:MA-BREAK2]. A condensate of pairs therefore breaks the gauged
-$\mathrm U(1)_\zeta$ and PQ, and leaves D3 and A3 unbroken [C:MA-BREAK2].
+**Fierz rearrangement.** [Def] A *Fierz rearrangement* rewrites a product of two bilinears of fermion fields as a sum of
+products of other bilinears, with the fields in another order. Computed exactly in the algebra of the anticommuting
+components,
+$$J_\mu J^\mu=2D_{\rm L}^\dagger D_{\rm L}+2D_{\rm R}^\dagger D_{\rm R}-4\,\Phi^\dagger\Phi$$
+[C:OF-J5] up to terms with two fields. In the Lagrangian a positive coefficient attracts, so the contact term attracts
+each Cooper pair with strength $G_D=2G_V$ and repels $\Phi$ [C:OF-J5]. One zeugon exchanged within a pair multiplies the
+interaction by $+q_{\rm L}q_{\rm R}=2$ in the channel $\Phi$ and by $-q_{\rm L}^2=-4$ and $-q_{\rm R}^2=-1$ in the Cooper channels: the
+zeugon attracts $\Phi$ and repels the Cooper pairs [C:OF-EXCH]. The axial-axial product, which torsion produces
+(Section 7.3), attracts all three channels; with it in place of $J\!\cdot\!J$ the vacuum condenses $\Phi$ and has no axion
+[C:OF-J5].
 
 # 4. Pairing: three methods
 
 ## 4.1 The common setting
 
 [Def] A *condensate* is a state in which an operator that changes the number of particles, or that is not invariant
-under a symmetry, has a nonzero expectation value; Bose-Einstein condensation of atoms and the pairing of electrons in
-a superconductor are examples. *Fermi-Dirac condensation*, in this paper, is the formation of a condensate of pairs of
-fermions: fermions cannot occupy one state together, but their pairs, which are bosons, can. A *superfluid* is a
-condensate that flows without friction, like liquid helium below about two kelvin. The *order parameter* is the
-expectation value that equals 0 in the symmetric phase and differs from 0 in the condensed one, here the pair amplitude. A
-*mean-field* method replaces the interaction of each particle with all the others by its interaction with their
-average, the mean field, which is then fixed self-consistently.
+under a symmetry, has a nonzero expectation value. *Fermi-Dirac condensation*, in this paper, is the formation of a
+condensate of pairs of fermions: fermions cannot occupy one state together, but their pairs, which are bosons, can. A
+*superfluid* is a condensate that flows without friction, like liquid helium below about two kelvin. The *order
+parameter* is the expectation value that is nonzero only in the condensed phase, here the gaps. A *mean-field* method
+replaces the interaction of each particle with all the others by its interaction with their average.
 
-[Def] We compute in *Euclidean* momenta: after the rotation $k^0=ik_4$ of the energy to the imaginary axis the square of
-a four-momentum is a sum of four squares and is not negative. Loop integrals are cut off at $k^2\le\Lambda_{\rm UV}^2$,
-and $\Lambda_{\rm UV}=1$ is the unit of every number in this section. The *self-energy* is the part of the inverse
-propagator that the interaction adds to the free one; its pairing part, which joins a dark spinor to the charge
-conjugate of its partner, is the *pair amplitude*. A *gap equation* is the condition that the self-energy equal the
-loop diagram built with the propagator that contains it. The *gap* is the least energy needed to make one fermionic
-excitation at rest.
+[Def] We compute in *Euclidean* momenta, after the rotation $k^0=ik_4$, with loop integrals cut off at
+$k^2\le\Lambda_{\rm UV}^2$; $\Lambda_{\rm UV}=1$ is the unit of every number in Sections 4 and 5. With $\langle\Phi\rangle=0$ the Weyl
+fields $\mho_{\rm L}$ and $(\mho_{\rm R})^c$ do not mix, and the condensates $\langle D_{\rm L}\rangle$, $\langle D_{\rm R}\rangle$ give each a
+*Majorana mass*, a mass term that joins a Weyl field with itself: the *gaps* $\Delta_{\rm L}$, $\Delta_{\rm R}$, or $\Sigma_{\rm L}(k)$,
+$\Sigma_{\rm R}(k)$ when they depend on momentum. The *gap* of the superfluid is the least energy needed to make one
+fermionic excitation at rest.
 
 [Def] All three methods use the *ladder* (rainbow) truncation: the self-energy is the one-loop diagram with the full
-propagator and the bare interaction, the exchange of one zeugon or of the contact term, and the factor that multiplies
-$\gamma\cdot k$ in the inverse propagator is kept at one [A:AS-LADDER]. The zeugon propagator depends on a choice of
-gauge; a truncated calculation can depend on it, so a conclusion is drawn only when it holds both in the *Feynman
-gauge*, propagator $\delta_{\mu\nu}/(\ell^2+M_\zeta^2)$, and in the *Landau gauge*,
-$(\delta_{\mu\nu}-\ell_\mu\ell_\nu/\ell^2)/(\ell^2+M_\zeta^2)$, for a momentum transfer $\ell$ [A:AS-LADDER]. In the
-gap equation of a scalar self-energy the Dirac traces give $4$ and $3$ in the two gauges, so the Landau kernel of the
-zeugon is the Feynman kernel with $\lambda$ replaced by $\tfrac34\lambda$ [C:MC-LANDAU].
-
-**The loop integrals.** [Def] With $\int_k=\int d^4k/(2\pi)^4$, the integrals
-$\mathcal I(m^2)=\int_k(k^2+m^2)^{-1}$ and $\mathcal I_2(m^2)=\int_k(k^2+m^2)^{-2}$ have the closed forms
-$$\begin{aligned}16\pi^2\mathcal I&=1-m^2\ln\!\big(1+m^{-2}\big),\\ 16\pi^2\mathcal I_2&=\ln\!\big(1+m^{-2}\big)-\frac{1}{1+m^2},\end{aligned}$$
-[C:CS-LOOPS] and the angle average of the zeugon propagator between Euclidean momenta $p$ and $k$ is
-$$\bar D(p,k)=\frac{2}{\omega+\sqrt{\omega^2-4p^2k^2}},\qquad \omega=p^2+k^2+M_\zeta^2 .$$
-[Def]
+propagator and the bare interaction [A:AS-LADDER]. A conclusion is drawn only when it holds both in the *Feynman gauge*
+and in the *Landau gauge* of the zeugon propagator [A:AS-LADDER]; in the gap equation of a scalar self-energy the Dirac
+traces give $4$ and $3$, so the Landau kernel is the Feynman kernel with $\lambda$ replaced by $\lambda_g=\tfrac34\lambda$ [Def].
+The channel kernels are
+$$\begin{gathered}K_\Phi=-\kappa+\lambda_g\bar D,\\ K_{\rm L}=\kappa-2\lambda_g\bar D,\qquad K_{\rm R}=\kappa-\tfrac12\lambda_g\bar D ,\end{gathered}$$
+[Def] with the angle-averaged zeugon propagator $\bar D(p,k)=2/(\omega+\sqrt{\omega^2-4p^2k^2})$, $\omega=p^2+k^2+M_\zeta^2$.
+The loop integrals are $\tilde I(m^2)=1-m^2\ln(1+m^{-2})$ and $\tilde I_2(m^2)=\ln(1+m^{-2})-1/(1+m^2)$, $16\pi^2$ times the
+Euclidean integrals of $(k^2+m^2)^{-1}$ and $(k^2+m^2)^{-2}$ [Def].
 
 ## 4.2 Method 1: the effective action for composite operators (CJT)
 
-[Def] The method of Cornwall, Jackiw and Tomboulis [5] treats the full propagator of the fermions, not only the
-expectation value of a field, as the variable of an effective potential. The vacuum is a propagator at which this
-potential is stationary, and that condition is the gap equation. For the scalar pair, with a pair amplitude
-$\Sigma(p)$ that depends on the Euclidean momentum,
-$$\Sigma(p)=\int_0^{1}\!dk^2\,k^2\Big[\kappa_{\rm 4f}+\lambda_g\bar D(p,k)\Big]\frac{\Sigma(k)}{k^2+\Sigma(k)^2},$$
-[Def] where $\lambda_g=\lambda$ in the Feynman and $\tfrac34\lambda$ in the Landau gauge. The first term in the bracket is
-the contact interaction and the second the exchange of one zeugon. The equation always has the solution $\Sigma=0$, the
-normal vacuum; a superfluid is a solution with $\Sigma\neq0$. Linearized about $\Sigma=0$, it condenses when the
-contact coupling exceeds
-$$\kappa_c=\tfrac14\big(1+\sqrt{1-4\lambda}\big)^2$$
-[C:CS-CJTCRIT] in the Feynman gauge. The CJT potential measured from the normal vacuum is
-$$\begin{aligned}V_{\rm CJT}[\Sigma]&=\int_k\Big[-4\ln\!\Big(1+\frac{\Sigma^2}{k^2}\Big)+\frac{8\Sigma^2}{k^2+\Sigma^2}\Big]\\&\quad-4\int_k s\,(\mathcal Ks),\qquad s=\frac{\Sigma}{k^2+\Sigma^2},\end{aligned}$$
-[Def] where $\mathcal K$ is the kernel of the gap equation. The first term is the energy of the fermions in the presence
-of the pair amplitude (the logarithm of the fermion determinant), the second removes the double counting, and the third
-is the interaction.
+[Def] The method of Cornwall, Jackiw and Tomboulis [5] treats the full propagator of the fermions as the variable of an
+effective potential; its stationary points are the gap equations and its value there is the energy of the vacuum
+[R:LIT-CJT]. With the real symmetric matrix $\mathcal M(k)$ of the two Majorana gaps and the Dirac self-energy $M(k)$,
+and $s=\mathcal M(k^2+\mathcal M^2)^{-1}$, the gap equations of the three channels are
+$$\Sigma_X(p)=\int_0^1dk^2\,k^2\,K_X(p,k)\,s_X(k),\qquad X={\rm L},{\rm R},\Phi ,$$
+[Def] solved on 64 points in $\ln k^2$ from seven starting points, keeping the solution of lowest energy
+[C:OF-SF]. For one Cooper channel with a massless zeugon a gap appears above
+$\kappa_{c,{\rm L}}=\tfrac14(1+\sqrt{1+8\lambda_g})^2$ and $\kappa_{c,{\rm R}}=\tfrac14(1+\sqrt{1+2\lambda_g})^2$; at $\lambda=0.05$ in the
+Feynman gauge these are $1.1916$ and $1.0494$ [C:OF-SF]. The zeugon raises the critical coupling above the value one of the
+contact term alone.
 
 ## 4.3 Method 2: the Hubbard-Stratonovich transformation (HS)
 
-[Def] The Hubbard-Stratonovich transformation [6,7] introduces an auxiliary boson field $\Delta(x)$ for the pair. For a
-coupling $G>0$ and a pair operator $\Phi$ the Gaussian integral over $\Delta$ of
-$\exp\{i\int[-\lvert\Delta\rvert^2/G+\Delta^*\Phi+\Phi^\dagger\Delta]\}$ equals, up to a constant,
-$\exp\{i\int G\,\Phi^\dagger\Phi\}$, as completing the square $\Delta\to\Delta+G\Phi$ shows. The four-fermion term is
-traded for a term with two fermion fields; integrating out the fermions gives a potential for a constant $\Delta$,
-$$\begin{aligned}V_{\rm HS}(\Delta)&=\frac{\Delta^2}{4\pi^2K}-\mathrm{Loop}(\Delta^2),\\ \mathrm{Loop}(\Delta^2)&=\frac{\ln(1+\Delta^2)+\Delta^2-\Delta^4\ln\!\big(1+\Delta^{-2}\big)}{8\pi^2},\end{aligned}$$
-[C:CS-LOOPS] whose stationary points obey the gap condition $K\cdot16\pi^2\mathcal I(\Delta^2)=1$ [C:CS-HSGC]. The
-transformation is exact only for a contact interaction; the zeugon enters through the *projected coupling*
-$K=\kappa_{\rm 4f}+\lambda_g\langle\!\langle\bar D\rangle\!\rangle$, the zeugon propagator averaged with the weight
-$k^2/(k^2+\Delta^2)$ that a constant pair amplitude gives it in the gap equation [Def]. For a small pair amplitude and
-a light zeugon the average tends to $2$, and the constant-gap methods condense when $\kappa_{\rm 4f}>1-2\lambda$
-[C:CS-CONSTCRIT]. The zeugon cannot be replaced by a contact term of strength $2g_\zeta^2/M_\zeta^2$, because its mass
-comes from the condensate itself and the strength would grow without bound as the pair amplitude shrinks; with that
-replacement the gap condition has no root [C:CS-NAIVEHS].
+[Def] The Hubbard-Stratonovich transformation [6,7] introduces an auxiliary boson field $\phi$ for each attractive pair
+channel: the Gaussian integral over $\phi$ of $\exp\{i\int[-\lvert\phi\rvert^2/G+\phi^*D+D^\dagger\phi]\}$ equals, up to a constant,
+$\exp\{i\int G\,D^\dagger D\}$, as completing the square shows. The repulsive channel $\Phi$ has none. For constant gaps
+the potential is
+$$\begin{aligned}V_{\rm HS}&=\sum_{X={\rm L},{\rm R}}\tfrac12\Big[\frac{\Delta_X^2}{4\pi^2K_X}-\mathrm{Loop}(\Delta_X^2)\Big],\\
+\mathrm{Loop}(m^2)&=\frac{\ln(1+m^2)+m^2-m^4\ln(1+m^{-2})}{8\pi^2},\end{aligned}$$
+[Def] half the Dirac expression because each gapped Weyl field is one Majorana fermion; its minimum obeys
+$K_X\tilde I(\Delta_X^2)=1$. The zeugon enters through the projected coupling $K_X=\kappa+f_X\lambda_g\langle\!\langle\bar D\rangle\!\rangle$,
+$f_{\rm L}=-2$, $f_{\rm R}=-\tfrac12$, the propagator averaged with the weight $k^2/(k^2+\Delta^2)$ that a constant gap gives it
+[Def]. The average tends to $2$ for small gaps and a light zeugon, so the constant-gap critical lines are $1+4\lambda_g$ and
+$1+\lambda_g$ [C:OF-SF].
 
 ## 4.4 Method 3: Kohn-Sham (KS)
 
 [Def] In the Kohn-Sham method of density-functional theory [8] an interacting system is replaced by a reference system
 of non-interacting particles in an effective potential, chosen so that the reference system minimizes the energy
-functional of the interacting one. Here the reference system is a gas of free quasi-particles in a constant pairing
-potential $\Delta$, and the energy functional is the CJT potential evaluated on its propagator:
-$$V_{\rm KS}(\Delta)=-\mathrm{Loop}(\Delta^2)+\frac{\Delta^2\tilde I}{2\pi^2}-\frac{K\Delta^2\tilde I^2}{4\pi^2},$$
-[Def] Here $\tilde I=16\pi^2\mathcal I(\Delta^2)$. At a stationary point the KS and HS conditions agree [C:CS-KSHS].
+functional of the interacting one. Here the reference system is two free Majorana fermions with constant masses, and the
+functional is the CJT potential on their propagators:
+$$\begin{aligned}V_{\rm KS}=\sum_{X={\rm L},{\rm R}}\tfrac12\Big[&-\mathrm{Loop}(\Delta_X^2)+\frac{\Delta_X^2\tilde I}{2\pi^2}\\&-\frac{K_X\Delta_X^2\tilde I^2}{4\pi^2}\Big],\end{aligned}$$
+[Def] with $\tilde I=\tilde I(\Delta_X^2)$. At fixed $K_X$ it is stationary where HS is; its second stationary point, at
+$\Delta_*=0.74187$, is a maximum for every coupling used here [C:OF-SF].
 
-## 4.5 The recursion and the benchmark set A
+## 4.5 The recursion and the benchmark set C
 
-[Def] The task was to change the potential of the dark spinor until all three methods admit the superfluid. The
-recursion started with the zeugon alone, which in the ladder fails in the constant-gap methods and against a dynamical
-mass, added the contact term, and stopped at a window of couplings. On the grid
-$\kappa_{\rm 4f}\in\{0.8,0.9,0.95\}$, $\lambda\in\{0.10,0.15,0.20,0.25\}$, eleven of twelve points have a superfluid in all
-three methods, in both gauges, stable against a dynamical Dirac mass [C:MC-WINDOW]. We use the interior point
-$(\kappa_{\rm 4f},\lambda)=(0.9,0.15)$, *set A* [C:MC-WINDOW]. Its contact coupling alone is below the critical value one,
-and without the zeugon none of the methods condenses there; the zeugon mediates the pairing [C:CS-MEDIATE].
+[Def] The task was to change the potential of the dark spinor until all three methods admit the superfluid. The steps were:
+independent contact couplings of $\Phi$ and of the Cooper pairs, which with the zeugon give either the $\Phi$ phase or the
+Cooper phase but not both [C:OF-PHASES] [C:OF-CJT]; the axial-axial term of torsion, which gives the $\Phi$ phase and no axion
+[C:OF-J5]; and the vector-vector term $J\!\cdot\!J$, which gives the Cooper phase [C:OF-J5]. On the grid
+$\kappa\in\{1.1,1.2,1.3,1.4\}$, $\lambda\in\{0.02,0.05,0.1\}$ the constant-gap methods, in both gauges and with the
+self-consistent zeugon mass, find both gaps at eight points; at the other four the repulsion of the zeugon keeps
+$\Delta_{\rm L}$ at zero [C:OF-SFWIN]. We use $(\kappa,\lambda)=(1.3,0.05)$, *set C*, at which all three methods, CJT included,
+admit the superfluid in both gauges [C:OF-SF].
 
-The results of set A in the Feynman gauge, in units of the cutoff, are [C:CS-SETA]:
+The results of set C, with the zeugon mass solved together with the gaps, in units of the cutoff, are [C:OF-SF]:
 
-| method | pair amplitude | decay constant $F$ | zeugon mass $M_\zeta$ | condensation energy |
-|:--|:--|:--|:--|:--|
-| CJT | $\Sigma(0)=0.2328$ | $0.04809$ | $0.08276$ | $-5.833\times10^{-5}$ |
-| HS | $\Delta=0.1992$ | $0.04813$ | $0.08282$ | $-5.545\times10^{-5}$ |
-| KS | $\Delta=0.1869$ | $0.04630$ | $0.07967$ | $-5.661\times10^{-5}$ |
+| method, gauge | $\Delta_{\rm L}$ | $\Delta_{\rm R}$ | $M_\zeta$ | $f_a$ | condensation energy |
+|:--|:--|:--|:--|:--|:--|
+| CJT, Feynman | $0.1809$ | $0.2778$ | $0.1577$ | $0.01762$ | $-1.134\times10^{-4}$ |
+| HS, Feynman | $0.1967$ | $0.2829$ | $0.1572$ | $0.01759$ | $-1.128\times10^{-4}$ |
+| KS, Feynman | $0.2063$ | $0.2852$ | $0.1607$ | $0.01778$ | $-1.133\times10^{-4}$ |
+| CJT, Landau | $0.2168$ | $0.2855$ | $0.1688$ | $0.01816$ | $-1.371\times10^{-4}$ |
 
-[Def] In the Landau gauge the pair amplitudes are $0.1743$, $0.1506$ and $0.1417$ [C:MC-SETA-L]. The methods differ by up
-to a quarter and the gauges by up to a third, which is the only measure here of the error of the truncation
-[C:CS-SETA] [C:MC-SETA-L].
+[C:OF-SF] For CJT the gaps are $\Sigma_X$ at the smallest momentum. The HS and KS rows of the Landau gauge lie within 10 per
+cent of the CJT row [C:OF-SF]. The methods differ by up to 14 per cent and the gauges by up to 20 per cent in the gaps, the
+only measure here of the error of the truncation [C:OF-SF].
 
-![Critical lines in the plane of the contact coupling and the zeugon coupling, Feynman gauge: CJT (solid) and the constant-gap methods HS and KS (dashed); above a line the method finds a superfluid; the benchmark sets are marked.](../figures/condensate/fig_critical_lines.pdf)
+![Critical lines of the two Cooper channels, Feynman gauge: CJT (solid) and constant gap (dashed), channel L (black) and R (grey); both gaps form above the black lines; set C is marked.](../figures/onefield/fig_critical_lines.pdf)
 
 ## 4.6 Which pair forms, and stability
 
-[Def] Among the pair channels of the two species with O(4) spin up to two (the spin of the Euclidean rotation group,
-which replaces the Lorentz group after the rotation to Euclidean momenta), the spin-zero doublet needs the smallest
-coupling: in set A its leading eigenvalue is $1.197$, and every other mixed channel has at most $0.327$ [C:CH-COMB].
-Channels of higher spin are assumed to bind more weakly [A:AS-JMAX]. Of the scalar and the pseudoscalar pair, the mass
-term selects the scalar one, $0^+$ [C:CS-SELS].
+[Def] The same interactions could instead condense $\Phi$, a dynamical Dirac mass. In the CJT method at set C the gap
+equations of all three channels, solved from seven starting points including large $\Phi$, end in a vacuum with $M=0$ in
+both gauges [C:OF-SF]; in the constant-gap methods the projected coupling of $\Phi$ is negative [Def]. The superfluid is
+stable against a Dirac mass within the ladder [C:OF-SF].
 
-[Def] The same attraction could instead bind a dark spinor to its own antiparticle and produce a *dynamical Dirac mass*.
-The paired vacuum is stable against it when the largest eigenvalue of the linearized mass equation in the paired vacuum
-is below one. In set A it is $0.400$, $0.410$ and $0.426$ for CJT, HS and KS in the Feynman gauge and $0.351$, $0.359$ and
-$0.370$ in the Landau gauge [C:MC-STAB]. Starting from eight different points, with and without masses, the CJT
-equations always end in a vacuum with only the pair condensate [C:CX-NOCOEX].
-
-[Def] The CJT potential keeps only the pairing part of the interaction. The full two-loop functional of the same
-approximation adds the exchange of one zeugon between the normal components of the propagator and the energy of the
-zeugon itself; with them set A still pairs in both gauges and is the lowest vacuum, with a condensation energy fifteen
-times smaller in the Feynman gauge and twelve per cent larger in the Landau gauge [C:TL-SETA].
+![The CJT gaps of set C, Feynman gauge, at the self-consistent zeugon mass.](../figures/onefield/fig_cjt_gaps.pdf)
 
 # 5. The superfluid: symmetry breaking and its particles
 
 ## 5.1 Ground state, gap and quasi-particles
 
-[Def] The *ground state* is the vacuum of lowest energy, here the paired vacuum of set A. A *quasi-particle* is an
-excitation of a many-body state that behaves like a particle; in a superfluid of pairs it is a mixture of a particle and
-a *hole*, the absence of a particle of the partner species in the filled sea of pairs. For a constant pair amplitude
-$\Delta$ every quasi-particle has the mass
-$$M=\sqrt{\Delta^2+m_\mho^2},$$
-[C:CS-BDGS] so the gap, the least energy of one fermionic excitation at rest, equals $\Delta$ when $m_\mho=0$
-[C:CS-BDGS]. The quasi-particles carry an odd number of fermions, which every interaction conserves modulo two; the
-lightest of them is therefore stable [Def]. The *excited states* of the superfluid are the quasi-particles above the
-gap and the bosons of Section 5.3.
+[Def] The *ground state* is the vacuum of lowest energy, here the vacuum of set C with both Cooper condensates. A
+*quasi-particle* is an excitation of a many-body state that behaves like a particle. Here the quasi-particles are two
+Majorana fermions of masses $\Delta_{\rm L}$ and $\Delta_{\rm R}$, and the gap of the superfluid is the smaller, $\Delta_{\rm L}$ [C:OF-SF];
+the pole mass of the CJT propagator is not computed. The *excited states* are the quasi-particles above the gap and the
+bosons of Section 5.3.
 
 ## 5.2 The breaking of the symmetry
 
-[Def] *Spontaneous symmetry breaking* is the situation in which the Lagrangian has a symmetry that its ground state
-lacks. When a continuous global symmetry is broken this way, a massless spin-zero particle appears for each broken
-generator, the *Goldstone mode* or Nambu-Goldstone boson [9]. When the broken symmetry is a gauge symmetry, the would-be
-Goldstone mode becomes the longitudinal state of the gauge boson, which acquires a mass; this is the *Higgs mechanism*
-[10,11]. Strictly, a gauge symmetry cannot be broken spontaneously: without a fixed gauge only gauge-invariant
-operators have nonzero expectation values (Elitzur's theorem) [12]. A nonzero pair amplitude is a statement in a fixed
-gauge, and the paired phase is, strictly, a *Higgs phase*; following common usage we call it a superfluid [Def].
-
-[Def] Write the two pair fields as $\Delta_{\rm LL}=v\,e^{i\theta_{\rm L}}$ and $\Delta_{\rm RR}=v\,e^{i\theta_{\rm R}}$.
-The common phase $\theta_+=\tfrac12(\theta_{\rm L}+\theta_{\rm R})$ is even under parity and is absorbed by the zeugon;
-the difference $\theta_{\rm ax}=\tfrac12(\theta_{\rm L}-\theta_{\rm R})$ is odd under parity and is shifted only by PQ
-[C:MA-AXPAR]. Because the pair carries both the gauged charge and the PQ charge, one condensate breaks both groups at
-once [C:SP-ONEBREAK]. The symmetry is broken once, and only once: the same condensate gives the zeugon its mass and
-produces the axion [C:SP-ONEBREAK]. What survives is
-$$\mathrm{SL}(2,\mathbb C)\ltimes\Big(\big(\mathrm U(1)_{\rm A3}\times\mathrm U(1)_{\rm D3}\big)/\mathbb Z_2\times\mathrm T_4\Big),$$
-[C:MA-QUOT] where the quotient by $\mathbb Z_2$ records that the rotations by $\pi$ of A3 and of D3 both act as $-1$ on
-every field [C:MA-QUOT]. The unbroken internal group is the two-torus of A3 and D3; A3 is exact only at $m_\mho=0$
-[C:MA-BREAK2]. No massless gauge boson remains in the dark sector, because the only gauge boson, the zeugon, is massive
+[Def] *Spontaneous symmetry breaking* is the situation in which the Lagrangian has a symmetry that its ground state lacks.
+When a continuous global symmetry is broken this way, a massless spin-zero particle appears for each broken generator, the
+*Goldstone mode* [9]. When the broken symmetry is a gauge symmetry, the would-be Goldstone mode becomes the longitudinal
+state of the gauge boson, which acquires a mass: the *Higgs mechanism* [10,11]. Strictly, a gauge symmetry cannot be broken
+spontaneously (Elitzur's theorem) [12]; the paired phase is a *Higgs phase*, which we call a superfluid by common usage
 [Def].
 
-**Custodial symmetry.** [Def] A *custodial symmetry* is an unbroken global symmetry that protects a relation between
-masses or couplings after a breaking; in the Standard Model it keeps the ratio of the masses of the W and Z bosons close
-to its tree-level value. Here the unbroken D3 plays this role for the zeugon: while D3 is unbroken, the parameter
-$\rho_\zeta$ that compares the mass of the zeugon with its coupling to the condensate equals one [C:MA-CUST]. We do not use
-the phrase "custodial superfluid".
+[Def] Write the condensates as $\langle\phi_X\rangle=\Delta_Xe^{i\theta_X}$. A zeugon rotation by $\alpha$ shifts $\theta_{\rm L}$ by
+$2q_{\rm L}\alpha=4\alpha$ and $\theta_{\rm R}$ by $2\alpha$; the charge matrix of the two condensates has rank two, so both phase
+symmetries are broken, in one step: one combination is eaten by the zeugon and the other is a physical Goldstone boson,
+the axion [C:OF-COOPER]. The rotations that leave both condensates unchanged are $(\alpha_{\rm L},\alpha_{\rm R})\in\{0,\pi\}^2$
+[C:OF-COOPER], so what survives is
+$$\mathrm{SL}(2,\mathbb C)\ltimes\mathrm T_4\times\mathbb Z_2\times\mathbb Z_2 .$$
+[C:OF-COOPER] No continuous internal symmetry and no massless gauge boson remain [C:OF-COOPER]. The task asked for an
+unbroken $\mathrm U(1)$ with a massless gauge boson; with one field and an axion this is not possible, because the two phase
+symmetries of the field are both used, one by the zeugon mass and one by the axion [C:OF-COOPER].
 
-## 5.3 The bosons of the superfluid and their effective Lagrangian
+## 5.3 The effective Lagrangians and the bosons of the superfluid
 
-[Def] A *composite scalar* is a spin-zero particle that is a bound state of more elementary fields, here of two dark
-spinors. The *effective Lagrangian* of the singlet pair field $\Delta$ is
-$$\begin{aligned}\mathcal L_{\rm eff}&=Z_\Delta\,\lvert D_\mu\Delta\rvert^2-V(\lvert\Delta\rvert)-\tfrac14\mathcal Z_{\mu\nu}\mathcal Z^{\mu\nu},\\ D_\mu\Delta&=(\partial_\mu+ig_\zeta q_\Delta\mathcal Z_\mu)\Delta ,\end{aligned}$$
-[C:CS-EFT] with the pair charge $q_\Delta=q_1+q_2=1$. Its field equations are
-$Z_\Delta D_\mu D^\mu\Delta+\Delta\,\partial V/\partial\lvert\Delta\rvert^2=0$ and
-$\partial_\mu\mathcal Z^{\mu\nu}=ig_\zeta q_\Delta Z_\Delta(\Delta^*D^\nu\Delta-\text{c.c.})$, and in the unitary gauge
-the zeugon obeys the Proca equation of a massive vector [C:CS-EFT]. The *decay constant* $F$ of a phase $\phi$ is
-defined by its kinetic term $\tfrac12F^2(\partial\phi)^2$; the axion phase and the eaten phase have the same decay
-constant [C:CS-FAX]. For a constant pair amplitude it is given by the formula of Pagels and Stokar,
-$F^2=4\Delta^2\mathcal I_2(\Delta^2)$ [C:CS-PS].
+[Def] At low momentum the superfluid is described by two complex pair fields $\phi_{\rm L}$, $\phi_{\rm R}$ and the zeugon. For each
+method $m\in\{{\rm CJT},{\rm HS},{\rm KS}\}$ the derivative expansion gives the *effective Lagrangian*, a kinetic part and a potential
+part:
+$$\begin{aligned}\mathcal L^m&=\sum_XZ_X\lvert D_\mu\phi_X\rvert^2-\tfrac14\mathcal Z_{\mu\nu}\mathcal Z^{\mu\nu}\\&\quad-V^m(\lvert\phi_{\rm L}\rvert,\lvert\phi_{\rm R}\rvert)-V_a,\\
+V_a&=-2G_6v_{\rm L}v_{\rm R}^2\cos(\theta_{\rm L}-2\theta_{\rm R}),\end{aligned}$$
+[Def] with $D_\mu\phi_X=(\partial_\mu+2iq_Xg_\zeta\mathcal Z_\mu)\phi_X$ and $Z_X=F_X^2/(2\Delta_X^2)$, where the *decay constant* $F_X$ of a
+phase is defined by its kinetic term $\tfrac12F_X^2(\partial\theta_X)^2$ and computed with the formula of Pagels and Stokar [37]
+for one Majorana fermion [R:LIT-PAGELS]; using the same coefficient for the modulus is an assumption [A:AS-DERIV]. $V^{\rm HS}$ and
+$V^{\rm KS}$ are those of Section 4; $V^{\rm CJT}$ is the CJT potential on the scaled solution $\Sigma_X=t\,\Sigma^{\rm sol}_X$. Each
+depends only on the moduli, is zero at the origin and has a negative minimum on a ring: a *Mexican hat* in each channel
+[C:OF-SF]. $V_a$ is the mean value of the six-field term, with the condensate sizes $v_X$ [Def].
 
-The particles are:
+![The CJT potential along the scaled family, set C, Feynman gauge: the Mexican hat of each channel.](../figures/onefield/fig_cjt_hat.pdf)
 
-- **The zeugon**, of spin one, with the Higgs mass $M_\zeta^2=g_\zeta^2q_\Delta^2F^2$, which is $M_\zeta=1.721\,F$ in set
-  A [C:CS-EFT] [C:CS-SETA]. It is odd under charge conjugation, which is an exact symmetry, and it is the lightest odd
-  state, so it is stable [C:SP-CPARITY] [C:SP-ZSTABLE].
-- **The amplitude modes**, the oscillations of the moduli of the pair fields, their sum $s_{\rm amp}$ and their
-  difference $s_{\rm rel}$. An *amplitude mode* is the oscillation of the size of an order parameter, as opposed to its
-  phase. If the modulus shares the kinetic coefficient of the phases [A:AS-DERIV], both have the mass $2\Delta$ in the HS
-  method, exactly at the threshold for breaking a pair [C:CS-HSAMP] [C:SP-LRDEC]. They decay into two axions and into two
-  zeugons with widths larger than their masses, so they are broad resonances rather than particles [C:ZR-WIDTHS].
-- **The axion**, the pseudo-Goldstone boson of PQ. Its mass comes from the bare mass of the dark spinor: for a constant
-  pair amplitude $m_{\rm ax}/m_\mho\to2$ as $m_\mho\to0$ [C:CS-AXMASS], and with the momentum-dependent CJT amplitude of
-  set A $m_{\rm ax}=1.959\,m_\mho$ [C:CS-CJTAX]. Its potential $1-\cos2\theta_{\rm ax}$ has one minimum, so the domain-wall
-  number is one [C:SP-NDW]. The dark spinors carry no colour, so the axion has no coupling to gluons: it is an axion-like
-  particle of the dark sector, not the axion of quantum chromodynamics [C:SP-NOQCD].
+[Def] Expanding about the vacuum, $\phi_X=(\Delta_X+\sigma_X/\sqrt{2Z_X})e^{i\theta_X}$, with canonical phases $\varphi_X=F_X\theta_X$, the
+zeugon absorbs $4F_{\rm L}\varphi_{\rm L}+2F_{\rm R}\varphi_{\rm R}$, and the orthogonal combination is the *axion*,
+$$\begin{gathered}\theta_{\rm L}-2\theta_{\rm R}=\frac a{f_a},\qquad f_a=\frac{F_{\rm L}F_{\rm R}}{\sqrt{F_{\rm R}^2+4F_{\rm L}^2}},\\ m_a^2=\frac{2G_6v_{\rm L}v_{\rm R}^2}{f_a^2},\end{gathered}$$
+[Def] so the mass matrix is diagonal at this order. The particles are:
 
-![The axion potential as a function of the angle theta = pi/2 - theta_ax, for a constant pair amplitude Delta = 0.2 and a bare mass m = 0.02 in units of the cutoff [C:CS-AXMASS]: the minima are the scalar pair of either sign, the maxima the pseudoscalar pair.](../figures/condensate/fig_axion_potential.pdf)
+- **The zeugon**, of spin one, with the Higgs mass $M_\zeta^2=g_\zeta^2(16F_{\rm L}^2+4F_{\rm R}^2)$, solved together with the gaps:
+  $M_\zeta=0.1577$ in the CJT Feynman row [C:OF-SF]. It is lighter than two quasi-particles [C:OF-SF].
+- **The amplitude modes** $\sigma_{\rm L}$, $\sigma_{\rm R}$, the oscillations of the moduli: $2\Delta_X$ in HS at frozen coupling,
+  $0.3460$ and $0.4585$ in KS and $0.3602$ and $0.4624$ in CJT in the Feynman gauge [C:OF-SF].
+- **The axion**, CP odd, with $f_a=0.01762$ and $m_a^2=1.1805\times10^{-4}\,g6$ in the CJT Feynman row, to first order in $g6$
+  [C:OF-SF]. The dark spinor carries no colour, so this is an axion-like particle of the dark sector, not the axion of
+  quantum chromodynamics [Def].
+
+[Def] The field equations are, in the unitary gauge, $\Box\sigma_X+m_{\sigma X}^2\sigma_X=0$, the sine-Gordon equation
+$\Box a+(2G_6v_{\rm L}v_{\rm R}^2/f_a)\sin(a/f_a)=0$ and the Proca equation $\partial_\mu\mathcal Z^{\mu\nu}+M_\zeta^2\mathcal Z^\nu=0$.
+At set C the Preskill bound of Section 3.2 is $\Lambda_P=45.6\,\Lambda_{\rm UV}$ in the CJT Feynman row [C:OF-SF].
 
 # 6. Dark matter and dark energy
 
-[Def] *Dark matter* is the non-luminous matter that makes up about 84 per cent of the matter of the universe and
-clusters under gravity; its present density is $\Omega h^2=0.120$ in units of the critical density [R:CI-PLANCK] [1].
-*Dark energy* is the component with negative pressure that drives the accelerated expansion; the simplest form is a
-*cosmological constant*, an energy density of the vacuum that is the same everywhere and at all times. The
-*equation of state* of a component is the ratio $w=p/\rho$ of its pressure to its energy density: $w=0$ for cold
-matter, $\tfrac13$ for radiation, $-1$ for a cosmological constant. *Vacuum energy* is the energy density of the ground
-state of the fields, from their zero-point oscillations and from condensates. An *effective potential* is the energy
-density of a constant field configuration once the quantum fluctuations have been integrated out.
+[Def] *Dark matter* is the non-luminous matter that makes up about 84 per cent of the matter of the universe and clusters
+under gravity; its present density is $\Omega h^2=0.120$ in units of the critical density [R:CI-PLANCK] [1]. *Dark energy* is
+the component with negative pressure that drives the accelerated expansion; the simplest form is a *cosmological constant*.
+The *equation of state* of a component is the ratio $w=p/\rho$: $w=0$ for cold matter, $-1$ for a cosmological constant.
 
-## 6.1 The vacuum energy is not the dark energy
+## 6.1 The axion as dark matter
 
-[Def] In set A the zero-point energy of the dark sector, counted with a three-momentum cutoff of the same value as the
-cutoff of the condensation [A:AS-ZPCUT], is $-3.7995\times10^{-2}\Lambda_{\rm UV}^4$, because the eight fermionic degrees of
-freedom outweigh the two bosonic ones, and the condensation adds $-5.833\times10^{-5}\Lambda_{\rm UV}^4$ [C:DD-VAC]. The
-total has the opposite sign of the observed dark energy, and for the cutoffs fixed by the dark-matter scenarios its
-size is wrong by a factor between $6\times10^{61}$ and $2\times10^{116}$ [C:DD-VAC] [C:DD-LAMRANGE]. A cosmological
-constant therefore needs a bare term that cancels the computed vacuum energy [Def].
+[Def] In *vacuum misalignment* [13,14,15] the axion field starts at rest at an angle $\theta_i$ [A:AS-NOKICK]; it stays frozen
+while the expansion rate exceeds its mass, then oscillates, and the oscillations behave as cold matter. With
+$x=m_at$ in the radiation era the number of axions obeys $n_at^{3/2}\to f_a^2m_a^{-1/2}C(\theta_i)$, where $C$ is computed from
+$\theta''+\tfrac{3}{2x}\theta'+\sin\theta=0$; $C(1)=0.4025$ [C:OF-DMDE]. Requiring $\Omega_ah^2=0.120$ fixes $f_a$, and set C then fixes
+the cutoff, $\Lambda_{\rm UV}=f_a/0.017616$: at $\theta_i=1$ it is $1.953\times10^{18}$, $5.899\times10^{14}$, $3.317\times10^{13}$ and
+$1.049\times10^{13}$ GeV at $m_a=2\times10^{-20}$ eV, $10^{-5}$ eV, 1 eV and 100 eV [C:OF-DMDE]. At the Lyman-alpha bound [38] it is
+$0.802$ reduced Planck masses, so the whole range is below the Planck mass; at that bound this holds for $\theta_i\ge0.814$
+[C:OF-DMDE]. The isocurvature constraint is not computed.
 
-![The vacuum energy of the dark sector against the cutoff: condensation energy alone and zero-point plus condensation, both negative, compared with the observed, positive dark-energy density.](../figures/dmde/fig_vacuum_energy.pdf)
+![The cutoff that makes the axion all of the dark matter against the axion mass, for three initial angles; vertical line, the Lyman-alpha bound; horizontal line, the reduced Planck mass.](../figures/onefield/fig_dm_cutoff.pdf)
 
-## 6.2 The axion as dark matter
+[Def] The price is the six-field term. The axion mass then needs $g6$ between $8.9\times10^{-91}$ and $7.7\times10^{-37}$, and a
+term of natural size would come from a scale $\Lambda_{\rm UV}g6^{-1/5}$ between $72$ and $8.2\times10^{17}$ reduced Planck masses
+[C:OF-DMDE]. The gauge symmetry keeps out every explicit breaking of the dark-fermion number below dimension 9
+[C:OF-NUMVIOL], but a term suppressed only by the Planck mass would still be far too large; the model assumes that
+nothing else breaks the symmetry [A:AS-PQQUAL]. This is the quality problem of the axion.
 
-[Def] In *vacuum misalignment* [13,14,15] the axion field starts, after inflation, at rest at an angle $\psi_i$ away from
-the minimum of its potential; it stays frozen while the expansion rate exceeds its mass, then oscillates, and the
-oscillations behave as cold matter. With $\psi_i=1$ the axion is all of the dark matter for a decay constant
-$F=2.958\times10^{16}$ GeV at the smallest mass that the Lyman-alpha forest allows, $2\times10^{-20}$ eV, falling to
-$8.933\times10^{12}$ GeV at $10^{-5}$ eV and $5.024\times10^{11}$ GeV at $1$ eV [C:DD-MISF]. These decay constants are below the
-Planck mass on the whole computed range of masses [C:DD-MISF]. This needs the axion to start at rest [A:AS-NOKICK], an
-axion mass independent of temperature once the condensate exists [A:AS-TINDEP], a dark sector that was never thermal
-above $M/154$ [A:AS-NOTHERM], and no other explicit breaking of PQ above a bound [A:AS-PQQUAL]. The constraint from
-isocurvature fluctuations is not computed.
+## 6.2 The heavy particles
 
-![Decay constant that makes the axion all of the dark matter against the axion mass, for three initial angles; the vertical line is the Lyman-alpha bound and the horizontal line the reduced Planck mass.](../figures/dmde/fig_misalignment.pdf)
+[Def] The vacuum keeps $\mathbb Z_2\times\mathbb Z_2$, the separate sign changes of $\mho_{\rm L}$ and $\mho_{\rm R}$ [C:OF-COOPER], under
+which every boson is even and each type of quasi-particle odd under one factor; so both quasi-particles are stable [Def]. At
+the cutoffs of Section 6.1 they weigh between $10^{12}$ and $4\times10^{17}$ GeV [C:OF-DMDE]. The decay of the zeugon into three
+axions is not computed. The axion scenario therefore assumes a dark sector that was never hot enough to make these
+particles [A:AS-NOTHERM]; their relic densities, from freeze-out or from gravity, are not computed.
 
-## 6.3 Quasi-particles and zeugons as thermal relics
+## 6.3 Dark energy
 
-[Def] A *thermal relic* is a particle that was in equilibrium in the hot early universe and whose annihilations stopped
-(froze out) when the expansion outran them, leaving a fixed number per unit entropy. The quasi-particles alone cannot
-be the dark matter: at every mass where they give the observed density, the stable zeugons left over give
-$\Omega_\zeta h^2$ between $6.9$ and $7.1$, more than fifty times too much [C:ZR-FULL]. Together they can: with a dark
-sector at the temperature $T_{\rm d}=\xi_hT$ at the hot epoch, quasi-particles and zeugons give $\Omega h^2=0.120$ at
-quasi-particle masses from $2.59313\times10^3$ GeV ($\xi_h=1$) to $5.31547\times10^3$ GeV ($\xi_h=0.3$), with zeugons
-about 98 per cent of the density [C:ZR-TWOCOMP]. The extra radiation carried by the axion,
-$\Delta N_{\rm eff}=0.5012\,\xi_h^4$, requires $\xi_h\le0.8691$ [C:DD-NEFF]. These rates are at tree level in the effective
-theory [A:AS-TREE], whose Yukawa couplings are strong, $y^2/4\pi=1.3638$ [C:ZR-COUPL], so higher orders may change them.
+[Def] Counted with the cutoff [A:AS-ZPCUT], the zero-point energy of the two states of the massless zeugon and the four of
+the Dirac field is $-1.2665\times10^{-2}\Lambda_{\rm UV}^4$, and the condensation adds $-1.134\times10^{-4}\Lambda_{\rm UV}^4$ [C:OF-DMDE]: the
+vacuum energy has the opposite sign of the observed dark energy, and at the cutoffs of Section 6.1 it is too large by
+factors from $6\times10^{96}$ to $7\times10^{117}$ [C:OF-DMDE]. An axion that is still near the top of its potential today could
+act as dark energy. With $\Lambda_{\rm UV}\le\bar M_{\rm Pl}$ this needs $m_a\ge57.54\,H_0$ [C:OF-DMDE], and the potential is then so
+steep at the top that the field must start within about $10^{-22}$ of it; an equation of state $w_0\le-0.9$ today holds only for
+$57.54\le m_a/H_0\le57.62$ [C:OF-DMDE]. Nothing in the model is a viable dark energy without this fine tuning [C:OF-DMDE].
 
-![Extra radiation carried by the axion against the temperature ratio of the dark sector at the hot epoch, with the two-standard-deviation Planck bound.](../figures/dmde/fig_delta_neff.pdf)
-
-## 6.4 Dark energy
-
-[Def] An axion whose field still rolls today could act as *quintessence*, a slowly varying dark energy. A solution
-needs $(m_{\rm ax}/H_0)(F/M_{\rm Pl})\ge2.027$; with a cutoff below the Planck mass this requires $m_{\rm ax}\ge27.39\,H_0$ for
-any constant pair amplitude and $m_{\rm ax}\ge42.15\,H_0$ for set A [C:DD-FMAX]. An axion of that mass has already oscillated
-eight or twelve times by today [C:DD-OSC], and every computed solution with $m_{\rm ax}\ge4H_0$ has an equation of state
-today above $-0.2252$ [C:DD-QUINT]. A decay constant at or above the Planck mass needs a cutoff above twenty times the
-Planck mass [C:DD-PLANCKF]. So none of the candidates is a viable dark energy on the computed range [C:DD-FMAX]
-[C:DD-PLANCKF]. Several axions, or a start near the top of the potential, are not computed.
+![The equation of state today of the hilltop axion that is all of the dark energy, against its mass in units of the present Hubble rate; dashed, w0 = -0.9 and the least mass [C:OF-DMDE].](../figures/onefield/fig_de_hilltop.pdf)
 
 # 7. Gravity
 
@@ -628,9 +563,9 @@ with $\mho=a^{-3/2}\chi$ in conformal time its equation in an expanding universe
 $$\begin{aligned}T_{\mu\nu}=\tfrac i4\big[&\bar\mho\gamma_\mu\nabla_\nu\mho+\bar\mho\gamma_\nu\nabla_\mu\mho\\&-(\nabla_\mu\bar\mho)\gamma_\nu\mho-(\nabla_\nu\bar\mho)\gamma_\mu\mho\big]-g_{\mu\nu}\mathcal L ,\end{aligned}$$
 [C:GC-TMUNU] which, for a free field on its mass shell, is conserved and has the trace $m\bar\mho\mho$ [C:GC-TMUNU]. The
 pair field contributes $Z_\Delta(\partial_\mu\Delta^*\partial_\nu\Delta+\partial_\nu\Delta^*\partial_\mu\Delta)-g_{\mu\nu}\mathcal L_\Delta$
-[C:GC-TMUNU]. Einstein's equations $G_{\mu\nu}=\kappa T_{\mu\nu}$, $\kappa=8\pi G$, take the sum of the tensors of the dark
+[C:GC-TMUNU]. Einstein's equations $G_{\mu\nu}=\kappa_G T_{\mu\nu}$, $\kappa_G=8\pi G$, take the sum of the tensors of the dark
 spinors, the pair field, the zeugon and the torsion term as their source [Def]. In the flat FLRW universe they are
-$3H^2=\kappa\rho$ and $2\ddot a/a+H^2=-\kappa p$, and for a static star they give the equations of Tolman, Oppenheimer
+$3H^2=\kappa_G\rho$ and $2\ddot a/a+H^2=-\kappa_G p$, and for a static star they give the equations of Tolman, Oppenheimer
 and Volkoff [C:GC-EINSTEIN] [17,18].
 
 ## 7.3 Torsion
@@ -639,18 +574,19 @@ and Volkoff [C:GC-EINSTEIN] [17,18].
 it differs from it by a *contortion*, and space-time has *torsion*; this is the theory of Einstein and Cartan, Sciama
 and Kibble [19]. The action is quadratic in the contortion, so the contortion can be eliminated exactly and does not
 propagate [C:GC-HD]. What it leaves is a contact interaction of the axial currents [20],
-$$\mathcal L_{\rm HD}=+\tfrac{3\kappa}{16}J_5\!\cdot\!J_5,\qquad J_5^a=\sum_j\bar\mho_j\gamma^a\gamma^{\rm ch}\mho_j .$$
-[C:GC-HD] Its spin-zero Fierz coefficient has the sign of the contact term of the model, so torsion attracts in the
-pair channel [C:GC-FIERZ]. But its strength is a fraction $0.01055\,(\Lambda_{\rm UV}/\bar M_{\rm Pl})^2$ of the contact
-coupling of set A, $4.669\times10^{-29}$ at the benchmark of Section 7.4, and gravity alone would reach the critical
-coupling only for $\Lambda_{\rm UV}\ge10.26\,\bar M_{\rm Pl}$ [C:GC-STRENGTH]. Gravity therefore cannot drive the pairing;
-the contact term with the exchange of the zeugon does [C:GC-STRENGTH].
+$$\mathcal L_{\rm HD}=+\tfrac{3}{16\bar M_{\rm Pl}^2}J_5\!\cdot\!J_5,\qquad J_5^a=\bar\mho\gamma^a\gamma^{\rm ch}\mho .$$
+[C:GC-HD] For one field $J_5\!\cdot\!J_5=2D_{\rm L}^\dagger D_{\rm L}+2D_{\rm R}^\dagger D_{\rm R}+4\Phi^\dagger\Phi$ [C:OF-J5], so torsion attracts both
+Cooper channels and the channel $\Phi$ [C:OF-J5]. Relative to the contact term of Section 3.3 it strengthens each Cooper
+coupling, and weakens the repulsion of $\Phi$, by the fraction $3(\Lambda_{\rm UV}/\bar M_{\rm Pl})^2/(32\pi^2\kappa)$, which is
+$0.00731\,(\Lambda_{\rm UV}/\bar M_{\rm Pl})^2$ at set C, $\kappa=1.3$, and at most $0.0047$ at the cutoffs of Section 6.1 [Def]. The vacuum of Section 4
+is unchanged, and gravity alone would bind a Cooper pair only for $\Lambda_{\rm UV}\ge10.26\,\bar M_{\rm Pl}$, above the Planck scale
+[C:GC-STRENGTH] [Def].
 
 ## 7.4 An expanding universe
 
 [Def] We solve the flat FLRW universe with two temperatures, $T$ for the Standard Model and $T_{\rm d}$ for the dark
-sector, each sector conserving its entropy, as a differential-algebraic system in $N=\ln a$, at the benchmark mass
-$M=3.2269\times10^4$ GeV of the thermal scenario [C:GC-FLRW]. The second Friedmann equation, which the system does not
+sector, each sector conserving its entropy, as a differential-algebraic system in $N=\ln a$, at the mass
+$M=3.2269\times10^4$ GeV of a thermal relic, chosen as an example [C:GC-FLRW]. The second Friedmann equation, which the system does not
 impose, holds to $4.3\times10^{-7}$ [C:GC-FLRW]. At freeze-out the dark sector is slightly hotter than the Standard Model,
 $T_{\rm d}/T=1.03949$ [C:GC-FLRW]. In a normal gas the torsion energy is at most $1.008\times10^{-34}$ of the total energy
 density [C:GC-TORFLRW].
@@ -688,24 +624,23 @@ field eliminated from the action, but quantum in its effect, through the expecta
 [C:GC-HF]. Gravitational production is the quantum response of the spinor field to a classical expanding background
 [C:GC-PROD]. The quantization of the metric is not attempted here; this is the step that the title points to.
 
-**What is assumed.** [Def] The main assumptions are: no coupling to the Standard Model except gravity [A:AS-NOSM]; a
-contact term of the two species only, of attractive sign [A:AS-NOSAME] [A:AS-ATTR]; equal bare masses [A:AS-EQMASS]; the
-ladder truncation [A:AS-LADDER]; channels of O(4) spin three or more bind more weakly [A:AS-JMAX]; a common kinetic
-coefficient of modulus and phase [A:AS-DERIV]; no explicit breaking of PQ other than the mass [A:AS-PQQUAL]; and, for
-each dark-matter scenario and for gravitational production, its cosmological history [A:AS-NOTHERM] [A:AS-DARKT]
-[A:AS-GRAVPROD].
+**What is assumed.** [Def] The main assumptions are: no coupling to the Standard Model except gravity [A:AS-NOSM]; the
+self-interaction potential, its signs and the reality of its couplings [A:AF-VDS] [A:AF-ATTR] [A:AF-CP]; the ladder
+truncation [A:AS-LADDER]; a common kinetic coefficient of modulus and phase [A:AS-DERIV]; no explicit breaking of the
+dark-fermion number other than the six-field term [A:AS-PQQUAL]; and, for the dark matter, an axion field at rest at a
+common initial angle and a dark sector never hot enough to make its heavy particles [A:AS-NOKICK] [A:AS-NOTHERM].
 
-**What is not computed.** [Def] Corrections beyond the ladder; the pole mass of the quasi-particle for the
-momentum-dependent CJT amplitude; the isocurvature constraint and kinetic misalignment of the axion; rates beyond tree
-level in the strongly coupled effective theory; thermal corrections and the temperature of the transition; the anomalous
-contraction of the pairs in the torsion energy; pairing in the equation of state of a star; and the quantization of the
-metric.
+**What is not computed.** [Def] Corrections beyond the ladder; the pole masses of the quasi-particles for the
+momentum-dependent CJT gaps; the decay of the zeugon into three axions; the relic densities of the heavy particles; the
+isocurvature constraint of the axion; the anomalous contraction of the pairs in the torsion energy; pairing in the
+equation of state of a star; and the quantization of the metric.
 
 **Relation to other work.** [Def] Composite axions from fermion condensates go back to Kim [22] and were built since from
 neutrino condensates and from confining gauge theories [23,24,25,26,27,28]. In those models the condensate joins a fermion
 and an antifermion, as in the model of Nambu and Jona-Lasinio [29] and the composite Higgs boson of Bardeen, Hill and
-Lindner [30]. Here it joins two fermions of different species, carries a gauge charge, and gives the gauge boson its
-mass while it produces the axion.
+Lindner [30]. Here two condensates of pairs of fermions, one of each chirality, carry a gauge charge, give the gauge boson
+its mass and produce the axion; the gauge symmetry protects the axion up to operators of dimension 9, as in the model of
+Cox, Gherghetta and Paul [28], which is not enough for the axion to be the dark matter without a further reason.
 
 # Supplemental Material and Data Availability
 
@@ -737,15 +672,14 @@ article are openly available in the public repository axion_composite of the aut
 - **Condensate**: a state in which an operator that is not invariant under a symmetry has a nonzero expectation value.
 - **Connection**: the field that makes a derivative covariant under a local symmetry, such as the zeugon for
   $\mathrm U(1)_\zeta$ or the spin connection for local Lorentz transformations.
-- **Cooper pair**: a bound pair of fermions in a many-body state; here a pair of dark spinors of the two species.
+- **Cooper pair**: a bound pair of fermions in a many-body state; here $D_{\rm L}$ or $D_{\rm R}$, two dark spinors of the same
+  chirality.
 - **Cosmological constant**: an energy density of the vacuum, the same everywhere and at all times, with $w=-1$.
 - **Cornwall-Jackiw-Tomboulis (CJT) method**: an effective potential that depends on the full propagator; its
   stationarity condition is the gap equation (Section 4.2).
-- **Custodial symmetry**: an unbroken global symmetry that protects a mass relation after a breaking; here D3, which
-  keeps $\rho_\zeta=1$. The phrase "custodial superfluid" is not used.
 - **Dark energy**: the component of the universe with negative pressure that drives the accelerated expansion.
 - **Dark matter**: the non-luminous, clustering matter that makes up most of the matter of the universe.
-- **Dark spinor**: the quantized, massive, self-interacting four-component fermion field $\mho$ of this paper, with no
+- **Dark spinor**: the quantized, self-interacting four-component fermion field $\mho$ of this paper, with no
   charge of the Standard Model (Section 3.1).
 - **Decay constant**: the coefficient $F$ in the kinetic term $\tfrac12F^2(\partial\phi)^2$ of a phase $\phi$.
 - **Dirac spinor**: a column of four complex numbers, a left-handed and a right-handed two-component spinor (Section
@@ -757,8 +691,7 @@ article are openly available in the public repository axion_composite of the aut
 - **Fermi-Dirac condensation**: the formation of a condensate of pairs of fermions.
 - **Fierz rearrangement**: the identity that rewrites a product of two fermion bilinears as a sum of products of other
   bilinears, with the four fields in another order.
-- **Gap**: the least energy needed to create one fermionic excitation at rest; $\Delta$ for a constant pair amplitude at
-  $m_\mho=0$.
+- **Gap**: the least energy needed to create one fermionic excitation at rest; here the smaller Majorana mass $\Delta_{\rm L}$.
 - **Gauge group**: a group of transformations whose parameters may depend on the point; it requires a gauge field.
 - **Gauge-covariant derivative**: $D_\mu=\partial_\mu+igqA_\mu$, which transforms like the field it acts on.
 - **Goldstone mode**: the massless spin-zero particle that appears for each generator of a spontaneously broken
@@ -774,7 +707,7 @@ article are openly available in the public repository axion_composite of the aut
 - **Isodoublet, isovector (isospin triplet), isodoublet of Dirac spinors**: states on which $\mathrm{SU}(2)$ acts by its
   $2\times2$ matrices, by $3\times3$ rotations, and a pair of Dirac spinors mixed by $\mathrm{SU}(2)$ (Section 2.4).
   Example of the last: $(\psi_a,\psi_b)\mapsto(u_{11}\psi_a+u_{12}\psi_b,\ u_{21}\psi_a+u_{22}\psi_b)$ for $u\in\mathrm{SU}(2)$, with
-  the Lorentz group acting on each member by $\mathsf S(\mathbf g)$. The two dark spinor species do not form an isodoublet,
+  the Lorentz group acting on each member by $\mathsf S(\mathbf g)$. The two chiral parts of the dark spinor do not form an isodoublet,
   because their zeugon charges differ [Def].
 - **Kohn-Sham (KS) method**: the replacement of an interacting system by non-interacting quasi-particles in an effective
   potential that minimizes the energy functional (Section 4.4).
@@ -785,10 +718,12 @@ article are openly available in the public repository axion_composite of the aut
 - **Moufang loop**: a loop in which the three Moufang identities hold (Section 2.3).
 - **Order parameter**: the expectation value that equals 0 in the symmetric phase and differs from 0 in the broken one; here
   the pair amplitude.
-- **Quasi-particle**: an excitation of a many-body state that behaves like a particle; here a mixture of a dark spinor
-  and a hole, of mass $\sqrt{\Delta^2+m_\mho^2}$.
+- **Majorana mass**: a mass term that joins a Weyl field with itself; here the gaps $\Delta_{\rm L}$, $\Delta_{\rm R}$.
+- **Mexican hat**: a potential that is unchanged by phase rotations, with a maximum at the origin and a ring of minima.
+- **Quasi-particle**: an excitation of a many-body state that behaves like a particle; here a Majorana fermion of mass
+  $\Delta_{\rm L}$ or $\Delta_{\rm R}$.
 - **Singlet; spin-zero (S = 0) pair**: a state with one component, unchanged by rotations; a pair whose spins combine to
-  zero, $\Delta_S$ of Worked example 7.
+  zero, $D_{\rm L}$ and $D_{\rm R}$ of Worked example 7.
 - **Spin connection**: the connection of local Lorentz transformations, $w_{\mu ab}$ (Section 7.1).
 - **Spinor charge**: an element $\mathbf b\,\mathbf e_4$ of the bi-octonions; the eight spinor charges are the real basis
   $\mathbf e_p\mathbf e_4$, $i\mathbf e_p\mathbf e_4$ (Section 2.4).
@@ -807,8 +742,8 @@ article are openly available in the public repository axion_composite of the aut
 
 | symbol | meaning |
 |:--|:--|
-| $\mho_i$, $i=1,2$ | the two species of dark spinor |
-| $\mho_{i\rm L}$, $\mho_{i\rm R}$ | their left and right chiral parts |
+| $\mho$ | the dark spinor |
+| $\mho_{\rm L}$, $\mho_{\rm R}$ | its left and right chiral parts |
 | $\mathbf e_0,\dots,\mathbf e_3$; $\mathbf e_4$ | units of the bi-quaternions; the new unit of the bi-octonions |
 | $\bar{\mathbf b}$, $\mathbf b^*$, $\mathbf b^\dagger$ | conjugate, complex conjugate, Hermitian conjugate of a bi-quaternion |
 | $N(\mathbf b)$ | complex norm, sum of the squares of the coefficients |
@@ -818,19 +753,21 @@ article are openly available in the public repository axion_composite of the aut
 | $\varphi_{\mathbf g}$ | the action of $\mathbf g$ on the super-loop |
 | $\psi'(\mathbf b)$; $\mathsf E$ | Weyl isodoublet of a spinor charge; $\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ |
 | $\gamma^\mu$, $\gamma^{\rm ch}$, $\gamma^{ab}$ | Dirac matrices, chirality matrix, Lorentz generators |
-| $C$, $\mathsf{Sing}$ | charge-conjugation matrix, pair matrix $C\gamma^{\rm ch}$ |
-| $\Delta_S$, $\Delta_P$, $\Delta_{\rm LL}$, $\Delta_{\rm RR}$ | scalar, pseudoscalar, left and right pair operators |
-| $\mathcal Z_\mu$, $g_\zeta$, $q_i$, $\alpha_\zeta$ | zeugon, its coupling, the charges $2$ and $-1$, $g_\zeta^2/4\pi$ |
-| $G_{\rm 4f}$, $\kappa_{\rm 4f}$, $\lambda$ | contact coupling and its dimensionless forms |
-| $\Lambda_{\rm UV}$ | momentum cutoff of the dark sector |
-| $\Sigma(p)$, $\Delta$ | pair amplitude (CJT); constant pair amplitude (HS, KS) |
-| $K$ | projected coupling of the zeugon |
-| $F$, $M_\zeta$, $M$ | decay constant, zeugon mass, quasi-particle mass |
-| $m_\mho$, $m_{\rm ax}$ | bare mass of the dark spinor, axion mass |
-| $\theta_+$, $\theta_{\rm ax}$ | eaten phase, axion phase |
-| cg, ncg, XXX, $\mathrm T_4$ | torus of chiral phases, Poincare group, $\mathrm{cg}\times\mathrm T_4$, translations |
+| $D_{\rm L}$, $D_{\rm R}$, $\Phi$ | Cooper pair fields and the particle-antiparticle pair field |
+| $J^\mu$ | vector current |
+| $\mathcal Z_\mu$, $g_\zeta$, $q_{\rm L}$, $q_{\rm R}$, $\mathcal Q$, $\alpha_\zeta$ | zeugon, its coupling, the charges $2$ and $1$, the charge matrix, $g_\zeta^2/4\pi$ |
+| $G_V$, $G_D$, $G_6$; $\kappa$, $\lambda$, $\lambda_g$, $g6$ | contact coupling, Cooper-channel coupling $2G_V$, six-field coupling; dimensionless couplings |
+| $\Lambda_{\rm UV}$, $\Lambda_P$ | momentum cutoff of the dark sector, Preskill bound |
+| $\Sigma_X(p)$, $\Delta_X$, $M(p)$ | Majorana gaps (CJT; HS, KS), Dirac self-energy |
+| $K_X$, $f_X$, $\bar D$ | channel kernels, zeugon factors, angle-averaged zeugon propagator |
+| $\tilde I$, $\tilde I_2$, Loop | loop integrals |
+| $\phi_X$, $\sigma_X$, $\theta_X$, $\varphi_X$, $Z_X$, $F_X$, $v_X$ | pair fields, amplitude modes, phases, canonical phases, kinetic coefficients, decay constants, condensate sizes |
+| $a$, $f_a$, $m_a$, $V_a$, $\theta_i$, $C(\theta_i)$ | axion, decay constant, mass, potential, initial angle, misalignment factor |
+| $M_\zeta$, $m_{\sigma X}$ | zeugon mass, amplitude-mode masses |
+| $w_0$, $H_0$ | equation of state today, present Hubble rate |
+| cg, ncg, XXX, $\mathrm T_4$ | torus $\mathrm U(1)_{\rm L}\times\mathrm U(1)_{\rm R}$ of chiral phases, Poincare group, $\mathrm{cg}\times\mathrm T_4$, translations |
 | $E^a{}_\mu$, $w_{\mu ab}$ | tetrad, spin connection |
-| $\kappa$, $\bar M_{\rm Pl}$ | $8\pi G$, reduced Planck mass |
+| $\kappa_G$, $\bar M_{\rm Pl}$ | $8\pi G$, reduced Planck mass $\kappa_G^{-1/2}$ |
 | $J_5^a$, $\mathcal L_{\rm HD}$ | axial current, contact term of torsion |
 | $T_{\rm d}$, $\xi_h$ | dark temperature, its ratio to the Standard Model temperature at the hot epoch |
 | $\kappa_k$, $\beta_k$, $C_1$ | mode momentum of gravitational production, Bogoliubov coefficient, $\int\kappa_k^2\lvert\beta_k\rvert^2d\kappa_k$ |
@@ -873,3 +810,6 @@ article are openly available in the public repository axion_composite of the aut
 33. P. L. Nash, On the exceptional equivalence of complex Dirac spinors and complex space-time vectors, J. Math. Phys. 27, 1185 (1986).
 34. P. L. Nash, On the structure of the split octonion algebra, Nuovo Cimento B 105, 31 (1990).
 35. P. L. Nash, Second gravity, J. Math. Phys. 51, 042501 (2010).
+36. J. Preskill, Gauge anomalies in an effective field theory, Ann. Phys. 210, 323 (1991).
+37. H. Pagels and S. Stokar, Pion decay constant, electromagnetic form factor, and quark electromagnetic self-energy in quantum chromodynamics, Phys. Rev. D 20, 2947 (1979).
+38. K. K. Rogers and H. V. Peiris, Strong bound on canonical ultralight axion dark matter from the Lyman-alpha forest, Phys. Rev. Lett. 126, 071302 (2021).

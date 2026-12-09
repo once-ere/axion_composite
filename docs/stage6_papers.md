@@ -39,7 +39,7 @@ C lies about 46 times above the cutoff [C:OF-ANOM] [C:OF-SF].
    neutral under the zeugon and charged under $\mathrm U(1)_{\rm V}$ must contain more unconjugated than conjugated pairs or the
    reverse. The pairs without conjugation have zeugon charges 4 ($\mho_{\rm L}\mho_{\rm L}$), 3 ($\mho_{\rm L}\mho_{\rm R}$) and 2
    ($\mho_{\rm R}\mho_{\rm R}$), and $\Phi$ has 1; two bilinears are then never enough, and the smallest such products are
-   $D_{\rm L}(D_{\rm R}^\dagger)^2$ and $\Phi^2D_{\rm R}^\dagger$, of mass dimension 9 [Def]. So the gauge symmetry with the charges
+   $D_{\rm L}(D_{\rm R}^\dagger)^2$ and $\Phi^2D_{\rm R}^\dagger$, of mass dimension 9 [Def] [C:OF-NUMVIOL]. So the gauge symmetry with the charges
    $(2,1)$ keeps out every explicit breaking of $\mathrm U(1)_{\rm V}$ below dimension 9, as the gauge symmetry of Cox, Gherghetta
    and Paul does for theirs [R:LIT-CGP2023] [Def]. This protection is not enough here: the axion dark matter of Stage 4 needs the
    six-field term to come from a scale $M_6$ between $72$ and $8.2\times10^{17}$ reduced Planck masses [C:OF-DMDE], while a term

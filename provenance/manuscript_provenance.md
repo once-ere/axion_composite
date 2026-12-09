@@ -30,3 +30,16 @@ conflicts with the table preamble of REVTeX here.
 - The figures reuse figures already made by the programs of the repository.
 - The task refers to a part F listing supplementary documents; the task text has no such part, and the submission
   information lists the stage documents instead.
+
+# Revision 2: the one-field model (2026-12-09)
+
+[Def] The abstract and Sections 3 to 6 were rewritten for the model with one dark spinor field: Section 3 from Stage 2,
+revision 9 (claims OF-ISO, OF-ANOM, OF-NUMVIOL, OF-CHARGES, OF-J5, OF-EXCH); Sections 4 and 5 from Stage 3, revision 11
+(OF-SF, OF-SFWIN, OF-PHASES, OF-CJT, OF-COOPER); Section 6 from Stage 4, revision 9 (OF-DMDE). Section 7.3 was rewritten
+from Stage 5B, revision 2; in Section 7.2 the symbol of $8\pi G$ became $\kappa_G$, because $\kappa$ is now the contact
+coupling. Section 7.4 calls its mass $M=3.2269\times10^4$ GeV an example, since the thermal scenario of the withdrawn model
+is no longer the benchmark. Section 8, Appendices A and B and the references (36 Preskill, 37 Pagels and Stokar, 38 Rogers
+and Peiris) were updated. Worked example 7 now shows the Cooper pairs of one field; the checks PX01 to PX07 of the other
+worked examples are unchanged. The figures of Sections 4 to 6 are made by code/wolfram/onefield_figures.wl and
+code/wolfram/onefield_dmde_figures.wl. The cover letter and the submission information were updated to match. The
+manuscript compiles to 15 pages with no overfull lines.
