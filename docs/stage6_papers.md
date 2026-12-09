@@ -1,7 +1,7 @@
 ---
 title: "The composite axion of the dark spinor and seven published papers"
 subtitle: "Stage 6 of PROJECT axion_composite: what each paper does, where the model agrees with it and where it differs, the errors that the comparison found in Stages 2 to 5, how each was corrected, and what remains open"
-date: "2026-12-08"
+date: "2026-12-09"
 ---
 
 # 1. What this document does, and how to read it
@@ -519,8 +519,9 @@ as NOT COMPUTED in Section 9.
    at $V_{\rm CJT}=-5.833\times10^{-5}\,\Lambda_{\rm UV}^4$ [C:CS-SETA], lies below the normal vacuum, where $\Sigma(p)=0$
    at every Euclidean momentum $p$ and $V_{\rm CJT}=0$ [C:CS-CJTSTAT], and below the phase in which only $\mho_1$ has a dynamical Dirac mass, at
    $-2.89\times10^{-12}\,\Lambda_{\rm UV}^4$ in the Feynman gauge (in the Landau gauge set A has no such phase)
-   [C:MC-MASSPH], therefore hold within $V_{\rm CJT}$; beyond it their sign is NOT COMPUTED. Revision 5.1 says so in the condensation stage and in the claims of the ledger
-   that carry these energies.
+   [C:MC-MASSPH], therefore hold within $V_{\rm CJT}$ [C:CS-CJTSTAT]. *Computed since (2026-12-09).* The full two-loop functional of the same approximation, which adds the exchange of one zeugon between the normal components of the propagator (it gives each species a wave-function factor, the factor that multiplies $\gamma^\mu k_\mu$ in its inverse propagator) and the one-loop energy of the zeugon itself, has since been computed with the zeugon held at the mass of its Higgs relation [A:AS-MASSONLY] and without the running of the zeugon coupling [A:AS-QUENCH]: the paired vacuum of set A remains below the normal vacuum and below the phase with a Dirac mass of species 1 in both gauges [C:TL-SETA-ORDER], and its energy relative to the normal vacuum becomes $-3.890\times10^{-6}$ in the Feynman gauge, fifteen times smaller in magnitude than the CJT value, and $-2.589\times10^{-5}$ in the Landau gauge, in units of the fourth power of the cutoff [C:TL-SETA]. The estimate of the two reviews, that in the Feynman gauge the normal part would put the paired vacuum above the
+   normal one, is therefore not borne out: with the zeugon's own energy included it reduces the condensation energy
+   fifteen-fold but does not reverse its sign [C:TL-SETA].
 3. *The quark-mass analogy (KIM-E3, confirmed in both reviews).* The analogy between the small bare mass and the quark masses of the
    axion of quantum chromodynamics had been removed in revision 5 (Section 4.6) [C:SP-MASSTERM] [C:SP-NOQCD]; revision
    5.1 adds to the remaining definitions of the Peccei-Quinn symmetry that it is a symmetry of the dark sector with no
@@ -770,8 +771,8 @@ stated in Stages 2 to 4 as computed; each limits what those results mean.
    belongs to the gravitational coupling of Stage 5.
 10. **The full two-loop energy functional** (Section 4.7): the normal part of the exchange of one zeugon, the terms of
     the zeugon itself, a wave-function factor different from one and a regularization that respects the gauge
-    symmetry. Until it is computed, the statements that the paired vacuum of set A lies below the normal vacuum and below
-    the phase in which only $\mho_1$ has a Dirac mass hold within $V_{\rm CJT}$ only [C:CS-CJTSTAT] [C:MC-MASSPH].
+    symmetry. *Computed since (2026-12-09), except the gauge-invariant regularization and the running of the zeugon
+    coupling:* The full two-loop functional of the same approximation, which adds the exchange of one zeugon between the normal components of the propagator (it gives each species a wave-function factor, the factor that multiplies $\gamma^\mu k_\mu$ in its inverse propagator) and the one-loop energy of the zeugon itself, has since been computed with the zeugon held at the mass of its Higgs relation [A:AS-MASSONLY] and without the running of the zeugon coupling [A:AS-QUENCH]: the paired vacuum of set A remains below the normal vacuum and below the phase with a Dirac mass of species 1 in both gauges [C:TL-SETA-ORDER], and its energy relative to the normal vacuum becomes $-3.890\times10^{-6}$ in the Feynman gauge, fifteen times smaller in magnitude than the CJT value, and $-2.589\times10^{-5}$ in the Landau gauge, in units of the fourth power of the cutoff [C:TL-SETA].
 11. **Gravitational instantons** and the gravitational Pontryagin density: the size of their effect on the axion
     potential, which no combination of the U(1) symmetries removes [C:SP-RRMIX] [A:AS-NOINST].
 12. **A vacuum in which only one chirality pairs** (Section 7): whether it lies above the parity-symmetric vacuum. A
@@ -807,7 +808,7 @@ stated in Stages 2 to 4 as computed; each limits what those results mean.
 | at tree level the stable zeugons of a hot dark sector exceed the observed density wherever the quasi-particles alone would give it; quasi-particles and zeugons together can be the dark matter, the zeugons about 98 per cent of it | [C:ZR-QPONLY] [C:ZR-TWOCOMP] [C:ZR-FULL] [A:AS-TREE] |
 | the vacuum has one minimum: no domain walls | [C:SP-NDW] |
 | the unbroken D3 and A3 have no anomalies among themselves or with gravity, so a gapped spectrum matches these; how the paired vacuum reproduces the anomalies of A3 with the zeugon is not computed | [C:MA-ANOM2] [R:LIT-THOOFT] |
-| within the CJT functional the paired vacuum of set A lies below the normal vacuum and the phase in which only $\mho_1$ has a Dirac mass, which at $\lambda_\zeta=0.3$ lies below the paired vacua; the terms that the functional omits are not computed | [C:CS-CJTSTAT] [C:CS-SETA] [C:MC-MASSPH] |
+| within the CJT functional the paired vacuum of set A lies below the normal vacuum and the phase in which only $\mho_1$ has a Dirac mass, which at $\lambda_\zeta=0.3$ lies below the paired vacua; with the terms that the functional omits (computed since) the order is the same in both gauges | [C:CS-CJTSTAT] [C:CS-SETA] [C:MC-MASSPH] [C:TL-SETA-ORDER] |
 | the gravitational anomaly of PQ is 4 for every combination with A3, D3 and $\zeta$; Kim's axion current has none | [C:SP-RRMIX] [C:SP-KIMANOM] |
 | PQ violation suppressed by the cutoff needs coefficients below $1.738\times10^{-55}$ at $m_{\rm ax}=10^{-5}$ eV | [C:SP-QUALUV] |
 | Kim's composite axion is bound by a vector-like gauge group; its chiral symmetry is global | [R:LIT-KC2010] [R:LIT-DOB1997] [C:SP-KIMANOM] |

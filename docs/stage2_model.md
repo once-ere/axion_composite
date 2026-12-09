@@ -1,7 +1,7 @@
 ---
 title: "The dark spinor, its symmetry group, its potential and the zeugon"
 subtitle: "Stage 2 of PROJECT axion_composite: the model, its symmetries, the pattern of their breaking, and the composite axion (revision 6, which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
-date: "2026-12-08"
+date: "2026-12-09"
 ---
 
 # 1. What this document does, and how to read it
@@ -355,7 +355,7 @@ computation gives:
   the momentum-dependent ladder kernel, in the background of their constant pair amplitude and with their own zeugon
   mass [A:AS-MASSBG]; in the CJT method, the only one used for this comparison, its energy lies far below that of a
   vacuum with a dynamical mass of species 1 alone, within the CJT energy functional, which leaves out parts of the
-  two-loop functional of the same approximation whose size is NOT COMPUTED [C:MC-MASSPH] [C:CS-CJTSTAT];
+  two-loop functional of the same approximation [C:MC-MASSPH] [C:CS-CJTSTAT]. The full two-loop functional of the same approximation, which adds the exchange of one zeugon between the normal components of the propagator (it gives each species a wave-function factor, the factor that multiplies $\gamma^\mu k_\mu$ in its inverse propagator) and the one-loop energy of the zeugon itself, has since been computed with the zeugon held at the mass of its Higgs relation [A:AS-MASSONLY] and without the running of the zeugon coupling [A:AS-QUENCH]: the paired vacuum of set A remains below the normal vacuum and below the phase with a Dirac mass of species 1 in both gauges [C:TL-SETA-ORDER], and its energy relative to the normal vacuum becomes $-3.890\times10^{-6}$ in the Feynman gauge, fifteen times smaller in magnitude than the CJT value, and $-2.589\times10^{-5}$ in the Landau gauge, in units of the fourth power of the cutoff [C:TL-SETA].;
 * for the two sets computed with the larger zeugon coupling $\lambda_\zeta=0.3$, set R ($\kappa_{\rm 4f}=0.45$) and
   set Z ($\kappa_{\rm 4f}=0$), the paired vacuum is unstable towards a dynamical mass of species 1, and within the
   CJT functional the mass phase lies lower: these two sets give no superfluid [C:MC-STAB] [C:MC-MASSPH].

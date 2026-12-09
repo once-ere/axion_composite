@@ -1,7 +1,7 @@
 ---
 title: "Dark matter and dark energy from the superfluid of dark spinors"
 subtitle: "Stage 4 of PROJECT axion_composite (revision 8, which computes at tree level the annihilation of the quasi-particles, the zeugons that it makes and the width of the odd amplitude mode; revision 7.1 marked in Appendix B the letters that have other meanings in the theory of condensation, revision 7 answered the remaining findings of the fourth audit, and revision 6 computed the relic density of the stable zeugon): which particles of the condensed dark sector can be the dark matter, whether anything in it can be the dark energy, and what the condensation energy and the zero-point energy say about the cosmological constant"
-date: "2026-12-08"
+date: "2026-12-09"
 ---
 
 # 1. What this document does, and how to read it
@@ -191,8 +191,8 @@ the logarithm of the fermion determinant and the *pairing* part of the contact i
 zeugon, the part built from the components of the propagator that change the number of particles by two. It leaves
 out two parts of the two-loop functional of the same approximation: the exchange of one zeugon between the *normal*
 components of the propagator, those that do not change the number of particles, and the terms of the zeugon itself,
-which would make its propagator a variable to be determined together with that of the fermions. The size of these
-parts is NOT COMPUTED, so $V_{\rm min}$ carries an uncertainty that is not measured [C:CS-CJTSTAT].
+which would make its propagator a variable to be determined together with that of the fermions [C:CS-CJTSTAT]. The full two-loop functional of the same approximation, which adds the exchange of one zeugon between the normal components of the propagator (it gives each species a wave-function factor, the factor that multiplies $\gamma^\mu k_\mu$ in its inverse propagator) and the one-loop energy of the zeugon itself, has since been computed with the zeugon held at the mass of its Higgs relation [A:AS-MASSONLY] and without the running of the zeugon coupling [A:AS-QUENCH]: the paired vacuum of set A remains below the normal vacuum and below the phase with a Dirac mass of species 1 in both gauges [C:TL-SETA-ORDER], and its energy relative to the normal vacuum becomes $-3.890\times10^{-6}$ in the Feynman gauge, fifteen times smaller in magnitude than the CJT value, and $-2.589\times10^{-5}$ in the Landau gauge, in units of the fourth power of the cutoff [C:TL-SETA]. The value $V_{\rm min}$ of the CJT functional used below is therefore an upper bound on the size of the condensation
+energy of set A in the Feynman gauge and close to its size in the Landau gauge [C:TL-SETA].
 
 The HS method gives $\Delta=0.1992$, $F=0.04813$, $M_\zeta=0.08282$ and an amplitude mode of mass $m_\sigma=2\Delta$
 when its projected coupling $K$ is held at its value at the solution [C:CS-SETA] [C:CS-HSAMP]. Physical units enter only through $\Lambda_{\rm UV}$, which
@@ -264,16 +264,18 @@ regularization a massless field contributes nothing, and the statements of this 
 $-6/(16\pi^2)=-3.7995\times10^{-2}$; the condensation adds $-5.833\times10^{-5}$ (set A, CJT); the total is
 $$\rho_{\rm vac}=-3.8054\times10^{-2}\,\Lambda_{\rm UV}^4<0$$
 [C:DD-VAC]. The condensation is a small correction, $|V_{\rm min}|/|\rho_{\rm zp}|=1.535\times10^{-3}$, about one
-part in $651$, and both terms are negative [C:DD-VAC]. The condensation term is a value of the CJT functional,
-whose omitted parts (Section 2) are NOT COMPUTED; the sign of the total is that of the zero-point term unless those
-parts exceed the condensation energy about $651$ times over [C:DD-VAC] [C:CS-CJTSTAT]. The observed $\rho_{\rm DE}$ is positive, because $\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}=0.68491>0$ in a flat universe [Def] [R:CI-PLANCK] [C:DD-RHODE]. [Def] A
+part in $651$, and both terms are negative [C:DD-VAC]. The condensation term is a value of the CJT functional; with
+the parts that this functional omits (Section 2) the condensation energy stays negative and does not grow by more than
+about an eighth, so the sign of the total is that of the zero-point term [C:DD-VAC] [C:TL-SETA]. The observed $\rho_{\rm DE}$ is positive, because $\Omega_{\rm DE}=1-\Omega_{\rm m}-\Omega_{\rm r}=0.68491>0$ in a flat universe [Def] [R:CI-PLANCK] [C:DD-RHODE]. [Def] A
 vacuum energy has pressure $p=-\rho$, and the second Friedmann equation $\ddot a/a=-(\rho+3p)/(6M_{\rm Pl}^2)$ gives
 $\ddot a/a=\rho/(3M_{\rm Pl}^2)$; a negative vacuum energy therefore decelerates the expansion and, if it dominated,
 would make the universe recollapse (it is the vacuum energy of anti-de Sitter space, the space-time of constant
 negative curvature). So, under [A:AS-ZPCUT], **the vacuum energy of the dark sector cannot be the dark energy**, at
 any cutoff [C:DD-VAC]. Its size would equal $\rho_{\rm DE}$ only for $\Lambda_{\rm UV}=5.072$ meV (zero-point plus
 condensation) or $25.64$ meV (condensation alone) [C:DD-VAC], cutoffs far below every scale that Sections 4 and 6
-require; the second value inherits the uncertainty of $V_{\rm min}$ that is not measured (Section 2) [C:CS-CJTSTAT].
+require; the second value uses the CJT value of $V_{\rm min}$, whose size the full two-loop functional reduces fifteen-fold
+in the Feynman gauge, where that cutoff is therefore larger, and raises by about an eighth in the Landau gauge, where it
+changes that cutoff only by the fourth root of this factor (Section 2) [C:CS-CJTSTAT] [C:TL-SETA].
 
 **The size at the physical cutoffs.** The dark-matter scenarios below fix the cutoff [Def]. For axion dark matter with
 $\psi_i=1$ the cutoff runs from $\Lambda_{\rm UV}=6.149\times10^{17}$ GeV at $m_{\rm ax}=2\times10^{-20}$ eV to
