@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 05:19
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.3.22)  9 DEC 2026 05:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1118,14 +1118,14 @@ LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 6.89844pt on input line 91.
 LaTeX Font Info:    Font shape `TU/DejaVuSerif.ttf(1)/m/n' will be
 (Font)              scaled to size 4.92746pt on input line 91.
- [4]
+ [4] [5]
 Underfull \hbox (badness 10000) in paragraph at lines 133--134
 []\TU/DejaVuSerif.ttf(0)/m/n/10.95 MC09b-rs and MP10-py (\TU/DejaVuSansMono.ttf
 (0)/m/n/10.95 code/rust/condensate/src/bin/masschannel.rs\TU/DejaVuSerif.ttf(0)
 /m/n/10.95 , \TU/DejaVuSansMono.ttf(0)/m/n/10.95 code/python/
  []
 
-[5]
+
 Underfull \hbox (badness 1231) in paragraph at lines 146--147
 \TU/DejaVuSerif.ttf(0)/m/n/10.95 Outputs: \TU/DejaVuSansMono.ttf(0)/m/n/10.95 r
 eports/channels_rust.txt\TU/DejaVuSerif.ttf(0)/m/n/10.95 , \TU/DejaVuSansMono.t
@@ -1146,12 +1146,12 @@ L3 programming layer <2026-01-19>
  ***********
 Package rerunfilecheck Info: File `stage3_condensation_provenance.out' has not 
 changed.
-(rerunfilecheck)             Checksum: 4DEB5B9D5F02468CC3E032A229FEF7A7;3605.
+(rerunfilecheck)             Checksum: 2C2547C697521E2FC7214D4A06A62772;4001.
  ) 
 Here is how much of TeX's memory you used:
  16620 strings out of 468168
  305059 string characters out of 5432815
- 872269 words of memory out of 5000000
+ 872685 words of memory out of 5000000
  45143 multiletter control sequences out of 15000+600000
  634317 words of font info for 104 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191

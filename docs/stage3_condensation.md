@@ -764,7 +764,8 @@ $$\Sigma(p)=\int_0^{\Lambda_{\rm UV}^2}\!dk^2\,k^2\,[\kappa+\lambda_g\bar D(p,k)
 A_{1,2}(p)=1-\frac{\lambda_{1,2}}{4p^2}\int_0^{\Lambda_{\rm UV}^2}\!dk^2\,k^2\,\mathcal T(p,k)\,\frac{A_{2,1}(k)}{\mathcal Y(k)},$$
 and at their solution the functional has the value
 $$V=\frac1{16\pi^2}\int_0^{\Lambda_{\rm UV}^2}\!dk^2\,k^2\Big[-4\ln\frac{\mathcal Y(k)}{k^2}+4-\frac{2k^2\,(A_1(k)+A_2(k))}{\mathcal Y(k)}\Big]$$
-[C:TL-STAT]. With $A_1=A_2=1$ the first equation is the gap equation of Section 3 and the value is that of Section 3.
+[C:TL-STAT]. With $\lambda_1=\lambda_2=0$, so that $A_1=A_2=1$, the first equation is the gap equation of Section 3
+and the value is that of Section 3.
 The normal vacuum ($\Sigma=0$) now has wave-function factors too, and its value $V_N$ is the same expression with
 $\Sigma=0$; it is the exchange energy of the filled Dirac sea and is nearly the same in both vacua, so only the
 difference of the two vacua matters [Def].
@@ -772,14 +773,19 @@ difference of the two vacua matters [Def].
 **The zeugon's own terms.** [Def] The second part left out is the energy of the zeugon itself. In the paired vacuum the
 zeugon has the mass $M_\zeta$ of the Higgs relation of Section 6, in the normal vacuum it is massless. Its one-loop energy
 per unit volume is
-$$V_\zeta(M_\zeta)=\frac{n}{64\pi^2}\Big[\ln(1+M_\zeta^2)-M_\zeta^2+M_\zeta^4\ln\big(1+M_\zeta^{-2}\big)\Big],$$
+$$V_\zeta(M_\zeta)=\frac{n}{32\pi^2}\int_0^{\Lambda_{\rm UV}^2}\!d\ell^2\,\ell^2\Big[\ln\Big(1+\frac{M_\zeta^2}{\ell^2}\Big)-\frac{M_\zeta^2}{\ell^2+M_\zeta^2}\Big]
+=\frac{n}{64\pi^2}\Big[\ln(1+M_\zeta^2)-M_\zeta^2+M_\zeta^4\ln\big(1+M_\zeta^{-2}\big)\Big],$$
+where $\ell$ is the Euclidean momentum of the zeugon; the logarithm is the change of the zeugon's determinant, and the
+second term subtracts the zeugon's self-energy $M_\zeta^2$ times its propagator, as the CJT functional of the zeugon
+does [Def].
 with $n=4$ in the Feynman gauge (every component of the propagator $\delta_{\mu\nu}/(\ell^2+M_\zeta^2)$ is massive) and
 $n=3$ in the Landau gauge, in units of the cutoff [C:TL-GAMMAZ]. The energy of the paired vacuum relative to the normal
 vacuum is then the sum of three terms [Def]: $V_{\rm ex}$, the difference of the two vacua computed with the *same*
 massive zeugon, both with wave-function factors; $V_{\rm N2}$, the change of the normal vacuum when its zeugon goes
 from massless to massive, beyond first order in the change of the propagator; and $V_\zeta$. The first-order term of
-that change, $V_{\rm HF}$, cancels against the first order of the zeugon's own energy when the zeugon of the normal
-vacuum is itself stationary [Def]. Two approximations remain: the zeugon of the paired vacuum is held at the mass of the
+that change, $V_{\rm HF}$, is not added: in a treatment in which the zeugon propagator of the normal vacuum is also a
+variable, that vacuum is stationary with respect to it, and the first-order term is the one that the second term of
+$V_\zeta$ already accounts for; this cancellation is argued here, not computed, and is part of [A:AS-MASSONLY]. Two approximations remain: the zeugon of the paired vacuum is held at the mass of the
 Higgs relation instead of being solved together with the fermions [A:AS-MASSONLY], and the vacuum polarization of the
 dark spinors (the running of the zeugon coupling) is left out [A:AS-QUENCH].
 
@@ -821,14 +827,18 @@ factors larger than one, which weakens the attraction: the pair amplitude falls 
 energy by a factor of $15$, and the zeugon's own energy cancels a quarter of $V_{\rm ex}$ [C:TL-SETA]. In the Landau gauge the wave-function factors stay close to one, the pair amplitude rises by $3$ per cent
 and the condensation energy by $12$ per cent [C:TL-SETA]. In the Landau gauge a massless zeugon gives no normal part
 at all, which is why the ladder with wave-function factor one is self-consistent there (Section 2); with the massive
-zeugon of the paired vacuum the normal part is of order $M_\zeta^2$ and stays small [C:TL-KERN]. The results of the two
+zeugon of the paired vacuum the normal part is of order $M_\zeta^2$, and in the paired vacuum it stays small
+($A_1(0)=0.975$) [C:TL-KERN] [C:TL-SETA]; in the normal vacuum with the same massive zeugon, where nothing cuts off the
+infrared, $A_1(0)$ is $0.880$ [C:TL-SETA]. The results of the two
 gauges are therefore not two estimates of one number: the Feynman gauge with a fixed wave-function factor is the
 poorer truncation, and the difference between the gauges measures what the truncation still omits (Section 9).
 
-**Sets R and Z.** [Def] In the Feynman gauge the massless zeugon of the normal vacuum gives the wave-function factor
-$A_1$ a logarithm of the momentum in the infrared, $A_1(0)$ is $2.6$ for $\lambda=0.15$ and $3.6$ for $\lambda=0.3$, and
-with it both the pairing of sets R and Z and the Dirac-mass phase disappear: the normal vacuum is the lowest
-[C:TL-RZ]. In the Landau gauge a massless zeugon gives no normal part, so the Dirac-mass phase (which has a massless
+**Sets R and Z.** [Def] In the Feynman gauge the normal part of the exchange of the massive zeugon of the Higgs relation
+makes the wave-function factor of species 1 large, $A_1(0)=1.52$ (set R) and $2.09$ (set Z), and with it the pairing of
+both sets disappears [C:TL-RZ]. The Dirac-mass phase has a massless zeugon, whose normal part gives $A_1$ a logarithm
+of the momentum that grows without limit towards zero momentum, so that its value at the lowest grid point depends on
+the grid; on both grids the Dirac-mass phase does not form [C:TL-RZ]. So in the Feynman gauge the normal vacuum is the
+lowest of sets R and Z [C:TL-RZ]. In the Landau gauge a massless zeugon gives no normal part, so the Dirac-mass phase (which has a massless
 zeugon) is the same as without the normal part, and it remains the lowest vacuum of sets R and Z; the paired vacuum of set R in
 the Landau gauge now lies above the normal one, by $2.5\times10^{-12}$ [C:TL-RZ]. Sets R and Z stay excluded; the
 reason is now gauge dependent (no condensate in the Feynman gauge, a Dirac mass in the Landau gauge), while within
@@ -841,13 +851,14 @@ regularization gives zero, the sharp cutoff gives $0.96$, $0.80$ and $0.62$ time
 mass of the sharp loop instead of the Higgs value changes $V_{\rm ex}$ by $2.8$ per cent (set A, Feynman), $2.3$ per
 cent (set A, Landau) and $13$ per cent (set R, Landau) [C:TL-REG]. The Higgs value is kept. For the same reason the
 first-order term $V_{\rm HF}$ must not be added: with the sharp cutoff it carries a spurious zeugon mass of the cutoff,
-and it would add $4.4\times10^{-5}$ (set A, Feynman) and $2.6\times10^{-5}$ (set A, Landau), more than the whole
-condensation energy [C:TL-HF1].
+and it would add $4.4\times10^{-5}$ (set A, Feynman) and $2.6\times10^{-5}$ (set A, Landau), comparable to or larger
+than the condensation energy of the full two-loop functional [C:TL-HF1].
 
 **What is still left out.** The vacuum polarization of the two species would make the zeugon coupling run between the
 cutoff and the pair amplitude. Its size at the scale of the pair amplitude, in a gauge-invariant regularization, is a
-coupling $0.58$ (Feynman) and $0.61$ (Landau) times its value at the cutoff for set A, and $0.03$ to $0.25$ times for
-sets R and Z [C:TL-QUENCH]. This is not small; it is NOT COMPUTED here beyond this estimate [A:AS-QUENCH]. In set A
+coupling $0.58$ (Feynman) and $0.61$ (Landau) times its value at the cutoff for set A, and $0.25$ times for set R in
+the Landau gauge; for sets R and Z in the Feynman gauge, which do not pair with the full two-loop functional, the same
+estimate at the CJT pair amplitude gives $0.41$ and $0.24$ [C:TL-QUENCH]. This is not small; it is NOT COMPUTED here beyond this estimate [A:AS-QUENCH]. In set A
 the contact interaction does most of the binding: with the zeugon alone (set Z) the pair amplitude is about $65$ times
 smaller [C:CS-SETZ].
 

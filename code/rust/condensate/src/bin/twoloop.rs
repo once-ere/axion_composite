@@ -974,10 +974,12 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
                     let dir: Vec<Vec<f64>> = (0..3)
                         .map(|b| (0..n).map(|i| if d == 3 || d == b { a[b][i] * (0.37 * i as f64 + b as f64).cos() } else { 0.0 }).collect())
                         .collect();
-                    let h = 1e-4;
+                    // fourth-order central difference (error h^4 f^(5)/30): with h = 1e-3 the truncation is about 1e-12 and
+                    // the rounding about 1e-16 |F|/h, so the comparison does not depend on the grid
+                    let h = 1e-3;
                     let shift = |sg: f64| -> Vec<Vec<f64>> { (0..3).map(|b| (0..n).map(|i| a[b][i] + sg * h * dir[b][i]).collect()).collect() };
-                    let (qp, qm) = (shift(1.0), shift(-1.0));
-                    let fd = (pp.functional(&qp[0], &qp[1], &qp[2]) - pp.functional(&qm[0], &qm[1], &qm[2])) / (2.0 * h);
+                    let fv = |sg: f64| -> f64 { let q = shift(sg); pp.functional(&q[0], &q[1], &q[2]) };
+                    let fd = (8.0 * (fv(1.0) - fv(-1.0)) - (fv(2.0) - fv(-2.0))) / (12.0 * h);
                     let an: f64 = (0..3).map(|b| (0..n).map(|i| gr[b][i] * dir[b][i]).sum::<f64>()).sum();
                     // relative to the sum of the absolute values of its terms (the derivative itself may cancel)
                     let size: f64 = (0..3).map(|b| (0..n).map(|i| (gr[b][i] * dir[b][i]).abs()).sum::<f64>()).sum();
@@ -1131,9 +1133,28 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
     rep.check("TL03-rs", tl03_max < 1e-10 && tl03_diff < 1e-13,
         format!("at every solution (paired, normal, Dirac-mass phase; all sets and gauges) the functional equals its stationary value Int[-4 ln(W/k^2) + 4 - 2k^2(A1+A2)/W] (resp. the normal and mass-phase forms) to {:.1e} relative (largest at {}); E1 from the difference form equals the difference of the two functionals to {:.1e} of the functionals (the difference form is used because E1 is as small as 1e-8 of each functional for the near-critical sets)", tl03_max, tl03_where, tl03_diff));
     rep.check("TL04-rs", tl04_fd < 1e-6 && tl04_stat < 1e-9,
-        format!("the gradient of the coded functional with respect to (s, v1, v2) equals central finite differences at a perturbed point (directional derivatives along smooth relative changes of s, v1, v2 and of all three, per case; max relative deviation {:.1e}); at the solutions it vanishes to {:.1e} of the size of its terms: the gap equations are the stationarity conditions", tl04_fd, tl04_stat));
-    rep.check("TL05-rs", reg_max < 1e-7 && mreg < 1e-7,
-        format!("with lambda_a = 0 (A = 1) this solver reproduces the CJT Sigma(0) and V of the document (data/masschannel/backgrounds.csv; max relative deviation {:.1e}) and its Dirac-mass phase m(0), V (data/masschannel/mass_phase.csv; {:.1e})", reg_max, mreg));
+        format!("the gradient of the coded functional with respect to (s, v1, v2) equals fourth-order central finite differences at a perturbed point (directional derivatives along smooth relative changes of s, v1, v2 and of all three, per case; max relative deviation {:.1e}); at the solutions it vanishes to {:.1e} of the size of its terms: the gap equations are the stationarity conditions", tl04_fd, tl04_stat));
+    // the size of the quadrature finding: plain rule of the document against the refined rule (lam_a = 0)
+    let mut drift_a: f64 = 0.0;
+    let mut drift_text = Vec::new();
+    for c in cases.iter().filter(|c| c.sig0_cjt > 0.0) {
+        let (ds, dv) = (rel(c.sig0_ref, c.sig0_cjt), rel(c.v_ref, c.v_cjt));
+        if c.set == "A" { drift_a = drift_a.max(ds).max(dv); }
+        drift_text.push(format!("set {} {}: Sigma(0) {:.2e}, V {:.2e}", c.set, c.gauge.name(), ds, dv));
+    }
+    for mc in &mcs {
+        if mc.m0_cjt > 0.0 {
+            drift_text.push(format!("mass phase lambda {:.2} {}: m(0) {:.2e}, V {:.2e}", mc.lam, mc.gauge.name(), rel(mc.m0_ref, mc.m0_cjt), rel(mc.v_ref, mc.v_cjt)));
+        }
+    }
+    let drift = format!("the refined rule (product integration) against the plain rule of the document, relative change: {}; largest for set A {:.1e}", drift_text.join("; "), drift_a);
+    if primary {
+        rep.check("TL05-rs", reg_max < 1e-7 && mreg < 1e-7,
+            format!("with lambda_a = 0 (A = 1) this solver reproduces the CJT Sigma(0) and V of the document (data/masschannel/backgrounds.csv; max relative deviation {:.1e}) and its Dirac-mass phase m(0), V (data/masschannel/mass_phase.csv; {:.1e}); {}", reg_max, mreg, drift));
+    } else {
+        // the document's values were computed on the 400-node grid, so this regression is defined on that grid only
+        rep.note(format!("TL05-rs NOT APPLICABLE on this grid: the reference values of the document were computed on the 400-node production grid (deviation here {:.1e} and {:.1e}, the change of the plain rule between the grids); {}", reg_max, mreg, drift));
+    }
     rep.check("TL07-rs", all_conv && mconv,
         format!("Newton (dense Jacobian, 1200 unknowns) converged for every vacuum (CJT/two-loop/normal steps and final residual:{}) and every Dirac-mass phase", conv_text));
     let paired_cases: Vec<&Case> = cases.iter().filter(|c| c.sig0_cjt > 0.0).collect();
@@ -1172,9 +1193,12 @@ fn run(npan: usize, primary: bool) -> (Report, Vec<Vec<f64>>, bool) {
         let txt: Vec<String> = paired_cases
             .iter()
             .map(|c| {
-                let l2 = c.sig0 * c.sig0;
+                // the scale of the pair amplitude: the two-loop Sigma(0) where the two-loop functional pairs; where it
+                // does not pair (Sigma(0) at rounding level) there is no gap scale, and the CJT value is used and named
+                let (sg, lab) = if c.paired { (c.sig0, "two-loop") } else { (c.sig0_ref, "CJT (no two-loop pair)") };
+                let l2 = sg * sg;
                 let cp = 5.0 * c.lam * ((1.0 / l2).ln() / 6.0 + 5.0 / 18.0);
-                format!("{} {} Pi/l^2 = {:.3} at l^2 = Sigma(0)^2, lambda_gap/lambda_cutoff = {:.3}", c.set, c.gauge.name(), cp, 1.0 / (1.0 + cp))
+                format!("{} {} Pi/l^2 = {:.3} at l^2 = Sigma(0)^2 ({} Sigma(0) = {:.4e}), lambda_gap/lambda_cutoff = {:.3}", c.set, c.gauge.name(), cp, lab, sg, 1.0 / (1.0 + cp))
             })
             .collect();
         rep.check("TL12-rs", ok,
@@ -1280,7 +1304,7 @@ fn main() {
         };
         let (ok, margin) = if cand.len() == 1 { (true, f64::INFINITY) } else { let m = cand[1].1 - cand[0].1; (m > 10.0 * spread, m) };
         resolved &= ok;
-        otext.push(format!("{}: lowest {} (CJT: {}){}; margin {:.2e}, grid spread {:.1e}{}", tag, cand[0].0, cjt,
+        otext.push(format!("{}: A1(0) {:.3} (paired solve, massive zeugon), lowest {} (CJT: {}){}; margin {:.2e}, grid spread {:.1e}{}", tag, a[8], cand[0].0, cjt,
             if cand[0].0 == cjt { "" } else { " CHANGED" }, margin, spread, if ok { "" } else { " NOT RESOLVED" }));
     }
     rep.check("TL13-rs", convf && convc && finite && resolved,
@@ -1288,7 +1312,10 @@ fn main() {
     let mut text = rep.lines.join("\n");
     text.push_str("\n# ---------------- the run on the coarser grid of TL14 (its checks repeat those above on 320 nodes)\n");
     text.push_str(&repc.lines.iter().map(|l| l.replacen("CHECK ", "coarse-grid repeat of ", 1)).collect::<Vec<_>>().join("\n"));
-    text.push_str(&format!("\n# SUMMARY {} PASS, {} FAIL (production grid and grid study); total runtime {:.1} s\n", rep.npass, rep.nfail, t0.elapsed().as_secs_f64()));
-    print!("# SUMMARY {} PASS, {} FAIL; total runtime {:.1} s\n", rep.npass, rep.nfail, t0.elapsed().as_secs_f64());
+    // every CHECK line of the report is counted: the production grid and the coarse-grid repeats
+    let summary = format!("# SUMMARY production grid and grid study: {} PASS, {} FAIL; coarse-grid repeats: {} PASS, {} FAIL; all checks: {} PASS, {} FAIL; total runtime {:.1} s",
+        rep.npass, rep.nfail, repc.npass, repc.nfail, rep.npass + repc.npass, rep.nfail + repc.nfail, t0.elapsed().as_secs_f64());
+    text.push_str(&format!("\n{}\n", summary));
+    println!("{}", summary);
     fs::write(format!("{}/reports/twoloop_rust.txt", base), text).expect("write report");
 }
