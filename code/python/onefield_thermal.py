@@ -39,6 +39,7 @@ CHECKS (reports/onefield_thermal_python.txt)
   TH04  thermal averages at x' = m/T' = 10, 20, 30; two quadratures agree
   TH05  Boltzmann equation: two step sizes agree; yields at one cutoff; a standard particle of 100 GeV with
         <sigma v> = 2.2e-26 cm^3/s gives Omega h^2 near 0.1 with this solver
+  TH07  at high energy sum |M(a a)|^2 stays bounded, and grows like s if the sign of the sigma exchange is reversed
   TH06  Lambda_UV for which the two quasi-particles give Omega h^2 = 0.120, at xi_h = 1, the ACT bound, 0.5 and 0.3, and
         Delta N_eff = (4/7)(5.5 x 10.75/106.75)^(4/3) xi_h^4
 """
@@ -310,6 +311,25 @@ ok2 = all((max(abs(x - 1) for x in r) < 1e-9) if f == "Za" else (abs(r[2] - 1) <
 check("TH02", ok2, "; ".join(f"Psi_{n} -> {f}: |M(longitudinal)|^2/|M(Goldstone)|^2 = {r[0]:.6f}, {r[1]:.6f}, {r[2]:.8f} at "
                              f"sqrt(s) = 10, 30, 300 m" for n, f, r in eq))
 
+# ---------------------------------------------------------------- TH07 sign of the s-channel amplitude mode
+# at s >> m_sigma^2 the sigma exchange tends to -i Delta c^2 and cancels the contact term, so sum |M(a a)|^2 stays bounded;
+# with the opposite sign of the sigma exchange it grows like s.  TH01 and TH02 are blind to this sign.
+def aa_he(sp, sqs, flip):
+    p1, p2, k1, k2, _, _ = kinematics(sqs, sp["m"], 0.0, 0.0, 0.37)
+    g = g_matrix(sp, "aa", p1, p2, k1, k2)
+    if flip:
+        s_ = dot(vadd(p1, p2), vadd(p1, p2))
+        ps = 1j / (s_ - sp["ms"]**2 + 1j * sp["ms"] * sp["gs"])
+        g = add(g, scal(-2 * (-1j * sp["m"] / sp["F"]) * ps * (-2j * sp["B"] * dot(k1, k2)), I4))
+    return spinsum(g, p1, p2, sp["m"])
+
+
+he = [(sp["name"], [aa_he(sp, f * sp["m"], False) for f in (10.0, 100.0, 1000.0)],
+       [aa_he(sp, f * sp["m"], True) for f in (10.0, 100.0, 1000.0)]) for sp in sps]
+check("TH07", all(abs(a[2] / a[1] - 1) < 0.05 and b[2] / b[1] > 50 for _, a, b in he),
+      "; ".join(f"Psi_{n} -> a a, sum |M|^2 at sqrt(s) = 10, 100, 1000 m: {a[0]:.4e}, {a[1]:.4e}, {a[2]:.4e} (bounded); with the "
+                f"sigma exchange of opposite sign {b[0]:.4e}, {b[1]:.4e}, {b[2]:.4e} (grows like s)" for n, a, b in he))
+
 # ---------------------------------------------------------------- TH03 threshold
 rows3, ok3 = [], True
 for meth, gauge in (("CJT", "Feynman"), ("HS", "Feynman"), ("KS", "Feynman"), ("CJT", "Landau")):
@@ -487,7 +507,7 @@ om_w = 100.0 * (2 * wimp[1] - wimp[0]) * S0_RHOC
 check("TH05", abs(o5b / o5 - 1) < 1e-3 and 0.09 < om_w < 0.11,
       f"Lambda_UV = 1e5 GeV, xi_h = 1: Y_L = {y5[0]:.4e}, Y_R = {y5[1]:.4e}, Omega h^2 = {o5:.4f}; steps 1000 and 2000 differ by "
       f"{d5:.1e} (backward Euler, first order); Richardson values from (1000, 2000) and (2000, 4000) steps {o5:.5f}, {o5b:.5f}; the same solver gives Omega h^2 = {om_w:.4f} for a "
-      f"self-conjugate particle of 100 GeV with <sigma v> = 2.2e-26 cm^3/s and g* = 106.75")
+      f"self-conjugate particle of 100 GeV with <sigma v> = 2.2e-26 cm^3/s, g_s = 106.75 and 106.75 + 5.5 in the Hubble rate")
 
 # ---------------------------------------------------------------- TH06 the cutoff for Omega h^2 = 0.120
 dn_coef = 4 / 7 * (GHOT * 10.75 / GSM) ** (4 / 3)
@@ -505,8 +525,15 @@ for xi in (1.0, xi_act, 0.5, 0.3):
     om, dd, ys = omega_rich(lam, xi)
     res.append((xi, lam, om, sps[0]["m"] * lam, sps[0]["m"] * ys[0] / (sps[0]["m"] * ys[0] + sps[1]["m"] * ys[1]),
                 dn_coef * xi**4))
+# the thermal axions today: T_a/T_gamma = (5.5 xi_h^3 x 3.909/106.75)^(1/3); n_a = (zeta(3)/pi^2) T_a^3 (one state);
+# n_gamma = 410.7 cm^-3 for two states; rho_crit/h^2 = 1.05375e4 eV cm^-3
+ta_rel = (GHOT * 3.909 / GSM) ** (1 / 3)
+na = 410.7 / 2 * ta_rel**3
+oma = na / 1.05375e4
 check("TH06", all(abs(r[2] / 0.120 - 1) < 1e-4 for r in res),
-      f"Delta N_eff = {dn_coef:.4f} xi_h^4; ACT bound xi_h <= {xi_act:.4f}; " +
+      f"Delta N_eff = {dn_coef:.4f} xi_h^4 (axions light, m_a well below 0.1 eV); ACT bound xi_h <= {xi_act:.4f}; thermal axions "
+      f"today: T_a = {ta_rel:.4f} xi_h T_gamma, n_a = {na:.2f} xi_h^3 cm^-3, Omega_a h^2 = {oma:.3e} xi_h^3 (m_a/eV), all the dark "
+      f"matter at m_a = {0.120 / oma:.1f} eV for xi_h = 1; " +
       "; ".join(f"xi_h = {r[0]:.4f}: Omega h^2 = 0.120 at Lambda_UV = {r[1]:.4e} GeV (Delta_L = {r[3]:.4e} GeV, Psi_L fraction "
                 f"{r[4]:.3f}, Richardson value {r[2]:.4f}), Delta N_eff = {r[5]:.4f}" for r in res))
 

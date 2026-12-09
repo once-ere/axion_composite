@@ -280,12 +280,14 @@ $\mho$ and the massless zeugon, $g_d=2\times2\times\tfrac78+2=5.5$ degrees of fr
 Model. [Def] After condensation each quasi-particle $\Psi_X$, a Majorana fermion of mass $\Delta_X$, couples to the
 amplitude mode with strength $\Delta_X/F_X$, to the axion through its phase $\theta_X=c_Xa$, and to the zeugon with the
 axial coupling $\tfrac12q_Xg_\zeta$; writing its mass term as
-$-\tfrac12\Delta_X(1+\sigma_X/F_X)\bar\Psi_X(\cos\theta_X+i\gamma^5\sin\theta_X)\Psi_X$ gives all the vertices. The two
+$-\tfrac12\Delta_X(1+\sigma_X/F_X)\bar\Psi_X(\cos\theta_X+i\gamma^5\sin\theta_X)\Psi_X$ gives the vertices of the
+quasi-particle; those of the bosons alone are the ones of the amplitude-mode paragraph above. The two
 species cannot annihilate into each other, and each annihilates into two axions, a zeugon and an axion, or two zeugons
-through quasi-particle exchange, a contact term and the amplitude mode in the $s$-channel [C:OF-THERMAL]. Two checks fix
-the signs: the derivative form of the axion coupling gives the same squared amplitudes to $10^{-15}$, and at high energy
-the amplitudes for longitudinal zeugons approach those of the eaten phase, as the equivalence theorem requires
-[C:OF-THERMAL]. At threshold only the annihilation into two zeugons has an $s$-wave; the other two vanish as $v^2$, as CP
+through quasi-particle exchange, a contact term and the amplitude mode in the $s$-channel [C:OF-THERMAL]. Three checks fix
+the signs: the derivative form of the axion coupling gives the same squared amplitudes to $10^{-15}$; at high energy the
+amplitudes for longitudinal zeugons approach those of the eaten phase, as the equivalence theorem requires; and at high
+energy the amplitude-mode exchange cancels the contact term, so the squared amplitude into two axions stays bounded, while
+with the opposite sign it would grow like $s$ [C:OF-THERMAL]. At threshold only the annihilation into two zeugons has an $s$-wave; the other two vanish as $v^2$, as CP
 requires, but with large coefficients [C:OF-THERMAL].
 
 [Def] The Boltzmann equation for $Y=n/s$, with $T'$ followed through the conservation of the dark entropy and the thermal
@@ -298,14 +300,22 @@ averages of Gondolo and Gelmini, gives $\Omega h^2=0.120$ for the two quasi-part
 | $0.5$ | $6.26\times10^4$ | $1.13\times10^4$ | $0.016$ |
 | $0.3$ | $8.45\times10^4$ | $1.53\times10^4$ | $0.002$ |
 
-[C:OF-THERMAL] The lighter species makes 35 per cent of the density. All the dark entropy ends in the axion, which gives
-$\Delta N_{\rm eff}=\tfrac47(5.5\times10.75/106.75)^{4/3}\xi_h^4=0.260\,\xi_h^4$; the second row is the largest $\xi_h$ that
-keeps $N_{\rm eff}$ within two standard deviations of the ACT value $2.86\pm0.13$ [R:CI-ACTNEFF] [C:OF-THERMAL]. The same
+[C:OF-THERMAL] The lighter species makes 35 per cent of the density. All the dark entropy ends in the axion. If the axion is
+much lighter than 0.1 eV it is still radiation when the microwave background forms and gives
+$\Delta N_{\rm eff}=\tfrac47(5.5\times10.75/106.75)^{4/3}\xi_h^4=0.260\,\xi_h^4$ [C:OF-THERMAL]; a heavier axion is hot dark
+matter instead, with $\Omega_ah^2=3.9\times10^{-3}\,\xi_h^3\,(m_a/{\rm eV})$, all of the dark matter at $m_a=31$ eV for
+$\xi_h=1$ [C:OF-THERMAL], so this scenario needs a light axion [Def]; the second row is the largest $\xi_h$ that
+keeps $N_{\rm eff}$ within two standard deviations of the ACT value $2.86\pm0.13$ [R:CI-ACTNEFF] [C:OF-THERMAL], the rule used
+elsewhere in the project; a one-sided limit would be stricter. The same
 program gives $\Omega h^2=0.099$ for a standard particle of 100 GeV with $\langle\sigma v\rangle=2.2\times10^{-26}$ cm$^3$/s
 [C:OF-THERMAL]. The axion decay constant is then $f_a=0.017616\,\Lambda_{\rm UV}$, between 720 and 1490 GeV [C:OF-THERMAL].
 These numbers are of lowest order in couplings that are not small: $(\Delta_X/F_X)^2/4\pi=2.3$ and $3.6$ for the two species
-[C:OF-THERMAL], so they fix the scale of the cutoff only to within a factor of a few. Bound states, the Sommerfeld factor and
-final states with an amplitude mode are NOT COMPUTED.
+[C:OF-THERMAL]. Further, $\sigma_{\rm L}$ lies just below the threshold of two $\Psi_{\rm L}$, where a propagator with a
+constant width is crude, and the final states $\sigma a$ and $\sigma\mathcal Z$, open for $\Psi_{\rm R}$, are of the same
+order as those computed but are left out [Def]. The result therefore fixes the scale of the cutoff only to within a factor
+of a few. Bound states, the Sommerfeld factor and final states with an amplitude mode are NOT COMPUTED. A dark sector this
+hot also restores the symmetry of the axion, so strings and domain walls form when it condenses; their evolution is NOT
+COMPUTED [Def].
 
 # 5. Dark energy
 

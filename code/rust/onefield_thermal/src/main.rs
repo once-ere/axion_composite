@@ -12,6 +12,7 @@
 //!   RT02  equivalence theorem: longitudinal zeugons against the eaten phase at high energy
 //!   RT03  near threshold a a and Z a are p-wave (sigma v grows as v^2), Z Z is s-wave; all four rows
 //!   RT04  <sigma v> at x' = 20 agrees with the Python report
+//!   RT06  sum |M(a a)|^2 bounded at high energy; grows like s with the sigma exchange reversed
 //!   RT05  Lambda_UV for Omega h^2 = 0.120 at xi_h = 1, the ACT bound, 0.5, 0.3 agrees with the Python report
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -485,6 +486,29 @@ fn main() {
         }
     }
     check("RT02", ok2, format!("|M(longitudinal)|^2/|M(Goldstone)|^2 at sqrt(s) = 10, 30, 300 m: {}", parts.join("; ")));
+
+    // RT06: sign of the s-channel amplitude mode; sum |M(a a)|^2 bounded at high energy, grows like s if the sign is reversed
+    let mut parts = Vec::new();
+    let mut ok6 = true;
+    for (sp, nm) in sps.iter().zip(names.iter()) {
+        let he = |r: f64, flip: bool| -> f64 {
+            let k = kin(r * sp.m, sp.m, 0.0, 0.0, 0.37);
+            let z = [0.0; 4];
+            let mut g = g_matrix(&gm, sp, Fin::AA, &k.p1, &k.p2, &k.k1, &k.k2, &z, &z, false);
+            if flip {
+                let s = 4.0 * k.e * k.e;
+                let ps = I * Cx::new(s - sp.ms * sp.ms, sp.ms * sp.gs).inv();
+                let sv = I * (-2.0 * sp.B * dot(&k.k1, &k.k2));
+                g = madd(&g, &msc(Cx::new(0.0, -sp.m / sp.F) * ps * sv * (-2.0), &ident()));
+            }
+            spinsum(&gm, &g, k.e, k.pi)
+        };
+        let a: Vec<f64> = [10.0, 100.0, 1000.0].iter().map(|&r| he(r, false)).collect();
+        let b: Vec<f64> = [10.0, 100.0, 1000.0].iter().map(|&r| he(r, true)).collect();
+        ok6 &= (a[2] / a[1] - 1.0).abs() < 0.05 && b[2] / b[1] > 50.0;
+        parts.push(format!("Psi_{}: {:.4e}, {:.4e}, {:.4e}; reversed {:.4e}, {:.4e}, {:.4e}", nm, a[0], a[1], a[2], b[0], b[1], b[2]));
+    }
+    check("RT06", ok6, format!("sum |M(a a)|^2 at sqrt(s) = 10, 100, 1000 m stays bounded, and grows like s with the sigma exchange reversed: {}", parts.join("; ")));
 
     // RT03
     let mut parts = Vec::new();

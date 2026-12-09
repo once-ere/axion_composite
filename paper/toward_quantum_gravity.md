@@ -516,7 +516,8 @@ is not computed. The axion scenario therefore assumes a dark sector that was nev
 particles [A:AS-NOTHERM]. If instead the dark sector was once hot, at a temperature $\xi_h$ times that of the Standard Model
 [A:AS-DARKEQ], the two quasi-particles freeze out by annihilating into axions and zeugons and make all the dark matter at
 $\Lambda_{\rm UV}=4.1\times10^4$ GeV for $\xi_h=1$ and $8.4\times10^4$ GeV for $\xi_h=0.3$, with $\Delta N_{\rm eff}=0.26\,\xi_h^4$
-[C:OF-THERMAL]; the couplings are large, so this lowest-order result fixes the cutoff only to within a factor of a few. The isocurvature bound of Section 6.1 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of
+[C:OF-THERMAL], for an axion much lighter than 0.1 eV; the couplings are large and final states with an amplitude mode are
+left out, so this lowest-order result fixes the cutoff only to within a factor of a few. The isocurvature bound of Section 6.1 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of
 the lighter mass [C:OF-ISOCURV], so gravity makes them during inflation only with a suppression of order
 $e^{-2\pi\Delta_{\rm L}/H_I}$ [Def]; after inflation the Standard Model plasma makes them through a virtual graviton. For an
 instantaneous reheating at $T_{\rm rh}$ followed by radiation domination [A:AS-INSTRH] the computed yield of each species

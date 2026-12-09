@@ -965,3 +965,13 @@ rate after inflation [C:OF-SIGDECAY]. (5) Statements left stale by the later sec
 the thermal relic density called not computed) were corrected, and the list of what is not computed was completed [Def].
 (6) The Rust report of the one-field checks had a corrupted line because the shell redirect and the program wrote the same
 file at once; the program now runs without the redirect [Def].
+
+**Independent audit of 3d1e9d3 (2026-12-09).** [Def] An independent reviewer re-derived the Feynman rules, normalizations,
+thermal average and Boltzmann equation of the thermal scenario and reproduced the cutoffs with its own solver; no reported
+number changed. It found that the checks did not test the sign of the amplitude-mode exchange; TH07 and RT06 now show that
+with our sign the squared amplitude into two axions stays bounded at high energy and with the other sign grows like $s$
+[C:OF-THERMAL]. It found that $\Delta N_{\rm eff}$ applies only to an axion much lighter than 0.1 eV; the text now gives the
+density of heavier thermal axions [C:OF-THERMAL]. The text now also names the final states with an amplitude mode, the
+propagator near threshold, the one-sided form of the bound on $\xi_h$ and the strings and domain walls of a hot dark sector
+among what is left out, and no longer says that the mass term gives every vertex [Def]. The reviewer notes that the Rust
+program follows the formulas of the Python one, so it checks the numerics, with an independent sum over spins [Def].
