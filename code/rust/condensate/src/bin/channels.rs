@@ -973,6 +973,124 @@ impl Report {
     }
 }
 
+/// The 4 x 4 (structure) matrix kk of the contact operator: contact_operator(ch, tb, grid) = U W^T with
+/// U[(i, a)][l] = kk[i][l] (the same for every momentum node a) and W[(j, b)][l] = (1/4) wk2_b delta_{j l}; the contact
+/// operator of a channel therefore has rank at most nstruct.
+fn contact_kk(ch: &Channel, tb: &Tables) -> Vec<Vec<f64>> {
+    let n = ch.nstruct;
+    let mut kk = vec![vec![0.0; n]; n];
+    for s in 0..tb.w.len() {
+        for i in 0..n {
+            for j in 0..n {
+                kk[i][j] += tb.w[s] * tb.f[s][i][j];
+            }
+        }
+    }
+    kk
+}
+
+/// Solve (a - s I) X = B for several right-hand sides (columns of B) with one LU factorization (partial pivoting).
+fn solve_shifted_multi(a: &[Vec<f64>], s: f64, b: &[Vec<f64>]) -> Vec<Vec<f64>> {
+    let n = a.len();
+    let nr = b.len();
+    let mut m: Vec<Vec<f64>> = a.to_vec();
+    for i in 0..n {
+        m[i][i] -= s;
+    }
+    // x[r][i]: right-hand side r, row i
+    let mut x: Vec<Vec<f64>> = b.to_vec();
+    for c in 0..n {
+        let mut piv = c;
+        for r in c + 1..n {
+            if m[r][c].abs() > m[piv][c].abs() {
+                piv = r;
+            }
+        }
+        m.swap(c, piv);
+        for xr in x.iter_mut() {
+            xr.swap(c, piv);
+        }
+        let d = m[c][c];
+        for r in c + 1..n {
+            let f = m[r][c] / d;
+            if f != 0.0 {
+                let (top, bot) = m.split_at_mut(r);
+                let mc = &top[c];
+                let mr = &mut bot[0];
+                for j in c..n {
+                    mr[j] -= f * mc[j];
+                }
+                for xr in x.iter_mut() {
+                    xr[r] -= f * xr[c];
+                }
+            }
+        }
+    }
+    for xr in x.iter_mut() {
+        for c in (0..n).rev() {
+            let mut t = xr[c];
+            for j in c + 1..n {
+                t -= m[c][j] * xr[j];
+            }
+            xr[c] = t / m[c][c];
+        }
+    }
+    let _ = nr;
+    x
+}
+
+/// The same-species contact strengths r at which the operator B(r) = lam_i A + r kappa A_contact of a channel has the
+/// real eigenvalue s (s = +1/2 or -1/2).  WHY: with a quartic term G_ii J_i.J_i of one species added to the model, the
+/// ladder operators of the pairs of one species and of the particle-antiparticle channels of one species become -2 B_i
+/// and +2 B_i, with lam_1 = lambda, lam_2 = lambda/4 and r_i = -G_ii/G_4f (G_4f the coefficient of J_1.J_2, which gives
+/// the contact coupling kappa of the mixed pair); see CH10 in main.  Since A_contact = U W^T has rank nstruct,
+///     det(s - lam A - r kappa U W^T) = det(s - lam A) det(1 - r kappa W^T (s - lam A)^{-1} U),
+/// so s is an eigenvalue of B(r) exactly when r = 1/(kappa nu) for a real eigenvalue nu of the nstruct x nstruct matrix
+/// Q(s) = W^T (s - lam A)^{-1} U.  Returns these r (only for real nu).
+fn contact_thresholds(az: &[Vec<f64>], kk: &[Vec<f64>], grid: &LogGrid, lam: f64, kap: f64, s: f64) -> Vec<f64> {
+    let n = kk.len();
+    let nn = grid.len();
+    let la: Vec<Vec<f64>> = az.iter().map(|r| r.iter().map(|x| lam * x).collect()).collect();
+    // columns of U
+    let u: Vec<Vec<f64>> = (0..n).map(|l| (0..n * nn).map(|row| kk[row / nn][l]).collect()).collect();
+    // (lam A - s) X = U  =>  (s - lam A)^{-1} U = -X
+    let x = solve_shifted_multi(&la, s, &u);
+    let mut q = vec![vec![0.0; n]; n];
+    for j in 0..n {
+        for l in 0..n {
+            q[j][l] = -(0..nn).map(|b| 0.25 * grid.wk2[b] * x[l][j * nn + b]).sum::<f64>();
+        }
+    }
+    let ev = eigenvalues_general(&q);
+    let scale = ev.iter().map(|e| e.0.abs().max(e.1.abs())).fold(1e-300, f64::max);
+    ev.iter().filter(|e| e.1.abs() <= 1e-10 * scale && e.0 != 0.0).map(|e| 1.0 / (kap * e.0)).collect()
+}
+
+/// The window (r_dn, r_up) of same-species contact strengths around r = 0 inside which the spectrum of B(r) has no real
+/// eigenvalue at +1/2 (a particle-antiparticle channel of one species) or at -1/2 (a pair of one species).  In the
+/// channel J0-even the value +1/2 is the Dirac mass, which the program `samesp` treats in the paired vacuum, and in
+/// J0-even-g5 it is its chiral partner, the pseudoscalar Dirac mass, whose operator in the normal vacuum is the same
+/// (CH09 (c) leaves both out); they are left out here (with_upper = false).  The window is the one around r = 0 only if
+/// B(0) is inside (-1/2, 1/2); for set A this is CH09 ((a) and (c)).
+fn contact_window(az: &[Vec<f64>], kk: &[Vec<f64>], grid: &LogGrid, lam: f64, kap: f64, with_upper: bool) -> (f64, f64) {
+    let mut up = f64::INFINITY;
+    let mut dn = f64::NEG_INFINITY;
+    let mut ss = vec![-0.5];
+    if with_upper {
+        ss.push(0.5);
+    }
+    for s in ss {
+        for r in contact_thresholds(az, kk, grid, lam, kap, s) {
+            if r > 0.0 {
+                up = up.min(r);
+            } else if r < 0.0 {
+                dn = dn.max(r);
+            }
+        }
+    }
+    (dn, up)
+}
+
 fn main() {
     let t0 = std::time::Instant::now();
     let base = root();
@@ -1252,6 +1370,114 @@ fn main() {
         format!("set A (kappa 0.9, lambda 0.15) is stable, in both gauges and for M2 = 0, 0.0064, 0.04 (0, 0.0064 for (b)), in the channels outside the mixed-pair competition: (a) pairs of one species need lambda >= {:.4} (mho_1 mho_1, {}); (b) the mixed particle-antiparticle channels have the lowest eigenvalue {:.4e} > -1 ({}); (c) the particle-antiparticle channels of one species other than the Dirac mass need lambda >= {:.4} ({})",
             l11_min, l11_where, pa_min, pa_where, 0.5 * lpa_min, lpa_where));
 
+
+    // CH10: a quartic term of ONE species, G_11 J_1.J_1 + G_22 J_2.J_2 (assumption AS-NOSAME sets both to zero).  It is the
+    // local limit of the exchange of a vector of charges e_i with C_ij = e_i e_j (only the ratios matter), so its ladder
+    // kernels follow the zeugon rule above with the charge products replaced by the coefficients: a channel between the
+    // fields a and b gets the contact operator of the mixed pair times C_ab/C_12, with the sign of charge conjugation.
+    // With r_i = -G_ii/G_4f this gives: pair mho_i mho_i: -2 r_i kappa A_contact; particle-antiparticle channel of
+    // mho_i: +2 r_i kappa A_contact; Dirac mass of mho_i (J0-even): the constant kernel 2 r_i kappa (program samesp).
+    // Combined with the zeugon: -2 B_i and +2 B_i, B_1 = lambda A + r_1 kappa A_contact, B_2 = (lambda/4) A + r_2 kappa
+    // A_contact.  For set A, both gauges and M2 = 0, 0.0064, the window of r_i in which no channel of (a) or (c) is
+    // unstable is computed with the rank of A_contact (contact_thresholds); the zeugon itself has r_1 = 1, r_2 = 1/4.
+    {
+        let (kap, lam) = (0.9, 0.15);
+        let mut jobs = Vec::new();
+        for sp in 0..2usize {
+            for &xi in &[1.0, 0.0] {
+                for &m2 in &[0.0, 0.0064] {
+                    for ci in 0..CHANNELS.len() {
+                        jobs.push((sp, xi, m2, ci));
+                    }
+                }
+            }
+        }
+        let out: Vec<(usize, f64, f64, usize, f64, f64)> = std::thread::scope(|sc| {
+            let chunks: Vec<_> = jobs.chunks((jobs.len() + 7) / 8).map(|c| c.to_vec()).collect();
+            let hs: Vec<_> = chunks
+                .into_iter()
+                .map(|chunk| {
+                    let (grid, tabs) = (&grid, &tabs);
+                    sc.spawn(move || {
+                        chunk
+                            .into_iter()
+                            .map(|(sp, xi, m2, ci)| {
+                                let ch = &CHANNELS[ci];
+                                let tb = &tabs[ci];
+                                let az = operator(ch, tb, grid, m2, xi);
+                                let kk = contact_kk(ch, tb);
+                                let li = if sp == 0 { lam } else { 0.25 * lam };
+                                let (dn, up) = contact_window(&az, &kk, grid, li, kap, !ch.name.starts_with("J0-even"));
+                                (sp, xi, m2, ci, dn, up)
+                            })
+                            .collect::<Vec<_>>()
+                    })
+                })
+                .collect();
+            hs.into_iter().flat_map(|h| h.join().expect("CH10 thread")).collect()
+        });
+        let mut csv10 = String::from("species,xi,M2,channel,r_dn,r_up\n");
+        let mut win: [(f64, f64, String, String); 2] = std::array::from_fn(|_| (f64::NEG_INFINITY, f64::INFINITY, String::new(), String::new()));
+        for &(sp, xi, m2, ci, dn, up) in &out {
+            csv10.push_str(&format!("{},{},{},{},{:.12e},{:.12e}\n", sp + 1, xi, m2, CHANNELS[ci].name, dn, up));
+            let w = &mut win[sp];
+            if dn > w.0 {
+                w.0 = dn;
+                w.2 = format!("{} xi={} M2={}", CHANNELS[ci].name, xi, m2);
+            }
+            if up < w.1 {
+                w.1 = up;
+                w.3 = format!("{} xi={} M2={}", CHANNELS[ci].name, xi, m2);
+            }
+        }
+        fs::write(format!("{}/same_species_contact.csv", ddir), csv10).expect("write CH10 csv");
+        // verification at the limiting channel: direct eigenvalues of B just inside and just outside the window
+        let mut ver_ok = true;
+        let mut ver = Vec::new();
+        for sp in 0..2usize {
+            let li = if sp == 0 { lam } else { 0.25 * lam };
+            for (r, side) in [(win[sp].1, &win[sp].3), (win[sp].0, &win[sp].2)] {
+                if !r.is_finite() {
+                    continue;
+                }
+                let parts: Vec<&str> = side.split(' ').collect();
+                let ci = CHANNELS.iter().position(|c| c.name == parts[0]).expect("channel");
+                let xi: f64 = parts[1][3..].parse().expect("xi");
+                let m2: f64 = parts[2][3..].parse().expect("M2");
+                let az = operator(&CHANNELS[ci], &tabs[ci], &grid, m2, xi);
+                let ac = contact_operator(&CHANNELS[ci], &tabs[ci], &grid);
+                let ext = |rr: f64| -> f64 {
+                    let b = combine(&az, &ac, li, rr * kap);
+                    let (mx, _, _, mn) = leading_and_lowest(&b);
+                    if CHANNELS[ci].name.starts_with("J0-even") { -mn } else { mx.max(-mn) }
+                };
+                let (inside, outside) = (ext(0.999 * r), ext(1.001 * r));
+                ver_ok &= inside < 0.5 && outside > 0.5;
+                ver.push(format!("species {} r = {:.4} ({}): largest |eigenvalue| of B at 0.999 r {:.6}, at 1.001 r {:.6}", sp + 1, r, side, inside, outside));
+            }
+        }
+        for v in &ver {
+            rep.note(format!("  CH10 {}", v));
+        }
+        // the same windows on the small grid of the Python cross-check (xi = 1, 0; M2 = 0)
+        let mut sx10 = String::from("species,xi,M2,channel,r_dn,r_up\n");
+        for (ch, _) in CHANNELS.iter().zip(tabs.iter()) {
+            let tsm = tables(&g, ch, 16);
+            let kk = contact_kk(ch, &tsm);
+            for sp in 0..2usize {
+                let li = if sp == 0 { lam } else { 0.25 * lam };
+                for &xi in &[1.0, 0.0] {
+                    let az = operator(ch, &tsm, &small, 0.0, xi);
+                    let (dn, up) = contact_window(&az, &kk, &small, li, kap, !ch.name.starts_with("J0-even"));
+                    sx10.push_str(&format!("{},{},{},{},{:.15e},{:.15e}\n", sp + 1, xi, 0.0, ch.name, dn, up));
+                }
+            }
+        }
+        fs::write(format!("{}/small_same_species_contact.csv", ddir), sx10).expect("write small CH10 csv");
+        rep.check("CH10-rs", ver_ok && win[0].0 < 0.0 && win[0].1 > 0.0 && win[1].0 < 0.0 && win[1].1 > 0.0,
+            format!("a quartic term of one species, G_ii J_i.J_i with r_i = -G_ii/G_4f (the zeugon has r_1 = 1, r_2 = 1/4): at set A (kappa 0.9, lambda 0.15), both gauges, M2 = 0 and 0.0064, no pair of one species and no particle-antiparticle channel of one species other than the scalar and pseudoscalar Dirac masses (J0-even, J0-even-g5) is unstable (at r = 0 by CH09) for {:.4} < r_1 < {:.4} (limits from {} and {}) and {:.4} < r_2 < {:.4} (limits from {} and {}); the limits are confirmed by direct eigenvalues of B just inside and just outside them",
+                win[0].0, win[0].1, win[0].2, win[0].3, win[1].0, win[1].1, win[1].2, win[1].3));
+    }
     rep.note(format!("# {} PASS, {} FAIL; run time {:.1} s", rep.npass, rep.nfail, t0.elapsed().as_secs_f64()));
     fs::write(format!("{}/reports/channels_rust.txt", base), rep.lines.join("\n") + "\n").expect("write report");
 }

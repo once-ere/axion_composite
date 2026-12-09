@@ -199,4 +199,9 @@ CHECK CH08-rs PASS with the contact operator AND the zeugon (benchmark sets A, R
   (b) set A: most negative real eigenvalue of 0.15 A + 0.9 A_contact over all channels, both gauges, M2 = 0, 0.0064: -7.4527e-2 (J0-odd (xi=1, M2=0)); a mixed particle-antiparticle channel would need -1
   (c) smallest critical coupling lambda_c = 1/mu_max of A among the channels other than J0-even: 0.8251 (J1-odd (xi=1, M2=0)); the particle-antiparticle channel of mho_1 in that channel needs lambda_c/2 = 0.4125
 CHECK CH09-rs PASS set A (kappa 0.9, lambda 0.15) is stable, in both gauges and for M2 = 0, 0.0064, 0.04 (0, 0.0064 for (b)), in the channels outside the mixed-pair competition: (a) pairs of one species need lambda >= 1.0063 (mho_1 mho_1, J0-odd (xi=1, M2=0)); (b) the mixed particle-antiparticle channels have the lowest eigenvalue -7.4527e-2 > -1 (J0-odd (xi=1, M2=0)); (c) the particle-antiparticle channels of one species other than the Dirac mass need lambda >= 0.4125 (J1-odd (xi=1, M2=0))
-# 10 PASS, 0 FAIL; run time 30.9 s
+  CH10 species 1 r = 1.7131 (J1-odd xi=1 M2=0): largest |eigenvalue| of B at 0.999 r 0.499617, at 1.001 r 0.500383
+  CH10 species 1 r = -0.7756 (J0-even xi=0 M2=0.0064): largest |eigenvalue| of B at 0.999 r 0.499316, at 1.001 r 0.500684
+  CH10 species 2 r = 2.0965 (J1-odd xi=1 M2=0): largest |eigenvalue| of B at 0.999 r 0.499528, at 1.001 r 0.500472
+  CH10 species 2 r = -0.6132 (J0-even xi=0 M2=0.0064): largest |eigenvalue| of B at 0.999 r 0.499449, at 1.001 r 0.500551
+CHECK CH10-rs PASS a quartic term of one species, G_ii J_i.J_i with r_i = -G_ii/G_4f (the zeugon has r_1 = 1, r_2 = 1/4): at set A (kappa 0.9, lambda 0.15), both gauges, M2 = 0 and 0.0064, no pair of one species and no particle-antiparticle channel of one species other than the scalar and pseudoscalar Dirac masses (J0-even, J0-even-g5) is unstable (at r = 0 by CH09) for -0.7756 < r_1 < 1.7131 (limits from J0-even xi=0 M2=0.0064 and J1-odd xi=1 M2=0) and -0.6132 < r_2 < 2.0965 (limits from J0-even xi=0 M2=0.0064 and J1-odd xi=1 M2=0); the limits are confirmed by direct eigenvalues of B just inside and just outside them
+# 11 PASS, 0 FAIL; run time 31.3 s
