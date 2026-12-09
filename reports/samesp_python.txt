@@ -1,0 +1,8 @@
+# samesp_check.py: independent check of the limits on four-fermion terms of one species (set A)
+# paired vacuum, Feynman gauge: Sigma(0) 2.328248e-01, M_zeta 8.275597e-02 (Higgs relation solved here), V -5.83261176e-05
+# paired vacuum, Landau gauge: Sigma(0) 1.742547e-01, M_zeta 6.959054e-02 (Higgs relation solved here), V -2.30881128e-05
+CHECK SP01-py PASS  normal-vacuum windows on the small grid (massless zeugon, both gauges, 12 channels, 2 species) found by bisection on the QR eigenvalues of B_i(r) agree with the rank formula of Rust: largest relative difference 3.7e-15 (J1-odd species 1 xi=0: Python 2.04271904e+00, Rust 2.04271904e+00); B_i(0) inside (-1/2, 1/2) everywhere: True; small-grid windows r_1 in (-0.7888, 1.7026), r_2 in (-0.6173, 2.0939)
+CHECK SP02-py PASS  stability limit of the paired vacuum towards a Dirac mass (largest eigenvalue one): Feynman G_11 only: 0.44474 (Rust 0.44477); Feynman G_22 only: 0.63484 (Rust 0.63485); Landau G_11 only: 0.44353 (Rust 0.44355); Landau G_22 only: 0.59831 (Rust 0.59832); largest relative difference 6.2e-05
+CHECK SP03-py PASS  energy limit (the pure Dirac-mass phase reaches the energy of the paired vacuum): Feynman G_11 only: 0.38542 (Rust 0.38542); Feynman G_22 only: 0.60437 (Rust 0.60437); Landau G_11 only: 0.40509 (Rust 0.40509); Landau G_22 only: 0.57612 (Rust 0.57612); largest relative difference 1.8e-07
+CHECK SP04-py PASS  the energy limit is met first: Feynman G_11 only: energy 0.3854 < stability 0.4447; Feynman G_22 only: energy 0.6044 < stability 0.6348; Landau G_11 only: energy 0.4051 < stability 0.4435; Landau G_22 only: energy 0.5761 < stability 0.5983
+# SUMMARY 4 PASS, 0 FAIL (every CHECK line of this report); runtime 15.6 s
