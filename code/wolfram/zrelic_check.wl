@@ -1,5 +1,5 @@
-(* zrelic_check.wl -- PROJECT axion_composite, revision 6 of Stage 4 (dark matter): Wolfram Language check of the
-   relic density of the stable zeugon in the quasi-particle scenario.  It is the third language, after the Rust program
+(* zrelic_check.wl -- PROJECT axion_composite, revision 8 of Stage 4 (dark matter): Wolfram Language check of the
+   relic densities of the quasi-particles and of the stable zeugon in the scenario of a dark sector that was once hot.  It is the third language, after the Rust program
    zrelic and the Python check zrelic_check.py, and the second one (after Rust) that integrates the Boltzmann
    equations.  Every differential equation is integrated with NDSolve, Method -> {"IDA"} (the SUNDIALS IDA integrator
    inside the Wolfram Language); the Runge-Kutta method of order 4 is never used.
@@ -45,13 +45,19 @@
      Polarization sums -g^{mu nu} + p^mu p^nu/M_z^2 (covariant); spin sums by traces Tr[(p3/ + M) X (p2/ + M) Xbar].
      Thermal average (Maxwell-Boltzmann statistics, Moller velocity), sqrt(s) = m1 + m2 + z T, k_n(x) = e^x K_n(x):
          <sigma v> = [1/(m1^2 m2^2 k2(m1/T) k2(m2/T))] Int_0^oo dz e^-z s W(s) p(s) k1(sqrt(s)/T).
-   THE BOLTZMANN SYSTEM in N = ln a, with Y = n/s (s the Standard-Model entropy density), x = M/T_d:
-         d ln Y_q/dN = -(s <sigma v>_q/H) (Y_q - Y_q,eq^2/Y_q),
-         d ln Y_z/dN = -(s <sigma v>_zz/H) (Y_z - Y_z,eq^2/Y_z) - (s <sigma v>_c/H) 4 Y_q (1 - Y_z,eq/Y_z),
+   THE BOLTZMANN SYSTEM in N = ln a, with Y = n/s (s the Standard-Model entropy density), x = M/T_d, R = Y_z/Y_z,eq,
+   Q_zz = Y_q^2 - Y_q,eq^2 R^2, Q_za = Y_q^2 - Y_q,eq^2 R (Psi Psibar <-> zeta zeta and <-> zeta a, the axions in
+   equilibrium, the inverse rates by detailed balance), b the fraction of the annihilations into two zeugons:
+         d ln Y_q/dN = -(s <sigma v>_q/H) [b Q_zz + (1 - b) Q_za]/Y_q,
+         d ln Y_z/dN = -(s <sigma v>_zz/H) (Y_z - Y_z,eq^2/Y_z) - (s <sigma v>_c/H) 4 Y_q (1 - Y_z,eq/Y_z)
+                       + 2 (s <sigma v>_q/H) [2 b Q_zz + (1 - b) Q_za]/Y_z,
          ln[g_s(T) T^3] = C1 - 3N,   ln[g_ds(x) T_d^3] = C2 - 3N,
      Y_q the yield of ONE of the four two-state quasi-particle species (each annihilates only with its own
-     antiparticle, <sigma v>_q = pi alpha_eff^2/M^2, alpha_eff = 0.15 pi), Y_z the yield of the zeugon (3 states, its
-     own antiparticle); Y_eq = g/(2 pi^2) m^2 T_d K2(m/T_d)/s; H^2 = (pi^2/90)(g_* T^4 + g_drho T_d^4)/M_Pl^2; the dark
+     antiparticle; two particle-antiparticle pairs of species, two zeugons per annihilation into zeta zeta, one into
+     zeta a), <sigma v>_q = c_ann/M^2 with the threshold value c_ann of the tree-level annihilation (closed forms of
+     ZR15-wl), Y_z the yield of the zeugon (3 states, its own antiparticle).  Without the zeugons made by annihilation
+     (switch src = 0) the two equations reduce to d ln Y_q/dN = -(s <sigma v>_q/H) (Y_q - Y_q,eq^2/Y_q) and to the
+     first two terms of the second; Y_eq = g/(2 pi^2) m^2 T_d K2(m/T_d)/s; H^2 = (pi^2/90)(g_* T^4 + g_drho T_d^4)/M_Pl^2; the dark
      sector is an ideal gas of 8 fermionic states of mass M, the zeugon, two amplitude modes and the axion; the ratio
      of the dark to the Standard-Model entropy is 9 xi_h^3/106.75 (xi_h = T_d/T at the hot epoch).  Start at x = 3 in
      equilibrium; segment 1 to x = 200 with the equilibrium terms, segment 2 to x = 1e5 without them (there
@@ -92,15 +98,19 @@
               Boltzmann equations against direct values between their nodes; the Wolfram tables of M^2 <sigma v>(x)
               against all 1441 rows of the Rust tables.
      ZR05-wl  quasi-particle relic Omega_q h^2 = 0.120 at the five Rust masses (xi_h = 1, 0.8691, 0.7, 0.5, 0.3), with
-              and without the conversion, against Rust.
-     ZR06-wl  zeugon relic WITHOUT the conversion at the five masses (benchmark xi_h = 0.5, M = 9.32244e3 GeV), against
-              Rust.
-     ZR07-wl  zeugon relic WITH the conversion at the five masses, against Rust; the trajectories ln Y_q(x), ln Y_z(x)
-              at the benchmark against the Rust trajectories.
-     ZR08-wl  the conversion factors at which the zeugons make 100, 10 and 1 per cent of the observed density (Rust)
-              give these fractions here.
-     ZR09-wl  two-component dark matter: at the five Rust masses (with and without the conversion) quasi-particles and
-              zeugons together give Omega h^2 = 0.120; IDA bookkeeping.
+              and without the conversion and in the full system, against Rust.
+     ZR06-wl  zeugon relic from the annihilation of zeugons alone (no conversion, no zeugons made by annihilation) at
+              the five masses (benchmark xi_h = 0.5, M = 3.22690e4 GeV), against Rust.
+     ZR07-wl  zeugon relic WITH the conversion (no zeugons made by annihilation) and in the FULL system (conversion and
+              the zeugons made by annihilation) at the five masses, against Rust; the trajectories ln Y_q(x), ln Y_z(x)
+              at the benchmark against the Rust trajectories; the bookkeeping of the new terms in exact algebra: with
+              the removal of zeugons switched off, 4 Y_q' + Y_z' = 0 if every annihilation gives two zeugons and
+              2 Y_q' + Y_z' = 0 if it gives one.
+     ZR08-wl  the conversion factors at which the zeugons of the full system make 100, 10 and 1 per cent of the
+              observed density (Rust) give these fractions here.
+     ZR09-wl  two-component dark matter: at the five Rust masses of the full system, without the zeugons made by
+              annihilation and without the conversion, quasi-particles and zeugons together give Omega h^2 = 0.120;
+              IDA bookkeeping.
      ZR10-wl  widths of the amplitude mode from covariant polarization sums in closed form; numbers in units of the
               cutoff against Rust; the unitarity bound 4 pi/(k^2 M) on the self-scattering of the quasi-particles at
               1000 km/s.
@@ -112,7 +122,8 @@
               the bounds on xi_h from the ACT DR6 values of N_eff (Solve on the quartic) and, with IDA, the relic at the
               Rust masses there (two-component and quasi-particles alone); the zeugon mass, the decay constant, the
               unitarity bounds on the scattering of two quasi-particles, of two zeugons and of a zeugon on a
-              quasi-particle and the Born transfer cross-section of zeugon exchange at the two-component benchmark;
+              quasi-particle and the Born transfer cross-section of zeugon exchange between the vector charges
+              (alpha_V = alpha_zeta QV^2) at the two-component benchmark;
               with IDA, the relic at the Rust mass obtained with the zero-velocity Sommerfeld factors on both rates
               (factors compared with ZR11-wl); from the IDA relics of ZR09-wl, the share of the dark entropy that the
               relic quasi-particles and zeugons keep when the microwave background is released (bound: the
@@ -123,9 +134,10 @@
      ZR15-wl  annihilation of a quasi-particle and its antiparticle at rest, Psi Psibar -> zeta zeta and -> zeta a, in
               closed form (symbolic traces): the s-channel amplitude modes drop out at threshold; the two-photon limit
               pi alpha^2/M^2; Psi Psibar -> a a is zero at threshold, with the pseudoscalar coupling and its contact
-              vertex and with the derivative coupling; sigma v in the vacuum of set A, the fractions of the two
-              channels and the zeugons per annihilation against Rust; with IDA, the relic of the quasi-particles at
-              the Rust mass obtained with this cross-section.
+              vertex and with the derivative coupling; sigma v in the vacuum of set A against the closed forms used
+              by the Boltzmann equations and against Rust, the fractions of the two channels and the zeugons per
+              annihilation against Rust; with IDA, the relic of the quasi-particles alone at the Rust masses obtained
+              with this cross-section and with the estimate pi (2 alpha_zeta)^2/M^2.
    CITED INPUTS: the asymptotic series of K_n (Abramowitz & Stegun, Handbook of Mathematical Functions, 1964, 9.7.2);
      Dirac matrices in the chiral representation (Peskin & Schroeder, An Introduction to Quantum Field Theory, 1995,
      Section 3.2); thermal average (Gondolo & Gelmini, Nucl. Phys. B 360 (1991) 145); reduced Planck mass
@@ -145,7 +157,7 @@
 root = DirectoryName[$InputFileName, 3];
 tStart = AbsoluteTime[];
 lap[what_] := Print["[time] " <> what <> " done at " <> ToString[Round[AbsoluteTime[] - tStart, 0.1]] <> " s"];
-out = {"# zrelic_check.wl (Wolfram Language, NDSolve IDA) -- revision 6 of Stage 4: relic density of the stable zeugon"};
+out = {"# zrelic_check.wl (Wolfram Language, NDSolve IDA) -- revision 8 of Stage 4: relic densities of the quasi-particles and of the stable zeugon"};
 np = 0; nf = 0;
 check[id_, ok_, msg_] := (If[TrueQ[ok], np++, nf++];
    AppendTo[out, "CHECK " <> id <> " " <> If[TrueQ[ok], "PASS", "FAIL"] <> "  " <> msg]);
@@ -496,7 +508,16 @@ lap["ZR04"];
 (* ================================================================== Boltzmann equations with IDA *)
 MPl = 2.435*^18; rhocH2 = 1.05375*^-5; s0cm = 2891.2; hbarc = 1.97326980*^-14;
 rhocPerH2 = rhocH2 hbarc^3; s0 = s0cm hbarc^3; s0O = s0/rhocPerH2;
-aeff = 0.15 Pi; svQ[m_] := Pi aeff^2/m^2;
+(* the annihilation of a quasi-particle and its own antiparticle: the threshold value of the tree level, sigma v =
+   c_ann/M^2, from the closed forms (r = M_z^2/M^2, g = M_z/F, y = M/F; compared with the symbolic traces in ZR15-wl)
+     two transverse zeugons g^4 (1 - r)^{3/2} (QV^2 + QA^2)^2/(4 pi (2 - r)^2),
+     one transverse and one longitudinal 2 g^4 (1 - r)^{5/2} QV^2 QA^2/(pi r (2 - r)^2),
+     zeta a with a transverse zeugon g^2 y^2 QV^2 (4 - r)/(32 pi);
+   bAnnW is the fraction into two zeugons *)
+cAnnParts = Module[{r = mZ^2}, {gZ^4 (1 - r)^(3/2) (qV^2 + qA^2)^2/(4 Pi (2 - r)^2),
+     2 gZ^4 (1 - r)^(5/2) qV^2 qA^2/(Pi r (2 - r)^2), gZ^2 yY^2 qV^2 (4 - r)/(32 Pi)}];
+cAnnW = Total[cAnnParts]; bAnnW = Total[cAnnParts[[1 ;; 2]]]/cAnnW;
+svQ[m_] := cAnnW/m^2;
 stT = {3.0*^-4, 0.12, 0.2, 0.6, 1.5, 20., 45.}; stG = {10.75, 17.25, 61.75, 75.75, 86.25, 96.25, 106.75};
 th1[l_, i_] := 0.5 (1 + Tanh[(l - Log[stT[[i]]])/0.25]);
 gL[l_] := 3.36 + (10.75 - 3.36) th1[l, 1] + Sum[(stG[[i]] - stG[[i - 1]]) th1[l, i], {i, 2, 7}];
@@ -516,7 +537,7 @@ uGrid = Subdivide[Log[2.], Log[2.*^5], 6000];
 specZ = Module[{tab = darkDof2[Exp[uGrid], {mZ, mS}]},
    {Interpolation[Transpose[{uGrid, tab[[1]]}], Method -> "Spline"], Interpolation[Transpose[{uGrid, tab[[2]]}], Method -> "Spline"]}];
 lap["dark-sector thermodynamics"];
-nSolve = 0; nLoose = 0; nFail = 0;
+nSolve = 0; nLoose = 0; nFail = 0; lnInvAll = {};
 idaSolve[eqs_, vars_, {nv_, a_, b_}] := Module[{sol = $Failed, k = 0, goals = {{12, 10}, {11, 9}, {10, 8}}},
    nSolve++;
    While[sol === $Failed && k < Length[goals], k++;
@@ -527,9 +548,11 @@ idaSolve[eqs_, vars_, {nv_, a_, b_}] := Module[{sol = $Failed, k = 0, goals = {{
    If[sol === $Failed, $Failed, sol[[1]]]];
 lnYeq[gq_, mass_, ltdv_, ltv_] := Log[gq/(2 Pi^2)] + 2 Log[mass] + ltdv + Log[BesselK[2, mass Exp[-ltdv]]] -
    Log[2 Pi^2/45 gsL[ltv] Exp[3 ltv]];
-(* one coupled integration for the quasi-particle mass m (GeV), xi_h, the factor fc on the conversion rate and the
-   factor fz on the annihilation rate of zeugon pairs (1 unless given) *)
-relic[m_?NumericQ, xi_?NumericQ, fc_?NumericQ, fz_: 1.] := Module[
+(* one coupled integration for the quasi-particle mass m (GeV), xi_h, the factor fc on the conversion rate, the
+   factor fz on the annihilation rate of zeugon pairs (1 unless given), src = 1 with the zeugons made by the
+   annihilation of quasi-particles (and the inverse reactions), 0 without them (1 unless given), and the fraction bz
+   of these annihilations into two zeugons (bAnnW unless given) *)
+relic[m_?NumericQ, xi_?NumericQ, fc_?NumericQ, fz_: 1., src_: 1, bz_: bAnnW] := Module[
    {lnM = Log[m], x0 = 3., gdsI, gdrI, wq, wz, lt, ltd, n, sE, hE, wqE, wzE, rq, rz, rc, cons, vars, lt0, ltd0, lnC1,
     lnC2, nOf, n1, n2, sol1, sol2, st1, l, ic},
    {gdsI, gdrI} = specZ;
@@ -546,15 +569,28 @@ relic[m_?NumericQ, xi_?NumericQ, fc_?NumericQ, fz_: 1.] := Module[
    nOf[xx_] := (lnC2 - Log[gdsI[Log[xx]]] - 3 (lnM - Log[xx]))/3;
    n1 = nOf[200.]; n2 = nOf[1.*^5];
    ic = {wq[0] == lnYeq[2, m, ltd0, lt0], wz[0] == lnYeq[3, mZ m, ltd0, lt0], lt[0] == lt0, ltd[0] == ltd0};
-   sol1 = idaSolve[Join[{wq'[n] == -rq (Exp[wq[n]] - Exp[2 wqE - wq[n]]),
-        wz'[n] == -rz (Exp[wz[n]] - Exp[2 wzE - wz[n]]) - 4 rc Exp[wq[n]] (1 - Exp[wzE - wz[n]])}, cons, ic], vars, {n, 0, n1}];
+   sol1 = idaSolve[Join[If[src == 0,
+       {wq'[n] == -rq (Exp[wq[n]] - Exp[2 wqE - wq[n]]),
+        wz'[n] == -rz (Exp[wz[n]] - Exp[2 wzE - wz[n]]) - 4 rc Exp[wq[n]] (1 - Exp[wzE - wz[n]])},
+       (* Q_zz/Y_q, Q_za/Y_q in the first equation; Q_zz/Y_z, Q_za/Y_z in the second *)
+       {wq'[n] == -rq (bz (Exp[wq[n]] - Exp[2 wqE - wq[n] + 2 (wz[n] - wzE)]) +
+            (1 - bz) (Exp[wq[n]] - Exp[2 wqE - wq[n] + wz[n] - wzE])),
+        wz'[n] == -rz (Exp[wz[n]] - Exp[2 wzE - wz[n]]) - 4 rc Exp[wq[n]] (1 - Exp[wzE - wz[n]]) +
+          2 rq (2 bz (Exp[2 wq[n] - wz[n]] - Exp[2 wqE + wz[n] - 2 wzE]) +
+            (1 - bz) (Exp[2 wq[n] - wz[n]] - Exp[2 wqE - wzE]))}], cons, ic], vars, {n, 0, n1}];
    If[sol1 === $Failed, Return[$Failed, Module]];
    st1 = Through[(vars /. sol1)[n1]];
    (* the interpolated temperatures at n1 meet the entropy equations only to about 1e-11, which IDA rejects as an
       inconsistent start; solve the algebraic equations at n1 again *)
    st1[[3]] = l /. FindRoot[Log[gsL[l]] + 3 l == lnC1 - 3 n1, {l, st1[[3]]}, AccuracyGoal -> 15, PrecisionGoal -> 15];
    st1[[4]] = l /. FindRoot[Log[gdsI[lnM - l]] + 3 l == lnC2 - 3 n1, {l, st1[[4]]}, AccuracyGoal -> 15, PrecisionGoal -> 15];
-   sol2 = idaSolve[Join[{wq'[n] == -rq Exp[wq[n]], wz'[n] == -rz Exp[wz[n]] - 4 rc Exp[wq[n]]}, cons,
+   (* beyond x = 200 the inverse reactions are dropped: their size relative to the forward reactions at x = 200,
+      (Y_q,eq R/Y_q)^2 and Y_q,eq^2 R/Y_q^2, is recorded in lnInvAll (natural logarithm) and reported in ZR09-wl; the
+      annihilation still makes (1 + b) zeugons on average if src = 1 *)
+   If[src == 1, Module[{wq1 = lnYeq[2, m, st1[[4]], st1[[3]]], wz1 = lnYeq[3, mZ m, st1[[4]], st1[[3]]]},
+     AppendTo[lnInvAll, Max[2 (wq1 - st1[[1]] + st1[[2]] - wz1), 2 wq1 - 2 st1[[1]] + st1[[2]] - wz1]]]];
+   sol2 = idaSolve[Join[{wq'[n] == -rq Exp[wq[n]],
+       wz'[n] == -rz Exp[wz[n]] - 4 rc Exp[wq[n]] + src 2 rq (1 + bz) Exp[2 wq[n] - wz[n]]}, cons,
        Thread[Through[vars[n1]] == st1]], vars, {n, n1, n2}];
    If[sol2 === $Failed, Return[$Failed, Module]];
    <|"Oq" -> 4 m Exp[wq[n2] /. sol2] s0O, "Oz" -> mZ m Exp[wz[n2] /. sol2] s0O, "sol1" -> sol1, "sol2" -> sol2,
@@ -569,37 +605,61 @@ r2C = rdCSV["two_component.csv"];
 bIdx = First[Flatten[Position[rCV[[All, 1]], _?(Abs[# - 0.5] < 1*^-9 &)]]];
 mB = rCV[[bIdx, 2]]; xiB = 0.5;
 (* the five quasi-particle masses of the Rust tables (xi_h = 1, 0.8691, 0.7, 0.5, 0.3), without and with the
-   conversion; the benchmark is the row xi_h = 0.5 *)
-resAllNC = Table[relic[rNC[[i, 2]], rNC[[i, 1]], 0.], {i, Length[rNC]}];
-resAllCV = Table[relic[rCV[[i, 2]], rCV[[i, 1]], 1.], {i, Length[rCV]}];
-resNC = resAllNC[[bIdx]]; resCV = resAllCV[[bIdx]];
+   conversion (no zeugons made by annihilation, src = 0) and the full system (src = 1); the benchmark is the row
+   xi_h = 0.5 *)
+resAllNC = Table[relic[rNC[[i, 2]], rNC[[i, 1]], 0., 1., 0], {i, Length[rNC]}];
+resAllCV = Table[relic[rCV[[i, 2]], rCV[[i, 1]], 1., 1., 0], {i, Length[rCV]}];
+resAllFull = Table[relic[rCV[[i, 2]], rCV[[i, 1]], 1., 1., 1], {i, Length[rCV]}];
+resNC = resAllNC[[bIdx]]; resCV = resAllCV[[bIdx]]; resFull = resAllFull[[bIdx]];
 oqNC = #["Oq"] & /@ resAllNC; oqCV = #["Oq"] & /@ resAllCV; ozNC = #["Oz"] & /@ resAllNC; ozCV = #["Oz"] & /@ resAllCV;
+oqFull = #["Oq"] & /@ resAllFull; ozFull = #["Oz"] & /@ resAllFull;
 lap["relics at the five Rust masses"];
 
 (* ZR05-wl: the quasi-particles *)
-devQ = Max[Abs[oqNC/rNC[[All, 3]] - 1], Abs[oqCV/rCV[[All, 3]] - 1]]; devQC = Max[Abs[oqCV/oqNC - 1]];
-check["ZR05-wl", Max[Abs[oqNC/0.12 - 1]] < 1*^-4 && devQ < 2*^-5 && devQC < 1*^-7,
-  "quasi-particle relic (IDA, four species, two amplitude modes in the dark entropy) at the Rust masses M = " <>
+devQ = Max[Abs[oqNC/rNC[[All, 3]] - 1], Abs[oqCV/rCV[[All, 3]] - 1], Abs[oqFull/rCV[[All, 8]] - 1]];
+devQC = Max[Abs[oqCV/oqNC - 1]]; devQF = Max[Abs[oqFull/oqNC - 1]];
+check["ZR05-wl", Max[Abs[oqNC/0.12 - 1]] < 1*^-4 && devQ < 2*^-5 && devQC < 1*^-7 && devQF < 1*^-5,
+  "quasi-particle relic (IDA, four species, two amplitude modes in the dark entropy, <sigma v> = c_ann/M^2 with " <>
+   "c_ann = " <> fe[cAnnW, 7] <> ") at the Rust masses M = " <>
    fl[rNC[[All, 2]], 6] <> " GeV for xi_h = " <> fl[rNC[[All, 1]], 4] <> ": Omega_q h^2 = " <> fl[oqNC, 8] <>
-   " (Rust " <> fl[rNC[[All, 3]], 8] <> "; largest relative difference " <> fe[devQ, 2] <> "); unchanged by the " <>
-   "conversion to " <> fe[devQC, 2]];
+   " (Rust " <> fl[rNC[[All, 3]], 8] <> "; largest relative difference, with and without the conversion and in the " <>
+   "full system, " <> fe[devQ, 2] <> "); unchanged by the conversion to " <> fe[devQC, 2] <> " and by the zeugons made " <>
+   "by annihilation (full system) to " <> fe[devQF, 2]];
 (* ZR06-wl, ZR07-wl: the zeugons *)
 devNC = Max[Abs[ozNC/rNC[[All, 6]] - 1]]; devCV = Max[Abs[ozCV/rCV[[All, 4]] - 1]];
 check["ZR06-wl", devNC < 1*^-4,
-  "zeugon relic WITHOUT the conversion (temperature-dependent <sigma v> of zeta zeta -> a a with the width of sigma, " <>
+  "zeugon relic from the annihilation of zeugons alone (WITHOUT the conversion and without the zeugons made by " <>
+   "annihilation; temperature-dependent <sigma v> of zeta zeta -> a a with the width of sigma, " <>
    "IDA in N = ln a) at the same masses and xi_h: Omega_z h^2 = " <> fl[ozNC, 8] <> " against Rust " <>
    fl[rNC[[All, 6]], 8] <> " (largest relative difference " <> fe[devNC, 2] <> "); at the benchmark xi_h = 0.5, " <>
    "M = " <> fe[mB] <> " GeV, " <> fe[ozNC[[bIdx]]/0.12, 4] <> " times the observed density 0.120"];
 trX = {10., 30., 60., 100., 300., 1000., 1.*^4};
 trIdx = First[Ordering[Abs[Log[rTR[[All, 1]]] - Log[#]], 1]] & /@ trX;
-trDev = Max[Flatten[Table[Module[{xr = rTR[[i, 1]], sc = stateAtX[resCV, rTR[[i, 1]]], sn0 = stateAtX[resNC, rTR[[i, 1]]]},
-      {Abs[sc[[2]] - rTR[[i, 2]]], Abs[sc[[3]] - rTR[[i, 4]]], Abs[sn0[[3]] - rTR[[i, 6]]]}], {i, trIdx}]]];
-check["ZR07-wl", devCV < 1*^-4 && trDev < 1*^-4,
-  "zeugon relic WITH the conversion zeta Psi -> Psi a on the relic quasi-particles, at the same masses and xi_h: " <>
-   "Omega_z h^2 = " <> fl[ozCV, 8] <> " against Rust " <> fl[rCV[[All, 4]], 8] <> " (largest relative difference " <>
-   fe[devCV, 2] <> "); at the benchmark " <> fe[ozCV[[bIdx]]/0.12, 4] <> " times the observed density; ln Y_q and ln Y_z (with " <>
-   "and without the conversion) at x = " <> fl[rTR[[trIdx, 1]], 4] <> " agree with the Rust trajectories within " <>
-   fe[trDev, 2] <> " (absolute)"];
+trDev = Max[Flatten[Table[Module[{sc = stateAtX[resCV, rTR[[i, 1]]], sn0 = stateAtX[resNC, rTR[[i, 1]]],
+       sf = stateAtX[resFull, rTR[[i, 1]]]},
+      {Abs[sc[[2]] - rTR[[i, 2]]], Abs[sc[[3]] - rTR[[i, 4]]], Abs[sn0[[3]] - rTR[[i, 6]]], Abs[sf[[2]] - rTR[[i, 7]]],
+       Abs[sf[[3]] - rTR[[i, 8]]]}], {i, trIdx}]]];
+devFull = Max[Abs[ozFull/rCV[[All, 9]] - 1]];
+(* the bookkeeping of the new terms in exact algebra: with the removal of zeugons switched off (rz = rc = 0) the
+   right sides of the first segment give w Y_q' + Y_z' = w e^wq wq' + e^wz wz' = 0, w = 4 for b = 1 and 2 for b = 0 *)
+bookRhs[bb_] := Module[{wqS, wzS, wqES, wzES, rqS},
+   {-rqS (bb (Exp[wqS] - Exp[2 wqES - wqS + 2 (wzS - wzES)]) + (1 - bb) (Exp[wqS] - Exp[2 wqES - wqS + wzS - wzES])),
+    2 rqS (2 bb (Exp[2 wqS - wzS] - Exp[2 wqES + wzS - 2 wzES]) + (1 - bb) (Exp[2 wqS - wzS] - Exp[2 wqES - wzES]))} /.
+    {wqS -> Log[yq], wzS -> Log[yz], wqES -> Log[yqe], wzES -> Log[yze]}];
+(* one call per value of b, so that both right sides carry the same rate symbol *)
+okBook = With[{r1 = bookRhs[1], r0 = bookRhs[0]},
+   Simplify[4 yq r1[[1]] + yz r1[[2]], Assumptions -> {yq > 0, yz > 0, yqe > 0, yze > 0}] === 0 &&
+    Simplify[2 yq r0[[1]] + yz r0[[2]], Assumptions -> {yq > 0, yz > 0, yqe > 0, yze > 0}] === 0];
+check["ZR07-wl", devCV < 1*^-4 && devFull < 1*^-4 && trDev < 1*^-4 && okBook,
+  "zeugon relic WITH the conversion zeta Psi -> Psi a on the relic quasi-particles (no zeugons made by annihilation), " <>
+   "at the same masses and xi_h: Omega_z h^2 = " <> fl[ozCV, 8] <> " against Rust " <> fl[rCV[[All, 4]], 8] <>
+   " (largest relative difference " <> fe[devCV, 2] <> "); the FULL system (the conversion and the zeugons made by " <>
+   "Psi Psibar -> zeta zeta, zeta a with the inverse reactions, b = " <> fe[bAnnW, 6] <> "): Omega_z h^2 = " <>
+   fl[ozFull, 8] <> " against Rust " <> fl[rCV[[All, 9]], 8] <> " (largest relative difference " <> fe[devFull, 2] <>
+   "); at the benchmark " <> fe[ozFull[[bIdx]]/0.12, 4] <> " times the observed density; ln Y_q and ln Y_z (with and " <>
+   "without the conversion, and in the full system) at x = " <> fl[rTR[[trIdx, 1]], 4] <> " agree with the Rust " <>
+   "trajectories within " <> fe[trDev, 2] <> " (absolute); bookkeeping in exact algebra (removal of zeugons switched " <>
+   "off): 4 Y_q' + Y_z' = 0 for b = 1 and 2 Y_q' + Y_z' = 0 for b = 0: " <> tf[okBook]];
 lap["ZR05-ZR07"];
 
 (* ZR08-wl: conversion factors for 100, 10 and 1 per cent *)
@@ -607,19 +667,26 @@ fPc = {grab["100 per cent at f = " ~~ x : nstr :> x], grab["; 10 per cent at f =
    grab["; 1 per cent at f = " ~~ x : nstr :> x]};
 ozPc = (relic[mB, xiB, #]["Oz"] & /@ fPc)/(0.12 {1, 0.1, 0.01});
 check["ZR08-wl", Max[Abs[ozPc - 1]] < 1*^-3,
-  "at the benchmark the conversion factors f = " <> fl[fPc, 5] <> " (Rust, for 100, 10 and 1 per cent of the observed " <>
+  "full system at the benchmark: the conversion factors f = " <> fl[fPc, 5] <> " (Rust, for 100, 10 and 1 per cent of the observed " <>
    "density) give Omega_z h^2/(0.120 x fraction) = " <> fl[ozPc, 6] <> " (f printed by Rust with 5 digits)"];
 lap["ZR08"];
 
-(* ZR09-wl: two-component dark matter at the Rust masses *)
-tot2 = Table[Module[{rc1 = relic[r2C[[i, 6]], r2C[[i, 1]], 1.], rn1 = relic[r2C[[i, 2]], r2C[[i, 1]], 0.]},
-     {rc1["Oq"] + rc1["Oz"], rn1["Oq"] + rn1["Oz"], rc1["Oz"]/(rc1["Oq"] + rc1["Oz"])}], {i, Length[r2C]}];
-dev2 = Max[Abs[tot2[[All, 1 ;; 2]]/0.12 - 1]];
-check["ZR09-wl", dev2 < 2*^-4 && nFail == 0,
-  "quasi-particles and zeugons together at the Rust masses M = " <> fl[r2C[[All, 6]], 6] <> " GeV (with the conversion, " <>
-   "xi_h = " <> fl[r2C[[All, 1]], 4] <> "): Omega h^2 = " <> fl[tot2[[All, 1]], 8] <> ", zeugon fraction " <>
-   fl[tot2[[All, 3]], 4] <> "; at M = " <> fl[r2C[[All, 2]], 5] <> " GeV (conversion absent): " <> fl[tot2[[All, 2]], 8] <>
-   "; largest relative difference from 0.120: " <> fe[dev2, 2] <> "; IDA bookkeeping: " <> ToString[nSolve] <>
+(* ZR09-wl: two-component dark matter at the Rust masses.  Columns of two_component.csv: xi_h; M, Omega_q, Omega_z,
+   Lambda_UV of the full system; M, Omega_q, Omega_z without the zeugons made by annihilation; M, Omega_q, Omega_z
+   without the conversion *)
+tot2 = Table[Module[{rf = relic[r2C[[i, 2]], r2C[[i, 1]], 1., 1., 1], rs = relic[r2C[[i, 6]], r2C[[i, 1]], 1., 1., 0],
+      rn = relic[r2C[[i, 9]], r2C[[i, 1]], 0., 1., 1]},
+     {rf["Oq"] + rf["Oz"], rs["Oq"] + rs["Oz"], rn["Oq"] + rn["Oz"], rf["Oz"]/(rf["Oq"] + rf["Oz"])}], {i, Length[r2C]}];
+dev2 = Max[Abs[tot2[[All, 1 ;; 3]]/0.12 - 1]];
+check["ZR09-wl", dev2 < 2*^-4 && nFail == 0 && Max[lnInvAll] < Log[1*^-30],
+  "quasi-particles and zeugons together at the Rust masses M = " <> fl[r2C[[All, 2]], 6] <> " GeV of the FULL system " <>
+   "(xi_h = " <> fl[r2C[[All, 1]], 4] <> "): Omega h^2 = " <> fl[tot2[[All, 1]], 8] <> ", zeugon fraction " <>
+   fl[tot2[[All, 4]], 4] <> "; at M = " <> fl[r2C[[All, 6]], 6] <> " GeV (no zeugons made by annihilation): " <>
+   fl[tot2[[All, 2]], 8] <> "; at M = " <> fl[r2C[[All, 9]], 6] <> " GeV (no conversion): " <> fl[tot2[[All, 3]], 8] <>
+   "; largest relative difference from 0.120: " <> fe[dev2, 2] <> "; beyond x = 200, where the inverse reactions of " <>
+   "the annihilation are dropped, they are at most 10^" <> ToString[Ceiling[Max[lnInvAll]/Log[10.]]] <>
+   " of the forward reactions (" <> ToString[Length[lnInvAll]] <> " solves with the zeugons made by annihilation); " <>
+   "IDA bookkeeping: " <> ToString[nSolve] <>
    " solves, " <> ToString[nFail] <> " failed, " <> ToString[nLoose] <> " needed looser goals (absolute 1e-11 / relative " <>
    "1e-9, or 1e-10 / 1e-8)"];
 lap["ZR09"];
@@ -699,29 +766,32 @@ xiOf[nn_, ee_] := xx /. First[Solve[c9 xx^4 == nn + 2 ee - 3.044 && xx > 0, xx, 
 xiAct = {xiOf[2.86, 0.13], xiOf[2.89, 0.11]};
 (* the Rust table: case, both (1: quasi-particles and zeugons together give 0.120; 0: quasi-particles alone), xi_h,
    factor on the conversion, factor on the pair annihilation, M (GeV), Omega_q h^2, Omega_z h^2, Lambda_UV (GeV),
-   overshoot; cases 1-5 are the two-component masses of ZR09 with the conversion, 6-7 two-component at the ACT bounds,
-   8-9 quasi-particles alone there, 10 the benchmark with the Sommerfeld factors *)
+   overshoot; cases 1-5 are the two-component masses of ZR09 (full system), 6-7 two-component at the ACT bounds (full
+   system), 8-9 quasi-particles alone there (no zeugons made by annihilation), 10 the benchmark with the Sommerfeld
+   factors (full system) *)
 r2X = rdCSV["two_component_extra.csv"];
 lamW = r2X[[All, 6]]/delta; ovW = overF[lamW];
 devLam = Max[Abs[lamW/r2X[[All, 9]] - 1]]; devOv = Max[Abs[ovW/r2X[[All, 10]] - 1]];
 devXi = Max[Abs[r2X[[6 ;; 9, 3]] - Join[xiAct, xiAct]]];
 devSf = Max[Abs[r2X[[10, {4, 5}]]/{sZQ, sZZ} - 1]];
 (* IDA at the Rust masses of cases 6-10 *)
-res13 = Table[Module[{rw = r2X[[i]], rs}, rs = relic[rw[[6]], rw[[3]], rw[[4]], rw[[5]]];
+res13 = Table[Module[{rw = r2X[[i]], rs}, rs = relic[rw[[6]], rw[[3]], rw[[4]], rw[[5]], If[rw[[2]] == 1, 1, 0]];
      {If[rw[[2]] == 1, rs["Oq"] + rs["Oz"], rs["Oq"]], rs["Oz"]/(rs["Oq"] + rs["Oz"])}], {i, 6, 10}];
 dev13 = Max[Abs[res13[[All, 1]]/0.12 - 1]];
 (* the two-component benchmark xi_h = 0.5: zeugon mass, decay constant, one partial wave at 1000 km/s *)
-mB2 = r2C[[First[Flatten[Position[r2C[[All, 1]], _?(Abs[# - 0.5] < 1*^-9 &)]]], 6]];
+mB2 = r2C[[First[Flatten[Position[r2C[[All, 1]], _?(Abs[# - 0.5] < 1*^-9 &)]]], 2]];
 kU2 = mB2/2 1000./cKms; sigU2 = 4 Pi/(kU2^2 mB2) hbarc^2/gramPerGeV;
-(* the zeugons, about two thirds of this dark matter: two identical zeugons (k = M_zeta v/2), whose symmetrized
+(* the zeugons, most of this dark matter: two identical zeugons (k = M_zeta v/2), whose symmetrized
    amplitude is at most twice that of one partial wave, sigma <= 16 pi/k^2; a zeugon on a quasi-particle (k = mu v,
    mu = M M_zeta/(M + M_zeta)), sigma <= 4 pi/k^2; both per unit mass of the zeugon, the lighter partner *)
 mzB2 = mZ mB2; kZZ = mzB2/2 1000./cKms; sigZZ = 16 Pi/(kZZ^2 mzB2) hbarc^2/gramPerGeV;
 muZQ = mB2 mzB2/(mB2 + mzB2); kZQ = muZQ 1000./cKms; sigZQ = 4 Pi/(kZQ^2 mzB2) hbarc^2/gramPerGeV;
-(* the Born transfer cross-section of zeugon exchange between two quasi-particles,
-   sigma_T = (8 pi alpha_eff^2/(M^2 v^4)) [ln(1 + R^2) - R^2/(1 + R^2)], R = M v/M_zeta = v/(M_zeta/M), per unit mass in
-   cm^2/g; R^2 is about 6e-5, so the bracket (about R^4/2) is evaluated with 30 digits to avoid the cancellation *)
-bornW[m_] := Module[{v = SetPrecision[1000/cKms, 30], r2, mm = SetPrecision[m, 30], ae = SetPrecision[aeff, 30]},
+(* the Born transfer cross-section of zeugon exchange between the vector charges of two quasi-particles,
+   sigma_T = (8 pi alpha_V^2/(M^2 v^4)) [ln(1 + R^2) - R^2/(1 + R^2)], alpha_V = alpha_zeta QV^2 = g^2 QV^2/(4 pi),
+   R = M v/M_zeta = v/(M_zeta/M), per unit mass in cm^2/g; R^2 is about 6e-5, so the bracket (about R^4/2) is evaluated
+   with 30 digits to avoid the cancellation *)
+aV = gZ^2 qV^2/(4 Pi);
+bornW[m_] := Module[{v = SetPrecision[1000/cKms, 30], r2, mm = SetPrecision[m, 30], ae = SetPrecision[aV, 30]},
    r2 = (v/SetPrecision[mZ, 30])^2;
    N[8 Pi ae^2/(mm^2 v^4) (Log[1 + r2] - r2/(1 + r2))/mm SetPrecision[hbarc, 30]^2/SetPrecision[gramPerGeV, 30]]];
 bornB2 = bornW[mB2]; bornQ = bornW[mB];
@@ -744,7 +814,8 @@ p12 = <|
    "fr" -> {g12["(zeugon fraction " ~~ x : nstr ~~ ", " :> x], g12["(zeugon fraction " ~~ nstr ~~ ", " ~~ x : nstr ~~ ";" :> x],
      g12["of the tree-level value, zeugon fraction " ~~ x : nstr ~~ ")" :> x]},
    "rat" -> g12["GeV (" ~~ x : nstr ~~ " of the tree-level value" :> x],
-   "born" -> g12["sigma_T/M = " ~~ x : nstr ~~ " cm^2/g" :> x], "bpar" -> g12["alpha_eff M/M_zeta = " ~~ x : nstr ~~ ";" :> x],
+   "born" -> g12["sigma_T/M = " ~~ x : nstr ~~ " cm^2/g" :> x], "bpar" -> g12["alpha_V M/M_zeta = " ~~ x : nstr ~~ ";" :> x],
+   "aV" -> g12["alpha_V = alpha_zeta QV^2 = " ~~ x : nstr ~~ "," :> x],
    "bornQ" -> g12["GeV " ~~ x : nstr ~~ " cm^2/g, as printed" :> x],
    "tRec" -> g12["T = " ~~ x : nstr ~~ " eV, g_s" :> x], "nrat" -> g12["number at most " ~~ x : nstr ~~ " times the axions" :> x],
    "frac" -> g12["keep at most the fraction " ~~ x : nstr ~~ " of the dark" :> x],
@@ -753,7 +824,7 @@ okPrint = And[
    And @@ MapThread[sciOK, {lamW[[1 ;; 5]], p12["lam"]}], sciOK[rhoDE, p12["rho"]],
    And @@ MapThread[sciOK, {ovW[[1 ;; 5]], p12["ov"]}], And @@ MapThread[decOK, {xiAct, p12["xi"]}],
    sciOK[mZ mB2, p12["mz"]], sciOK[fF mB2, p12["fd"]], decOK[kU2, p12["k"]], sciOK[sigU2, p12["sig"]],
-   decOK[r2X[[10, 6]]/mB2, p12["rat"]], sciOK[bornB2, p12["born"]], decOK[aeff/mZ, p12["bpar"]],
+   decOK[r2X[[10, 6]]/mB2, p12["rat"]], sciOK[bornB2, p12["born"]], decOK[aV/mZ, p12["bpar"]], decOK[aV, p12["aV"]],
    sciOK[bornQ, p12["bornQ"]],
    (* the zeugon fractions come from two different integrations (IDA here, CVODE in Rust): agreement to 1e-6
       beyond the printed 4 digits *)
@@ -763,10 +834,10 @@ okPrint = And[
    same non-relativistic gas in equilibrium at the dark temperature, n [5/2 + ln(g (m T_d/(2 pi))^(3/2)/n)]
    (Sackur-Tetrode), which grows as T_d falls; evaluated at the release of the microwave background (z_* = 1089.9),
    with T_d from g_ds T_d^3/(g_s T^3) = 9 xi_h^3/106.75 and g_ds = 1.  The relic densities are those of the IDA
-   solves of ZR09-wl at the five two-component masses (with the conversion). *)
+   solves of ZR09-wl at the five two-component masses (full system). *)
 tRec = t0 (1 + 1089.9); gsRec = gsL[Log[tRec]]; sRec = 2 Pi^2/45 gsRec tRec^3;
-entW = Table[Module[{m = r2C[[i, 6]], rat = 9 r2C[[i, 1]]^3/106.75, oq, oz, yq, yz, td, st},
-     oq = tot2[[i, 1]] (1 - tot2[[i, 3]]); oz = tot2[[i, 1]] tot2[[i, 3]];
+entW = Table[Module[{m = r2C[[i, 2]], rat = 9 r2C[[i, 1]]^3/106.75, oq, oz, yq, yz, td, st},
+     oq = tot2[[i, 1]] (1 - tot2[[i, 4]]); oz = tot2[[i, 1]] tot2[[i, 4]];
      yq = oq/(4 m s0O); yz = oz/(mZ m s0O); td = tRec (gsRec rat)^(1/3);
      st[y_, g_, mass_] := y sRec (5/2 + Log[g (mass td/(2 Pi))^(3/2)/(y sRec)]);
      {(4 yq + yz) sRec/(Zeta[3]/Pi^2 td^3), (4 st[yq, 2, m] + st[yz, 3, mZ m])/(rat sRec)}], {i, Length[r2C]}];
@@ -779,7 +850,7 @@ entOK = And[Max[entW[[All, 2]]] < 1*^-6, relOK[tRec 10.^9, p12["tRec"]], relOK[M
 okUZ = And[decOK[kZZ, p12["kzz"]], sciOK[sigZZ, p12["szz"]], decOK[kZQ, p12["kzq"]], sciOK[sigZQ, p12["szq"]],
    sigU2 < 1, sigZZ < 1, sigZQ < 1];
 check["ZR13-wl", okUZ && devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && devSf < 1*^-5 && dev13 < 2*^-4 && okPrint && nFail == 0 && cVac < 0 && bornB2 < 1 && entOK,
-  "two-component dark matter with the conversion: Lambda_UV = M/Delta = " <> fl[lamW[[1 ;; 5]], 6] <> " GeV; rho_DE = " <>
+  "two-component dark matter (full system): Lambda_UV = M/Delta = " <> fl[lamW[[1 ;; 5]], 6] <> " GeV; rho_DE = " <>
    fe[rhoDE, 5] <> " eV^4; the vacuum energy " <> fe[cVac, 5] <> " Lambda_UV^4 exceeds it in size by " <> fl[ovW[[1 ;; 5]], 4] <>
    "; ACT DR6 (Solve on the quartic): xi_h <= " <> fl[xiAct, 6] <> "; with IDA at the Rust masses there, quasi-particles " <>
    "and zeugons together give " <> fl[res13[[1 ;; 2, 1]], 8] <> " (M = " <> fl[r2X[[6 ;; 7, 6]], 6] <> " GeV, zeugon fraction " <>
@@ -790,7 +861,8 @@ check["ZR13-wl", okUZ && devLam < 1*^-9 && devOv < 1*^-8 && devXi < 1*^-9 && dev
    "sigma/M_zeta <= 16 pi/(k^2 M_zeta) = " <> fe[sigZZ, 6] <> " cm^2/g; a zeugon on a quasi-particle: k = " <> fe[kZQ, 6] <>
    " GeV, sigma/M_zeta <= 4 pi/(k^2 M_zeta) = " <> fe[sigZQ, 6] <> " cm^2/g (Rust " <> p12["szz"] <> ", " <> p12["szq"] <>
    "): " <> tf[okUZ] <> "; Born transfer cross-section of zeugon exchange " <>
-   "sigma_T/M = " <> fe[bornB2, 6] <> " cm^2/g (Born parameter alpha_eff M/M_zeta = " <> fe[aeff/mZ, 6] <> "; at M = " <>
+   "sigma_T/M = " <> fe[bornB2, 6] <> " cm^2/g (alpha_V = alpha_zeta QV^2 = " <> fe[aV, 6] <> ", Born parameter " <>
+   "alpha_V M/M_zeta = " <> fe[aV/mZ, 6] <> "; at M = " <>
    fe[mB, 6] <> " GeV " <> fe[bornQ, 6] <> " cm^2/g); with the Sommerfeld factors of ZR11-wl on both rates (" <>
    fl[{sZQ, sZZ}, 7] <> "; Rust used " <> fl[r2X[[10, {4, 5}]], 7] <> ") the relic at the Rust mass " <> fe[r2X[[10, 6]], 6] <>
    " GeV is " <> fe[res13[[5, 1]], 8] <> " (zeugon fraction " <> fe[res13[[5, 2]], 5] <> "); largest relative differences " <>
@@ -878,12 +950,17 @@ okAA = svAA === {0, 0};
 svModel = Simplify[{svZZparts, svZAparts} /. ys -> gs/mzs, Assumptions -> {0 < mzs < 1}];
 numZZ = svZZparts /. {gs -> gZ, mzs -> mZ, qvs -> qV, qas -> qA};
 numZA = svZAparts /. {gs -> gZ, ys -> yY, mzs -> mZ, qvs -> qV, qas -> qA};
-svTree = Total[numZZ] + Total[numZA]; xTree = svTree/(Pi aeff^2);
+svTree = Total[numZZ] + Total[numZA];
+(* the closed forms used by the Boltzmann equations (cAnnParts) against the symbolic traces *)
+devCF = Max[Abs[{numZZ[[1]], numZZ[[2]], Total[numZA]}/cAnnParts - 1]];
+(* the estimate pi (2 alpha_zeta)^2/M^2, alpha_zeta = g^2/(4 pi) *)
+svEst = Pi (2 gZ^2/(4 Pi))^2; xTree = svTree/svEst;
 rZZs = First[StringCases[repText, "threshold sigma v: Psi Psibar -> zeta zeta " ~~ x : nstr ~~ "/M^2" :> x]];
 rZZparts = First[StringCases[repText, "(two transverse zeugons " ~~ a : nstr ~~ ", one transverse and one longitudinal " ~~
       b : nstr ~~ "," :> {a, b}]];
 rZAs = First[StringCases[repText, "Psi Psibar -> zeta a " ~~ x : nstr ~~ "/M^2" :> x]];
-rTot = First[StringCases[repText, "together " ~~ x : nstr ~~ "/M^2 = " ~~ y : nstr ~~ " times the estimate" :> {x, y}]];
+rTot = First[StringCases[repText, "together c_ann = " ~~ x : nstr ~~ "/M^2 (the dark-matter program prints " ~~ Shortest[__] ~~
+      "; " ~~ y : nstr ~~ " times the estimate" :> {x, y}]];
 (* the fractions of the two channels and the zeugons made per annihilation at rest *)
 bZZ = Total[numZZ]/svTree; bZA = Total[numZA]/svTree; nZeta = 2 bZZ + bZA;
 rFrac = First[StringCases[repText, "fractions " ~~ a : nstr ~~ " (zeta zeta) and " ~~ b : nstr ~~ " (zeta a), so " ~~
@@ -891,10 +968,13 @@ rFrac = First[StringCases[repText, "fractions " ~~ a : nstr ~~ " (zeta zeta) and
 okNum = decOK[Total[numZZ], rZZs] && decOK[numZZ[[1]], rZZparts[[1]]] && decOK[numZZ[[2]], rZZparts[[2]]] &&
    decOK[Total[numZA], rZAs] && decOK[svTree, rTot[[1]]] && decOK[xTree, rTot[[2]]] && Abs[numZZ[[3]]] < 1*^-12 &&
    Abs[numZA[[2]]] < 1*^-12 && decOK[bZZ, rFrac[[1]]] && decOK[bZA, rFrac[[2]]] && decOK[nZeta, rFrac[[3]]];
-(* the quasi-particles alone at xi_h = 0.5 with the tree-level value: the Rust mass must give Omega h^2 = 0.120 (IDA) *)
-mTreeStr = First[StringCases[repText, "and at M = " ~~ x : nstr ~~ " GeV with the threshold value of the tree level" :> x]];
-oqTree = Block[{svQ = Function[mm, xTree Pi aeff^2/mm^2]}, relic[toNum[mTreeStr], 0.5, 0.]]["Oq"];
-check["ZR15-wl", okSch && okQED && okAA && okNum && Abs[oqTree/0.12 - 1] < 1*^-4,
+(* the quasi-particles alone at xi_h = 0.5 (no zeugons made by annihilation): the Rust masses must give Omega h^2 =
+   0.120 (IDA) with the tree-level value and with the estimate *)
+mTreeStr = First[StringCases[repText, "Omega h^2 = 0.120 at M = " ~~ x : nstr ~~ " GeV with the threshold value of the tree level" :> x]];
+mEstStr = First[StringCases[repText, "and at M = " ~~ x : nstr ~~ " GeV with the estimate" :> x]];
+oqTree = relic[toNum[mTreeStr], 0.5, 0., 1., 0]["Oq"];
+oqEst = Block[{svQ = Function[mm, svEst/mm^2]}, relic[toNum[mEstStr], 0.5, 0., 1., 0]]["Oq"];
+check["ZR15-wl", okSch && okQED && okAA && okNum && devCF < 1*^-12 && Abs[oqTree/0.12 - 1] < 1*^-4 && Abs[oqEst/0.12 - 1] < 1*^-4,
   "annihilation of the quasi-particles at rest in closed form (units of M): the s-channel sigma and chi drop out at " <>
    "threshold: " <> tf[okSch] <> "; the two-photon limit (QA = 0, M_z -> 0) is pi alpha^2: " <> tf[okQED] <>
    "; the spin sums of a a at threshold (pseudoscalar coupling with contact vertex, derivative coupling) = " <>
@@ -902,27 +982,31 @@ check["ZR15-wl", okSch && okQED && okAA && okNum && Abs[oqTree/0.12 - 1] < 1*^-4
    "; sigma v of zeta zeta {two transverse, one longitudinal, two longitudinal} = " <> ToString[InputForm[svZZparts]] <>
    "; of zeta a {transverse, longitudinal} = " <> ToString[InputForm[svZAparts]] <> "; with y = g M/M_z: " <>
    ToString[InputForm[svModel]] <> "; in the vacuum of set A " <> fl[numZZ, 7] <> " and " <> fl[numZA, 7] <>
-   ", together " <> fe[svTree, 7] <> "/M^2 = " <> fe[xTree, 6] <> " times pi alpha_eff^2/M^2 (Rust " <> rZZs <> ", " <>
+   ", together c_ann = " <> fe[svTree, 7] <> "/M^2, equal to the closed forms used by the Boltzmann equations to " <>
+   fe[devCF, 2] <> ", " <> fe[xTree, 6] <> " times the estimate pi (2 alpha_zeta)^2/M^2 = " <> fe[svEst, 6] <> "/M^2 (Rust " <> rZZs <> ", " <>
    StringRiffle[rZZparts, ", "] <> ", " <> rZAs <> ", " <> StringRiffle[rTot, ", "] <> "); fractions " <> fe[bZZ, 6] <>
    " and " <> fe[bZA, 6] <> ", " <> fe[nZeta, 6] <> " zeugons per annihilation (Rust " <> StringRiffle[rFrac, ", "] <>
    "); the quasi-particles alone at " <>
-   "xi_h = 0.5 and the Rust mass " <> mTreeStr <> " GeV with this cross-section: Omega_q h^2 = " <> fe[oqTree, 8] <> " (IDA)"];
+   "xi_h = 0.5 and the Rust mass " <> mTreeStr <> " GeV with this cross-section: Omega_q h^2 = " <> fe[oqTree, 8] <>
+   "; at the Rust mass " <> mEstStr <> " GeV with the estimate: " <> fe[oqEst, 8] <> " (IDA)"];
 lap["ZR15"];
 
 (* ================================================================== figure: yields at the benchmark *)
+(* the full system (conversion and the zeugons made by annihilation) and, for comparison, the zeugons from their own
+   annihilation alone (no conversion, no zeugons made by annihilation) *)
 oi = {RGBColor[0, 114/255, 178/255], RGBColor[213/255, 94/255, 0], RGBColor[0, 158/255, 115/255],
    RGBColor[204/255, 121/255, 167/255], RGBColor[230/255, 159/255, 0], RGBColor[86/255, 180/255, 233/255], Black};
 sub[a_, b_] := Subscript[a, b];
 nGrid[res_] := Subdivide[0., res["n2"], 700];
-curves = Module[{stC = stateAt[resCV, #] & /@ nGrid[resCV], stN = stateAt[resNC, #] & /@ nGrid[resNC], eqC},
+curves = Module[{stC = stateAt[resFull, #] & /@ nGrid[resFull], stN = stateAt[resNC, #] & /@ nGrid[resNC], eqC},
    (* equilibrium yields only where they are on the plot (x below xmax), so that no exponential underflows *)
    eqC[gq_, mass_, xmax_] := With[{pts = Select[stC, #[[1]] < xmax &]},
      Transpose[{pts[[All, 1]], Exp[lnYeq[gq, mass, #[[5]], #[[4]]] & /@ pts]}]];
    {Transpose[{stC[[All, 1]], Exp[stC[[All, 2]]]}], eqC[2, mB, 60],
     Transpose[{stC[[All, 1]], Exp[stC[[All, 3]]]}],
     Transpose[{stN[[All, 1]], Exp[stN[[All, 3]]]}], eqC[3, mZ mB, 150]}];
-rustPts = With[{tr = rTR[[1 ;; -1 ;; 25]]}, {Transpose[{tr[[All, 1]], Exp[tr[[All, 2]]]}],
-    Transpose[{tr[[All, 1]], Exp[tr[[All, 4]]]}], Transpose[{tr[[All, 1]], Exp[tr[[All, 6]]]}]}];
+rustPts = With[{tr = rTR[[1 ;; -1 ;; 25]]}, {Transpose[{tr[[All, 1]], Exp[tr[[All, 7]]]}],
+    Transpose[{tr[[All, 1]], Exp[tr[[All, 8]]]}], Transpose[{tr[[All, 1]], Exp[tr[[All, 6]]]}]}];
 rustMk = {{"\[EmptyCircle]", 9}, {"\[EmptySquare]", 9}, {"\[EmptyDiamond]", 9}};
 (* every axis label as a power of ten; unlabelled minor ticks at each decade (x) *)
 xTk = Join[Table[{10.^k, Superscript[10, k]}, {k, 1, 5}], Flatten[Table[{j 10.^k, "", {0.006, 0}}, {k, 0, 4}, {j, 2, 9}], 1]];
@@ -933,12 +1017,12 @@ fig = Show[
     PlotStyle -> {Directive[oi[[1]], Thick], Directive[oi[[1]], Dotted], Directive[oi[[2]], Thick],
       Directive[oi[[3]], Thick, Dashed], Directive[oi[[2]], Dotted]},
     PlotLegends -> Placed[LineLegend[{"quasi-particles (one species)", "quasi-particles, equilibrium",
-        "zeugons, with conversion", "zeugons, without conversion", "zeugons, equilibrium"}], {0.72, 0.74}],
+        "zeugons, full system", "zeugons, own annihilation only", "zeugons, equilibrium"}], {0.72, 0.74}],
     Frame -> True, FrameTicks -> {{yTk, None}, {xTk, None}}, FrameLabel -> {Row[{"x = M/", sub["T", "d"]}], "yield Y = n/s"},
     BaseStyle -> {FontFamily -> "DejaVu Sans", FontSize -> 11}, ImageSize -> 520],
    ListLogLogPlot[rustPts, PlotStyle -> Black, PlotMarkers -> rustMk,
-    PlotLegends -> Placed[PointLegend[{Black, Black, Black}, {"Rust: quasi-particles", "Rust: zeugons, with conversion",
-        "Rust: zeugons, without conversion"}, LegendMarkers -> rustMk], {0.72, 0.42}]]];
+    PlotLegends -> Placed[PointLegend[{Black, Black, Black}, {"Rust: quasi-particles", "Rust: zeugons, full system",
+        "Rust: zeugons, own annihilation only"}, LegendMarkers -> rustMk], {0.72, 0.42}]]];
 figPath = FileNameJoin[{root, "figures", "dmde", "fig_zeugon_yields.pdf"}];
 Export[figPath, fig];
 note["# figure: figures/dmde/fig_zeugon_yields.pdf (lines: Wolfram IDA; open markers: every 25th point of the Rust trajectories)"];

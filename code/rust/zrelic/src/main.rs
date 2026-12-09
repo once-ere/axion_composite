@@ -1,5 +1,5 @@
-//! zrelic -- PROJECT axion_composite, revision 6 of Stage 4 (dark matter): the relic density of the stable zeugon in
-//! the quasi-particle scenario.
+//! zrelic -- PROJECT axion_composite, revision 8 of Stage 4 (dark matter): the relic densities of the quasi-particles
+//! and of the stable zeugon in the scenario of a dark sector that was once hot.
 //!
 //! Every time integration uses CVODE (BDF, dense Newton) of the pure-Rust SUNDIALS 7.8.0 port (crate `odes`); the
 //! Runge-Kutta method of order 4 is never used.
@@ -7,12 +7,16 @@
 //! WHY.  The zeugon is stable: charge conjugation is a symmetry of the model, the zeugon is odd under it, the axion and
 //! the amplitude mode are even, and every other odd state is heavier.  Whether the relic zeugons exceed the observed
 //! density of dark matter depends on how fast they are removed once the dark sector is colder than their mass.  This
-//! program computes, at tree level in the effective theory of the condensed phase, BOTH processes that remove zeugons,
-//! and solves the Boltzmann equations of the quasi-particles and of the zeugon together:
+//! program computes, at tree level in the effective theory of the condensed phase, both processes that remove zeugons
+//! and the process that makes them, and solves the Boltzmann equations of the quasi-particles and of the zeugon
+//! together:
 //!   (1) annihilation zeta zeta -> a a, through the amplitude mode sigma (s-channel) and the relative amplitude mode
 //!       chi (t- and u-channels);
 //!   (2) conversion on the relic quasi-particles, zeta Psi -> Psi a, through the quasi-particle (s- and u-channels)
-//!       and chi (t-channel); it removes one zeugon and leaves the number of quasi-particles unchanged.
+//!       and chi (t-channel); it removes one zeugon and leaves the number of quasi-particles unchanged;
+//!   (3) (revision 8) annihilation of a quasi-particle and its own antiparticle, Psi Psibar -> zeta zeta and
+//!       -> zeta a, with the threshold (s-wave) value of its tree-level cross-section (ZR15), which makes two zeugons
+//!       or one; the inverse reactions follow from detailed balance.
 //!
 //! EFFECTIVE THEORY (unitary gauge; every mass in units of the quasi-particle mass M = Delta of the HS vacuum of set A;
 //! metric (+,-,-,-)).
@@ -75,6 +79,8 @@
 //!   Relic: s in Y = n/s and in s <sigma v> -> the entropy density s; Y_q, Y_z, Y_q,eq, Y_z,eq -> Y_qp, Y_zeta,
 //!   Y_qp,eq, Y_zeta,eq; x -> M/T_d; lam_q, lam_z, lam_c -> cal-J <sigma_ann v_rel>, cal-J <sigma_zetazeta v_rel>,
 //!   cal-J <sigma_conv v_rel>, with cal-J = s (1 + gam/3)/(x H) the factor of the Boltzmann equations;
+//!   c_ann -> c_ann (<sigma_ann v_rel> = c_ann/M^2); b_zz -> b_zetazeta, the fraction of the annihilations of
+//!   quasi-particles into two zeugons; alpha_V -> alpha_V = alpha_zeta Q_V^2;
 //!   gam -> d ln g_ds/d ln T_d; K0, K1, K2 -> K_0, K_1, K_2; Omega_z -> Omega_zeta.
 //!   Widths and Sommerfeld factors: Gamma(sigma -> a a), Gamma(sigma -> zeta zeta) -> Gamma_sigma,ax,
 //!   Gamma_sigma,zeta; Gamma(chi -> zeta a) -> Gamma_rel; alpha -> alpha_sigma; mu -> m_red; kappa -> b_Som (not kappa_4f of the condensation
@@ -99,16 +105,21 @@
 //!         4/sqrt(pi x) (1 - 25/(16 x)) to first order in 1/x; interpolation errors of the tables; non-relativistic
 //!         limits of both processes.
 //!   ZR05  the coupled solver reproduces the masses that give Omega h^2 = 0.120 for the quasi-particles alone at
-//!         xi_h = 1, 0.8691405 (the N_eff limit), 0.7, 0.5, 0.3 (cross-section pi alpha_eff^2/M^2).
-//!   ZR06  zeugon relic without conversion (the s-channel threshold value as a constant; the s-channel and the full
-//!         annihilation with their temperature dependence); after freeze-out the solver obeys
+//!         xi_h = 1, 0.8691405 (the N_eff limit), 0.7, 0.5, 0.3 (cross-section c_ann/M^2 of ZR15, the masses of the
+//!         dark-matter program).
+//!   ZR06  zeugon relic from the annihilation of zeugons alone, without the conversion and without the zeugons made
+//!         by the annihilation of quasi-particles (the s-channel threshold value as a constant; the s-channel and the
+//!         full annihilation with their temperature dependence); after freeze-out the solver obeys
 //!         1/Y(x_end) - 1/Y(x1) = Int lam_z dx.
-//!   ZR07  zeugon relic with the conversion on the relic quasi-particles; the quasi-particle relic is unchanged; after
-//!         freeze-out the solver obeys the closed solution of du/dx = lam_z + 4 lam_c Y_q u, u = 1/Y_z.
-//!   ZR08  sensitivity: the zeugon relic at the benchmark xi_h = 0.5 when the conversion rate is multiplied by f; the
-//!         factors at which the zeugons make 100, 10 and 1 per cent of the observed density.
-//!   ZR09  two-component dark matter: the mass M for which quasi-particles and zeugons together give 0.120, with and
-//!         without the conversion.
+//!   ZR07  zeugon relic with the conversion on the relic quasi-particles, first without the zeugons made by
+//!         annihilation (the quasi-particle relic is unchanged; after freeze-out the solver obeys the closed solution
+//!         of du/dx = lam_z + 4 lam_c Y_q u, u = 1/Y_z), then with them (all three processes, the full system); the
+//!         bookkeeping of the new terms: with the removal of zeugons switched off, 4 Y_q + Y_z is conserved if every
+//!         annihilation gives two zeugons and 2 Y_q + Y_z if every annihilation gives one.
+//!   ZR08  sensitivity: the zeugon relic of the full system at the benchmark xi_h = 0.5 when the conversion rate is
+//!         multiplied by f; the factors at which the zeugons make 100, 10 and 1 per cent of the observed density.
+//!   ZR09  two-component dark matter: the mass M for which quasi-particles and zeugons together give 0.120, for the
+//!         full system, without the zeugons made by annihilation, and without the conversion.
 //!   ZR10  widths of the amplitude mode: the explicit polarization sum of sigma -> zeta zeta against the closed form
 //!         (m^3/(32 pi F^2)) sqrt(1 - 4r)(1 - 4r + 12 r^2); side results (unitarity bound on the self-interaction of
 //!         the quasi-particles; the width at the zeugon threshold).
@@ -133,10 +144,12 @@
 //!         (m^2 - M_z^2)^3/(16 pi F^2 m^3) = 2 Gamma(sigma -> a a)(1 - r)^3; the limit of a light zeugon against the
 //!         eaten phase (equivalence); the decay into two quasi-particles, which closes at m_chi = 2M.
 //!   ZR15  annihilation of the quasi-particles at tree level, Psi Psibar -> zeta zeta and -> zeta a (the channels whose
-//!         amplitudes start in an s wave): sigma v of a pair at rest against the estimate pi alpha_eff^2/M^2 of the
-//!         freeze-out; checks of the normalization (the two-photon limit, pi alpha^2/M^2), of current conservation for
-//!         QA = 0, of the crossing from the conversion and of its Ward identity; the mass of the quasi-particles at the
-//!         benchmark xi_h = 0.5 with the tree-level value.  (ZR13 is the number of a check of the Wolfram program only.)
+//!         amplitudes start in an s wave) and -> a a: sigma v of a pair at rest from the explicit amplitudes against
+//!         the closed forms of c_ann (and, digit for digit, the value printed by the dark-matter program); checks of
+//!         the normalization (the two-photon limit, pi alpha^2/M^2), of current conservation for QA = 0, of the
+//!         crossing from the conversion and of its Ward identity, of the two forms of the axion coupling; the
+//!         comparison with the estimate pi (2 alpha_zeta)^2/M^2 and the mass of the quasi-particles at the benchmark
+//!         xi_h = 0.5 with that estimate.  (ZR13 is the number of a check of the Wolfram program only.)
 //!
 //! CITED INPUTS: reduced Planck mass 2.435e18 GeV; rho_crit/h^2 = 1.05375e-5 GeV cm^-3; s0 = 2891.2 cm^-3;
 //!   T0 = 2.7255 K (Review of Particle Physics, PDG 2024, Astrophysical constants); Omega_c h^2 = 0.120, h = 0.674,
@@ -173,9 +186,6 @@ const HBARC: f64 = 1.97326980e-14; // GeV cm
 const GEV_IN_G: f64 = 1.78266192e-24; // grams per GeV
 const OMEGA_C_H2: f64 = 0.120;
 const C_KM_S: f64 = 2.99792458e5;
-/// Coupling of the assumed s-wave cross-section of the quasi-particles, <sigma v> = pi alpha_eff^2/M^2,
-/// alpha_eff = pi lambda with lambda = 0.15 (set A), as in the quasi-particle scenario of Stage 4.
-const ALPHA_EFF: f64 = 0.15 * PI;
 /// Symmetric (uncondensed) dark sector: g_d = 2 + (7/8) 8 = 9; the Standard Model with every particle relativistic.
 const G_DARK_HOT: f64 = 9.0;
 const G_SM_HOT: f64 = 106.75;
@@ -215,7 +225,7 @@ fn xi_bound(neff: f64, err: f64) -> f64 {
 }
 /// Masses (GeV) that give Omega h^2 = 0.120 for the quasi-particles alone with one amplitude mode in the dark entropy
 /// (quasi-particle scenario of Stage 4) at the five values of xi_list(); recomputed here (ZR05).
-const M_DMDE: [f64; 5] = [6.14223e3, 6.74252e3, 7.69444e3, 9.32244e3, 1.23643e4];
+const M_DMDE: [f64; 5] = [2.13390e4, 2.34044e4, 2.66759e4, 3.22690e4, 4.27198e4];
 
 fn cm3() -> f64 {
     HBARC.powi(3)
@@ -903,6 +913,22 @@ fn sumsq_ann_za(pr: &Par, s: f64, cth: f64, width: bool) -> [f64; 3] {
     out
 }
 
+/// Closed forms of the threshold (s-wave) value of the annihilation of a quasi-particle and its own antiparticle at
+/// rest, sigma v in units of 1/M^2 (r = M_z^2/M^2, y = M/F, Q = QV - QA gamma5), compared with the explicit
+/// amplitudes in ZR15:
+///   Psi Psibar -> zeta zeta, two transverse zeugons:              g^4 (1 - r)^{3/2} (QV^2 + QA^2)^2/(4 pi (2 - r)^2),
+///   Psi Psibar -> zeta zeta, one transverse and one longitudinal: 2 g^4 (1 - r)^{5/2} QV^2 QA^2/(pi r (2 - r)^2),
+///   Psi Psibar -> zeta a, transverse zeugon:                      g^2 y^2 QV^2 (4 - r)/(32 pi);
+/// every other polarization, Psi Psibar -> a a and the s-channel sigma and chi give zero at rest.
+fn c_ann_closed(pr: &Par) -> [f64; 3] {
+    let r = (pr.mz / pr.m).powi(2);
+    let (g, y, qv, qa) = (pr.g, pr.y, pr.qv, pr.qa);
+    [
+        g.powi(4) * (1.0 - r).powf(1.5) * (qv * qv + qa * qa).powi(2) / (4.0 * PI * (2.0 - r).powi(2)),
+        2.0 * g.powi(4) * (1.0 - r).powf(2.5) * qv * qv * qa * qa / (PI * r * (2.0 - r).powi(2)),
+        g * g * y * y * qv * qv * (4.0 - r) / (32.0 * PI),
+    ]
+}
 /// Thermal average of sigma v (Moller velocity) for two particles of masses m1, m2 at temperature t, Maxwell-Boltzmann
 /// statistics:  <sigma v> = [1/(2 m1^2 m2^2 T K2(m1/T) K2(m2/T))] Int_{(m1+m2)^2}^oo ds sigma p^2 sqrt(s) K1(sqrt(s)/T).
 /// With W = sigma p, sqrt(s) = m1 + m2 + z T and z = y^2 the exponentials of the Bessel functions cancel:
@@ -1016,12 +1042,17 @@ fn free_dof(r: f64, fermion: bool) -> (f64, f64, f64) {
     let c = 45.0 / (4.0 * PI.powi(4));
     (15.0 / PI.powi(4) * ir, c * is, -r * c * id)
 }
-/// Mass ratios of the condensed dark sector in units of M and the number of amplitude modes (sigma and chi: 2).
+/// Mass ratios of the condensed dark sector in units of M and the number of amplitude modes (sigma and chi: 2); the
+/// annihilation of the quasi-particles: c_ann (<sigma v> = c_ann/M^2), the fraction b_zz into two zeugons, and src = 1
+/// if the zeugons it makes (and the inverse reactions) enter the equations, 0 if not.
 #[derive(Clone, Copy)]
 struct DarkSpec {
     mu_z: f64,
     mu_s: f64,
     n_amp: f64,
+    c_ann: f64,
+    b_zz: f64,
+    src: f64,
 }
 /// The condensed dark sector at x = M/T_d as an ideal gas: 8 fermionic degrees of freedom of mass M, 3 of the zeugon,
 /// n_amp amplitude modes and the massless axion.  Returns (g_s, g_rho, d g_s/d ln T_d).
@@ -1059,7 +1090,9 @@ const P_FC: usize = 6; // factor on the conversion rate (1 = tree level, 0 = no 
 const P_FZ: usize = 7; // factor on the annihilation rate of zeugon pairs
 const P_ZMODE: usize = 8; // 0: temperature-dependent table (all channels); 1: constant P_SVZ; 2: table, s-channel only
 const P_SVZ: usize = 9; // constant <sigma v> of zeugon pairs (GeV^-2), used when P_ZMODE = 1
-const NPAR: usize = 10;
+const P_BZZ: usize = 10; // fraction of the annihilations of quasi-particles into two zeugons (the rest: zeta a)
+const P_SRC: usize = 11; // 1: the zeugons made by these annihilations and the inverse reactions are included; 0: not
+const NPAR: usize = 12;
 
 struct Bath {
     s: f64,
@@ -1072,7 +1105,7 @@ struct Bath {
 fn bath(x: f64, p: &[f64]) -> Bath {
     let m = p[P_M];
     let td = m / x;
-    let d = DarkSpec { mu_z: p[P_MUZ], mu_s: p[P_MUS], n_amp: p[P_NAMP] };
+    let d = DarkSpec { mu_z: p[P_MUZ], mu_s: p[P_MUS], n_amp: p[P_NAMP], c_ann: f64::NAN, b_zz: f64::NAN, src: f64::NAN }; // dof only
     let (gds, gdr, dgds) = dark_dof(x, &d);
     let ratio = G_DARK_HOT * p[P_XI].powi(3) / G_SM_HOT;
     let t = t_of_entropy(gds * td.powi(3) / ratio);
@@ -1085,9 +1118,16 @@ fn ln_yeq(gq: f64, mass: f64, td: f64, s: f64) -> f64 {
     let z = mass / td;
     (gq / (2.0 * PI * PI)).ln() + 2.0 * mass.ln() + td.ln() + kn_scaled(2, z).ln() - z - s.ln()
 }
-/// The rates at x: (lam_q, lam_z, lam_c, ln Y_q,eq, ln Y_z,eq, gam) with
+/// The rates at x: (lam_q, lam_z, lam_c, ln Y_q,eq, ln Y_z,eq, gam) with, without the zeugons made by annihilation
+/// (P_SRC = 0),
 ///   dY_q/dx = -lam_q (Y_q^2 - Y_q,eq^2),
 ///   dY_z/dx = -lam_z (Y_z^2 - Y_z,eq^2) - lam_c (4 Y_q) (Y_z - Y_z,eq),
+/// and with them (P_SRC = 1; b = P_BZZ, R = Y_z/Y_z,eq; Psi Psibar <-> zeta zeta and <-> zeta a with the axions in
+/// equilibrium, so that detailed balance gives the inverse rates Y_q,eq^2 R^2 and Y_q,eq^2 R)
+///   Q_zz = Y_q^2 - Y_q,eq^2 R^2,   Q_za = Y_q^2 - Y_q,eq^2 R,
+///   dY_q/dx = -lam_q [b Q_zz + (1 - b) Q_za],
+///   dY_z/dx = -lam_z (Y_z^2 - Y_z,eq^2) - lam_c (4 Y_q) (Y_z - Y_z,eq) + 2 lam_q [2 b Q_zz + (1 - b) Q_za]
+/// (two particle-antiparticle pairs of species; two zeugons per annihilation into zeta zeta, one into zeta a);
 /// lam = s <sigma v> (1 + gam/3)/(x H)  (dx/dt = H x/(1 + gam/3) from the conservation of the dark entropy).
 fn rates(x: f64, p: &[f64]) -> (f64, f64, f64, f64, f64, f64) {
     let b = bath(x, p);
@@ -1105,10 +1145,25 @@ fn rates(x: f64, p: &[f64]) -> (f64, f64, f64, f64, f64, f64) {
     let wz = ln_yeq(3.0, p[P_MUZ] * m, b.td, b.s);
     (fac * p[P_SVQ], fac * svz * p[P_FZ], fac * svc * p[P_FC], wq, wz, b.gam)
 }
+/// The right sides for y = [ln Y_q, ln Y_z] (each equation above divided by its yield).
 fn rel_rhs(x: f64, y: &[f64], yd: &mut [f64], p: &[f64]) {
     let (lq, lz, lc, wq, wz, _) = rates(x, p);
-    yd[0] = -lq * (y[0].exp() - (2.0 * wq - y[0]).exp());
-    yd[1] = -lz * (y[1].exp() - (2.0 * wz - y[1]).exp()) - lc * 4.0 * y[0].exp() * (1.0 - (wz - y[1]).exp());
+    let removal = -lz * (y[1].exp() - (2.0 * wz - y[1]).exp()) - lc * 4.0 * y[0].exp() * (1.0 - (wz - y[1]).exp());
+    if p[P_SRC] == 0.0 {
+        yd[0] = -lq * (y[0].exp() - (2.0 * wq - y[0]).exp());
+        yd[1] = removal;
+        return;
+    }
+    let b = p[P_BZZ];
+    let dz = y[1] - wz; // ln R
+    // Q_zz/Y_q, Q_za/Y_q
+    let qzz_q = y[0].exp() - (2.0 * wq - y[0] + 2.0 * dz).exp();
+    let qza_q = y[0].exp() - (2.0 * wq - y[0] + dz).exp();
+    yd[0] = -lq * (b * qzz_q + (1.0 - b) * qza_q);
+    // Q_zz/Y_z, Q_za/Y_z
+    let qzz_z = (2.0 * y[0] - y[1]).exp() - (2.0 * wq + y[1] - 2.0 * wz).exp();
+    let qza_z = (2.0 * y[0] - y[1]).exp() - (2.0 * wq - wz).exp();
+    yd[1] = removal + 2.0 * lq * (2.0 * b * qzz_z + (1.0 - b) * qza_z);
 }
 /// One coupled integration from X_START (both species at equilibrium) to X_END.
 struct RelOut {
@@ -1176,11 +1231,13 @@ fn params(m: f64, xi: f64, spec: &DarkSpec, fc: f64, zmode: f64, svz: f64) -> Ve
     p[P_MUZ] = spec.mu_z;
     p[P_MUS] = spec.mu_s;
     p[P_NAMP] = spec.n_amp;
-    p[P_SVQ] = PI * ALPHA_EFF * ALPHA_EFF / (m * m);
+    p[P_SVQ] = spec.c_ann / (m * m);
     p[P_FC] = fc;
     p[P_FZ] = 1.0;
     p[P_ZMODE] = zmode;
     p[P_SVZ] = svz;
+    p[P_BZZ] = spec.b_zz;
+    p[P_SRC] = spec.src;
     p
 }
 /// The parameter vector with the full temperature-dependent rates, the factor fc on the conversion rate and the factor
@@ -1191,7 +1248,7 @@ fn params_fz(m: f64, xi: f64, spec: &DarkSpec, fc: f64, fz: f64) -> Vec<f64> {
     p
 }
 /// The mass M (GeV) at which target(Omega_q, Omega_z) = 0.120 for xi_h and the conversion factor fc: root in ln M on
-/// [m_ref/10, 3 m_ref] by the Illinois method (the left side grows with M).
+/// [m_ref/100, 3 m_ref] by the Illinois method (the left side grows with M).
 fn m_for<Ft: Fn(f64, f64) -> f64>(xi: f64, m_ref: f64, spec: &DarkSpec, fc: f64, target: &Ft) -> Result<f64, String> {
     m_for_fz(xi, m_ref, spec, fc, 1.0, target)
 }
@@ -1201,7 +1258,7 @@ fn m_for_fz<Ft: Fn(f64, f64) -> f64>(xi: f64, m_ref: f64, spec: &DarkSpec, fc: f
         let (oq, oz, _) = omegas(&params_fz(lm.exp(), xi, spec, fc, fz));
         (target(oq, oz) / OMEGA_C_H2).ln()
     };
-    let (lm, _) = root_illinois(g, (0.1 * m_ref).ln(), (3.0 * m_ref).ln(), 1e-11, 1e-9)?;
+    let (lm, _) = root_illinois(g, (0.01 * m_ref).ln(), (3.0 * m_ref).ln(), 1e-11, 1e-9)?;
     Ok(lm.exp())
 }
 /// Check of the integration after the zeugons have left equilibrium.  For Y_z >> Y_z,eq the zeugon equation is
@@ -1338,6 +1395,13 @@ fn main() {
     let pr = Par { m: 1.0, mz: mz_l / delta, f: f_l / delta, ms: ms_l / delta, mc: ms_l / delta, g: mz_l / f_l, y: delta / f_l, qv: 1.5, qa: 0.5 };
     rep.note(format!("# HS vacuum of set A (units of the cutoff): Delta = {:.6e}, F = {:.6e}, M_zeta = {:.6e}, m_sigma = {:.6e}; in units of M = Delta: M_zeta = {:.6}, F = {:.6}, m_sigma = m_chi = {:.8}; g = M_zeta/F = {:.6} (alpha_zeta = {:.6}), y = M/F = {:.6} (y^2/(4 pi) = {:.4})",
         delta, f_l, mz_l, ms_l, pr.mz, pr.f, pr.ms, pr.g, pr.g * pr.g / (4.0 * PI), pr.y, pr.y * pr.y / (4.0 * PI)));
+    // the annihilation of the quasi-particles (revision 8): the threshold value at tree level, from the closed forms
+    // (compared with the explicit amplitudes in ZR15); sigma v = c_ann/M^2, a fraction b_zz into two zeugons
+    let ann = c_ann_closed(&pr);
+    let c_ann = ann[0] + ann[1] + ann[2];
+    let b_zz_ann = (ann[0] + ann[1]) / c_ann;
+    rep.note(format!("# annihilation of the quasi-particles at threshold (closed forms, units of 1/M^2): zeta zeta {:.6} (two transverse zeugons {:.6}, one transverse and one longitudinal {:.6}), zeta a {:.6}; c_ann = {:.6}, fraction into zeta zeta b_zz = {:.6}",
+        ann[0] + ann[1], ann[0], ann[1], ann[2], c_ann, b_zz_ann));
     let idx: Vec<usize> = (0..5).collect();
     let xis = xi_list();
 
@@ -1523,8 +1587,11 @@ fn main() {
     lap("ZR04");
 
     // ============================================================ ZR05 quasi-particles reproduced
-    let spec = DarkSpec { mu_z: pr.mz, mu_s: pr.ms, n_amp: 2.0 };
-    let mq: Vec<f64> = par_map(&idx, |&i| m_for(xis[i], M_DMDE[i], &spec, 0.0, &|oq: f64, _oz: f64| oq).unwrap_or(f64::NAN));
+    // spec: the full system (the zeugons made by the annihilation of quasi-particles included); spec0: without them
+    let spec = DarkSpec { mu_z: pr.mz, mu_s: pr.ms, n_amp: 2.0, c_ann, b_zz: b_zz_ann, src: 1.0 };
+    let spec0 = DarkSpec { src: 0.0, ..spec };
+    // the quasi-particle equation of the dark-matter program: no zeugons made by annihilation (spec0), no conversion
+    let mq: Vec<f64> = par_map(&idx, |&i| m_for(xis[i], M_DMDE[i], &spec0, 0.0, &|oq: f64, _oz: f64| oq).unwrap_or(f64::NAN));
     let dev_m = mq.iter().zip(M_DMDE.iter()).map(|(a, b)| (a / b - 1.0).abs()).fold(0.0, f64::max);
     rep.check("ZR05", mq.iter().all(|m| m.is_finite()) && dev_m < 2e-5,
         format!("the quasi-particle relic of the coupled solver (two amplitude modes in the dark entropy) gives Omega h^2 = 0.120 for M = {} GeV at xi_h = 1, {:.7} (the N_eff limit), 0.7, 0.5, 0.3, within {:.1e} of the values {} GeV with one amplitude mode",
@@ -1542,17 +1609,17 @@ fn main() {
     }
     let nc: Vec<NoConv> = par_map(&idx, |&i| {
         let (m, xi) = (M_DMDE[i], xis[i]);
-        let (_, oz_c, o_c) = omegas(&params(m, xi, &spec, 0.0, 1.0, sv0s / (m * m)));
-        let (_, oz_st, _) = omegas(&params(m, xi, &spec, 0.0, 2.0, 0.0));
-        let (oq, oz, o) = omegas(&params(m, xi, &spec, 0.0, 0.0, 0.0));
+        let (_, oz_c, o_c) = omegas(&params(m, xi, &spec0, 0.0, 1.0, sv0s / (m * m)));
+        let (_, oz_st, _) = omegas(&params(m, xi, &spec0, 0.0, 2.0, 0.0));
+        let (oq, oz, o) = omegas(&params(m, xi, &spec0, 0.0, 0.0, 0.0));
         NoConv { oq, oz_c, oz_st, oz, o_c, o }
     });
     let rows6: Vec<Vec<f64>> = (0..5).map(|i| vec![xis[i], M_DMDE[i], nc[i].oq, nc[i].oz_c, nc[i].oz_st, nc[i].oz, nc[i].o.x_fz, nc[i].o.x_fz * pr.mz]).collect();
     csv(&format!("{}/data/zrelic/relic_noconv.csv", r), "xi_h,M_GeV,Omega_qp,Omega_z_s_channel_const,Omega_z_s_channel_T,Omega_z_tree,x_fz,xz_fz", &rows6);
     let mb = M_DMDE[3];
     let xb = xis[3];
-    let id_c = after_freezeout_check(&params(mb, xb, &spec, 0.0, 1.0, sv0s / (mb * mb)), &nc[3].o_c, 10.0 * nc[3].o_c.x_fz);
-    let id_t = after_freezeout_check(&params(mb, xb, &spec, 0.0, 0.0, 0.0), &nc[3].o, 10.0 * nc[3].o.x_fz);
+    let id_c = after_freezeout_check(&params(mb, xb, &spec0, 0.0, 1.0, sv0s / (mb * mb)), &nc[3].o_c, 10.0 * nc[3].o_c.x_fz);
+    let id_t = after_freezeout_check(&params(mb, xb, &spec0, 0.0, 0.0, 0.0), &nc[3].o, 10.0 * nc[3].o.x_fz);
     let id_ok = |r: &Result<(f64, f64, f64), String>| matches!(r, Ok((dev, _, _)) if *dev < 1e-6);
     let id_str = |r: &Result<(f64, f64, f64), String>| match r {
         Ok((dev, x1, ratio)) => format!("{:.1e} (from x1 = {:.1}, where Y_z/Y_z,eq = {:.1e})", dev, x1, ratio),
@@ -1561,7 +1628,7 @@ fn main() {
     let finite6 = nc.iter().all(|n| n.oz.is_finite() && n.oz > 0.0 && n.oz_c.is_finite() && n.oz_st.is_finite() && n.o.x_fz.is_finite());
     let svz_b = sv0s / (mb * mb) * HBARC * HBARC * C_KM_S * 1e5;
     rep.check("ZR06", finite6 && id_ok(&id_c) && id_ok(&id_t),
-        format!("zeugon relic WITHOUT the conversion on quasi-particles, at the quasi-particle masses of xi_h = 1, 0.86914, 0.7, 0.5, 0.3: the s-channel threshold value as a constant <sigma v> ({:.4e} cm^3/s at the benchmark xi_h = 0.5) gives Omega_z h^2 = {}; the s-channel with its temperature dependence {}; the full tree-level annihilation (sigma and chi exchange, temperature-dependent <sigma v>) {}, the zeugons leaving equilibrium (Y = 2 Y_eq) at x = M/T_d = {} (M_z/T_d = {:.2} at the benchmark); after freeze-out the CVODE yield obeys 1/Y(x_end) - 1/Y(x1) = Int lam dx to {} (constant <sigma v>) and {} (full annihilation)",
+        format!("zeugon relic from the annihilation of zeugons alone (WITHOUT the conversion on quasi-particles and without the zeugons made by their annihilation), at the quasi-particle masses of xi_h = 1, 0.86914, 0.7, 0.5, 0.3: the s-channel threshold value as a constant <sigma v> ({:.4e} cm^3/s at the benchmark xi_h = 0.5) gives Omega_z h^2 = {}; the s-channel with its temperature dependence {}; the full tree-level annihilation (sigma and chi exchange, temperature-dependent <sigma v>) {}, the zeugons leaving equilibrium (Y = 2 Y_eq) at x = M/T_d = {} (M_z/T_d = {:.2} at the benchmark); after freeze-out the CVODE yield obeys 1/Y(x_end) - 1/Y(x1) = Int lam dx to {} (constant <sigma v>) and {} (full annihilation)",
             svz_b, fmt_list(&nc.iter().map(|n| n.oz_c).collect::<Vec<_>>(), 4, false), fmt_list(&nc.iter().map(|n| n.oz_st).collect::<Vec<_>>(), 4, false),
             fmt_list(&nc.iter().map(|n| n.oz).collect::<Vec<_>>(), 4, false), fmt_list(&nc.iter().map(|n| n.o.x_fz).collect::<Vec<_>>(), 2, false), nc[3].o.x_fz * pr.mz,
             id_str(&id_c), id_str(&id_t)));
@@ -1576,7 +1643,7 @@ fn main() {
     }
     let cr: Vec<Conv> = par_map(&idx, |&i| {
         let (m, xi) = (M_DMDE[i], xis[i]);
-        let p = params(m, xi, &spec, 1.0, 0.0, 0.0);
+        let p = params(m, xi, &spec0, 1.0, 0.0, 0.0);
         let (oq, oz, o) = omegas(&p);
         // Gamma_c/H at the freeze-out point of the zeugons without conversion: 4 Y_q s <sigma v>_c/H
         // = 4 Y_q lam_c x/(1 + gam/3)
@@ -1586,17 +1653,57 @@ fn main() {
         let gam_h = lc * 4.0 * near[1].exp() * xf / (1.0 + gam / 3.0);
         Conv { oq, oz, o, gam_h }
     });
-    let rows7: Vec<Vec<f64>> = (0..5).map(|i| vec![xis[i], M_DMDE[i], cr[i].oq, cr[i].oz, cr[i].o.ln_yz, cr[i].o.x_fz, cr[i].gam_h]).collect();
-    csv(&format!("{}/data/zrelic/relic_conv.csv", r), "xi_h,M_GeV,Omega_qp,Omega_z,lnYz_end,x_fz,GammaC_over_H_at_xf_noconv", &rows7);
-    let tr: Vec<Vec<f64>> = cr[3].o.traj.iter().zip(nc[3].o.traj.iter()).map(|(a, b)| vec![a[0], a[1], a[2], a[3], a[4], b[3]]).collect();
-    csv(&format!("{}/data/zrelic/traj_benchmark.csv", r), "x,lnYq,lnYq_eq,lnYz_conv,lnYz_eq,lnYz_noconv", &tr);
+    // the full system: the conversion and the zeugons made by the annihilation of quasi-particles
+    let full: Vec<(f64, f64, RelOut)> = par_map(&idx, |&i| omegas(&params(M_DMDE[i], xis[i], &spec, 1.0, 0.0, 0.0)));
+    let rows7: Vec<Vec<f64>> = (0..5).map(|i| vec![xis[i], M_DMDE[i], cr[i].oq, cr[i].oz, cr[i].o.ln_yz, cr[i].o.x_fz, cr[i].gam_h, full[i].0, full[i].1, full[i].2.x_fz]).collect();
+    csv(&format!("{}/data/zrelic/relic_conv.csv", r), "xi_h,M_GeV,Omega_qp,Omega_z,lnYz_end,x_fz,GammaC_over_H_at_xf_noconv,Omega_qp_full,Omega_z_full,x_fz_full", &rows7);
+    let tr: Vec<Vec<f64>> = cr[3].o.traj.iter().zip(nc[3].o.traj.iter()).zip(full[3].2.traj.iter())
+        .map(|((a, b), c)| vec![a[0], a[1], a[2], a[3], a[4], b[3], c[1], c[3]]).collect();
+    csv(&format!("{}/data/zrelic/traj_benchmark.csv", r), "x,lnYq,lnYq_eq,lnYz_conv,lnYz_eq,lnYz_noconv,lnYq_full,lnYz_full", &tr);
+    // the bookkeeping of the new terms: with the removal of zeugons switched off (factors 0 on the conversion and on
+    // the pair annihilation), 4 Y_q + Y_z is conserved when every annihilation gives two zeugons (b = 1) and
+    // 2 Y_q + Y_z when every annihilation gives one (b = 0)
+    let inv_dev = |b: f64, w: f64| -> Result<f64, String> {
+        let p = params_fz(mb, xb, &DarkSpec { b_zz: b, ..spec }, 0.0, 0.0);
+        let (_, _, _, wq0, wz0, _) = rates(X_START, &p);
+        let i0 = w * wq0.exp() + wz0.exp();
+        let o = rel_solve(&p)?;
+        Ok(o.traj.iter().map(|t| ((w * t[1].exp() + t[3].exp()) / i0 - 1.0).abs()).fold(0.0, f64::max))
+    };
+    let inv1 = inv_dev(1.0, 4.0).unwrap_or(f64::NAN);
+    let inv0 = inv_dev(0.0, 2.0).unwrap_or(f64::NAN);
+    // the same bookkeeping on the right sides themselves, exact up to rounding: at 200 states (20 values of x from 3 to
+    // 1e3, ten pairs of ln(Y_q/Y_q,eq) from -7 to 5.6 and ln(Y_z/Y_z,eq) from 6 to -5.7) w Y_q' + Y_z' vanishes against
+    // the size of its two terms
+    let rhs_dev = |b: f64, w: f64| -> f64 {
+        let p = params_fz(mb, xb, &DarkSpec { b_zz: b, ..spec }, 0.0, 0.0);
+        let mut worst = 0.0f64;
+        for i in 0..20 {
+            let x = 3.0 * (1e3f64 / 3.0).powf(i as f64 / 19.0);
+            let (_, _, _, wq, wz, _) = rates(x, &p);
+            for j in 0..10 {
+                let y = [wq - 7.0 + 1.4 * j as f64, wz + 6.0 - 1.3 * j as f64];
+                let mut yd = [0.0; 2];
+                rel_rhs(x, &y, &mut yd, &p);
+                let (t1, t2) = (w * y[0].exp() * yd[0], y[1].exp() * yd[1]);
+                if t1.abs() + t2.abs() > 0.0 {
+                    worst = worst.max((t1 + t2).abs() / (t1.abs() + t2.abs()));
+                }
+            }
+        }
+        worst
+    };
+    let (rhs1, rhs0) = (rhs_dev(1.0, 4.0), rhs_dev(0.0, 2.0));
+    let dq_full = (0..5).map(|i| (full[i].0 / cr[i].oq - 1.0).abs()).fold(0.0, f64::max);
     let dq = (0..5).map(|i| (cr[i].oq / nc[i].oq - 1.0).abs()).fold(0.0, f64::max);
     let xmin7 = if cr[3].o.x_fz.is_finite() { (10.0 * cr[3].o.x_fz).min(1e4) } else { 1e3 };
-    let id7 = after_freezeout_check(&params(mb, xb, &spec, 1.0, 0.0, 0.0), &cr[3].o, xmin7);
-    rep.check("ZR07", cr.iter().all(|c| c.oz.is_finite() && c.oz > 0.0) && dq < 1e-7 && id_ok(&id7),
-        format!("zeugon relic WITH the conversion zeta Psi -> Psi a on the relic quasi-particles (tree level): Omega_z h^2 = {} at xi_h = 1, 0.86914, 0.7, 0.5, 0.3 (ln Y_z at x = 1e5: {}); the zeugons leave equilibrium (Y = 2 Y_eq) at x = M/T_d = {}; at the freeze-out point without conversion the conversion rate per zeugon is Gamma_c/H = {}; the quasi-particle relic is unchanged by the conversion to {:.1e}; after freeze-out the CVODE yield obeys the closed solution of du/dx = lam_z + 4 lam_c Y_q u to {}",
+    let id7 = after_freezeout_check(&params(mb, xb, &spec0, 1.0, 0.0, 0.0), &cr[3].o, xmin7);
+    rep.check("ZR07", cr.iter().all(|c| c.oz.is_finite() && c.oz > 0.0) && dq < 1e-7 && id_ok(&id7)
+        && full.iter().all(|f| f.1.is_finite() && f.1 > 0.0) && rhs1 < 1e-13 && rhs0 < 1e-13 && inv1 < 1e-5 && inv0 < 1e-5,
+        format!("zeugon relic WITH the conversion zeta Psi -> Psi a on the relic quasi-particles (tree level), without the zeugons made by the annihilation of quasi-particles: Omega_z h^2 = {} at xi_h = 1, 0.86914, 0.7, 0.5, 0.3 (ln Y_z at x = 1e5: {}); the zeugons leave equilibrium (Y = 2 Y_eq) at x = M/T_d = {}; at the freeze-out point without conversion the conversion rate per zeugon is Gamma_c/H = {}; the quasi-particle relic is unchanged by the conversion to {:.1e}; after freeze-out the CVODE yield obeys the closed solution of du/dx = lam_z + 4 lam_c Y_q u to {}; the FULL system (the conversion and the zeugons made by Psi Psibar -> zeta zeta, zeta a with the inverse reactions, b_zz = {:.6}): Omega_z h^2 = {} (zeugons leave equilibrium at x = {}), the quasi-particle relic changes by at most {:.1e}; bookkeeping with the removal of zeugons switched off (w = 4 if every annihilation gives two zeugons, b = 1; w = 2 if it gives one, b = 0): the right sides give w Y_q' + Y_z' = 0 to {:.1e} (b = 1) and {:.1e} (b = 0) of the size of its terms at 200 states, and along the CVODE solutions w Y_q + Y_z stays constant to {:.1e} (b = 1) and {:.1e} (b = 0), the accuracy of the integration",
             fmt_list(&cr.iter().map(|c| c.oz).collect::<Vec<_>>(), 3, true), fmt_list(&cr.iter().map(|c| c.o.ln_yz).collect::<Vec<_>>(), 2, false),
-            fmt_list(&cr.iter().map(|c| c.o.x_fz).collect::<Vec<_>>(), 1, false), fmt_list(&cr.iter().map(|c| c.gam_h).collect::<Vec<_>>(), 2, false), dq, id_str(&id7)));
+            fmt_list(&cr.iter().map(|c| c.o.x_fz).collect::<Vec<_>>(), 1, false), fmt_list(&cr.iter().map(|c| c.gam_h).collect::<Vec<_>>(), 2, false), dq, id_str(&id7),
+            b_zz_ann, fmt_list(&full.iter().map(|f| f.1).collect::<Vec<_>>(), 3, true), fmt_list(&full.iter().map(|f| f.2.x_fz).collect::<Vec<_>>(), 1, false), dq_full, rhs1, rhs0, inv1, inv0));
     lap("ZR07");
 
     // ============================================================ ZR08 sensitivity to the conversion rate
@@ -1614,7 +1721,7 @@ fn main() {
             let (_, oz, _) = omegas(&params(mb, xb, &spec, lf.exp(), 0.0, 0.0));
             (oz / tg).ln()
         };
-        let (lf, _) = root_illinois(g, (1e-6f64).ln(), (10.0f64).ln(), 1e-9, 1e-7)?;
+        let (lf, _) = root_illinois(g, (1e-6f64).ln(), (1e4f64).ln(), 1e-9, 1e-7)?;
         let (_, oz, _) = omegas(&params(mb, xb, &spec, lf.exp(), 0.0, 0.0));
         Ok((lf.exp(), oz / tg - 1.0))
     });
@@ -1627,44 +1734,47 @@ fn main() {
         .zip(["100", "10", "1"].iter())
         .map(|(r, pc)| match r {
             Ok((f, res)) => format!("{} per cent at f = {:.4e} (residual {:.1e})", pc, f, res),
-            Err(e) => format!("{} per cent not reached for f in [1e-6, 10] ({})", pc, e),
+            Err(e) => format!("{} per cent not reached for f in [1e-6, 1e4] ({})", pc, e),
         })
         .collect::<Vec<_>>()
         .join("; ");
     rep.check("ZR08", mono && root_ok,
-        format!("benchmark xi_h = 0.5, M = {:.5e} GeV, conversion rate multiplied by f = {}: Omega_z h^2 = {} (decreasing in f); the zeugons make {}",
+        format!("full system at the benchmark xi_h = 0.5, M = {:.5e} GeV, conversion rate multiplied by f = {}: Omega_z h^2 = {} (decreasing in f); the zeugons make {}",
             mb, fmt_list(&fs, 3, false), fmt_list(&scan.iter().map(|s| s.1).collect::<Vec<_>>(), 4, true), root_str));
     lap("ZR08");
 
     // ============================================================ ZR09 two-component dark matter
-    let jobs: Vec<(usize, f64)> = (0..5).flat_map(|i| [(i, 0.0), (i, 1.0)]).collect();
-    let m2: Vec<f64> = par_map(&jobs, |&(i, fc)| m_for(xis[i], M_DMDE[i], &spec, fc, &|oq: f64, oz: f64| oq + oz).unwrap_or(f64::NAN));
-    let jm: Vec<(usize, f64, f64)> = jobs.iter().zip(m2.iter()).map(|(&(i, fc), &m)| (i, fc, m)).collect();
-    let om2: Vec<(f64, f64)> = par_map(&jm, |&(i, fc, m)| {
-        if !m.is_finite() {
+    // three variants: 0 = the full system, 1 = without the zeugons made by the annihilation of quasi-particles,
+    // 2 = without the conversion (the zeugons made by annihilation included)
+    let variants = [(1.0, spec), (1.0, spec0), (0.0, spec)];
+    let jobs: Vec<(usize, usize)> = (0..5).flat_map(|i| [(i, 0), (i, 1), (i, 2)]).collect();
+    let m2: Vec<f64> = par_map(&jobs, |&(i, v)| m_for(xis[i], M_DMDE[i], &variants[v].1, variants[v].0, &|oq: f64, oz: f64| oq + oz).unwrap_or(f64::NAN));
+    let k9: Vec<usize> = (0..jobs.len()).collect();
+    let om2: Vec<(f64, f64)> = par_map(&k9, |&k| {
+        let (i, v) = jobs[k];
+        if !m2[k].is_finite() {
             return (f64::NAN, f64::NAN);
         }
-        let (oq, oz, _) = omegas(&params(m, xis[i], &spec, fc, 0.0, 0.0));
+        let (oq, oz, _) = omegas(&params(m2[k], xis[i], &variants[v].1, variants[v].0, 0.0, 0.0));
         (oq, oz)
     });
+    let pick = |v: usize| -> (Vec<f64>, Vec<(f64, f64)>) { ((0..5).map(|i| m2[3 * i + v]).collect(), (0..5).map(|i| om2[3 * i + v]).collect()) };
+    let (m_c, om_c) = pick(0);
+    let (m_ns, om_ns) = pick(1);
+    let (m_nc, om_nc) = pick(2);
     let rows9: Vec<Vec<f64>> = (0..5)
-        .map(|i| {
-            let (a, b) = (2 * i, 2 * i + 1);
-            vec![xis[i], m2[a], om2[a].0, om2[a].1, m2[a] / delta, m2[b], om2[b].0, om2[b].1, m2[b] / delta]
-        })
+        .map(|i| vec![xis[i], m_c[i], om_c[i].0, om_c[i].1, m_c[i] / delta, m_ns[i], om_ns[i].0, om_ns[i].1, m_nc[i], om_nc[i].0, om_nc[i].1])
         .collect();
-    csv(&format!("{}/data/zrelic/two_component.csv", r), "xi_h,M_noconv_GeV,Omega_qp_noconv,Omega_z_noconv,LambdaUV_noconv_GeV,M_conv_GeV,Omega_qp_conv,Omega_z_conv,LambdaUV_conv_GeV", &rows9);
+    csv(&format!("{}/data/zrelic/two_component.csv", r), "xi_h,M_full_GeV,Omega_qp_full,Omega_z_full,LambdaUV_full_GeV,M_nosource_GeV,Omega_qp_nosource,Omega_z_nosource,M_noconv_GeV,Omega_qp_noconv,Omega_z_noconv", &rows9);
     let tot_err = om2.iter().map(|(a, b)| ((a + b) / OMEGA_C_H2 - 1.0).abs()).fold(0.0, f64::max);
     let all_fin = om2.iter().all(|(a, b)| a.is_finite() && b.is_finite());
-    let m_nc: Vec<f64> = (0..5).map(|i| m2[2 * i]).collect();
-    let m_c: Vec<f64> = (0..5).map(|i| m2[2 * i + 1]).collect();
-    let rat_nc: Vec<f64> = (0..5).map(|i| m_nc[i] / mq[i]).collect();
+    let frac = |o: &[(f64, f64)]| -> Vec<f64> { o.iter().map(|(a, b)| b / (a + b)).collect() };
     let rat_c: Vec<f64> = (0..5).map(|i| m_c[i] / mq[i]).collect();
-    let fz_nc: Vec<f64> = (0..5).map(|i| om2[2 * i].1 / (om2[2 * i].0 + om2[2 * i].1)).collect();
-    let fz_c: Vec<f64> = (0..5).map(|i| om2[2 * i + 1].1 / (om2[2 * i + 1].0 + om2[2 * i + 1].1)).collect();
+    let (fz_c, fz_ns, fz_nc) = (frac(&om_c), frac(&om_ns), frac(&om_nc));
     rep.check("ZR09", all_fin && tot_err < 1e-6,
-        format!("quasi-particles and zeugons together give Omega h^2 = 0.120 (to {:.1e}) at M = {} GeV WITH the conversion (ratio to the quasi-particle-only masses {}, zeugon fraction {}), and at M = {} GeV if the conversion were absent (ratio {}, zeugon fraction {}; Lambda_UV = M/Delta = {:.4e} GeV at xi_h = 0.5)",
-            tot_err, fmt_list(&m_c, 5, true), fmt_list(&rat_c, 6, false), fmt_list(&fz_c, 3, true), fmt_list(&m_nc, 4, true), fmt_list(&rat_nc, 4, false), fmt_list(&fz_nc, 3, false), m_nc[3] / delta));
+        format!("quasi-particles and zeugons together give Omega h^2 = 0.120 (to {:.1e}) at M = {} GeV for the FULL system (the conversion and the zeugons made by the annihilation of quasi-particles; ratio to the quasi-particle-only masses {}, zeugon fraction {}; Lambda_UV = M/Delta = {:.4e} GeV at xi_h = 0.5); without the zeugons made by annihilation at M = {} GeV (zeugon fraction {}); without the conversion at M = {} GeV (zeugon fraction {})",
+            tot_err, fmt_list(&m_c, 5, true), fmt_list(&rat_c, 6, false), fmt_list(&fz_c, 4, false), m_c[3] / delta,
+            fmt_list(&m_ns, 5, true), fmt_list(&fz_ns, 4, false), fmt_list(&m_nc, 5, true), fmt_list(&fz_nc, 4, false)));
     lap("ZR09");
 
     // ============================================================ ZR10 widths of the amplitude mode and side results
@@ -1750,21 +1860,23 @@ fn main() {
         (xi_act[1], 1.0, 1.0, 0),
         (0.5, s_zp, s_zz, 1),
     ];
+    // two components: the full system (spec); quasi-particles alone: the equation of the dark-matter program (spec0)
+    let spec_of = |both: usize| if both == 1 { spec } else { spec0 };
     let m12: Vec<f64> = par_map(&jobs12, |&(xi, fc, fz, both)| {
         let res = if both == 1 {
             m_for_fz(xi, M_DMDE[3], &spec, fc, fz, &|oq: f64, oz: f64| oq + oz)
         } else {
-            m_for_fz(xi, M_DMDE[3], &spec, fc, fz, &|oq: f64, _oz: f64| oq)
+            m_for_fz(xi, M_DMDE[3], &spec0, fc, fz, &|oq: f64, _oz: f64| oq)
         };
         res.unwrap_or(f64::NAN)
     });
     let k12: Vec<usize> = (0..jobs12.len()).collect();
     let om12: Vec<(f64, f64)> = par_map(&k12, |&k| {
-        let (xi, fc, fz, _) = jobs12[k];
+        let (xi, fc, fz, both) = jobs12[k];
         if !m12[k].is_finite() {
             return (f64::NAN, f64::NAN);
         }
-        let (oq, oz, _) = omegas(&params_fz(m12[k], xi, &spec, fc, fz));
+        let (oq, oz, _) = omegas(&params_fz(m12[k], xi, &spec_of(both), fc, fz));
         (oq, oz)
     });
     let fin12 = m12.iter().all(|m| m.is_finite()) && om12.iter().all(|(a, b)| a.is_finite() && b.is_finite());
@@ -1779,7 +1891,7 @@ fn main() {
     let v12 = 1000.0 / C_KM_S;
     let kb2 = 0.5 * mb2 * v12;
     let sig_b2 = 4.0 * PI / (kb2 * kb2) * HBARC * HBARC / (mb2 * GEV_IN_G);
-    //     The zeugons are about two thirds of this dark matter, so their scattering is bounded too.  Two identical
+    //     The zeugons are most of this dark matter, so their scattering is bounded too.  Two identical
     //     zeugons (k = M_zeta v/2): the symmetrized amplitude f(theta) + f(pi - theta) is at most twice the amplitude of
     //     one partial wave, so sigma <= 16 pi/k^2 whatever the counting of the final states.  A zeugon on a
     //     quasi-particle (distinguishable particles, k = mu v with the reduced mass mu = M M_zeta/(M + M_zeta)):
@@ -1791,13 +1903,15 @@ fn main() {
     let mu_zq = mb2 * mzb2 / (mb2 + mzb2);
     let kzq = mu_zq * v12;
     let sig_zq = 4.0 * PI / (kzq * kzq) * HBARC * HBARC / (mzb2 * GEV_IN_G);
-    //     The Born transfer cross-section of zeugon exchange between two quasi-particles (Feng, Kaplinghat & Yu, PRL 104
-    //     151301, 2010), sigma_T = (8 pi alpha_eff^2/(M^2 v^4)) [ln(1 + R^2) - R^2/(1 + R^2)], R = M v/M_zeta, per unit
-    //     mass in cm^2/g; R does not depend on M, so sigma_T/M falls as 1/M^3.  At the quasi-particle-only benchmark
-    //     M_DMDE[3] it must equal, digit for digit, the value printed by the dark-energy program (check DM06).
+    //     The Born transfer cross-section of zeugon exchange between the vector charges of two quasi-particles (Feng,
+    //     Kaplinghat & Yu, PRL 104 151301, 2010), sigma_T = (8 pi alpha_V^2/(M^2 v^4)) [ln(1 + R^2) - R^2/(1 + R^2)],
+    //     alpha_V = alpha_zeta QV^2, R = M v/M_zeta, per unit mass in cm^2/g; R does not depend on M, so sigma_T/M falls
+    //     as 1/M^3.  At the quasi-particle-only benchmark M_DMDE[3] it must equal, digit for digit, the value printed by
+    //     the dark-energy program (check DM06).
+    let alpha_v = pr.g * pr.g / (4.0 * PI) * pr.qv * pr.qv;
     let born = |m: f64| -> f64 {
         let r2 = (v12 / pr.mz).powi(2);
-        8.0 * PI * ALPHA_EFF * ALPHA_EFF / (m * m * v12.powi(4)) * (r2.ln_1p() - r2 / (1.0 + r2)) / m * HBARC * HBARC / GEV_IN_G
+        8.0 * PI * alpha_v * alpha_v / (m * m * v12.powi(4)) * (r2.ln_1p() - r2 / (1.0 + r2)) / m * HBARC * HBARC / GEV_IN_G
     };
     let born_printed = dmde.split("Born sigma_T/M at 1000 km/s = ").nth(1).and_then(|t| t.split(' ').next()).unwrap_or("").to_string();
     let born_str = format!("{:.3e}", born(M_DMDE[3]));
@@ -1818,7 +1932,7 @@ fn main() {
     let ent: Vec<(f64, f64)> = (0..5)
         .map(|i| {
             let (m, ratio) = (m_c[i], G_DARK_HOT * xis[i].powi(3) / G_SM_HOT);
-            let (oq, oz) = om2[2 * i + 1];
+            let (oq, oz) = om_c[i];
             let yq = oq * rho_crit_per_h2() / (4.0 * m * s0());
             let yz = oz * rho_crit_per_h2() / (pr.mz * m * s0());
             let td = t_rec * (gs_rec * ratio).cbrt();
@@ -1835,7 +1949,7 @@ fn main() {
     let frac_max = ent.iter().map(|e| e.1).fold(0.0, f64::max);
     let ent_ok = ent.iter().all(|e| e.0.is_finite() && e.1.is_finite() && e.1 > 0.0) && frac_max < 1e-6;
     let rows12: Vec<Vec<f64>> = (0..5)
-        .map(|i| vec![(i + 1) as f64, 1.0, xis[i], 1.0, 1.0, m_c[i], om2[2 * i + 1].0, om2[2 * i + 1].1, lam_c[i], ov_c[i]])
+        .map(|i| vec![(i + 1) as f64, 1.0, xis[i], 1.0, 1.0, m_c[i], om_c[i].0, om_c[i].1, lam_c[i], ov_c[i]])
         .chain(k12.iter().map(|&k| {
             let (xi, fc, fz, both) = jobs12[k];
             vec![(k + 6) as f64, both as f64, xi, fc, fz, m12[k], om12[k].0, om12[k].1, m12[k] / delta, over(m12[k] / delta)]
@@ -1845,10 +1959,10 @@ fn main() {
     // masses grow as xi_h falls: M(0.7) < M(xi_ACT,BBN-free) < M(xi_ACT with BBN) < M(0.5)
     let order_ok = m_c[2] < m12[0] && m12[0] < m12[1] && m12[1] < m_c[3] && mq[2] < m12[2] && m12[2] < m12[3] && m12[3] < mq[3];
     rep.check("ZR12", fin12 && err12 < 1e-6 && order_ok && rho_str == rho_printed && ov_str == ov_printed && born_str == born_printed && born_b2 < 1.0 && sig_b2 < 1.0 && sig_zz < 1.0 && sig_zq < 1.0 && c_vac < 0.0 && ent_ok,
-        format!("two-component dark matter with the conversion: Lambda_UV = M/Delta = {} GeV at xi_h = 1, {:.7}, 0.7, 0.5, 0.3; the vacuum energy {:.4e} Lambda_UV^4 of the dark sector is negative and exceeds rho_DE = {} eV^4 in size by {} (rho_DE and the overshoot {} at the quasi-particle-only cutoff {:.4e} GeV of the benchmark equal the values printed by the dark-energy program: {}, {}); ACT DR6: xi_h <= {:.4} (N_eff = 2.86 +- 0.13) and {:.4} (2.89 +- 0.11 with BBN data), where quasi-particles and zeugons together give 0.120 (to {:.1e}) at M = {:.5e} and {:.5e} GeV (zeugon fraction {:.4}, {:.4}; Lambda_UV = {:.4e}, {:.4e} GeV; overshoot {:.3e}, {:.3e}) and the quasi-particles alone at M = {:.5e} and {:.5e} GeV; benchmark xi_h = 0.5: M = {:.5e} GeV, M_zeta = {:.4e} GeV, F = {:.4e} GeV, one partial wave at 1000 km/s (k = {:.4} GeV) allows sigma/M <= {:.4e} cm^2/g for two quasi-particles, for two zeugons (k = {:.4} GeV, k/M_zeta = {:.2e}; identical particles, 16 pi/k^2) sigma/M_zeta <= {:.4e} cm^2/g and for a zeugon on a quasi-particle (k = {:.4} GeV, k/M_zeta = {:.2e}; 4 pi/k^2 with the reduced mass) sigma/M_zeta <= {:.4e} cm^2/g, the Born transfer cross-section of zeugon exchange is sigma_T/M = {:.4e} cm^2/g < 1 cm^2/g (Born parameter alpha_eff M/M_zeta = {:.4}; at M = {:.5e} GeV {} cm^2/g, as printed by the dark-energy program: {}); with the zero-velocity Sommerfeld factors on both rates (S = {:.5} on the conversion, {:.5} on the pairs) the benchmark mass is {:.5e} GeV ({:.4} of the tree-level value, zeugon fraction {:.4}); when the microwave background is released (z_* = 1089.9, T = {:.4e} eV, g_s = {:.4}) the relic quasi-particles and zeugons of the five two-component solutions number at most {:.3e} times the axions and keep at most the fraction {:.3e} of the dark entropy (Sackur-Tetrode entropy at T_d; per solution {})",
+        format!("two-component dark matter (the full system: the conversion and the zeugons made by the annihilation of quasi-particles): Lambda_UV = M/Delta = {} GeV at xi_h = 1, {:.7}, 0.7, 0.5, 0.3; the vacuum energy {:.4e} Lambda_UV^4 of the dark sector is negative and exceeds rho_DE = {} eV^4 in size by {} (rho_DE and the overshoot {} at the quasi-particle-only cutoff {:.4e} GeV of the benchmark equal the values printed by the dark-energy program: {}, {}); ACT DR6: xi_h <= {:.4} (N_eff = 2.86 +- 0.13) and {:.4} (2.89 +- 0.11 with BBN data), where quasi-particles and zeugons together give 0.120 (to {:.1e}) at M = {:.5e} and {:.5e} GeV (zeugon fraction {:.4}, {:.4}; Lambda_UV = {:.4e}, {:.4e} GeV; overshoot {:.3e}, {:.3e}) and the quasi-particles alone at M = {:.5e} and {:.5e} GeV; benchmark xi_h = 0.5: M = {:.5e} GeV, M_zeta = {:.4e} GeV, F = {:.4e} GeV, one partial wave at 1000 km/s (k = {:.4} GeV) allows sigma/M <= {:.4e} cm^2/g for two quasi-particles, for two zeugons (k = {:.4} GeV, k/M_zeta = {:.2e}; identical particles, 16 pi/k^2) sigma/M_zeta <= {:.4e} cm^2/g and for a zeugon on a quasi-particle (k = {:.4} GeV, k/M_zeta = {:.2e}; 4 pi/k^2 with the reduced mass) sigma/M_zeta <= {:.4e} cm^2/g, the Born transfer cross-section of zeugon exchange between the vector charges is sigma_T/M = {:.4e} cm^2/g < 1 cm^2/g (alpha_V = alpha_zeta QV^2 = {:.6}, Born parameter alpha_V M/M_zeta = {:.4}; at M = {:.5e} GeV {} cm^2/g, as printed by the dark-energy program: {}); with the zero-velocity Sommerfeld factors on both rates (S = {:.5} on the conversion, {:.5} on the pairs) the benchmark mass is {:.5e} GeV ({:.4} of the tree-level value, zeugon fraction {:.4}); when the microwave background is released (z_* = 1089.9, T = {:.4e} eV, g_s = {:.4}) the relic quasi-particles and zeugons of the five two-component solutions number at most {:.3e} times the axions and keep at most the fraction {:.3e} of the dark entropy (Sackur-Tetrode entropy at T_d; per solution {})",
             fmt_list(&lam_c, 5, true), xis[1], c_vac, rho_str, fmt_list(&ov_c, 3, true), ov_str, lam_qb, rho_printed, ov_printed,
             xi_act[0], xi_act[1], err12, m12[0], m12[1], fz12[0], fz12[1], m12[0] / delta, m12[1] / delta, over(m12[0] / delta), over(m12[1] / delta),
-            m12[2], m12[3], mb2, pr.mz * mb2, pr.f * mb2, kb2, sig_b2, kzz, kzz / mzb2, sig_zz, kzq, kzq / mzb2, sig_zq, born_b2, ALPHA_EFF / pr.mz, M_DMDE[3], born_str, born_printed,
+            m12[2], m12[3], mb2, pr.mz * mb2, pr.f * mb2, kb2, sig_b2, kzz, kzz / mzb2, sig_zz, kzq, kzq / mzb2, sig_zq, born_b2, alpha_v, alpha_v / pr.mz, M_DMDE[3], born_str, born_printed,
             s_zp, s_zz, m12[4], m12[4] / mb2, fz12[4], t_rec * 1e9, gs_rec, nrat_max, frac_max,
             ent.iter().map(|e| format!("{:.3e}", e.1)).collect::<Vec<_>>().join(", ")));
     lap("ZR12");
@@ -1976,26 +2090,35 @@ fn main() {
     let sv_aa = 0.5 / (4.0 * 32.0 * PI) * sumsq_ann_aa(&pr, 4.0, 0.3, true);
     let (b_zz, b_za) = (sv_zz / sv_tree, sv_za / sv_tree);
     let n_zeta = 2.0 * b_zz + b_za;
-    let sv_est = PI * ALPHA_EFF * ALPHA_EFF;
+    // (h) the explicit amplitudes against the closed forms used by the freeze-out above (c_ann_closed), and their sum
+    //     against the value printed by the dark-matter program (6 digits after the point, its note DM2), digit for digit
+    let dev_closed = [(sv_tt / ann[0] - 1.0).abs(), (sv_tl / ann[1] - 1.0).abs(), (sv_za / ann[2] - 1.0).abs(), (sv_tree / c_ann - 1.0).abs()]
+        .iter().fold(0.0f64, |a, &b| a.max(b));
+    let c_ann_printed = dmde.split("c_ann = ").nth(1).and_then(|t| t.split(' ').next()).unwrap_or("").to_string();
+    let c_ann_str = format!("{:.6}", sv_tree);
+    // (i) the estimate pi (2 alpha_zeta)^2/M^2, alpha_zeta = g^2/(4 pi) (in set A 2 alpha_zeta = 0.15 pi = pi lambda),
+    //     and the quasi-particles alone at the benchmark xi_h = 0.5: the mass that gives Omega h^2 = 0.120 with the
+    //     threshold value of the tree level (must reproduce the benchmark of the dark-matter program) and with the
+    //     estimate (no zeugons made by annihilation in either)
+    let alpha_z = pr.g * pr.g / (4.0 * PI);
+    let sv_est = PI * (2.0 * alpha_z).powi(2);
     let x15 = sv_tree / sv_est;
-    // (h) the quasi-particles alone at the benchmark xi_h = 0.5: the mass that gives Omega h^2 = 0.120 with the estimate
-    //     (must reproduce the benchmark) and with the threshold value of the tree level
     let m_sv = |fsv: f64| -> Result<f64, String> {
         let g = |lm: f64| {
-            let mut p = params(lm.exp(), xis[3], &spec, 0.0, 0.0, 0.0);
+            let mut p = params(lm.exp(), xis[3], &spec0, 0.0, 0.0, 0.0);
             p[P_SVQ] *= fsv;
             (omegas(&p).0 / OMEGA_C_H2).ln()
         };
         root_illinois(g, (0.1 * M_DMDE[3]).ln(), (10.0 * M_DMDE[3]).ln(), 1e-11, 1e-9).map(|(lm, _)| lm.exp())
     };
-    let mb_est = m_sv(1.0).unwrap_or(f64::NAN);
-    let mb_tree = m_sv(x15).unwrap_or(f64::NAN);
+    let mb_tree = m_sv(1.0).unwrap_or(f64::NAN);
+    let mb_est = m_sv(1.0 / x15).unwrap_or(f64::NAN);
     rep.check("ZR15", qed_dev < 1e-5 && ward_v < 1e-10 && cross < 1e-12 && ward_a < 1e-11 && deriv < 1e-12 && rot < 1e-12 && sch < 1e-12
-        && sv_aa.abs() < 1e-12 * sv_tree
-        && (mb_est / M_DMDE[3] - 1.0).abs() < 2e-5 && mb_tree.is_finite(),
-        format!("annihilation of the quasi-particles at tree level (units of M): a vector boson of mass 1e-3 M with QV = 1, QA = 0 gives at threshold sigma v = {:.8} pi alpha^2/M^2 (two photons: pi alpha^2/M^2); with QA = 0 the polarization e1 -> k1 gives zero between on-shell spinors to {:.1e}; the matrix of zeta a equals the crossed conversion matrix to {:.1e} and obeys the crossed Ward identity of ZR03 (e -> -k1/M_z gives the eaten phase) to {:.1e}; the amplitude of a a with the pseudoscalar coupling and its contact vertex equals the one with the derivative coupling (d_mu a/(2F)) Psibar gamma^mu gamma5 Psi to {:.1e}; at threshold the summed |M|^2 depends on the direction of the final state by {:.1e} and on the masses of sigma and chi by {:.1e}; threshold sigma v: Psi Psibar -> zeta zeta {:.6}/M^2 (two transverse zeugons {:.6}, one transverse and one longitudinal {:.6}, two longitudinal {:.1e}), Psi Psibar -> zeta a {:.6}/M^2 (transverse zeugon {:.6}, longitudinal {:.1e}), Psi Psibar -> a a {:.1e}/M^2; together {:.6}/M^2 = {:.4} times the estimate pi alpha_eff^2/M^2 = {:.6}/M^2 (alpha_eff = 0.15 pi); in units of the cutoff {:.5}; fractions {:.4} (zeta zeta) and {:.4} (zeta a), so {:.4} zeugons per annihilation at rest; quasi-particles alone at xi_h = 0.5: Omega h^2 = 0.120 at M = {:.5e} GeV with the estimate (benchmark {:.5e}) and at M = {:.5e} GeV with the threshold value of the tree level ({:.4} times)",
-            sv_qed / (PI * a_qed * a_qed), ward_v, cross, ward_a, deriv, rot, sch, sv_zz, sv_tt, sv_tl, sv_ll, sv_za, sv_zat, sv_zal, sv_aa, sv_tree, x15, sv_est,
-            sv_tree / (delta * delta), b_zz, b_za, n_zeta, mb_est, M_DMDE[3], mb_tree, mb_tree / mb_est));
+        && sv_aa.abs() < 1e-12 * sv_tree && dev_closed < 1e-10 && c_ann_str == c_ann_printed
+        && (mb_tree / M_DMDE[3] - 1.0).abs() < 2e-5 && mb_est.is_finite(),
+        format!("annihilation of the quasi-particles at tree level (units of M): a vector boson of mass 1e-3 M with QV = 1, QA = 0 gives at threshold sigma v = {:.8} pi alpha^2/M^2 (two photons: pi alpha^2/M^2); with QA = 0 the polarization e1 -> k1 gives zero between on-shell spinors to {:.1e}; the matrix of zeta a equals the crossed conversion matrix to {:.1e} and obeys the crossed Ward identity of ZR03 (e -> -k1/M_z gives the eaten phase) to {:.1e}; the amplitude of a a with the pseudoscalar coupling and its contact vertex equals the one with the derivative coupling (d_mu a/(2F)) Psibar gamma^mu gamma5 Psi to {:.1e}; at threshold the summed |M|^2 depends on the direction of the final state by {:.1e} and on the masses of sigma and chi by {:.1e}; threshold sigma v: Psi Psibar -> zeta zeta {:.6}/M^2 (two transverse zeugons {:.6}, one transverse and one longitudinal {:.6}, two longitudinal {:.1e}), Psi Psibar -> zeta a {:.6}/M^2 (transverse zeugon {:.6}, longitudinal {:.1e}), Psi Psibar -> a a {:.1e}/M^2; together c_ann = {}/M^2 (the dark-matter program prints {}); the closed forms agree with the explicit amplitudes to {:.1e}; {:.4} times the estimate pi (2 alpha_zeta)^2/M^2 = {:.6}/M^2 (2 alpha_zeta/(0.15 pi) - 1 = {:.1e}); in units of the cutoff {:.5}; fractions {:.4} (zeta zeta) and {:.4} (zeta a), so {:.4} zeugons per annihilation at rest; quasi-particles alone at xi_h = 0.5: Omega h^2 = 0.120 at M = {:.5e} GeV with the threshold value of the tree level (benchmark {:.5e}) and at M = {:.5e} GeV with the estimate (ratio {:.4})",
+            sv_qed / (PI * a_qed * a_qed), ward_v, cross, ward_a, deriv, rot, sch, sv_zz, sv_tt, sv_tl, sv_ll, sv_za, sv_zat, sv_zal, sv_aa, c_ann_str, c_ann_printed,
+            dev_closed, x15, sv_est, 2.0 * alpha_z / (0.15 * PI) - 1.0, sv_tree / (delta * delta), b_zz, b_za, n_zeta, mb_tree, M_DMDE[3], mb_est, mb_tree / mb_est));
     lap("ZR15");
 
     rep.note(format!("# freeze-out integrations: {} in all, {} needed a relative tolerance looser than 1e-10", N_SOLVE.load(std::sync::atomic::Ordering::Relaxed), N_LOOSE.load(std::sync::atomic::Ordering::Relaxed)));

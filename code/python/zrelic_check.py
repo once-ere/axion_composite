@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""zrelic_check.py -- PROJECT axion_composite, revision 6 of Stage 4 (dark matter): independent check, standard
-library only, of the relic density of the stable zeugon in the quasi-particle scenario.
+"""zrelic_check.py -- PROJECT axion_composite, revision 8 of Stage 4 (dark matter): independent check, standard
+library only, of the relic densities of the quasi-particles and of the stable zeugon in the scenario of a dark sector
+that was once hot.
 
 WHAT IS CHECKED.  The Rust program zrelic computes the two tree-level processes that remove zeugons once the dark
 sector is colder than their mass (annihilation zeta zeta -> a a and conversion zeta Psi -> Psi a on the relic
-quasi-particles), their thermal averages, the widths of the amplitude mode and the Sommerfeld factors, and then solves
-the Boltzmann equations with CVODE.  This program recomputes everything that needs no differential equation, with
+quasi-particles), the process that makes them (annihilation of the quasi-particles, Psi Psibar -> zeta zeta and
+-> zeta a), their thermal averages, the widths of the amplitude modes and the Sommerfeld factors, and then solves the
+Boltzmann equations with CVODE.  This program recomputes everything that needs no differential equation, with
 methods that share no code and, where possible, no algorithm with the Rust program:
 
     Rust                                          this program
@@ -92,7 +94,11 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/zrelic_python.txt)
            limit pi alpha^2/M^2; at threshold the result does not depend on the direction of the final state; the
            matrix of zeta a equals the crossed conversion matrix of ZR03-py; Psi Psibar -> a a with the pseudoscalar
            coupling and its contact vertex equals the derivative coupling, and is zero at threshold; sigma v at
-           threshold, the fractions of the two channels and the zeugons per annihilation against Rust.
+           threshold against the closed forms used by the Boltzmann equations,
+             zeta zeta: g^4 (1 - r)^{3/2} (QV^2 + QA^2)^2/(4 pi (2 - r)^2) + 2 g^4 (1 - r)^{5/2} QV^2 QA^2/(pi r (2 - r)^2),
+             zeta a:    g^2 y^2 QV^2 (4 - r)/(32 pi),   r = M_z^2/M^2,
+           and against Rust; the ratio to the estimate pi (2 alpha_zeta)^2/M^2; the fractions of the two channels and
+           the zeugons per annihilation against Rust.
 CITED INPUTS: K_n(x) = [sqrt(pi) (x/2)^n/Gamma(n + 1/2)] Int_1^oo e^(-x t)(t^2 - 1)^(n - 1/2) dt, the Wronskian
   I_n K_(n+1) + I_(n+1) K_n = 1/x, the series of I_n and the asymptotic series of K_n (Abramowitz & Stegun, Handbook of
   Mathematical Functions, 1964, 9.6.23, 9.6.15, 9.6.10, 9.7.2); Dirac spinors in the chiral representation (Peskin &
@@ -921,7 +927,13 @@ sza = [ann_sumsq(4.0, c, PAR, "za")[0] for c in (0.3, -0.8, 0.7)]
 iso15 = max(abs(v / szz[0] - 1) for v in szz) + max(abs(v / sza[0] - 1) for v in sza)
 sv_zz15 = math.sqrt(1 - MZ * MZ) * szz[0] / 4 * 0.5 / (32 * math.pi)
 sv_za15 = (4 - MZ * MZ) / 4 * sza[0] / 4 / (32 * math.pi)
-sv_est15 = math.pi * (0.15 * math.pi) ** 2
+# the estimate pi (2 alpha_zeta)^2/M^2, alpha_zeta = g^2/(4 pi), and the closed forms used by the Boltzmann equations
+sv_est15 = math.pi * (2 * G * G / (4 * math.pi)) ** 2
+r15 = MZ * MZ
+cf_zz15 = (G ** 4 * (1 - r15) ** 1.5 * (QV * QV + QA * QA) ** 2 / (4 * math.pi * (2 - r15) ** 2)
+           + 2 * G ** 4 * (1 - r15) ** 2.5 * QV * QV * QA * QA / (math.pi * r15 * (2 - r15) ** 2))
+cf_za15 = G * G * Y * Y * QV * QV * (4 - r15) / (32 * math.pi)
+dev_cf15 = max(abs(sv_zz15 / cf_zz15 - 1), abs(sv_za15 / cf_za15 - 1))
 # crossing: away from threshold, vbar(p2) Gamma u(p1) of zeta a equals the conversion matrix of ZR03-py with
 # zeta(p1) -> zeta(-k1) and ubar(p3) -> vbar(p2), summed over spins and polarizations (tree-level propagators)
 cross15 = 0.0
@@ -975,27 +987,29 @@ r15f = re.search(r"fractions ([0-9.]+) \(zeta zeta\) and ([0-9.]+) \(zeta a\), s
 r15 = {k: re.search(pat, REP).group(1) for k, pat in (
     ("zz", r"threshold sigma v: Psi Psibar -> zeta zeta ([0-9.]+)/M\^2"),
     ("za", r"Psi Psibar -> zeta a ([0-9.]+)/M\^2"),
-    ("tot", r"together ([0-9.]+)/M\^2 = ([0-9.]+) times the estimate"),
-    ("x", r"/M\^2 = ([0-9.]+) times the estimate"))}
+    ("tot", r"together c_ann = ([0-9.]+)/M\^2"),
+    ("x", r"; ([0-9.]+) times the estimate"))}
 dec_ok = lambda val, txt: abs(val - float(txt)) <= 0.51 * 10 ** -len(txt.split(".")[1])
 ok15 = (dec_ok(sv_zz15, r15["zz"]) and dec_ok(sv_za15, r15["za"]) and dec_ok(sv_zz15 + sv_za15, r15["tot"])
         and dec_ok((sv_zz15 + sv_za15) / sv_est15, r15["x"]) and dec_ok(b_zz15, r15f[0]) and dec_ok(1 - b_zz15, r15f[1])
         and dec_ok(n_zeta15, r15f[2]))
 check("ZR15-py", abs(qed15 - 1) < 1e-5 and iso15 < 1e-12 and cross15 < 1e-12 and deriv15 < 1e-12
-      and sv_aa15 < 1e-12 * (sv_zz15 + sv_za15) and ok15,
+      and sv_aa15 < 1e-12 * (sv_zz15 + sv_za15) and dev_cf15 < 1e-12 and ok15,
       f"annihilation of the quasi-particles at tree level with explicit u, v spinors and covariant polarization sums: "
       f"two-photon limit (QV = 1, QA = 0, mass 1e-3 M) sigma v = {qed15:.8f} pi alpha^2/M^2; at threshold the summed "
       f"|M|^2 depends on the direction of the final state by {iso15:.1e}; the zeta a matrix equals the crossed "
       f"conversion matrix to {cross15:.1e}; the a a amplitudes with the pseudoscalar coupling and its contact vertex "
       f"equal those with the derivative coupling to {deriv15:.1e}; threshold sigma v: zeta zeta {sv_zz15:.7f}/M^2, "
-      f"zeta a {sv_za15:.7f}/M^2, a a {sv_aa15:.1e}/M^2, together {sv_zz15 + sv_za15:.7f}/M^2 = "
-      f"{(sv_zz15 + sv_za15) / sv_est15:.5f} times pi alpha_eff^2/M^2 = {sv_est15:.7f}/M^2; fractions {b_zz15:.5f} and "
+      f"zeta a {sv_za15:.7f}/M^2, a a {sv_aa15:.1e}/M^2 (the closed forms agree to {dev_cf15:.1e}), together "
+      f"c_ann = {sv_zz15 + sv_za15:.7f}/M^2 = {(sv_zz15 + sv_za15) / sv_est15:.5f} times the estimate "
+      f"pi (2 alpha_zeta)^2/M^2 = {sv_est15:.7f}/M^2; fractions {b_zz15:.5f} and "
       f"{1 - b_zz15:.5f}, {n_zeta15:.5f} zeugons per annihilation (Rust {r15['zz']}, {r15['za']}, {r15['tot']}, "
       f"{r15['x']}; {', '.join(r15f)})")
 
 OUT.append(f"# timing: ZR01-ZR03 {t_zr03:.1f} s, ZR04 {t_zr04 - t_zr03:.1f} s, total {time.time() - T_START:.1f} s")
 OUT.append(f"# SUMMARY {NPASS} PASS, {NFAIL} FAIL")
 with open(os.path.join(ROOT, "reports", "zrelic_python.txt"), "w") as fh:
-    fh.write("# zrelic_check.py (Python, standard library) -- revision 6 of Stage 4, relic density of the zeugon\n"
+    fh.write("# zrelic_check.py (Python, standard library) -- revision 8 of Stage 4, relic densities of the "
+             "quasi-particles and of the zeugon\n"
              + "\n".join(OUT) + "\n")
 print("\n".join(OUT))
