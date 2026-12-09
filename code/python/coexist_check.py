@@ -23,11 +23,16 @@ EQUATIONS (rainbow CJT; X = (Delta, m_1, m_2) at each momentum):
   energy V = (1/16 pi^2) Int [-L + (1/2)(Delta L_Delta + m_1 L_1 + m_2 L_2)].
   Dbar(p,k;M^2) = <1/((p-k)^2 + M^2)>, <f> = (2/pi) Int_0^pi dtheta sin^2(theta) f.
 
-THE ZEUGON MASS: a vacuum with a pair condensate has the zeugon mass of the Higgs relation M^2 = 2 pi^2 lambda F^2; this
-program takes M from the Rust file for the paired vacuum of each set and gauge, solves at that M, and checks that the
-Higgs relation holds with ITS OWN pair amplitude (F^2 from the Pagels-Stokar formula, the derivative of Delta taken by
-differentiating the Lagrange interpolant of each panel).  A start that ends without a pair condensate is solved again
-with a massless zeugon.  A start that ended with both a condensate and a mass would be reported as a coexistence vacuum.
+THE ZEUGON MASS: a vacuum with a pair condensate has the zeugon mass of the Higgs relation M^2 = 2 pi^2 lambda F^2.  This
+program finds that mass ITSELF, without the Rust values: for each set and gauge it solves the pure paired vacuum (start
+(0.3, 0, 0)) at a trial M^2 (first guess 0.005), computes F^2 of its own pair amplitude with the Pagels-Stokar formula
+(the derivative of Delta from the Lagrange interpolant of each panel), and adjusts M^2 by the secant method until
+M^2 = 2 pi^2 lambda F^2 to 1e-8 (the kernel is recomputed at every M^2).  If the pair amplitude dies at the first
+trial mass, it is tried at M = 0; a set and gauge without a pure paired vacuum has none.  Every start with a pair
+amplitude is then solved at this mass; a start that ends without a pair condensate is solved again with a massless
+zeugon.  The Higgs relation is therefore imposed on the paired vacuum only: a coexistence vacuum would need its own
+mass (assumption AS-COEXF of the documents fixes it from the pair amplitude alone), so a start that reached one would
+be reported as a coexistence state at the paired mass.  CC04 compares the mass with Rust.
 
 GRID: t = ln k^2 in [-23, 0], 14 panels of 8 Gauss-Legendre nodes (Rust: [-40, 0], 400 nodes).
 
@@ -39,7 +44,8 @@ CHECKS (lines "CHECK <id> PASS|FAIL ..." in reports/coexist_python.txt):
         set and gauge
   CC03  no coexistence vacuum is reached from any start, in any set or gauge (the negative claim)
   CC04  every distinct vacuum: the values at zero momentum and the energy agree with Rust (tolerances 1e-4 and 1e-3,
-        fixed before the run), and for paired vacua the Higgs relation holds with the Python pair amplitude (1e-3)
+        fixed before the run), and for paired vacua the zeugon mass found here from the Higgs relation agrees with
+        Rust (1e-3)
   CC05  the lowest vacuum of each set and gauge is the one Rust finds, and it is a local minimum (largest eigenvalue of
         the linearized map below one, by power iteration)
 RUN: python3 code/python/coexist_check.py   (a few minutes; uses the cores of the machine)
@@ -388,15 +394,47 @@ def main():
           "m_1/(k^2+m_1^2) in the pure limits (%.1e); the angular Dbar equals 1/max(p^2,k^2) (M = 0) and 1/(k^2+M^2) "
           "(p = 0) (%.1e)" % (e1, e1s, e1k))
 
-    # the zeugon mass of the paired vacuum of each set and gauge, from the Rust file
-    m2p = {}
-    for r in rust:
-        if int(r[6]) == 1:
-            m2p[(int(r[1]), 0 if r[2] == 1.0 else 1)] = r[10] ** 2
     with Pool() as pool:
         kern = {0.0: kernel(pool, 0.0)}
-        for m2 in sorted(set(m2p.values())):
-            kern[m2] = kernel(pool, m2)
+        # the zeugon mass of the paired vacuum of each set and gauge, from the Higgs relation (secant method on M^2)
+        m2p, higgs_txt = {}, []
+        for si in range(3):
+            for gi in range(2):
+                _, kappa, lam = SETS[si]
+                lk = GAUGES[gi][1] * lam
+                xs = [[0.3] * N, [0.0] * N, [0.0] * N]
+
+                def g_of(m2, xs):
+                    if m2 not in kern:
+                        kern[m2] = kernel(pool, m2)
+                    x, _, _ = picard(kern[m2], kappa, lk, xs)
+                    return x, 2.0 * PI2 * lam * f2_ps(x) - m2
+
+                a = 0.005
+                xa, fa = g_of(a, xs)
+                if max(abs(v) for v in xa[0]) < 1e-12:  # no pair amplitude at the trial mass: try M = 0
+                    x0, _ = g_of(0.0, xs)
+                    if max(abs(v) for v in x0[0]) < 1e-12:
+                        higgs_txt.append("%s %s: no paired vacuum" % (SETS[si][0], GAUGES[gi][0]))
+                        continue
+                    xa, a = x0, 0.0
+                    fa = 2.0 * PI2 * lam * f2_ps(xa)
+                b = max(a + fa, 1e-12)
+                xb, fb = g_of(b, xa)
+                for _ in range(30):
+                    if abs(fb) <= 1e-8 * b or fb == fa:
+                        break
+                    c = max(b - fb * (b - a) / (fb - fa), 1e-14)
+                    a, fa, xa = b, fb, xb
+                    b = c
+                    xb, fb = g_of(b, xa)
+                if max(abs(v) for v in xb[0]) < 1e-12:
+                    higgs_txt.append("%s %s: the pair amplitude dies at the Higgs mass" % (SETS[si][0], GAUGES[gi][0]))
+                    continue
+                m2p[(si, gi)] = b
+                higgs_txt.append("%s %s: M_zeta = %.6e (Higgs relation to %.1e)" % (SETS[si][0], GAUGES[gi][0],
+                                                                                    math.sqrt(b), abs(fb) / b))
+        note("# zeugon mass of the paired vacuum found by this program: " + "; ".join(higgs_txt))
         jobs = []
         for si in range(3):
             for gi in range(2):
@@ -466,13 +504,13 @@ def main():
             worst_a, worst_v = max(worst_a, da), max(worst_v, dv)
             hz = ""
             if o["kind"] == 1:
-                h = abs(2.0 * PI2 * SETS[si][2] * o["f2"] / o["m2"] - 1.0)
+                h = abs(math.sqrt(o["m2"]) / r[10] - 1.0)
                 worst_h = max(worst_h, h)
-                hz = ", Higgs relation %.1e" % h
+                hz = ", zeugon mass %.1e" % h
             txt.append("%s %s %s: values %.1e, V %.1e%s" % (SETS[si][0], GAUGES[gi][0][0], KINDS[o["kind"]], da, dv, hz))
     check("CC04-py", worst_a < 1e-4 and worst_v < 1e-3 and worst_h < 1e-3,
           "every distinct vacuum against Rust (relative differences of the values at zero momentum and of V; for paired "
-          "vacua the Higgs relation M^2 = 2 pi^2 lambda F^2 with the Python pair amplitude): %s; largest %.1e, %.1e, %.1e"
+          "vacua the zeugon mass that this program finds from the Higgs relation M^2 = 2 pi^2 lambda F^2): %s; largest %.1e, %.1e, %.1e"
           % ("; ".join(txt), worst_a, worst_v, worst_h))
 
     # CC05 the lowest vacuum

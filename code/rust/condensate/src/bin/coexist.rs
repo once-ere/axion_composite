@@ -14,7 +14,9 @@
 //! THE EQUATIONS (the same as in the header of masschannel.rs, here solved at finite size)
 //!   With the pair amplitude Delta and Dirac masses m_1, m_2 the fermion determinant per Euclidean momentum k is
 //!       P = a^2 - d^2/4 - Delta^2 D^2,   a = k^2 + Delta^2 + (m_1^2 + m_2^2)/2,   d = m_1^2 - m_2^2,   D = m_1 - m_2,
-//!   and L = 2 ln(P/k^4) is the one-loop logarithm (relative to the massless value).  The rainbow CJT equations are
+//!   and L = 2 ln(P/k^4) is the one-loop logarithm (relative to the massless value).  The program evaluates P in the
+//!   equal form k^4 + k^2 (2 Delta^2 + m_1^2 + m_2^2) + (Delta^2 + m_1 m_2)^2, which has no cancellation; the form above
+//!   loses its digits when k^2 and Delta^2 + m_1 m_2 are both small compared with the squared masses.  The rainbow CJT equations are
 //!       Delta(p) = Int dk^2 k^2 [kappa + lam_k Dbar(p,k;M^2)] S_D(k),     S_D = (1/8) dL/dDelta = P_Delta/(4P),
 //!       m_1(p)   = Int dk^2 k^2 [2 lam_k Dbar(p,k;M^2)]          S_1(k),     S_1 = (1/4) dL/dm_1  = P_1/(2P),
 //!       m_2(p)   = Int dk^2 k^2 [(lam_k/2) Dbar(p,k;M^2)]        S_2(k),     S_2 = (1/4) dL/dm_2  = P_2/(2P),
@@ -36,7 +38,7 @@
 //! STABILITY
 //!   A solution is a local minimum of the CJT functional when the largest eigenvalue mu of the linearized map
 //!   T = K dS/dX (the derivative of the right-hand sides with respect to (Delta, m_1, m_2), at fixed zeugon mass) is below
-//!   one, as in MC07 of masschannel.rs.  At a paired solution (m = 0) T is block diagonal and its mass block is the MC07
+//!   one, as in MC07 of masschannel.rs.  This is a linear test, at fixed zeugon mass, within the ansatz (Delta, m_1, m_2).  At a paired solution (m = 0) T is block diagonal and its mass block is the MC07
 //!   operator, so mu = max(mu_pair, mu_mass).
 //!
 //! QUADRATURE
@@ -53,7 +55,8 @@
 //!        block (MC07) and the pure mass phase (m(0), V) of masschannel.rs are reproduced;
 //!   CX03 at every solution the functional F above equals the energy formula and is stationary along the solution's own
 //!        direction;
-//!   CX04 every solve converged (Newton residual below 1e-12 of the size of the solution, Higgs relation to 1e-9);
+//!   CX04 every polished solve converged (Newton residual below 1e-12 of the size of the solution, Higgs relation to 1e-9);
+//!        a start whose Picard state matches an earlier solution to 1e-3 is listed with that solution and marked;
 //!   CX05 every distinct solution, with its kind (normal, paired, mass, coexistence), energy and stability;
 //!   CX06 the lowest vacuum of each set and gauge, resolved against the grid change;
 //!   CX07 grid study: every quantity on 400 nodes against 320 nodes (criterion < 1e-2, fixed before the run).
@@ -502,6 +505,8 @@ struct Sol {
     conv: bool,
     res: f64,
     x: Vec<f64>,
+    /// for a start whose Picard state matched an earlier solution: (that start, relative distance at zero momentum)
+    reused: Option<(usize, f64)>,
 }
 const KINDS: [&str; 4] = ["normal", "paired", "mass", "coexistence"];
 fn kind_of(a0: &[f64; 3]) -> usize {
@@ -591,7 +596,7 @@ fn polish(g: &LogGrid, npan: usize, kappa: f64, lam: f64, lk: f64, x: Vec<f64>, 
     let at0 = pr.at0(&xs);
     let v = pr.energy(&xs);
     let (mu, mu_res) = top_eig(&pr.tmat(&xs));
-    Sol { start, kind: kind_of(&at0), at0, m2z, v, mu, mu_res, conv, res, x: xs }
+    Sol { start, kind: kind_of(&at0), at0, m2z, v, mu, mu_res, conv, res, x: xs, reused: None }
 }
 
 /// the starting points (constant profiles) (Delta, m_1, m_2); the last two are the pure mass phase and the normal vacuum
@@ -628,6 +633,9 @@ fn case(g: &LogGrid, npan: usize, kappa: f64, lam: f64, gf: f64) -> (Vec<Sol>, V
         let k0 = kind_of(&a0);
         if let Some(f) = found.iter().find(|f| same(&f.at0, f.kind, &a0, k0, 1e-3)) {
             let mut s = f.clone();
+            let sc = (0..3).map(|c| a0[c].abs().max(f.at0[c].abs())).fold(1e-12, f64::max);
+            let dist = (0..3).map(|c| (a0[c].abs() - f.at0[c].abs()).abs()).fold(0.0, f64::max) / sc;
+            s.reused = Some((f.start, dist));
             s.start = si;
             sols.push(s);
             continue;
@@ -638,7 +646,7 @@ fn case(g: &LogGrid, npan: usize, kappa: f64, lam: f64, gf: f64) -> (Vec<Sol>, V
         }
         sols.push(s);
     }
-    found.sort_by(|a, b| a.v.partial_cmp(&b.v).unwrap());
+    found.sort_by(|a, b| a.v.total_cmp(&b.v));
     (sols, found)
 }
 
@@ -663,8 +671,12 @@ fn run(npan: usize, results: Vec<(usize, usize, (Vec<Sol>, Vec<Sol>))>) -> RunOu
         for s in &sols {
             conv &= s.conv;
             rep.note(format!(
-                "SOLUTION set {} {:7} start {}: {:11} Delta(0) = {:.6e}, m1(0) = {:.6e}, m2(0) = {:.6e}, M_zeta = {:.5e}, V = {:.8e}, mu = {:.5} (eigen-residual {:.1e}), converged {} (residual {:.1e})",
-                SETS[si].0, GAUGES[gi].0, s.start, KINDS[s.kind], s.at0[0], s.at0[1], s.at0[2], s.m2z.sqrt(), s.v, s.mu, s.mu_res, s.conv, s.res
+                "SOLUTION set {} {:7} start {}: {:11} Delta(0) = {:.6e}, m1(0) = {:.6e}, m2(0) = {:.6e}, M_zeta = {:.5e}, V = {:.8e}, mu = {:.5} (eigen-residual {:.1e}), converged {} (residual {:.1e}){}",
+                SETS[si].0, GAUGES[gi].0, s.start, KINDS[s.kind], s.at0[0], s.at0[1], s.at0[2], s.m2z.sqrt(), s.v, s.mu, s.mu_res, s.conv, s.res,
+                match s.reused {
+                    Some((k, d)) => format!("; not polished: its Picard state is within {:.1e} (relative, at zero momentum) of the solution of start {}, whose values are listed", d, k),
+                    None => String::new(),
+                }
             ));
             rows.push(vec![nn as f64, si as f64, GAUGES[gi].1, SETS[si].1, SETS[si].2, s.start as f64, s.kind as f64, s.at0[0], s.at0[1], s.at0[2], s.m2z.sqrt(), s.v, s.mu, if s.conv { 1.0 } else { 0.0 }]);
         }
@@ -825,7 +837,7 @@ fn main() {
 
     // ------------------------------------------------ CX04 convergence
     rep.check("CX04-rs", fine.conv && coarse.conv,
-        format!("every solve converged (Newton residual below 1e-12 of the size of the solution, Higgs relation to 1e-9): production grid {}, coarse grid {}", fine.conv, coarse.conv));
+        format!("every polished solve converged (Newton residual below 1e-12 of the size of the solution, Higgs relation to 1e-9); a start whose damped Picard state lies within 1e-3 of an earlier solution is not polished again and is listed with that solution (its SOLUTION line says so): production grid {}, coarse grid {}", fine.conv, coarse.conv));
 
     // ------------------------------------------------ CX05 the solutions
     let mut t05 = Vec::new();
