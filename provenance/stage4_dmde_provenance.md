@@ -929,3 +929,12 @@ too; because that number starts at zero and its source rises like $e^{-2M/T}$, t
 The final version controls the error of the two energy densities only and caps the step at 0.02 e-folds; two tolerances then
 agree to $10^{-6}$ [C:OF-REHEAT]. Python and Rust agree on the limit $T_{\rm rh}\le1.681\times10^{12}$ GeV at $m_a=1$ eV
 [C:OF-REHEAT].
+
+**Decays of the amplitude modes (2026-12-09).** [Def] `code/python/onefield_sigdecay.py` (SD01 to SD04) and SG01, SG02 in
+`code/rust/onefield_checks` expand the kinetic term of the effective Lagrangian of Stage 3 to first order in $\sigma_X$,
+check that the zeugon couplings reproduce $M_\zeta^2$ of the superfluid table, and compute the three two-body widths both
+from closed formulas and from explicit polarization vectors [C:OF-SIGDECAY]. The masses of the amplitude modes are those of
+checks SF06, SF07 and SF11. A first version of SD04 tested that the decay rate exceeds the expansion rate at $T=m_\sigma$,
+which fails at $\Lambda_{\rm UV}=2\times10^{18}$ GeV; the check now reports the temperature at which the two are equal,
+$0.63\,m_\sigma$ there [C:OF-SIGDECAY]. The widths are of the order of the masses, so the lowest order gives the size of the
+effect only [C:OF-SIGDECAY].

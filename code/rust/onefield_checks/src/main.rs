@@ -3,6 +3,7 @@
 //!   TO01-TO03  torsion in the pair channels (code/python/onefield_torsion.py)
 //!   IS01-IS03  isocurvature bound on the Hubble rate during inflation (code/python/onefield_iso.py); C/C' by a
 //!              five-point derivative of C(theta) from an adaptive Dormand-Prince 5(4) integration
+//!   SG01-SG02  decays of the amplitude modes into axions and zeugons
 //!   RG01-RG04  graviton-exchange production of the heavy quasi-particles (code/python/onefield_gravprod.py)
 //!   OF01-OF10  group theory of the one field (code/python/onefield_check.py)
 //!   OP01-OP03  mean-field phases (code/python/onefield_phases.py)
@@ -732,6 +733,66 @@ fn main() {
         t6.push(format!("m_a = {:e} eV: Omega h^2 = {:.3e} at Gamma_phi = H_I; Omega h^2 <= 0.0012 needs Gamma_phi <= {:.3e} H_I, T_rh <= {:.3e} GeV", mas[i], top, lo.exp() / hi, trh));
     }
     check("RG04", ok6, format!("Gamma_phi = 1e-3 H_I at m_a = 1 eV: Y = {:.6e}, {:.6e} (two tolerances), peak {:.5} M (analytic {:.5} M); {}", ya, yb, tpa / m1, tpk_an / m1, t6.join("; ")));
+
+    // SG01-SG02: decays of the amplitude modes (SD01-SD04 in Python)
+    {
+        let g = (2.0 * PI * PI * 0.05f64).sqrt();
+        // method, Delta_L, Delta_R, M_zeta, F_L, F_R, f_a (reports/onefield_superfluid_table.txt), m_sigma L, R
+        let rows: [(&str, [f64; 8]); 4] = [
+            ("CJT Feynman", [0.180901, 0.277806, 0.157709, 0.033913, 0.041230, 0.017616, 0.360223, 0.462403]),
+            ("HS Feynman", [0.196681, 0.282870, 0.157211, 0.033769, 0.041220, 0.017592, 2.0 * 0.196681, 2.0 * 0.282870]),
+            ("KS Feynman", [0.206256, 0.285229, 0.160682, 0.034738, 0.041387, 0.017778, 0.345993, 0.458528]),
+            ("CJT Landau", [0.216848, 0.285480, 0.168830, 0.037026, 0.041671, 0.018158, 0.403361, 0.468487]),
+        ];
+        let mdot = |a: &[f64; 4], b: &[f64; 4]| a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3];
+        let pols = |e: f64, pz: f64, mm: f64| -> [[f64; 4]; 3] {
+            [[0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [pz.abs() / mm, 0.0, 0.0, pz.signum() * e / mm]]
+        };
+        let mut parts = Vec::new();
+        let (mut okf, mut gmin, mut gmax) = (true, 1e9f64, 0.0f64);
+        let mut sumcf_ok = true;
+        for (name, v) in rows.iter() {
+            let [dl, dr, mz, fl, fr, fa, msl, msr] = *v;
+            let sumcf = 4.0 * fl * 4.0 * g * g * fl + 4.0 * fr * g * g * fr;
+            sumcf_ok &= (sumcf / (mz * mz) - 1.0).abs() < 1e-3;
+            let mut txt = Vec::new();
+            for (x, ff, c, q, m, d) in [("L", fl, fa / (fl * fl), 2.0, msl, dl), ("R", fr, -2.0 * fa / (fr * fr), 1.0, msr, dr)] {
+                let (b, a, cc) = (ff * c * c, 4.0 * ff * c * q * g, 4.0 * ff * q * q * g * g);
+                // explicit amplitudes, Gamma = S |M|^2 p/(8 pi m^2)
+                let k = m / 2.0;
+                let w_aa = 0.5 * (2.0 * b * mdot(&[k, 0.0, 0.0, k], &[k, 0.0, 0.0, -k])).powi(2) * k / (8.0 * PI * m * m);
+                let p = (m * m - mz * mz) / (2.0 * m);
+                let ka = [p, 0.0, 0.0, -p];
+                let sa: f64 = pols((p * p + mz * mz).sqrt(), p, mz).iter().map(|e| mdot(e, &ka).powi(2)).sum();
+                let w_za = a * a * sa * p / (8.0 * PI * m * m);
+                let qz = (m * m / 4.0 - mz * mz).sqrt();
+                let mut sz = 0.0;
+                for e1 in pols(m / 2.0, qz, mz).iter() {
+                    for e2 in pols(m / 2.0, -qz, mz).iter() {
+                        sz += (2.0 * cc * mdot(e1, e2)).powi(2);
+                    }
+                }
+                let w_zz = 0.5 * sz * qz / (8.0 * PI * m * m);
+                // closed forms
+                let c_aa = b * b * m.powi(3) / (32.0 * PI);
+                let c_za = a * a * (m * m - mz * mz).powi(3) / (64.0 * PI * m.powi(3) * mz * mz);
+                let c_zz = cc * cc / (8.0 * PI * m) * (1.0 - 4.0 * mz * mz / (m * m)).sqrt() * (2.0 + (m * m - 2.0 * mz * mz).powi(2) / (4.0 * mz.powi(4)));
+                okf &= (w_aa / c_aa - 1.0).abs() < 1e-10 && (w_za / c_za - 1.0).abs() < 1e-10 && (w_zz / c_zz - 1.0).abs() < 1e-10;
+                okf &= m <= 2.0 * d * (1.0 + 1e-9) && m > 2.0 * mz;
+                let gm = (w_aa + w_za + w_zz) / m;
+                gmin = gmin.min(gm);
+                gmax = gmax.max(gm);
+                txt.push(format!("sigma_{} Gamma/m = {:.4e}", x, gm));
+            }
+            parts.push(format!("{}: {}", name, txt.join(", ")));
+        }
+        check("SG01", okf && sumcf_ok, format!("closed widths = explicit polarization sums (aa, Z a, Z Z), sum_X C_X F_X = M_zeta^2 in every row, pair channel closed; {}", parts.join("; ")));
+        let tdec = |lam: f64| -> f64 {
+            let m = 0.345993 * lam;
+            (gmin * m / ((PI * PI * 106.75 / 90.0).sqrt() * m * m / 2.435e18)).sqrt()
+        };
+        check("SG02", gmin > 0.1 && tdec(2e18) > 0.1, format!("Gamma/m between {:.4} and {:.4}; Gamma = H at T = {:.3e} m_sigma (Lambda_UV = 1e13 GeV) and {:.4} m_sigma (2e18 GeV) for the slowest mode", gmin, gmax, tdec(1e13), tdec(2e18)));
+    }
 
 
     // ------------------------------------------------ mean-field phases

@@ -181,6 +181,31 @@ $7.9\times10^{-33}$ s at $2\times10^{18}$ GeV, and the decay rate equals the exp
 $1.7\times10^{-3}$ and $3.9\times10^{-6}$ times the cutoff [C:OF-ZDECAY]. The zeugon is therefore not a dark-matter
 candidate: any zeugons made in the early universe turn into relativistic axions [C:OF-ZDECAY].
 
+**The amplitude modes.** [Def] The same expansion, to first order in $\sigma_X$, gives the vertices
+$B_X\sigma_X(\partial a)^2+A_X\sigma_X\mathcal Z\!\cdot\!\partial a+C_X\sigma_X\mathcal Z\!\cdot\!\mathcal Z$, with
+$c_{\rm L}=f_a/F_{\rm L}^2$, $c_{\rm R}=-2f_a/F_{\rm R}^2$, $B_X=F_Xc_X^2$, $A_X=4F_Xc_Xq_Xg_\zeta$ and $C_X=4F_Xq_X^2g_\zeta^2$;
+the last coefficients add up to the zeugon mass, $\sum_XC_XF_X=M_\zeta^2$ [C:OF-SIGDECAY]. Each amplitude mode is heavier
+than two zeugons and, in every method, no heavier than two of its own quasi-particles (HS sits exactly at that threshold),
+so it decays into two axions, a zeugon and an axion, or two zeugons, with the widths, for $m=m_{\sigma X}$ and
+$M=M_\zeta$ [C:OF-SIGDECAY]:
+$$\Gamma_{aa}=\frac{B_X^2m^3}{32\pi},\qquad \Gamma_{\mathcal Za}=\frac{A_X^2(m^2-M^2)^3}{64\pi m^3M^2},\qquad
+\Gamma_{\mathcal Z\mathcal Z}=\frac{C_X^2}{8\pi m}\sqrt{1-\frac{4M^2}{m^2}}\Big[2+\frac{(m^2-2M^2)^2}{4M^4}\Big].$$
+[C:OF-SIGDECAY] Python and Rust compute them from explicit polarization vectors and from these formulas, which agree to
+$10^{-15}$. The total widths are
+
+| row | $\Gamma/m$ of $\sigma_{\rm L}$ | $\Gamma/m$ of $\sigma_{\rm R}$ |
+|:--|:--|:--|
+| CJT, Feynman | $0.510$ | $1.054$ |
+| HS, Feynman | $0.703$ | $1.664$ |
+| KS, Feynman | $0.390$ | $1.025$ |
+| CJT, Landau | $0.559$ | $1.062$ |
+
+[C:OF-SIGDECAY] The amplitude modes are therefore broad resonances, with widths of the order of their masses, and not
+particles in any useful sense; a width this large also means that the lowest order of perturbation theory used here gives
+only the size of the effect [C:OF-SIGDECAY]. For the slowest mode the decay rate equals the expansion rate at
+$T=283\,m_\sigma$ for $\Lambda_{\rm UV}=10^{13}$ GeV and at $T=0.63\,m_\sigma$ for $2\times10^{18}$ GeV, so they leave no relic
+[C:OF-SIGDECAY].
+
 **What this requires of the early universe.** [A:AS-NOTHERM] At the cutoffs of Section 3 the lighter quasi-particle weighs
 between $1.9\times10^{12}$ and $3.5\times10^{17}$ GeV [C:OF-DMDE] and the other $\Delta_{\rm R}/\Delta_{\rm L}=1.54$ times more [C:OF-SF]. Their relic density after a thermal freeze-out is NOT COMPUTED for this model;
 particles this heavy annihilate too slowly to reach the observed density, so the axion scenario assumes that the dark
@@ -316,8 +341,8 @@ three axions [C:OF-ZDECAY]; the isocurvature bound on the Hubble rate during inf
 the heavy particles by graviton exchange after an instantaneous reheating (checks GP01 to GP06, WG01, WG02, RG01 to RG03)
 [C:OF-GRAVPROD] and during reheating by inflaton decay (GP07, GP08, RG04) [C:OF-REHEAT].
 
-**NOT COMPUTED**: the decay of the amplitude modes; the
-production of the heavy particles during preheating or any reheating other than instantaneous thermalization and
+**NOT COMPUTED**: the decay of the amplitude modes beyond the lowest order (their widths are of the order of their
+masses); the production of the heavy particles during preheating or any reheating other than instantaneous thermalization and
 perturbative decay at a constant rate; the thermal scenario of Section 4; the change of
 $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
 

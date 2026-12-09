@@ -14,6 +14,8 @@ CHECK RG01 PASS  sigma/(M^2/Mbar^4) at s/M^2 = 5, 10, 100: 3.237037e-2, 2.772279
 CHECK RG02 PASS  massless Dirac pair sigma = 0.046918 s/Mbar^4, 24 a/pi^4 = 0.011560; Majorana rate 2 gamma at T = 10 M = 0.011545 T^8/Mbar^4
 CHECK RG03 PASS  J = 8.4504e-7 at 0.5, 1.6568e-5 at 1, 1.7417e-4 at 2; m_a = 2e-20 eV: T_max = 8.024e14 GeV, Omega h^2 = 0.000e0, Omega h^2 <= 0.0012 needs T_rh <= 1.425e16 GeV; m_a = 1e-5 eV: T_max = 1.394e13 GeV, Omega h^2 = 9.938e-3, Omega h^2 <= 0.0012 needs T_rh <= 1.228e13 GeV; m_a = 1e0 eV: T_max = 3.307e12 GeV, Omega h^2 = 5.097e-2, Omega h^2 <= 0.0012 needs T_rh <= 1.844e12 GeV; m_a = 1e2 eV: T_max = 1.860e12 GeV, Omega h^2 = 7.502e-3, Omega h^2 <= 0.0012 needs T_rh <= 1.235e12 GeV
 CHECK RG04 PASS  Gamma_phi = 1e-3 H_I at m_a = 1 eV: Y = 2.982323e-41, 2.982319e-41 (two tolerances), peak 0.05980 M (analytic 0.05981 M); m_a = 1e-5 eV: Omega h^2 = 1.836e-7 at Gamma_phi = H_I, no limit; m_a = 1e0 eV: Omega h^2 = 1.832e-3 at Gamma_phi = H_I; Omega h^2 <= 0.0012 needs Gamma_phi <= 8.161e-1 H_I, T_rh <= 1.681e12 GeV; m_a = 1e2 eV: Omega h^2 = 6.612e-4 at Gamma_phi = H_I, no limit
+CHECK SG01 PASS  closed widths = explicit polarization sums (aa, Z a, Z Z), sum_X C_X F_X = M_zeta^2 in every row, pair channel closed; CJT Feynman: sigma_L Gamma/m = 5.1013e-1, sigma_R Gamma/m = 1.0538e0; HS Feynman: sigma_L Gamma/m = 7.0338e-1, sigma_R Gamma/m = 1.6644e0; KS Feynman: sigma_L Gamma/m = 3.9030e-1, sigma_R Gamma/m = 1.0250e0; CJT Landau: sigma_L Gamma/m = 5.5896e-1, sigma_R Gamma/m = 1.0623e0
+CHECK SG02 PASS  Gamma/m between 0.3903 and 1.6644; Gamma = H at T = 2.833e2 m_sigma (Lambda_UV = 1e13 GeV) and 0.6336 m_sigma (2e18 GeV) for the slowest mode
 CHECK OP01 PASS  Dirac gap at kP 0.9: 0.0000, at 1.2: 0.2390
 CHECK OP02 PASS  phase at 1.41 (true, false, false), at 1.42 (false, true, true), points with all three gaps: 0
 CHECK OP03 PASS  V mixed -0.0446175503, V Dirac-only -0.0446175503
@@ -26,5 +28,6 @@ CHECK OF06 PASS  charges of conj(Phi)^2 D_L conj(D_R) under (L, R): [0, 0]
 CHECK OF07 PASS  det [[2, 1], [1, 1]] = 1
 CHECK OF08 PASS  Tr V Q^2, Tr V^2 Q, Tr V^3, Tr V = (3, 1, 0, 0)
 CHECK OF09 PASS  unbroken rotations (in units of pi/12): [(0, 0), (12, 12)]
-CHECK OF10 PASS  Cooper phase: rank 2; unbroken rotations (units of pi/12): [(0, 0), (0, 12), (12, 0), (12, 12)]
-28/28 checks PASS
+CHECK OF10 PASS  Cooper phase: rank 2; unbroken rotations (units of30/30
+): [(0, 0), (0, 12), (12, 0), (12, 12)]
+30/30 checks PASS

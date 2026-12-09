@@ -509,7 +509,9 @@ the cutoffs of Section 6.1 the lighter weighs between $1.9\times10^{12}$ and $3.
 $\Delta_{\rm R}/\Delta_{\rm L}=1.54$ times more [C:OF-SF]. The zeugon has no vertex with two axions; it decays
 into three through a virtual amplitude mode, with $\Gamma/M_\zeta$ between $3\times10^{-10}$ and $3\times10^{-8}$ for the
 three methods and two gauges, the two amplitude modes nearly cancelling [C:OF-ZDECAY]. Its lifetime is below $10^{-26}$ s
-at every cutoff of Section 6.1 [C:OF-ZDECAY], so it is not dark matter. The axion scenario therefore assumes a dark sector that was never hot enough to make these
+at every cutoff of Section 6.1 [C:OF-ZDECAY], so it is not dark matter. The amplitude modes decay into two axions, a
+zeugon and an axion, or two zeugons, with widths between $0.39$ and $1.7$ times their masses: they are broad resonances and
+leave no relic [C:OF-SIGDECAY]. The axion scenario therefore assumes a dark sector that was never hot enough to make these
 particles [A:AS-NOTHERM]. The isocurvature bound of Section 6.1 keeps the Hubble rate of inflation below $2.6\times10^{-6}$ of
 the lighter mass [C:OF-ISOCURV], so gravity makes them during inflation only with a suppression of order
 $e^{-2\pi\Delta_{\rm L}/H_I}$ [Def]; after inflation the Standard Model plasma makes them through a virtual graviton. For an

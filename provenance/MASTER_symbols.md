@@ -1330,3 +1330,5 @@ first column is the bare glyph; the last column says what the project writes.
 | $T_{\rm max}$ | $(90/\pi^2g_*)^{1/4}(\bar M H_I)^{1/2}$, the largest reheating temperature that a Hubble rate $H_I$ during inflation allows |
 | $Y_\chi$, $J$ | the number of quasi-particles $\chi$ per entropy, $n_\chi/s$; and $J(T_{\rm rh}/M)=Y_\chi(\bar M/M)^3$, its dimensionless form for graviton-exchange production |
 | $\rho_\phi$, $\rho_R$, $\Gamma_\phi$ | the energy densities of the inflaton and of the Standard Model radiation after inflation, and the decay rate of the inflaton |
+| $A_X$, $B_X$, $C_X$, $c_X$ | couplings of the amplitude mode $\sigma_X$ to a zeugon and an axion, to two axions and to two zeugons, and the factor $c_X$ with $\theta_X=c_Xa$ in the unitary gauge ($c_{\rm L}=f_a/F_{\rm L}^2$, $c_{\rm R}=-2f_a/F_{\rm R}^2$) |
+| $\Gamma_{aa}$, $\Gamma_{\mathcal Za}$, $\Gamma_{\mathcal Z\mathcal Z}$ | partial widths of an amplitude mode into two axions, a zeugon and an axion, and two zeugons |
