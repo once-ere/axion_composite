@@ -1,6 +1,6 @@
 ---
 title: "The dark spinor, its symmetry group, its potential and the zeugon"
-subtitle: "Stage 2 of PROJECT axion_composite: the model, its symmetries, the pattern of their breaking, and the composite axion (revision 6, which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
+subtitle: "Stage 2 of PROJECT axion_composite: the model, its symmetries, the pattern of their breaking, and the composite axion (revision 7, which adds the channel table SP-CHANNELS in Section 5 and the results of the condensation document on a vacuum with a pair and masses, on terms of one species and on a vacuum in which one chirality pairs; revision 6 answered the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
 date: "2026-12-09"
 ---
 
@@ -214,6 +214,29 @@ strongly as the pair channel [C:SP-CHANNELS]; for any set of massive neutral vec
 attractive than the stronger Dirac-type channel [C:SP-VECBOUND]. The quartic term of $V_{\rm ds}$, which has no
 same-species part, is therefore not the low-energy limit of the exchange of massive vectors: that it contains only the
 product $J_1\!\cdot\!J_2$ is an assumption of the model [A:AS-NOSAME], and so is the sign $G_{\rm 4f}>0$ [A:AS-ATTR].
+**The channel table SP-CHANNELS.** [Def] The zeugon couples to $J_\zeta=2J_1-J_2$, so in the units of
+[C:SP-FERMI] $\mho_1$ carries the zeugon charge $2$ and $\mho_2$ the charge $-1$, and an antiparticle carries the opposite
+charge. In the spin-zero channels, the exchange of one zeugon attracts two constituents whose charges have a negative
+product and repels them when the product is positive [C:SP-CHANNELS]. The table lists the six spin-zero channels with
+the product of the charges, the sign, the ladder coupling (the coupling of the momentum-dependent exchange, in units
+of the coupling $\lambda$ of the mixed pair) and, for orientation only, the strength of the zeugon's Fermi limit at set
+A in units of the critical contact coupling (one) [C:SP-CHANNELS]; the last column gives what the ladder computation
+of the condensation document (Stage 3) finds in set A.
+
+| channel | charge product | zeugon force | ladder coupling | Fermi-limit strength | ladder computation, set A |
+|:--|:--|:--|:--|:--|:--|
+| pair $\mho_1\mho_2$ | $-2$ | attractive | $\lambda$ | $21.9$ | condenses: the spin-zero doublet leads every mixed pair channel of spin $J\le2$ [C:CH-COMB] |
+| Dirac $\bar\mho_1\mho_1$ | $-4$ | attractive | $2\lambda$ | $43.8$ | unstable in the normal vacuum in the Feynman gauge, stable in the Landau gauge [C:MC-NORMAL]; stable in the paired vacuum [C:MC-STAB] |
+| Dirac $\bar\mho_2\mho_2$ | $-1$ | attractive | $\lambda/2$ | $10.95$ | stable in the paired vacuum [C:MC-STAB] |
+| pair $\mho_1\mho_1$ | $+4$ | repulsive | $2\lambda$ | $43.8$ | stable; the ladder attracts it in some channels of odd parity, but it would pair only for $\lambda\ge1.006$ [C:CH-SAMESP] |
+| pair $\mho_2\mho_2$ | $+1$ | repulsive | $\lambda/2$ | $10.95$ | stable; it would pair only for $\lambda\ge4.03$ [C:CH-SAMESP] |
+| Dirac $\bar\mho_1\mho_2$ | $+2$ | repulsive | $\lambda$ | $21.9$ | stable [C:CH-SAMESP] |
+
+The strongest attraction of the zeugon is in the Dirac channel of $\mho_1$, not in the pair; the pair wins in set A
+because the contact term $G_{\rm 4f}J_1\!\cdot\!J_2$ acts in the pair channel and not in the Dirac channels
+[C:MA-FIERZPA] [C:MC-STAB], and because the contact term has no part of one species [A:AS-NOSAME], whose size the
+condensation document bounds [C:SS-WINDOW].
+
 Contact interactions of four fermions that condense above a critical coupling are the mechanism of the model of Nambu
 and Jona-Lasinio [R:LIT-NJL] (Y. Nambu and G. Jona-Lasinio, Physical Review 122, 345 (1961)) and of the composite
 Higgs boson of Bardeen, Hill and Lindner [R:LIT-BHL] (W. A. Bardeen, C. T. Hill and M. Lindner, Physical Review D 41,
@@ -365,7 +388,12 @@ the comparison with the pure mass phase, and on the assumed form of the contact 
 a first-order transition, was searched for within the CJT functional from eight starting points in each set and gauge
 (Section 7.4 of the condensation document): no start converges to one, and the paired vacuum of set A is the only
 linearly stable vacuum reached, also against small changes of the pair amplitude and both masses together
-[C:CX-NOCOEX] [C:CX-SETA]. Within these computations, the
+[C:CX-NOCOEX] [C:CX-SETA]. The assumed form of the contact term can be weakened: within the CJT functional and with
+one term at a time, terms of one species $G_{ii}J_i\!\cdot\!J_i$ up to $r_1=-G_{11}/G_{\rm 4f}<0.385$ and
+$r_2<0.576$ leave the paired vacuum below the mass phase, and down to $r_1>-0.775$, $r_2>-0.613$ leave the channels
+of one species of the normal vacuum stable (Section 7.5 of the condensation document) [C:SS-WINDOW]. A vacuum in which
+only one chirality pairs lies above the paired vacuum and is unstable (Section 7.6) [C:OC-ORDER] [C:OC-STAB]. Within
+these computations, the
 condensate of the model, for the couplings of set A, is the spin-zero pair of the two species [C:MC-STAB]
 [C:MC-MASSPH].
 

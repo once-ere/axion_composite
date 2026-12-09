@@ -1,6 +1,6 @@
 ---
 title: "Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham"
-subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 10, which adds the vacuum in which one chirality pairs in Section 7.6; revision 9 added the limits on four-fermion terms of one species in Section 7.5; revision 8 added the search for a vacuum with both a pair condensate and a Dirac mass in Section 7.4; revision 7 added the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
+subtitle: "Stage 3 of PROJECT axion_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 10, which adds the vacuum in which one chirality pairs in Section 7.6 and the channel table SP-CHANNELS at the start of Section 7; revision 9 added the limits on four-fermion terms of one species in Section 7.5; revision 8 added the search for a vacuum with both a pair condensate and a Dirac mass in Section 7.4; revision 7 added the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)"
 date: "2026-12-09"
 ---
 
@@ -587,6 +587,29 @@ are NOT COMPUTED.
 
 The gap equations of Sections 3 to 5 assume that the condensate is a Lorentz-scalar pair of the two species. This
 section tests that assumption against every other pair channel and against the competing dynamical Dirac mass.
+
+**The channel table SP-CHANNELS.** [Def] The zeugon couples to $J_\zeta=2J_1-J_2$, so in the units of
+the model document [C:SP-FERMI] $\mho_1$ carries the zeugon charge $2$ and $\mho_2$ the charge $-1$, and an antiparticle carries the opposite
+charge. In the spin-zero channels, the exchange of one zeugon attracts two constituents whose charges have a negative
+product and repels them when the product is positive [C:SP-CHANNELS]. The table lists the six spin-zero channels with
+the product of the charges, the sign, the ladder coupling (the coupling of the momentum-dependent exchange, in units
+of the coupling $\lambda$ of the mixed pair) and, for orientation only, the strength of the zeugon's Fermi limit at set
+A in units of the critical contact coupling (one) [C:SP-CHANNELS]; the last column gives what the ladder computation
+of this section finds in set A.
+
+| channel | charge product | zeugon force | ladder coupling | Fermi-limit strength | ladder computation, set A |
+|:--|:--|:--|:--|:--|:--|
+| pair $\mho_1\mho_2$ | $-2$ | attractive | $\lambda$ | $21.9$ | condenses: the spin-zero doublet leads every mixed pair channel of spin $J\le2$ [C:CH-COMB] |
+| Dirac $\bar\mho_1\mho_1$ | $-4$ | attractive | $2\lambda$ | $43.8$ | unstable in the normal vacuum in the Feynman gauge, stable in the Landau gauge [C:MC-NORMAL]; stable in the paired vacuum [C:MC-STAB] |
+| Dirac $\bar\mho_2\mho_2$ | $-1$ | attractive | $\lambda/2$ | $10.95$ | stable in the paired vacuum [C:MC-STAB] |
+| pair $\mho_1\mho_1$ | $+4$ | repulsive | $2\lambda$ | $43.8$ | stable; the ladder attracts it in some channels of odd parity, but it would pair only for $\lambda\ge1.006$ [C:CH-SAMESP] |
+| pair $\mho_2\mho_2$ | $+1$ | repulsive | $\lambda/2$ | $10.95$ | stable; it would pair only for $\lambda\ge4.03$ [C:CH-SAMESP] |
+| Dirac $\bar\mho_1\mho_2$ | $+2$ | repulsive | $\lambda$ | $21.9$ | stable [C:CH-SAMESP] |
+
+The strongest attraction of the zeugon is in the Dirac channel of $\mho_1$, not in the pair; the pair wins in set A
+because the contact term $G_{\rm 4f}J_1\!\cdot\!J_2$ acts in the pair channel and not in the Dirac channels
+[C:MA-FIERZPA] [C:MC-STAB], and because the contact term has no part of one species [A:AS-NOSAME], whose size
+Section 7.5 bounds [C:SS-WINDOW].
 
 ## 7.1 Pair channels
 

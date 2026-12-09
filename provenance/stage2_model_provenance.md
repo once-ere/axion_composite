@@ -517,3 +517,16 @@ entries, 646 checks PASS; the 6 checks that fail belong to an unfinished program
 repository and which no ledger entry cites). The four records were built with `bash code/scripts/build_docs.sh` at
 23:30 PST on 2026-12-08: 8, 10, 15 and 13 pages (the record of round 2 had 9 pages before the correction), with no
 overfull line and no missing character.
+
+# 14. Revision 7: the channel table and three results of the condensation document (2026-12-09)
+
+**Why.** Queue item 4 of the task asks that the channel table SP-CHANNELS be written into the model and condensation
+documents, and adds three computations to the condensation document (Sections 7.4 to 7.6).
+
+**What changed.** Section 5 has the table of the six spin-zero channels: product of the zeugon charges, sign of the
+zeugon force, ladder coupling, strength of the Fermi limit at set A (all from checks SP04c-py and SW04c, claim
+SP-CHANNELS) and what the ladder computation of Stage 3 finds in set A (claims CH-COMB, MC-NORMAL, MC-STAB,
+CH-SAMESP). Section 6.2 now reports the limits on terms of one species (claim SS-WINDOW, programs samesp.rs, channels.rs
+check CH10 and samesp_check.py) and the one-chirality vacuum (claims OC-ORDER and OC-STAB, programs onechiral.rs and
+onechiral_check.py). No number was computed for this document; every number is copied from the reports named in the
+ledger rows.

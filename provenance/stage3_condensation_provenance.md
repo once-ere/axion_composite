@@ -764,3 +764,7 @@ gives them.
 
 **What was not done.** The stability of the one-chirality vacuum against a Dirac mass; a bare mass; the question
 beyond $V_{\rm CJT}$.
+
+**The channel table (revision 10).** The table SP-CHANNELS at the start of Section 7 copies its first five columns
+from the report line SP04c-py (`reports/papers_python.txt`, lines 16 to 23) and its last column from the claims
+CH-COMB, MC-NORMAL, MC-STAB and CH-SAMESP; the same table is in Section 5 of the model document.

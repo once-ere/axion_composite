@@ -37,7 +37,7 @@
 \setlength{\parskip}{0.55em}
 \emergencystretch=3em
 \sloppy
-\title{Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham\\[0.4em]\large Stage 3 of PROJECT axion\_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 10, which adds the vacuum in which one chirality pairs in Section 7.6; revision 9 added the limits on four-fermion terms of one species in Section 7.5; revision 8 added the search for a vacuum with both a pair condensate and a Dirac mass in Section 7.4; revision 7 added the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)}
+\title{Condensation of the dark spinors: CJT, Hubbard-Stratonovich and Kohn-Sham\\[0.4em]\large Stage 3 of PROJECT axion\_composite: ground state, excitations, gap, effective Lagrangians and field equations of the spin-zero superfluid (revision 10, which adds the vacuum in which one chirality pairs in Section 7.6 and the channel table SP-CHANNELS at the start of Section 7; revision 9 added the limits on four-fermion terms of one species in Section 7.5; revision 8 added the search for a vacuum with both a pair condensate and a Dirac mass in Section 7.4; revision 7 added the full two-loop functional in Section 7.3; revision 6 which answers the remaining findings of the fourth audit; revision 5.1 followed the comparison with seven published papers)}
 \author{PROJECT axion\_composite}
 \date{2026-12-09}
 \begin{document}
@@ -324,6 +324,25 @@ which the programs confirm against finite differences of $V_{\rm ax}(\theta)$ an
 \end{figure}
 \section{Which condensate forms: pair channels and the Dirac-mass channel}
 The gap equations of Sections 3 to 5 assume that the condensate is a Lorentz-scalar pair of the two species. This section tests that assumption against every other pair channel and against the competing dynamical Dirac mass.
+
+\textbf{The channel table SP-CHANNELS.} [Def] The zeugon couples to $J_\zeta=2J_1-J_2$, so in the units of the model document [C:SP-FERMI] $\mho_1$ carries the zeugon charge $2$ and $\mho_2$ the charge $-1$, and an antiparticle carries the opposite charge. In the spin-zero channels, the exchange of one zeugon attracts two constituents whose charges have a negative product and repels them when the product is positive [C:SP-CHANNELS]. The table lists the six spin-zero channels with the product of the charges, the sign, the ladder coupling (the coupling of the momentum-dependent exchange, in units of the coupling $\lambda$ of the mixed pair) and, for orientation only, the strength of the zeugon's Fermi limit at set A in units of the critical contact coupling (one) [C:SP-CHANNELS]; the last column gives what the ladder computation of this section finds in set A.
+
+\begin{small}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}p{0.120\linewidth}>{\raggedright\arraybackslash}p{0.097\linewidth}>{\raggedright\arraybackslash}p{0.132\linewidth}>{\raggedright\arraybackslash}p{0.290\linewidth}}
+\toprule
+\textbf{channel} & \textbf{charge product} & \textbf{zeugon force} & \textbf{ladder coupling} & \textbf{Fermi-limit strength} & \textbf{ladder computation, set A} \\
+\midrule
+\endhead
+pair $\mho_1\mho_2$ & $-2$ & attractive & $\lambda$ & $21.9$ & condenses: the spin-zero doublet leads every mixed pair channel of spin $J\le2$ [C:CH-COMB] \\
+Dirac $\bar\mho_1\mho_1$ & $-4$ & attractive & $2\lambda$ & $43.8$ & unstable in the normal vacuum in the Feynman gauge, stable in the Landau gauge [C:MC-NORMAL]; stable in the paired vacuum [C:MC-STAB] \\
+Dirac $\bar\mho_2\mho_2$ & $-1$ & attractive & $\lambda/2$ & $10.95$ & stable in the paired vacuum [C:MC-STAB] \\
+pair $\mho_1\mho_1$ & $+4$ & repulsive & $2\lambda$ & $43.8$ & stable; the ladder attracts it in some channels of odd parity, but it would pair only for $\lambda\ge1.006$ [C:CH-SAMESP] \\
+pair $\mho_2\mho_2$ & $+1$ & repulsive & $\lambda/2$ & $10.95$ & stable; it would pair only for $\lambda\ge4.03$ [C:CH-SAMESP] \\
+Dirac $\bar\mho_1\mho_2$ & $+2$ & repulsive & $\lambda$ & $21.9$ & stable [C:CH-SAMESP] \\
+\bottomrule
+\end{longtable}
+\end{small}
+The strongest attraction of the zeugon is in the Dirac channel of $\mho_1$, not in the pair; the pair wins in set A because the contact term $G_{\rm 4f}J_1\!\cdot\!J_2$ acts in the pair channel and not in the Dirac channels [C:MA-FIERZPA] [C:MC-STAB], and because the contact term has no part of one species [A:AS-NOSAME], whose size Section 7.5 bounds [C:SS-WINDOW].
 
 \subsection{Pair channels}
 \textbf{The method.} [Def] A pair of $\mho_1$ and the charge conjugate of $\mho_2$ is described by a $4\times4$ matrix amplitude $\chi(p)$ in Euclidean momentum space. Pairs of one species and particle-antiparticle channels are treated in Section 7.2 with the same operators. In Euclidean space the Lorentz group becomes the rotation group $O(4)$ of four-vectors. [Def] A pair channel of \emph{$O(4)$ spin} $J$ is a set of amplitudes built from a Dirac matrix structure and the unit vector $\hat p=p/|p|$ that transform together under $O(4)$ like an irreducible tensor of rank $J$ (for $J=2$ there are two such sets: the symmetric traceless tensors, labelled J2s, and the antisymmetric ones, labelled J2a). Its \emph{parity} is its behaviour under the reflection of the spatial components of $p$, and its \emph{$\gamma_5$ partner} is the channel obtained by multiplying every structure by $\gamma_5$; for each $J$ the two members of a $\gamma_5$ pair are labelled even and odd. Each structure is multiplied by a function of $|p|$. Linearizing the gap equation in $\chi$ gives, for each channel $c$, an integral operator $\mathcal A_c$ acting on these functions. [Def] Let $\varepsilon_c$ be the largest eigenvalue of $\mathcal A_c$; the channel becomes unstable (pairs) with the zeugon alone when $\lambda\varepsilon_c>1$, so its critical zeugon coupling is $\lambda_c=1/\varepsilon_c$. With the contact interaction included the operator is $\kappa\mathcal A^{\rm contact}_c+\lambda\mathcal A_c$, and a set of couplings is unstable in channel $c$ when the factor $r_c$ by which both couplings must be scaled to reach the threshold, the \emph{critical scaling}, is below one. Twelve channels with $J=0,1,2$ were computed. Channels with $J\ge3$ are not computed and are assumed to bind more weakly [A:AS-JMAX].
