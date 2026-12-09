@@ -37,6 +37,9 @@
            minimum (IDA), and the number of passages by today, agree with the Rust check DE11 (2e-4 relative).
      WD15  the CPL fits of the solution of WD05 on the ranges a >= 1/2, 1/3, 1/4 agree with the Rust check DE12 (the
            numbers of points exactly, w0 and wa to 2e-3).
+     WD16  the quintessence scan of 49 points repeated: the same points have a solution as in Rust; psi_i, w0, wa and
+           the diagonal chi2 agree point by point; the smallest chi2 of each fit range, over all points and over
+           F <= M_Pl, and where it lies agree with the Rust checks DE04 and DE12.
    INPUTS: data/condensate/summary.csv (Stage 3, set A), reports/dmde_rust.txt (Rust values to compare with).
    RUN:  wolframscript -file code/wolfram/dmde_check.wl  (from the top folder)                                   *)
 
@@ -188,6 +191,49 @@ check["WD15", fitsW[[All, 1]] == rustFits[[1]] && Max[Abs[fitsW[[All, 2]] - rust
   "quintessence F = 2 M_Pl, m_a = 2 H0: CPL fits on a >= 1/2, 1/3, 1/4 (" <> StringRiffle[ToString /@ fitsW[[All, 1]], ", "] <>
    " points): (w0, wa) = " <> StringRiffle[("(" <> fe[#[[1]]] <> ", " <> fe[#[[2]]] <> ")") & /@ fitsW[[All, 2]], ", "] <>
    " (Rust " <> StringRiffle[("(" <> fe[#[[1]]] <> ", " <> fe[#[[2]]] <> ")") & /@ rustFits[[2]], ", "] <> ")"];
+
+(* ---- WD16 (round 4, finding D2): the quintessence scan of the Rust checks DE04 and DE12, repeated here on the same
+   49 points (F/M_Pl, m_a/H0).  A point has a solution when H^2 today - 1 (H0 = M_Pl = 1) changes sign as psi_i runs over
+   (1e-4, pi/2 - 1e-9); psi_i is then found with Brent's method.  For each solution the CPL fits on the three ranges of
+   WD15 give the diagonal chi2 against the DESI DR2 values (w0 = -0.752 +- 0.057, wa = -0.86 +0.23 -0.20; DESI DR2 with
+   the microwave background and the DES year-5 supernovae, arXiv:2503.14738), with the upper error of wa when the fitted
+   wa lies above the DESI value and the lower error otherwise.  The result is compared with the Rust table
+   data/dmde/quintessence_scan.csv point by point (which points have a solution; psi_i, w0, wa and chi2 of the range
+   a >= 1/3) and with the smallest chi2 of each range, over all points and over F <= M_Pl, that DE04 and DE12 report. *)
+desiW0 = -0.752; desiW0e = 0.057; desiWa = -0.86; desiWaUp = 0.23; desiWaDn = 0.20;
+chi2W[{w0_, wa_}] := ((w0 - desiW0)/desiW0e)^2 + ((wa - desiWa)/If[wa > desiWa, desiWaUp, desiWaDn])^2;
+nsW = Log[10.^-6] (1 - Range[400]/400);
+fScan = {0.5, 0.75, 1, 1.5, 2, 3, 5}; muScan = {1, 1.5, 2, 2.5, 3, 4, 5};
+scanPt[f_, mu_] := Module[{g, pp, ps, wf, fits},
+   g[x_?NumericQ] := quint[mu, f, x][[1]] - 1;
+   If[!(g[1.*^-4] < 0 && g[Pi/2 - 1.*^-9] > 0), {f, mu, None},
+    ps = pp /. FindRoot[g[pp], {pp, 1.*^-4, Pi/2 - 1.*^-9}, Method -> "Brent", AccuracyGoal -> 12, PrecisionGoal -> 12];
+    wf = quint[mu, f, ps][[2]];
+    fits = Table[LinearModelFit[Table[{1 - Exp[n], wf[n]}, {n, Select[nsW, Exp[#] >= amin &]}], xx, xx]["BestFitParameters"],
+      {amin, {1/2, 1/3, 1/4}}];
+    {f, mu, ps, fits, chi2W /@ fits}]];
+scanW = Flatten[Table[scanPt[f, mu], {f, fScan}, {mu, muScan}], 1];
+rustScan = Import[FileNameJoin[{root, "data", "dmde", "quintessence_scan.csv"}], "CSV"][[2 ;;]];
+solW = (#[[3]] =!= None) & /@ scanW; solR = NumberQ[#[[3]]] & /@ rustScan;
+pairs = Select[Transpose[{scanW, rustScan}], #[[1, 3]] =!= None && NumberQ[#[[2, 3]]] &];
+dPsi = Max[Abs[#[[1, 3]]/#[[2, 3]] - 1] & /@ pairs];
+dW = Max[Flatten[Abs[#[[1, 4, 2]] - #[[2, 4 ;; 5]]] & /@ pairs]];
+dChi = Max[Abs[#[[1, 5, 2]] - #[[2, 6]]] & /@ pairs];
+solsW = Select[scanW, #[[3]] =!= None &];
+minOf[list_, r_] := First[SortBy[{#[[5, r]], #[[1]], #[[2]]} & /@ list, First]];
+bestW = Table[{minOf[solsW, r], minOf[Select[solsW, #[[1]] <= 1 &], r]}, {r, 3}];
+de12 = First[Select[StringSplit[repText, "\n"], StringStartsQ[#, "CHECK DE12 PASS"] &]];
+bestR = Partition[First /@ Partition[StringCases[de12, x : nstr ~~ " at F = " ~~ f1 : nstr ~~ " M_Pl, m_a = " ~~ m1 : nstr ~~ " H0" :>
+       {num[x], num[f1], num[m1]}], 1], 2];
+nsolR = ToExpression[First[StringCases[repText, "axion quintessence: " ~~ k : DigitCharacter .. ~~ " of 49 scanned" :> k]]];
+check["WD16", solW == solR && Count[solW, True] == nsolR && dPsi < 1*^-6 && dW < 2*^-3 && dChi < 1*^-2 &&
+   Max[Abs[bestW[[All, All, 1]] - bestR[[All, All, 1]]]] < 6*^-3 && bestW[[All, All, 2 ;; 3]] == bestR[[All, All, 2 ;; 3]],
+  "quintessence scan of 49 points: " <> ToString[Count[solW, True]] <> " solutions, the same points as Rust (" <>
+   ToString[nsolR] <> "); largest relative difference of psi_i " <> fe[dPsi] <> ", of w0 and wa " <> fe[dW] <>
+   ", of chi2 (a >= 1/3) " <> fe[dChi] <> "; smallest chi2 (all; F <= M_Pl) for a >= 1/2, 1/3, 1/4: " <>
+   StringRiffle[Table[StringRiffle[(ToString[NumberForm[#[[1]], {3, 2}]] <> " at F = " <> ToString[#[[2]]] <> " M_Pl, m_a = " <>
+         ToString[#[[3]]] <> " H0") & /@ bestW[[r]], "; "], {r, 3}], " | "] <> " (Rust: " <>
+   StringRiffle[Table[StringRiffle[(ToString[NumberForm[#[[1]], {3, 2}]] <> " at (" <> ToString[#[[2]]] <> ", " <> ToString[#[[3]]] <> ")") & /@ bestR[[r]], "; "], {r, 3}], " | "] <> ")"];
 
 (* ---- WD06 - WD11 (revision 4): freeze-out of the quasi-particles as a differential-algebraic system ----
    Independent variable N = ln a.  Unknowns: w = ln Y (Y = n/s per species, s the Standard-Model entropy density),
