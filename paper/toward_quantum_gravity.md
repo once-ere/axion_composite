@@ -493,8 +493,10 @@ nothing else breaks the symmetry [A:AS-PQQUAL]. This is the quality problem of t
 
 [Def] The vacuum keeps $\mathbb Z_2\times\mathbb Z_2$, the separate sign changes of $\mho_{\rm L}$ and $\mho_{\rm R}$ [C:OF-COOPER], under
 which every boson is even and each type of quasi-particle odd under one factor; so both quasi-particles are stable [Def]. At
-the cutoffs of Section 6.1 they weigh between $10^{12}$ and $4\times10^{17}$ GeV [C:OF-DMDE]. The decay of the zeugon into three
-axions is not computed. The axion scenario therefore assumes a dark sector that was never hot enough to make these
+the cutoffs of Section 6.1 they weigh between $10^{12}$ and $4\times10^{17}$ GeV [C:OF-DMDE]. The zeugon has no vertex with two axions; it decays
+into three through a virtual amplitude mode, with $\Gamma/M_\zeta$ between $3\times10^{-10}$ and $3\times10^{-8}$ for the
+three methods and two gauges, the two amplitude modes nearly cancelling [C:OF-ZDECAY]. Its lifetime is below $10^{-26}$ s
+at every cutoff of Section 6.1 [C:OF-ZDECAY], so it is not dark matter. The axion scenario therefore assumes a dark sector that was never hot enough to make these
 particles [A:AS-NOTHERM]; their relic densities, from freeze-out or from gravity, are not computed.
 
 ## 6.3 Dark energy
@@ -632,7 +634,7 @@ dark-fermion number other than the six-field term [A:AS-PQQUAL]; and, for the da
 common initial angle and a dark sector never hot enough to make its heavy particles [A:AS-NOKICK] [A:AS-NOTHERM].
 
 **What is not computed.** [Def] Corrections beyond the ladder; the pole masses of the quasi-particles for the
-momentum-dependent CJT gaps; the decay of the zeugon into three axions; the relic densities of the heavy particles; the
+momentum-dependent CJT gaps; the relic densities of the heavy particles; the
 isocurvature constraint of the axion; the anomalous contraction of the pairs in the torsion energy; pairing in the
 equation of state of a star; and the quantization of the metric.
 

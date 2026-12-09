@@ -28,9 +28,9 @@ to 8 is used.
    $7.7\times10^{-37}$ [C:OF-DMDE]. A six-field term of natural size would come from a scale between $72$ and
    $8.2\times10^{17}$ times the reduced Planck mass [C:OF-DMDE]. This is the quality problem of every axion, here in its
    most severe form (Section 3.4).
-3. **Every other particle of the superfluid is heavy and stable** at these cutoffs: the two Majorana quasi-particles and,
-   unless it decays into three axions (NOT COMPUTED), the zeugon (Section 4). The axion scenario therefore needs a dark
-   sector that was never hot enough to make them [A:AS-NOTHERM].
+3. **The two Majorana quasi-particles are heavy and stable** at these cutoffs (Section 4); the zeugon decays into three
+   axions with a lifetime below $10^{-26}$ s [C:OF-ZDECAY]. The axion scenario therefore needs a dark sector that was never
+   hot enough to make the quasi-particles [A:AS-NOTHERM].
 4. **Nothing in the model is the dark energy without a fine tuning.** The vacuum energy of the dark sector, counted with
    the cutoff, is negative and larger than the observed dark-energy density by a factor between $6\times10^{96}$ and
    $7\times10^{117}$ at the cutoffs of result 1 [C:OF-DMDE]. The axion of a second, separate dark sector with the cutoff at
@@ -57,7 +57,7 @@ benchmark set C (contact coupling $\kappa=1.3$, zeugon coupling $\lambda=0.05$) 
 |:--|:--|:--|:--|
 | quasi-particle L (Majorana) | 1/2 | $0.1809$ | yes (Section 4) |
 | quasi-particle R (Majorana) | 1/2 | $0.2778$ | yes (Section 4) |
-| zeugon $\zeta$ | 1 | $0.1577$ | NOT COMPUTED (Section 4) |
+| zeugon $\zeta$ | 1 | $0.1577$ | no: decays into three axions (Section 4) [C:OF-ZDECAY] |
 | amplitude modes $\sigma_{\rm L}$, $\sigma_{\rm R}$ | 0 | $0.360$, $0.462$ | no |
 | axion $a$ | 0 (CP odd) | $m_a=\sqrt{1.1805\times10^{-4}\,g6}$ | yes (Section 4) |
 
@@ -145,8 +145,32 @@ each type is conserved modulo two, and the lightest state of each type, the quas
 
 **The zeugon.** [Def] It is lighter than two quasi-particles and than any amplitude mode (Section 2), so it can decay only
 into axions. A particle of spin one cannot decay into two identical particles of spin zero: their state would have to be
-symmetric under the exchange of the two, while one unit of orbital angular momentum makes it antisymmetric. Its decay into
-three axions is NOT COMPUTED. Until it is, the zeugon must be treated as possibly stable.
+symmetric under the exchange of the two, while one unit of orbital angular momentum makes it antisymmetric; the effective
+Lagrangian has no vertex with one zeugon and two axions either [C:OF-ZDECAY].
+
+[Def] It decays into three axions through the amplitude modes. Write $\phi_X=(\Delta_X+\sigma_X/\sqrt{2Z_X})e^{i\theta_X}$ in the
+effective Lagrangian of Stage 3. In the unitary gauge the axion is $\theta_{\rm L}=(f_a/F_{\rm L}^2)\,a$,
+$\theta_{\rm R}=-(2f_a/F_{\rm R}^2)\,a$, and the kinetic term $\tfrac12F_X^2(1+\sigma_X/F_X)^2(\partial\theta_X+2q_Xg_\zeta\mathcal Z)^2$ gives,
+to first order in $\sigma_X$, the vertices
+$$\mathcal L_3=\frac{8g_\zeta f_a}{F_{\rm L}}\sigma_{\rm L}\,\mathcal Z\!\cdot\!\partial a-\frac{8g_\zeta f_a}{F_{\rm R}}\sigma_{\rm R}\,\mathcal Z\!\cdot\!\partial a
++\frac{f_a^2}{F_{\rm L}^3}\sigma_{\rm L}(\partial a)^2+\frac{4f_a^2}{F_{\rm R}^3}\sigma_{\rm R}(\partial a)^2 .$$
+[C:OF-ZDECAY] The zeugon emits an axion and a virtual amplitude mode, which turns into two axions. With
+$F(s)=\sum_XA_XB_X\,s/(s-m_{\sigma X}^2)$, $A_X$ and $B_X$ the coefficients above, the amplitude is $\varepsilon\cdot V$ with
+$V=-\sum_iF(s_{jk})\,p_i$, $s_{jk}=(p_j+p_k)^2$. Integrated over the Dalitz plot, the width is [C:OF-ZDECAY]:
+
+| row | $\Gamma/M_\zeta$ | $\sigma_{\rm L}$ alone | $\sigma_{\rm R}$ alone |
+|:--|:--|:--|:--|
+| CJT, Feynman | $2.66\times10^{-10}$ | $7.26\times10^{-8}$ | $8.15\times10^{-8}$ |
+| HS, Feynman | $1.46\times10^{-9}$ | $4.93\times10^{-8}$ | $3.38\times10^{-8}$ |
+| KS, Feynman | $3.86\times10^{-10}$ | $8.57\times10^{-8}$ | $9.74\times10^{-8}$ |
+| CJT, Landau | $2.56\times10^{-8}$ | $4.04\times10^{-8}$ | $1.30\times10^{-7}$ |
+
+[C:OF-ZDECAY] The two amplitude modes give amplitudes of opposite sign that nearly cancel, so the width varies by a factor
+of about 100 between the methods and gauges; it rests on the common kinetic coefficient of modulus and phase
+[A:AS-DERIV]. Even the smallest width gives a lifetime of $1.6\times10^{-27}$ s at $\Lambda_{\rm UV}=10^{13}$ GeV and
+$7.9\times10^{-33}$ s at $2\times10^{18}$ GeV, and the decay rate equals the expansion rate at a temperature
+$1.7\times10^{-3}$ and $3.9\times10^{-6}$ times the cutoff [C:OF-ZDECAY]. The zeugon is therefore not a dark-matter
+candidate: any zeugons made in the early universe turn into relativistic axions [C:OF-ZDECAY].
 
 **What this requires of the early universe.** [A:AS-NOTHERM] At the cutoffs of Section 3 these particles weigh between
 $10^{12}$ and $4\times10^{17}$ GeV [C:OF-DMDE]. Their relic density after a thermal freeze-out is NOT COMPUTED for this model;
@@ -213,7 +237,7 @@ Such an axion cannot also be the dark matter, which needs a mass above $2\times1
 |:--|:--|:--|
 | dark matter | the axion, by misalignment | works for $2\times10^{-20}$ to $100$ eV with $\Lambda_{\rm UV}<M_{\rm Pl}$ [C:OF-DMDE]; needs a tiny $g6$ [C:OF-DMDE] |
 | dark matter | the quasi-particles | stable [C:OF-COOPER]; relic density NOT COMPUTED |
-| dark matter | the zeugon | its stability NOT COMPUTED |
+| dark matter | the zeugon | decays into three axions [C:OF-ZDECAY] |
 | dark energy | the vacuum energy | wrong sign and $10^{97}$ to $10^{118}$ times too large [C:OF-DMDE] |
 | dark energy | an axion at the hilltop | only with a mass and an initial angle tuned finely [C:OF-DMDE] |
 
@@ -229,7 +253,10 @@ field at rest [A:AS-NOKICK]; a dark sector never hot enough to make its heavy pa
 reduced Planck mass [A:AS-SUBPL]; the cutoff counting of the zero-point energy [A:AS-ZPCUT]; no explicit breaking of
 $\mathrm U(1)_{\rm V}$ beyond the six-field term [A:AS-PQQUAL].
 
-**NOT COMPUTED**: the isocurvature bound; the decay of the zeugon into three axions; the decay of the amplitude modes; the
+**Computed later** (Python and Wolfram Language, checks ZD01 to ZD05): the decay of the zeugon into three axions
+[C:OF-ZDECAY].
+
+**NOT COMPUTED**: the isocurvature bound; the decay of the amplitude modes; the
 relic densities of the heavy particles, from freeze-out or from gravity; the thermal scenario of Section 4; the change of
 $g_*$ at $T_{\rm osc}$ beyond the evaluation at $H=m_a$; the corrections beyond the ladder of Stage 3.
 

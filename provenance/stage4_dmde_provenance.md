@@ -872,3 +872,16 @@ Command: `cargo run --release --manifest-path code/rust/Cargo.toml -p onefield_d
 `reports/onefield_dmde_rust.txt`, 6/6 PASS, run time about one second. It agrees with the Python and Wolfram reports to
 $2\times10^{-4}$: for example $C(1)=0.40254$, the least start $\theta_i=0.81389$ at the Lyman-alpha bound, and
 $57.538\le m_a/H_0\le57.616$ for $w_0\le-0.9$ [C:OF-DMDE]. The build has no warnings (rustc 1.100.1).
+
+**Decay of the zeugon (2026-12-09).** [Def] The paragraph "The zeugon" of Section 4 and the rows of Sections 2 and 6 now give
+the decay into three axions instead of NOT COMPUTED. Programs: `code/python/onefield_zdecay.py` (vertices from a monomial
+expansion of the kinetic term; width from the covariant polarization sum on the Dalitz plot, midpoint rule on 200 and 400
+points per side) and `code/wolfram/onefield_zdecay.wl` (vertices from a symbolic expansion with Coefficient; width in the
+rest frame with three explicit polarization vectors and explicit momenta, NIntegrate over the axion energies). Commands:
+`python3 code/python/onefield_zdecay.py` and
+`wolframscript -file code/wolfram/onefield_zdecay.wl > reports/onefield_zdecay_wolfram.txt`; reports
+`reports/onefield_zdecay_python.txt` and `reports/onefield_zdecay_wolfram.txt`, 5/5 PASS each, agreeing to five digits,
+for example $\Gamma/M_\zeta=2.6558\times10^{-10}$ in the CJT Feynman row [C:OF-ZDECAY]. Inputs: the table
+`reports/onefield_superfluid_table.txt` and the amplitude-mode masses of Stage 3 (checks SF06, SF07, SF11). The result rests
+on the assumption AS-DERIV, and the near cancellation of the two amplitude modes makes the width uncertain by about two
+orders of magnitude; the conclusion that the lifetime is below $10^{-26}$ s holds for every row [C:OF-ZDECAY].
